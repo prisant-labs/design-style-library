@@ -165,7 +165,8 @@ with sync_playwright() as pw:
         demo.keyboard.press('End')
         check_stop(stage, 200)
         labels = ticket(demo, '#saveTicket', 'last-ticket', 200)
-        assert '199–200' in labels and 'Station 20 / Visit 10' in labels
+        assert 'ROUTE / 199–200' in labels and 'Station 20 / Visit 10' in labels, labels
+        assert ' 199 ' in labels and ' 200 ' in labels and 'Nº 200' in labels, labels
         demo.select_option('#edition', 'p')
         demo.emulate_media(media='print')
         assert demo.locator('.printRegister tbody tr').count() == 200

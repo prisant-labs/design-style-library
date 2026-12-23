@@ -52,6 +52,13 @@ async function routeTicket(project,index,colors,stock,css=''){
  const ctx=document.createElement('canvas').getContext('2d')
  const faces=[display,'DM','DMMono']
  await Promise.allSettled(faces.map(name=>document.fonts.load('16px '+name)))
+ function lettering(x,y,text,size,length,family,weight,fill){
+  return '<text x="'+x+'" y="'+y+'" font-family="'+family+'" font-size="'+size+'" font-weight="'+weight+'" textLength="'+length+'" lengthAdjust="spacingAndGlyphs" fill="'+fill+'">'+safe(text)+'</text>'
+ }
+ // Fixed-width identifiers must survive platforms that round each glyph.
+ // Fit the entire number to its cell. Only project labels can ellipsize.
+ const code=(x,y,text,size,fill=pen,weight=500)=>
+  lettering(x,y,text,size,Math.round(size*.6*text.length),'DMMono,monospace',weight,fill)
  // Use actual glyph widths. Cap work on very long imported strings.
  const type=(x,y,str,size,width,font='DMMono',weight=500,fill=pen)=>{
   const family=font+(font==='DMMono'?',monospace':font==='DM'?',sans-serif':',serif')
@@ -64,7 +71,7 @@ async function routeTicket(project,index,colors,stock,css=''){
   const text=chars.join('')+(short?'…':'')
   if(!text)return ''
   const length=Math.max(1,Math.min(width,Math.ceil(measure(text))))
-  return '<text x="'+x+'" y="'+y+'" font-family="'+family+'" font-size="'+size+'" font-weight="'+weight+'" textLength="'+length+'" lengthAdjust="spacingAndGlyphs" fill="'+fill+'">'+safe(text)+'</text>'
+  return lettering(x,y,text,size,length,family,weight,fill)
  }
  const fontData=css?css.split('\n').filter(s=>s.startsWith('@font-face{')&&faces.some(f=>s.includes('font-family:'+f+';'))).join('\n'):''
  const notices=css.match(/\/\* Font notices[\s\S]*?\*\//)?.[0]||''
@@ -87,7 +94,7 @@ async function routeTicket(project,index,colors,stock,css=''){
   const active=i+start===index,a=x(i),b=y(i),left=a+33
   return '<g>'+ring(a,b,18,active?accent:sheet,pen,3)+
    (active?ring(a,b,24,'none',pen,2):'')+
-   type(a-(i+start<99?9:13),b+5,at(i+start),15,27,'DMMono',600,active?marked:pen)+
+   code(a-(i+start<99?9:13.5),b+5,at(i+start),15,active?marked:pen,600)+
    type(left,b-1,name||'Stop '+at(i+start),21,325-left,'DM',active?850:600)+
    type(left,b+21,meta,14,325-left)+(i<rows.length-1?rule(103,b+40,222,pen,.65):'')+'</g>'
  }).join('')
@@ -100,12 +107,12 @@ async function routeTicket(project,index,colors,stock,css=''){
  const edge='M3 3H347V'+(base-10)+'a10 10 0 0 0 0 20V'+(h-3)+'H3V'+(base+10)+'a10 10 0 0 0 0-20Z'
  return '<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="'+h/5+'mm" viewBox="0 0 350 '+h+'" role="img">'+
   '<title>Route ticket · '+place+'</title>'+style+
-  '<path d="'+edge+'" fill="'+sheet+'"/>'+teeth+type(23,56,'ROUTE   /   '+range,16,185)+
-  strip(235,34,91,27,accent)+type(245,53,'Nº '+at(index),16,76,'DMMono',500,marked)+title+
+  '<path d="'+edge+'" fill="'+sheet+'"/>'+teeth+code(23,56,'ROUTE / '+range,16)+
+  strip(235,34,91,27,accent)+code(245,53,'Nº '+at(index),16,marked)+title+
   rule(24,130,302,pen,2)+rule(24,136,302,pen)+route+stops+
   '<path d="M13 '+base+'H337a10 10 0 0 0 10 10V'+(h-3)+'H3V'+(base+10)+'a10 10 0 0 0 10-10Z" fill="'+pen+'"/>'+
   '<path d="M22 '+(base-6)+'H328" stroke="'+pen+'" stroke-dasharray="3 5"/>'+
-  type(23,37+base,place,15,213,'DMMono',500,sheet)+
+  code(23,37+base,place,15,sheet)+
   type(23,66+base,project.records[index][0]||'Stop '+at(index),23,224,'DM',750,sheet)+punch+dialArt+
   '<path d="'+edge+'" fill="none" stroke="'+pen+'" stroke-width="4"/></svg>'
 }
