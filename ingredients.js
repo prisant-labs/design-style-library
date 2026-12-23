@@ -183,14 +183,22 @@ const parts=(()=>{
   const title=project().title||'Forma'
   const note=missing(S.mix)?'Choose a replacement for the missing part.':i===3?'Paper, ink, accent and secondary color. The ratio compares ink to paper before textures.':i===0?'Your title in each display face. Open a sample to see the full design.':'Open a sample to preview it with your other ingredients.'
   const count=scope==='saved'?'No saved items match this role. Try Guides.':'No matches. Try a broader search.'
-  $('#choices',modal).innerHTML=`<div class="between partNote"><p>${all.length?note:count}</p><small role="status">${samples.length} of ${all.length}</small></div>
-   <div class="partShelf">${html(samples,g=>{
+  const option=g=>{
     const sample=i===0?`<span class="partSpecimen" style="font-family:${fontName(g)}"><span>${e(title)}</span></span>`:i===3?colorSample(g):swatch(g,i)
     const badge=partKey(S.mix,i)===g.key?'<span class="partInUse">Current</span>':''
     const byline=i===1?'':picture(g)
     return btn('ingredient',sample+'<span class="partByline">'+byline+'<span><strong>'+e(g.name)+'</strong><small>'+e(descriptor(g,i))+'</small></span></span>'+badge,'partOption',g.key,'','title="'+e(g.name)+'"')
-   })}</div>
-   ${catalog.list.length>samples.length?btn('partMore','Show more','outline'):''}`
+  }
+  const host=$('#choices',modal)
+  host.innerHTML='<div class="between partNote"><p>'+e(all.length?note:count)+'</p><small role="status">'+samples.length+' of '+all.length+'</small></div>'+
+   '<div class="partShelf">'+html(samples,option)+'</div>'
+  const shelf=$('.partShelf',host)
+  paging.mount(host,shelf,catalog.list.length,samples.length,40,btn('partMore','Show more','outline'),(from,to)=>{
+   catalog.limit=to
+   $('.partNote small',host).textContent=to+' of '+all.length
+   shelf.insertAdjacentHTML('beforeend',html(catalog.list.slice(from,to),option))
+   return shelf.children[from]
+  })
  }
  function cycle(delta){
   const {g,i}=proposal
@@ -394,12 +402,7 @@ const parts=(()=>{
    choices(catalog.query)
    $('[data-act=partScope][aria-pressed=true]',modal).focus()
   },
-  partMore:()=>{
-   const old=catalog.limit
-   catalog.limit+=40
-   choices(catalog.query,true)
-   $$('.partOption',modal)[old]?.focus()
-  },
+
   quickExport:()=>showBrief('mix'),jumpParts:()=>jump('.desk aside h2'),jumpProof:()=>jump('#working'),
   saveMix:saveRecipe,
   recipeCard:()=>openCard(S.mix.join(','),true),

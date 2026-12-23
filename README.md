@@ -11,6 +11,12 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 
 Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 715 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
+### Infinite scroll
+
+Turn on **Infinite scroll** just above the first results or beside **Show more**. The next batch appears as you approach the end. The counter shows how much of the current list has loaded. Use **Pause** to keep what’s on the page and return to manual loading, or the up arrow to reach the filters. The switch starts off and stays in this browser when storage is available. It has no effect on shared links.
+
+The same setting works in Directory, Moodboard, Explore, the design index and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.
+
 ## Design tools
 
 [Open the visual tool finder](https://projects.prisantlabs.com/design-style-library/#tools) from Explore or any library. Search by what you want to do, then narrow by output. Try **transparent icon**, **brochure** or **night palette**. Use **T** to jump to Tools from the app, **/** to search and **Enter** to open the first match.

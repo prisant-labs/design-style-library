@@ -385,9 +385,21 @@ const library=(()=>{
   else if(book)body=bookHTML(list)
   else{
    body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
-   if(!five&&matches.length>limit)body+='<div class="load">'+command('more','Show more '+icon('plus'),'outline')+number(limit)+' of '+number(matches.length)+'</div>'
   }
-  $('#libList').innerHTML=(five?fiveIntro(list,alternatives):'')+body
+  const host=$('#libList')
+  host.innerHTML=(five?fiveIntro(list,alternatives):'')+body
+  if(book||five)return
+  const grid=$(wall?'.pinGrid':'.lGrid',host)
+  paging.mount(host,grid,matches.length,list.length,36,command('more','Show more '+icon('plus'),'outline'),(from,to)=>{
+   limit=to
+   queue=matches.slice(0,to)
+   const next=matches.slice(from,to)
+   if(wall){
+    const columns=Array.from(grid.children)
+    next.forEach((g,i)=>columns[(from+i)%columns.length].insertAdjacentHTML('beforeend',pin(g,from+i)))
+   }else grid.insertAdjacentHTML('beforeend',html(next,tile))
+   return $('.lOpen[data-id="'+next[0].key+'"]',grid)
+  })
  }
  const groupSwitch=()=>'<div class="lSources">'+html(Object.entries(groups),([key,name])=>command('group',name,!state.near&&!state.focus&&state.group===key?'chosenSource':'',key,'','aria-pressed="'+(!state.near&&!state.focus&&state.group===key)+'"'))+'</div>'
  function refresh({resetScroll=false}={}){
@@ -584,12 +596,7 @@ const library=(()=>{
    if(innerWidth>=800&&target)chooseRow(target.dataset.value)
    target?.focus({preventScroll:true});return
   }
-  if(action==='more'){
-   const first=matches[limit]
-   limit+=36;showList()
-   if(first)$('#libList .lOpen[data-id="'+first.key+'"]')?.focus({preventScroll:true})
-   return
-  }
+
   if(Object.hasOwn(actionsLib,action)){
    if(action!=='expandGroup')restartFive()
    if(action==='like'||action==='reset')five=false

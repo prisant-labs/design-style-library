@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Optional infinite scroll
+
+- Turn on **Infinite scroll** in Directory, Moodboard, Explore, the design index or the Mixer ingredient picker. The setting stays in your browser. **Show more** remains the default.
+- Pause loading without losing your place, check the loaded count or jump back to the filters. Use browser Back from an inspected card to return to the same spot in the growing list.
+
 ### Reading room
 
 - Bring any of the 83 paintings into a [furnished reading corner](https://projects.prisantlabs.com/design-style-library/#room). Choose wall, chair and ceramic colors from the picture with a magnifier or keyboard.

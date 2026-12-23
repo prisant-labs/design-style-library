@@ -62,14 +62,24 @@ function results(){
  let none=`<div class="empty"><h2>No matches here</h2><p>${Object.values(filters).some(Boolean)?'Relax the filters or try just one quality.':'Try a material, such as brass, or explore the historical index.'}</p><div class="line">${btn('reset','Reset search','black')}${btn('preset','Try quiet + uncanny','outline','quiet')}${btn('lookup','Search the index','outline')}</div></div>`
  let note=section==='works'?'<p class="intro">Cleveland Museum of Art · Pick a work to inspect it, borrow a palette or follow its visual relatives in Drift.</p>':''
  if(section==='studies')note='<p class="intro">A selection from the guides. Open a study to magnify a detail in the original work and see what you could borrow.</p>'
- const currentList=arr.slice(0,limit)
- queue=currentList
- $('#results').innerHTML=resultBar(arr.length,searchOn)+note+banner+research.suggest(q)+(arr.length?grid(currentList,a=>{
- let h=hits.get(a.key)
- return h?.length&&q?'Matched '+h.slice(0,3).join(' · '):''
- })+more(arr):none)
+ const explain=a=>{
+  const h=hits.get(a.key)
+  return h?.length&&q?'Matched '+h.slice(0,3).join(' · '):''
+ }
+ queue=arr.slice(0,limit)
+ const host=$('#results')
+ host.innerHTML=resultBar(arr.length,searchOn)+note+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
+ const cards=$('.grid',host)
+ addPages(host,cards,arr,rows=>cards.insertAdjacentHTML('beforeend',html(rows,g=>card(g,explain(g)))))
 }
-const more=arr=>arr.length>limit?`<div class="load">${btn('more',icon('plus')+' Show more','outline')} ${limit} of ${number(arr.length)}</div>`:''
+function addPages(host,first,arr,append){
+ paging.mount(host,first,arr.length,queue.length,32,btn('more',icon('plus')+' Show more','outline'),(from,to)=>{
+  limit=to
+  queue=arr.slice(0,to)
+  append(arr.slice(from,to))
+  return $('[data-act=detail][data-id="'+arr[from].key+'"]',host)
+ },40)
+}
 function termRow(t){
  return `<article class="term"><div>${t.example?btn("detail",artView(item(t.example.work)),"study",t.key,"Explore "+t.name):""}${btn('detail',e(t.name),'name',t.key)}<small>${e(t.group)} · ${e(t.path.at(-1)||'Getty AAT')}</small></div><p>${e(t.description)}</p>${saveButton(t.key)}</article>`
 }
@@ -287,6 +297,7 @@ function go(dest){
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
+ if(paging.restore())return
  if(page==='recipe'&&cutaway.resume())return
  if(location.hash==='#content'){content.focus();return}
  if(location.hash==='#tools'||location.hash.startsWith('#tools/'))return toolbox.open(location.hash.slice(1))
@@ -337,7 +348,7 @@ const actions={
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
  ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,
- picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
+ picture:visualSearch,close:hide,detail:(key,button)=>{paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
   refreshMarks(k);toast(saved(k)?'Saved to your collection':'Removed from saved')
@@ -363,8 +374,7 @@ const actions={
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
  size:id=>{S.small=id==='small';persist();draw()},
  filters:()=>{filterOpen=!filterOpen;draw()},
- more:()=>{const n=queue.length;limit+=40;if(page==='index')showTerms();else results()
-  if(queue[n])$('[data-act=detail][data-id="'+queue[n].key+'"]',content)?.focus({preventScroll:true})},
+
  shuffle:()=>{shuffled=new Map(shuffle([...guides,...works]).map((g,i)=>[g.key,i]));results()},
  lookup:()=>{let prev=q;go('index');reset(prev)},
  randomWork:()=>showDetail(sample(queryCollection(works,q))?.key||sample(works).key),

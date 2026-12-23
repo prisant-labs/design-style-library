@@ -117,7 +117,13 @@ const research=(()=>{
   const preview=illustrated?filters(pool):''
   const results=illustrated?'<div class="wordGrid">'+html(queue,card)+'</div>':html(queue,termRow)
   $('#indexRows').innerHTML=preview+`<div class="between wordCount"><p role="status">${number(arr.length)} ${arr.length===1?'entry':'entries'}</p>${q||refGroup||illustrated?btn('reset','Reset','text'):''}</div>`+
-   (arr.length?results+more(arr):'<div class="empty">No matching terms. '+btn('reset','Browse all terms','outline')+'</div>')
+   (arr.length?results:'<div class="empty">No matching terms. '+btn('reset','Browse all terms','outline')+'</div>')
+  const host=$('#indexRows')
+  const first=$(illustrated?'.wordGrid':'.term',host)
+  addPages(host,first,arr,rows=>{
+   if(illustrated)first.insertAdjacentHTML('beforeend',html(rows,card))
+   else $('.flowEnd',host).insertAdjacentHTML('beforebegin',html(rows,termRow))
+  })
  }
  function workLink(w){
   const t=links[w.key]

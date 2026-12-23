@@ -21,6 +21,7 @@ body[data-view]:not([data-view=""]) header .allTools{color:var(--lmuted)}
 .libSources,.lSources{gap:20px}
 .libSources button,.lSources button{position:relative;min-height:35px;color:var(--lmuted);font-size:15px}
 .libSources .chosenSource,.lSources .chosenSource{color:var(--lface);font-weight:720}
+[data-view=directory] .libSources .chosenSource:after{bottom:-5px}
 .libSources .chosenSource:after{content:"";position:absolute;bottom:-21px;left:0;right:0;height:2px;background:var(--focal)}
 .libLaunch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .libLaunch button{flex:none;min-height:33px;padding:0 13px;border-radius:18px;background:#f5f4f1;white-space:nowrap;font-size:13px}

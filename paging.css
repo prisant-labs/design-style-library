@@ -1,0 +1,30 @@
+/* Match the dark picture wall as well as the paper-colored library. */
+.flowTop,.flowEnd,.flowDock,.flowToggle{display:flex;align-items:center;gap:12px}
+.flowTop,.flowEnd{color:inherit;font-size:13px}
+.flowTop{margin:0 0 14px;min-height:30px}
+.flowTop progress{flex:1;width:0;height:2px;appearance:none;border:0;background:var(--line);color:currentColor;accent-color:currentColor}
+.flowTop progress::-webkit-progress-bar{background:#918d8033}
+.flowTop progress::-webkit-progress-value{background:currentColor}
+.flowTop progress::-moz-progress-bar{background:currentColor}
+.flowToggle{gap:8px;cursor:pointer;position:relative;min-height:32px;font-weight:550;white-space:nowrap}
+.flowToggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.flowToggle i{width:30px;height:17px;border-radius:18px;background:#918d8044;padding:3px;display:block}
+.flowToggle i:before{content:'';display:block;width:11px;height:11px;border-radius:50%;background:currentColor}
+.flowToggle input:focus-visible+i{outline:3px solid #4071f3;outline-offset:3px}
+.flowToggle input:checked+i{background:var(--ink)}
+.flowToggle input:checked+i:before{transform:translateX(13px);background:white}
+[data-view=wall] main .flowToggle input:checked+i{background:#fff}
+[data-view=wall] main .flowToggle input:checked+i:before{background:var(--ink)}
+[data-view=wall] main .flowTop progress{background:#373737}
+.flowEnd{flex-wrap:wrap;margin:26px auto 4px;gap:12px 20px;min-height:42px}
+.flowEnd [hidden],.flowDock[hidden]{display:none}
+.flowDock{position:fixed;right:clamp(12px,3vw,45px);bottom:max(15px,env(safe-area-inset-bottom));z-index:12;background:var(--ink);color:white;box-shadow:0 4px 14px #0003;border:1px solid #85857a80;border-radius:24px;gap:6px;padding:3px 4px 3px 16px;font-size:12px}
+.flowDock button{color:inherit;min-height:34px;min-width:34px;border-radius:22px;font-size:13px;padding:0 9px}
+.flowDock button:hover{background:#ffffff2a}
+.flowDock [data-flow-top]{background:#ffffff21;font-size:18px}
+.partChooser .flowEnd [data-act=partMore]{margin:0}
+@media(max-width:600px){
+ .flowTop{font-size:12px;margin-bottom:10px}
+ .flowEnd{gap:8px 14px;font-size:12px}
+ .flowDock{bottom:max(9px,env(safe-area-inset-bottom))}
+}
