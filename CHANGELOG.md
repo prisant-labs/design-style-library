@@ -6,6 +6,7 @@
 
 - Browse 234 pictures by the language in a museum title, technique or place and period. Follow a connection in either direction. Search the index by work or maker, inspect the highlighted wording and take both records into a brief.
 - Fixed a missing excerpt when the connection came from a work’s title. Random term respects the active filters and turns off when no entries match.
+- Closing an inspector leaves focus on the next control when you move quickly by keyboard.
 - Explore opens with small guide covers and loads the original art on inspection. The full 6,030-entry file loads when needed by Index, a term link or a saved collection. Local files still work offline. If the file is missing, try again without losing the search.
 
 ### Atlas

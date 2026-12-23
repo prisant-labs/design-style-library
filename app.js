@@ -140,7 +140,10 @@ modal.addEventListener('close',()=>{
  if(modal.open)return
  current=null;expanded=''
  document.body.append($('#status'))
- if(restoring?.isConnected)restoring.focus({preventScroll:true})
+ // Native dialogs usually restore focus immediately. The close event is queued
+ // and another control may already have focus by the time this listener runs.
+ if(restoring?.isConnected&&(document.activeElement===document.body||modal.contains(document.activeElement)))restoring.focus({preventScroll:true})
+ restoring=null
 })
 modal.addEventListener('click',ev=>{if(ev.target===modal){let b=modal.getBoundingClientRect();if(ev.clientX<b.x||ev.clientX>b.right||ev.clientY<b.y||ev.clientY>b.bottom)hide()}})
 

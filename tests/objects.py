@@ -96,6 +96,16 @@ with sync_playwright() as pw:
                 assert page.locator('dialog a[href="' + url + '"]').count() == 1
                 page.keyboard.press('Escape')
                 page.locator('dialog').wait_for(state='hidden')
+            # A queued close event must not steal focus from the next keyboard action.
+            page.locator('.pairPicture').last.click()
+            page.wait_for_selector('dialog[open] #zoom')
+            focus=page.evaluate("""()=>new Promise(resolve=>{
+              const dialog=document.querySelector('dialog'),button=document.querySelector('[data-act=traces]')
+              dialog.addEventListener('close',()=>resolve(document.activeElement===button),{once:true})
+              dialog.close()
+              button.focus()
+            })""")
+            assert focus, 'Closing the inspector moved focus away from Trace the lines'
             page.locator('[data-act=traces]').press('Enter')
             page.locator('.trace').last.wait_for(state='visible')
             assert page.locator('[data-act=traces]').get_attribute('aria-pressed') == 'true'
