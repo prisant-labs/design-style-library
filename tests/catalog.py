@@ -48,6 +48,15 @@ for row in vectors:
  assert root.find('{*}desc').text==visuals['alt']==g['art']['alt']
  assert len(visuals['alt'])>40 and root.find('{*}title').text
  assert root.find('{*}metadata').text.strip()==Path('LICENSE').read_text('utf8').strip()
+ if 'layers' in g:
+  assert len(g['layers'])==3 and len({label for label,_ in g['layers']})==3
+  assert all(label and note.strip() for label,note in g['layers'])
+  groups=[node for node in root.iter() if node.get('id','').startswith('study-')]
+  assert [group.get('id') for group in groups]==['study-1','study-2','study-3']
+  assert [group.get('aria-label') for group in groups]==[label for label,_ in g['layers']]
+  assert all(group.tag.endswith('}g') and len(group) for group in groups)
+  assert all(len([n for n in group.iter() if n in groups])==1 for group in groups)
+  assert all(n.get('href','').lstrip('#') not in {'study-1','study-2','study-3'} for n in root.iter())
  for node in root.iter():
   assert node.tag.split('}')[-1] in ('svg','title','desc','metadata','defs','path','rect','circle','g','text','textPath','clipPath','linearGradient','stop','pattern','filter','feGaussianBlur')
   for name,value in node.attrib.items():
@@ -55,6 +64,7 @@ for row in vectors:
    if name.endswith('href'):assert value.startswith('#')
 pairs=read('pairs')
 assert len(set(p['key'] for p in pairs))==len(pairs)
+assert {g['key'] for g in vectors if 'layers' in g}<={p['key'] for p in pairs}
 for p in pairs:
  assert p['key'] in vector_assets and p['other'] in {g['key'] for g in guides} and p['key']!=p['other']
  assert len(p['reads'])==len(p['traces'])==2 and all(p['reads']) and p['question'] and p['task']

@@ -6,16 +6,16 @@ Open [Forma](../index.html) directly. The app and its browser storage work local
 
 | File | Unit | Coverage in this edition |
 | --- | --- | --- |
-| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 126 |
-| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 6 |
-| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 6 |
+| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 132 |
+| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 12 |
+| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 12 |
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
 | [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
-The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Nine exact names occur both in the index and among the guides. The 126 guides include 84 interpretations on image sheets, six original vector drawings and 36 close studies of objects. The 234 illustrated index links are research leads. There are 370 alias assignments covering 360 distinct case-insensitive strings. The fifteen composition models produce 504 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
+The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Nine exact names occur both in the index and among the guides. The 132 guides include 84 interpretations on image sheets, twelve original vector drawings and 36 close studies of objects. The 234 illustrated index links are research leads. There are 388 alias assignments covering 378 distinct case-insensitive strings. The fifteen composition models produce 528 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
 
 The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a term to an object. The guide palette order is ground, text, accent, secondary. The renderer may adjust foreground values for contrast. Museum colors are six clusters from sampled web-image pixels in descending frequency. The edge array estimates row-to-row brightness change in each vertical third of the image. The artwork, its mount and the photographic backdrop all affect those measurements.
 
@@ -35,6 +35,12 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 4. Run `node build.js` and `node tools/gallery.cjs --markdown`. Commit the authored files and generated changes together. The lazy export kit carries a copy of each drawing so that downloads also work when opening the app from disk.
 5. Optionally add a comparison in [pairs.json](pairs.json). The first key identifies the drawing and the second key names a related guide. Choose one observable connection, give each image a reading and draw an SVG path over its 300 × 200 frame. Use one digit per role in typography, material and structure order. Zero chooses the first image and one chooses the second. A pairing describes a visual relationship without assuming historical influence. Check both images in a browser at phone and desktop sizes.
 6. Run `python tests/verify.py`. Check titles and counts in the README, gallery, library metadata and browse page. Inspect each pair, its reference, name searches, exported brief and standalone prototype. Recheck all three library views.
+
+### Open layers
+
+Six editable illustrations also have a layer viewer. To add one, put three pairs of label and observation in the guide’s `layers` array. In the corresponding SVG, assign the groups `study-1`, `study-2` and `study-3` in that order. Give each group an `aria-label` matching its guide label. Keep the groups independent. Leave the permanent ground, title, description, license and shared definitions outside them. The order becomes part of shared links. Include a comparison in [pairs.json](pairs.json) with the layered guide first.
+
+A link like [the screen without its flowers](../index.html#layers/rinpa/101) shows the first and third groups. The new file contains only the visible groups and the permanent ground. Check the drawing with each group removed and isolated. An isolated layer needs to teach a recognizable decision. Run `python tests/layers.py` to check filters, links, the slider, narrow views, offline use and downloads.
 
 ### Interactive studies
 
@@ -57,7 +63,7 @@ To add a historical example, include its documented reuse status, source URL, cr
 ## Provenance and reuse
 
 - The seed includes the 77 local Style Atlas records. [base.json](base.json) contains only design fields, public reference paths and the four medium recipes. Builds use the portable copy.
-- The image sheets contain 84 AI-generated studies in 21 four-part sheets. Six guides feature original, code-drawn vector illustrations by Forma contributors under MIT. Another 36 use details from attributed museum works. The embedded poster lettering, data, insignia and dates may be fictional. The botanical graphics are original procedural illustrations for a fictional trail. The invented examples illustrate design choices. Historical claims rely on the linked sources. The worked projects are demonstrations. Clear any third-party rights needed for a real release.
+- The image sheets contain 84 AI-generated studies in 21 four-part sheets. Twelve guides feature original, code-drawn vector illustrations by Forma contributors under MIT. Another 36 use details from attributed museum works. The embedded poster lettering, data, insignia and dates may be fictional. The botanical graphics are original procedural illustrations for a fictional trail. The invented examples illustrate design choices. Historical claims rely on the linked sources. The worked projects are demonstrations. Clear any third-party rights needed for a real release.
 - Contains information from the [Getty Art & Architecture Thesaurus](https://data.getty.edu/vocabularies/docs/) made available under CC0, consulted December 2026. [Source table](https://www.getty.edu/research/vocabularies/static/aat_full.csv). Selected English terms, paths and notes retain the vocabulary's descriptions. Group assignments and exclusions are editorial. Current research may supersede historical terminology.
 - Museum data and web images come from [Cleveland Museum of Art Open Access](https://www.clevelandart.org/open-access) and [its collection feed](https://www.clevelandart.org/open-access-api). Only records with CC0 status and a web image were used. Local WebP copies are re-encoded with embedded metadata removed. The record keeps the supplied credit and object link. Guide-to-object color similarities use symmetric nearest-color distance in OKLab with reduced lightness weighting. Index-to-object links connect related wording in titles, materials or cultural context. Neither kind of relation asserts lineage or museum endorsement.
 - The fonts came from Fontsource packages with their original license texts in [assets/type](../assets/type). Reference links retain their own terms. Copying a brief does not confer rights to an external work.

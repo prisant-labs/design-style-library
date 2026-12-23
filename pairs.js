@@ -21,7 +21,7 @@ const pairs=(()=>{
   return `<article>
    ${btn('inspect','<img src="'+src+'" alt="'+e(g.art.alt||g.look||g.name)+'">'+overlay+'<span>'+icon('focus')+'</span>','pairPicture',g.key,'Inspect '+g.name)}
    <div class="pairName">${btn('detail',e(g.name)+icon('arrow'),'name',g.key)}${saveButton(g.key)}</div>
-   <p>${e(active.reads[index])}</p><small>${source}</small>
+   <p>${e(active.reads[index])}</p><small>${source}${g.layers?route('layers/'+g.key,'Open layers '+icon('arrow'),'layerLink'):''}</small>
   </article>`
  }
  const rail=()=>'<div class="pairRail" role="navigation" aria-label="Visual pairs">'+html(series,p=>

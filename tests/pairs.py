@@ -33,9 +33,10 @@ with sync_playwright() as pw:
         page.goto(base + 'directory.html#view?set=guides&Features=Editable+SVG')
         page.wait_for_selector('#libSearch')
         keys = page.evaluate('queue.map(g=>g.key)')
-        assert set(keys) == {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami'}, keys
+        assert set(keys) == {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
+                             'seed-packet', 'chicha', 'metabolism', 'epaper', 'isotype', 'rinpa'}, keys
         shot('directory')
-        for query, key in [('型紙', 'katagami'), ('filete porteno', 'filete')]:
+        for query, key in [('型紙', 'katagami'), ('琳派', 'rinpa'), ('afiche chicha', 'chicha'), ('filete porteno', 'filete')]:
             page.fill('#libSearch', query)
             assert page.evaluate('queue.map(g=>g.key)') == [key]
         page.fill('#libSearch', '')
@@ -43,7 +44,7 @@ with sync_playwright() as pw:
         page.locator('dialog [href="#pair/googie"]').click()
         ready()
         assert not page.locator('dialog[open]').count()
-        assert page.locator('.pairNav .pairRail a').count() >= 6
+        assert page.locator('.pairNav .pairRail a').count() >= 12
         page.go_back()
         page.wait_for_selector('#libSearch')
         assert page.evaluate('queue.map(g=>g.key)') == keys
@@ -71,7 +72,7 @@ with sync_playwright() as pw:
             for width in [320, 390, 768, 900, 1200]:
                 page.set_viewport_size({'width': width, 'height': 915})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (key, width)
-                if width == 390 and key in ('googie', 'geological-section'):
+                if width == 390 and key in ('googie', 'geological-section', 'rinpa'):
                     shot(key + '-phone')
                 if width in (320, 900):
                     for medium in ['p', 'd', 'w', 'm']:
@@ -97,6 +98,8 @@ with sync_playwright() as pw:
             page.locator('.pairProof .entry').nth(1).click()
             assert page.locator('.pairProof .entry.selected').get_attribute('data-id') == '1'
             page.locator('.pairProof .entry').first.click()
+        page.goto(base + 'index.html#pair/luggage-label')
+        ready()
         page.locator('.pairStage .bookmark').first.click()
         assert page.evaluate("S.saved.includes('riso') && S.saved.length===2")
         page.locator('.pairMix [data-role="0"]').last.click()

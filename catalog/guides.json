@@ -7063,5 +7063,418 @@
    "vector": "assets/vectors/katagami.svg",
    "alt": "A repeating five-leaf reed and ripple study contrasts a brown paper stencil on the left and an indigo textile interpretation on the right."
   }
+ },
+ {
+  "key": "seed-packet",
+  "name": "Illustrated Seed Packet",
+  "family": "Everyday graphics",
+  "layout": "frame",
+  "font": "caps",
+  "era": "1910s",
+  "density": 2,
+  "moods": [
+   "warm",
+   "nostalgic",
+   "optimistic"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "seed envelope",
+   "flower seed packet",
+   "garden ephemera"
+  ],
+  "palette": [
+   "#fff0c9",
+   "#123e37",
+   "#c93724",
+   "#486c48"
+  ],
+  "best": [
+   "p",
+   "m",
+   "w"
+  ],
+  "rule": "Sell the bloom at a glance. Crop a cluster of flowers into a single window, then give the variety name a ledge of its own.",
+  "type": "Set the variety in sturdy serif capitals. Use smaller, widely spaced sans capitals for the seed count or code. Check the longest name at shelf size.",
+  "materialNote": "Reserve the pale stock around the picture for instructions. Pull a second use of the flower red into the variety name.",
+  "exercise": "Make three packets for the same shelf. Leave the window and seed house fixed. Swap in one bloom, one leaf and one long variety name.",
+  "caution": "A border can crowd the information it protects. Check the gap between the longest word and the corner ornaments at half size.",
+  "variants": "Single specimen in an oval / dense blooms in a square window",
+  "refs": [
+   {
+    "name": "US Postal Service · Vintage Seed Packets",
+    "url": "https://about.usps.com/news/national-releases/2013/pr13_039.htm",
+    "note": "Compare the different ways one flower variety fills the fronts of these early twentieth-century packets. The postal issue reproduces chromolithographs. This fictional packet uses flat digital shapes."
+   },
+   {
+    "name": "Smithsonian Gardens · Rhodanthe packet",
+    "url": "https://www.si.edu/object/seed-packet-comstock-ferre-co-rhodanthe%3Ahac_1999.010.005",
+    "note": "Look for the border, printed flower and company name on the same small packet. Each needs a clear place before the extra ornament goes in."
+   }
+  ],
+  "layers": [
+   [
+    "Blossoms",
+    "Let the crop cut through one flower. The two complete centers keep the variety recognizable."
+   ],
+   [
+    "Border",
+    "The red frame holds the unruly leaves in a precise opening. The corner marks reserve space for the name."
+   ],
+   [
+    "Lettering",
+    "Read the packet from across a shelf. The plant name needs to survive long after the small code disappears."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/seed-packet.svg",
+   "alt": "Three orange nasturtiums spill across a gold window on a cream seed packet. Loose seeds sit on dark green cloth."
+  }
+ },
+ {
+  "key": "chicha",
+  "name": "Peruvian Chicha Poster",
+  "family": "Margins & lettering",
+  "layout": "poster",
+  "font": "block",
+  "era": "1980s",
+  "density": 3,
+  "moods": [
+   "bold",
+   "neon",
+   "playful"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "afiche chicha",
+   "cartel chicha",
+   "Lima concert lettering"
+  ],
+  "palette": [
+   "#190d23",
+   "#fff12d",
+   "#ff207d",
+   "#beff12"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "rule": "Draw the name as a single fitted shape. Let the angle of one letter determine the next and leave a clear band for the place and time.",
+  "type": "Sketch the headline by hand before choosing a small companion face. Reserve the acute accent its own space. Keep the event details on a simple line.",
+  "materialNote": "Use dark gaps between two vivid passes. A screen can suggest the shift of color in fluorescent ink. Proof the real inks separately.",
+  "exercise": "Draw an imaginary concert name twice, first as a silhouette, then with an offset shadow. Check the accent marks, the holes in the letters and the venue from three steps away.",
+  "caution": "Fluorescent color alone says little about chicha. Credit the Peruvian poster tradition and its connection to live music. Draw new lettering for the actual act.",
+  "variants": "Single dark silhouette / split-color name with a deep shadow",
+  "refs": [
+   {
+    "name": "Smithsonian magazine · Lima’s urban chicha music culture",
+    "url": "https://www.smithsonianmag.com/smithsonian-institution/limas-urban-chicha-music-culture-draws-its-energy-streets-180955695/",
+    "note": "Read the account of highland migration to Lima and the ties between poster lettering, local makers and the bands they advertised. Río Luna is an invented bill."
+   },
+   {
+    "name": "People’s Graphic Design Archive · Chicha Street",
+    "url": "https://peoplesgdarchive.org/item/18228/chicha-street",
+    "note": "Look at how hand-cut shapes and bright screen inks hold up against black. The color transition here is a digital interpretation."
+   }
+  ],
+  "layers": [
+   [
+    "Shadow",
+    "See how a narrow dark cut separates the face from the pink depth. Look inside the O before adding more weight."
+   ],
+   [
+    "Letter faces",
+    "The two lines lean together. The acute on Í climbs into the gap between two short words."
+   ],
+   [
+    "Event details",
+    "The venue and hour get a single quieter line. The starbursts fill the spaces left by the sloping name."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/chicha.svg",
+   "alt": "An imaginary dance bill spells Río Luna in two ranks of custom letters. Lime and pink flare against a dark plum sheet."
+  }
+ },
+ {
+  "key": "metabolism",
+  "name": "Metabolist Capsules",
+  "family": "Architecture",
+  "layout": "blocks",
+  "font": "geo",
+  "era": "1970s",
+  "density": 2,
+  "moods": [
+   "modular",
+   "optimistic",
+   "retro"
+  ],
+  "materials": [
+   "concrete",
+   "steel",
+   "glass"
+  ],
+  "aliases": [
+   "Japanese Metabolism",
+   "Nakagin Capsule Tower",
+   "capsule architecture"
+  ],
+  "palette": [
+   "#fff4dc",
+   "#163246",
+   "#ffb126",
+   "#5b9cba"
+  ],
+  "best": [
+   "d",
+   "w",
+   "p"
+  ],
+  "rule": "Make a permanent spine visible behind interchangeable rooms. Change the spacing and orientation of a repeated part while its attachment stays legible.",
+  "type": "Give every module the same short identifier in a geometric sans. Set the shared building or collection title one scale larger on the fixed spine.",
+  "materialNote": "Keep the face light, its return ochre and the underside dark. Use the same three tones even when a module faces the opposite way.",
+  "exercise": "Draw a fixed rail and attach six equal cards. Swap two, remove one and flip the reading direction. Can a visitor tell where the missing card belongs?",
+  "caution": "Floating rectangles can lose their connection to the supporting core. Keep a sliver of the continuous rail visible at each gap.",
+  "variants": "Compact single-core stack / staggered cluster with open bays",
+  "refs": [
+   {
+    "name": "MoMA · Kisho Kurokawa",
+    "url": "https://www.moma.org/artists/6967-kisho-kurokawa",
+    "note": "The Tokyo tower proposed replaceable rooms. The intended replacements never happened. This drawing explores a design idea from Japanese Metabolism in an invented cluster."
+   },
+   {
+    "name": "Window Research Institute · Nakagin Capsule Tower",
+    "url": "https://madoken.jp/en/series/20219/",
+    "note": "See how one round window marks a single room in the façade. Follow the account of the different layers inside that opening."
+   }
+  ],
+  "layers": [
+   [
+    "Cores",
+    "The dark shafts stay still while the rooms shift sides. Follow one continuous strip down the building."
+   ],
+   [
+    "Rooms",
+    "An ochre return and a narrow blue underside turn each light panel into a box."
+   ],
+   [
+    "Portholes",
+    "Follow the round windows alone. They give every room the same visual weight, even when its position changes."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/metabolism.svg",
+   "alt": "Cream box rooms with dark round windows climb three offset blue towers against a clear sky and a yellow sun."
+  }
+ },
+ {
+  "key": "epaper",
+  "name": "E-paper Reader",
+  "family": "Interface systems",
+  "layout": "folio",
+  "font": "book",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "minimal",
+   "tactile"
+  ],
+  "materials": [
+   "pigment",
+   "screen"
+  ],
+  "aliases": [
+   "e-ink reader",
+   "electronic paper",
+   "ebook reader"
+  ],
+  "palette": [
+   "#f4f3e9",
+   "#20211f",
+   "#b5b9af",
+   "#777a72"
+  ],
+  "best": [
+   "m",
+   "p",
+   "d"
+  ],
+  "rule": "Let the page sit still. Give prose the fullest contrast and turn a change of state into a shape you can recognize between refreshes.",
+  "type": "Set sustained reading in a generous serif. Use a compact mono face for chapter position and page counts. Recheck the page after increasing the reader’s text size.",
+  "materialNote": "Use hatching or dots to separate planes in a landscape. Test the marks at device resolution and keep them away from the type.",
+  "exercise": "Render a chapter in four gray values. Draw its bookmarked state with a silhouette, enlarge the type by a third and check where the reader resumes.",
+  "caution": "A faint selected state can vanish in a reduced gray range. Use both a dark shape and an explicit page count. Refresh artifacts need a device test.",
+  "variants": "Text-only chapter / halftone opening plate",
+  "refs": [
+   {
+    "name": "E Ink · Reflective and bistable displays",
+    "url": "https://www.eink.com/tech/detail/Benefits",
+    "note": "The manufacturer explains reflected light and the way a static image persists. This fictional, four-tone reader models visual hierarchy. It cannot simulate a particular panel’s refresh behavior."
+   }
+  ],
+  "layers": [
+   [
+    "Navigation",
+    "A solid bookmark and the filled part of the line communicate state even when color disappears."
+   ],
+   [
+    "Landscape",
+    "Dots, broken lines and solid shapes give the water and the hills different values with very few tones."
+   ],
+   [
+    "Reading text",
+    "The heading gets the most space. The slightly wider gap below the picture marks the return to prose."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/epaper.svg",
+   "alt": "A monochrome reader frames a quiet mountain inlet. A marked progress line sits below two lines of prose."
+  }
+ },
+ {
+  "key": "isotype",
+  "name": "Isotype Picture Chart",
+  "family": "Information design",
+  "layout": "columns",
+  "font": "grotesk",
+  "era": "1930s",
+  "density": 2,
+  "moods": [
+   "ordered",
+   "clear",
+   "bold"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "aliases": [
+   "International System of Typographic Picture Education",
+   "Vienna method",
+   "unit pictogram"
+  ],
+  "palette": [
+   "#f5edd5",
+   "#122d40",
+   "#d53721",
+   "#387b8f"
+  ],
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "rule": "Choose a unit, draw it once and repeat it at one size. Align the starts of the rows so a reader can compare the ends before counting.",
+  "type": "Use short, plain row labels and aligned numerals. Give the unit key enough room for an explicit quantity and a noun.",
+  "materialNote": "Reserve one ink for the counted shapes. Print the labels in a contrasting dark ink and make sure the silhouettes remain distinct in grayscale.",
+  "exercise": "Represent two, five and eight trips with one symbol per trip. Cover the totals. Check which row a reader can compare at a glance, then add back a numeric equivalent.",
+  "caution": "A larger boat would suggest a change of vessel as well as a change of count. Choose a different unit or chart if the longest row no longer fits.",
+  "variants": "Aligned pictogram rows / groups of five units with subtotals",
+  "refs": [
+   {
+    "name": "University of Reading · Isotype Revisited",
+    "url": "https://isotyperevisited.org/2012/08/introduction.php",
+    "note": "Compare the first two charts on the page. The second repeats the same pictogram to express quantity. The account also explains Marie Neurath’s role in translating data into pictures. Our ferry timetable is fictional."
+   }
+  ],
+  "layers": [
+   [
+    "Grid and labels",
+    "The common left edge lets you compare lengths. The month labels keep the three rows in sequence."
+   ],
+   [
+    "Unit symbols",
+    "Each red ferry has the same footprint. Count the extra three boats from row to row."
+   ],
+   [
+    "Key and totals",
+    "What does one boat mean? The key distinguishes a round trip from a vessel, and the totals spare the reader a count."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/isotype.svg",
+   "alt": "A fictional ferry chart uses identical red ships. Two in April, five in May and eight in June represent round trips after sunset."
+  }
+ },
+ {
+  "key": "rinpa",
+  "name": "Rinpa Folding Screen",
+  "family": "Ornament & print",
+  "layout": "panorama",
+  "font": "serif",
+  "era": "Early modern",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "ornate",
+   "organic"
+  ],
+  "materials": [
+   "gold",
+   "pigment",
+   "paper"
+  ],
+  "aliases": [
+   "Rimpa",
+   "琳派",
+   "byōbu"
+  ],
+  "palette": [
+   "#dfb34d",
+   "#262620",
+   "#393f91",
+   "#193e35"
+  ],
+  "best": [
+   "w",
+   "p",
+   "d"
+  ],
+  "rule": "Make an open interval as deliberate as the painted motif. Run a branch across several folds and change the length of each cluster as it falls.",
+  "type": "In a contemporary layout, place a short serif title in the open interval. Keep credits in the margin. The original pictorial field can stand on its own.",
+  "materialNote": "Use small shifts of warm value to indicate folds. Set a cool, dark silhouette against the gold before adding fine detail.",
+  "exercise": "Fold a sheet in six and draw a branch across the seams. Leave one bay quiet. Open, angle and crop the sheet to see which intervals still read as a pause.",
+  "caution": "An even repeat can turn a seasonal composition into wallpaper. Vary the weight at the two ends and check the gap on a narrow crop.",
+  "variants": "Long descending sprays / low bank of flowers and a high empty field",
+  "refs": [
+   {
+    "name": "The Met · The Rinpa Experience of Nature",
+    "url": "https://www.metmuseum.org/perspectives/japan-rinpa-school-screens",
+    "note": "Compare the flower groups and stretches of gold in Kōrin’s irises and Kiitsu’s morning glories. The wisteria and moon here are a new composition inspired by Japanese folding screens."
+   }
+  ],
+  "layers": [
+   [
+    "Branch and leaves",
+    "The bough crosses the joints at changing heights. Each spray needs a point to hang from."
+   ],
+   [
+    "Wisteria",
+    "Long clusters weigh down the left. The shorter ones stop before the moon and give the open space an edge."
+   ],
+   [
+    "Gold seams",
+    "The six folds divide the field at equal intervals. The flowers follow a different rhythm. See where a seam passes through the moon."
+   ]
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/rinpa.svg",
+   "alt": "Violet wisteria hangs from a crooked bough across six folds of gold. An open interval in the flowers reveals a pale moon."
+  }
  }
 ]

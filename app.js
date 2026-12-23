@@ -188,6 +188,7 @@ function showDetail(k){
  <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
  ${g.look?'<div class="observation"><small>LOOK CLOSELY</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
+ ${g.layers&&page!=='layers'?route('layers/'+k,'<span><small>Open layers</small>Take the illustration apart</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?pairs.invite(k):''}
  ${g.lesson&&page!=='lesson'?'<a class="studyInvite" href="#lesson/'+g.key+'"><span><small>Interactive study</small>'+e(g.lesson.title)+'</span>'+icon('arrow')+'</a>':''}
  <div class="line actions">${btn('remix',icon('mix')+' Use in mixer','black',k)}${btn('compare',icon('compare')+(S.compare.includes(k)?' Added':' Compare'),'outline',k)}${btn('brief','Get brief','text',k)}</div>
@@ -253,13 +254,14 @@ function draw(){
  if(page==='index')showTerms()
 }
 function go(dest){
+ if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
  if(dest.startsWith('lesson/')&&item(dest.slice(7))?.lesson){lessons.open(dest.slice(7),true);return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
+ if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair|layers)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -268,6 +270,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to))return
  if(r==='lesson'&&item(id)?.lesson){lessons.open(id);return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
@@ -296,7 +299,7 @@ function step(delta){
  if(pos>=0&&queue.length>1)showDetail(queue[(pos+delta+queue.length)%queue.length].key)
 }
 const actions={
- ...driftActions,...pairs.actions,
+ ...driftActions,...pairs.actions,...layers.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -391,7 +394,7 @@ const actions={
  print:()=>window.print(),
  keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo the last shuffle in Mixer'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(dictionary.length)} historical index terms. No generated combinations count toward those totals.</p>
- <h3>Design guides</h3><p>The collection includes original interpretations and six editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The 36 object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
+ <h3>Design guides</h3><p>The collection includes original interpretations and twelve editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The 36 object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
  <h3>Historical index</h3><p>Contains information from the ${external('https://data.getty.edu/vocabularies/docs/','Getty Art & Architecture Thesaurus')} (CC0). Consulted December 2026. Selected English scope notes may reflect older cataloging language. Study the original context before adapting a motif.</p>
  <p>Fonts distributed with their licenses in assets/type. Saved lists and custom text live in this browser. Dropped pictures are analyzed in this tab and never uploaded. A Drift link contains only catalog keys and controls. Outside reference links require internet access. GitHub Pages logs visitor IP addresses for security.</p><a href="tour.html">Illustrated tour ${icon('out')}</a></div>`)

@@ -346,5 +346,353 @@
         56
       ]
     }
+  },
+  "seed-packet": {
+    "alt": "Three orange nasturtiums spill across a gold window on a cream seed packet. Loose seeds sit on dark green cloth.",
+    "svg": "1f608e9bec67902de1d72b568402677b618e6178f44d0974d40b9549e7658289",
+    "cover": "12f967cf8ffc06c7e6bffe91a09f0bd92e693b3fb22ca534de2fe19e0d8dd56f",
+    "signal": {
+      "tone": [
+        -19,
+        34,
+        37,
+        -25,
+        -21,
+        10,
+        8,
+        -24,
+        -22,
+        9,
+        5,
+        -21,
+        -25,
+        39,
+        34,
+        -20
+      ],
+      "edge": [
+        3,
+        10,
+        11,
+        1,
+        2,
+        10,
+        9,
+        4,
+        3,
+        9,
+        8,
+        3,
+        1,
+        12,
+        10,
+        3
+      ],
+      "angle": [
+        39,
+        12,
+        12,
+        28,
+        4,
+        5
+      ],
+      "texture": [
+        107,
+        69,
+        20,
+        24,
+        71
+      ]
+    }
+  },
+  "chicha": {
+    "alt": "An imaginary dance bill spells Río Luna in two ranks of custom letters. Lime and pink flare against a dark plum sheet.",
+    "svg": "3f62fbbcc03a394260060f3a04023d57522cefdc596ded28d3d9fa1ab1fc4f18",
+    "cover": "e4e075bd189eb390ef6f19ce8ed175f2c0fc7581c2f8e1faa73bb3b470cce43e",
+    "signal": {
+      "tone": [
+        31,
+        -6,
+        -9,
+        -14,
+        7,
+        -2,
+        -5,
+        -10,
+        -15,
+        4,
+        10,
+        1,
+        -18,
+        -4,
+        -2,
+        31
+      ],
+      "edge": [
+        3,
+        6,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        5,
+        8,
+        7,
+        6,
+        4,
+        8,
+        8,
+        3
+      ],
+      "angle": [
+        34,
+        13,
+        17,
+        27,
+        3,
+        5
+      ],
+      "texture": [
+        105,
+        76,
+        29,
+        33,
+        128
+      ]
+    }
+  },
+  "metabolism": {
+    "alt": "Cream box rooms with dark round windows climb three offset blue towers against a clear sky and a yellow sun.",
+    "svg": "773169495a0372b2d860119ffb188ef2d99a68f0e7ea834b5cc82234a0a769c1",
+    "cover": "32043ee5a33b7c7d1e35e80cac8718e42c1f757126fc430f37c48473b477c0cd",
+    "signal": {
+      "tone": [
+        -6,
+        -4,
+        3,
+        1,
+        2,
+        4,
+        -6,
+        3,
+        -3,
+        1,
+        -4,
+        6,
+        -2,
+        2,
+        2,
+        -1
+      ],
+      "edge": [
+        4,
+        3,
+        8,
+        1,
+        7,
+        7,
+        9,
+        2,
+        3,
+        13,
+        7,
+        7,
+        6,
+        10,
+        8,
+        5
+      ],
+      "angle": [
+        38,
+        9,
+        17,
+        24,
+        6,
+        6
+      ],
+      "texture": [
+        152,
+        49,
+        23,
+        27,
+        74
+      ]
+    }
+  },
+  "epaper": {
+    "alt": "A monochrome reader frames a quiet mountain inlet. A marked progress line sits below two lines of prose.",
+    "svg": "8a03524d95f39d0ec8196c518e71327983d9bf17dd765dfa3755b82efd2226b9",
+    "cover": "b1a0a24dcb7728c052cefcf66ec005ed220d47e835cad27c78f1ee95860b3cad",
+    "signal": {
+      "tone": [
+        -7,
+        1,
+        1,
+        -8,
+        -10,
+        -2,
+        4,
+        -12,
+        6,
+        16,
+        15,
+        6,
+        -8,
+        1,
+        4,
+        -7
+      ],
+      "edge": [
+        5,
+        7,
+        7,
+        6,
+        7,
+        7,
+        10,
+        7,
+        5,
+        5,
+        6,
+        5,
+        7,
+        7,
+        4,
+        5
+      ],
+      "angle": [
+        26,
+        5,
+        10,
+        53,
+        3,
+        3
+      ],
+      "texture": [
+        188,
+        81,
+        21,
+        21,
+        9
+      ]
+    }
+  },
+  "isotype": {
+    "alt": "A fictional ferry chart uses identical red ships. Two in April, five in May and eight in June represent round trips after sunset.",
+    "svg": "743de96bda25a015177f61a22665b35c9fd5fcc0dab220668845d7015483647a",
+    "cover": "d85ebb3e2d7f2b6ec14a5933107eeed2e91b8b94c5a347b815ba77775bf62c06",
+    "signal": {
+      "tone": [
+        -29,
+        -30,
+        -38,
+        -45,
+        13,
+        11,
+        16,
+        14,
+        13,
+        7,
+        11,
+        14,
+        13,
+        8,
+        9,
+        13
+      ],
+      "edge": [
+        10,
+        11,
+        8,
+        7,
+        5,
+        6,
+        2,
+        5,
+        5,
+        9,
+        6,
+        4,
+        5,
+        7,
+        6,
+        5
+      ],
+      "angle": [
+        19,
+        8,
+        12,
+        51,
+        6,
+        5
+      ],
+      "texture": [
+        197,
+        69,
+        18,
+        22,
+        38
+      ]
+    }
+  },
+  "rinpa": {
+    "alt": "Violet wisteria hangs from a crooked bough across six folds of gold. An open interval in the flowers reveals a pale moon.",
+    "svg": "15516b2a6c01f4f03c4673365f7baddf7e56e08ec8a38faf9a04feba76ae14ea",
+    "cover": "987e57b3967adf7fdcc4ad117aaffdc6f230b46cf29d38fcecd213037e5522a8",
+    "signal": {
+      "tone": [
+        -16,
+        -20,
+        -20,
+        -13,
+        -17,
+        -7,
+        12,
+        -2,
+        -0.0,
+        5,
+        29,
+        15,
+        4,
+        11,
+        11,
+        9
+      ],
+      "edge": [
+        5,
+        7,
+        7,
+        8,
+        8,
+        10,
+        5,
+        10,
+        8,
+        7,
+        2,
+        9,
+        5,
+        3,
+        3,
+        4
+      ],
+      "angle": [
+        34,
+        15,
+        14,
+        21,
+        7,
+        9
+      ],
+      "texture": [
+        153,
+        44,
+        24,
+        31,
+        87
+      ]
+    }
   }
 }

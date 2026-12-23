@@ -1,11 +1,11 @@
 # Forma visual directory
-Browse all 126 guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.
+Browse all 132 guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.
 
 [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) · [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) · [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-84 concepts use AI illustrations. 6 original vector studies include editable SVGs. The 36 museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.
+84 concepts use AI illustrations. 12 original vector studies include editable SVGs. The 36 museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.
 
-[Architecture](#architecture) · [Cut, drawn & loud](#cut-drawn--loud) · [Digital surfaces](#digital-surfaces) · [Editorial](#editorial) · [Emblems & silhouettes](#emblems--silhouettes) · [Everyday graphics](#everyday-graphics) · [Imagined worlds](#imagined-worlds) · [Instruments & maps](#instruments--maps) · [Landscape & depth](#landscape--depth) · [Margins & lettering](#margins--lettering) · [Modern movements](#modern-movements) · [Ornament & print](#ornament--print) · [Past & future](#past--future) · [Rhythm & sequence](#rhythm--sequence)
+[Architecture](#architecture) · [Cut, drawn & loud](#cut-drawn--loud) · [Digital surfaces](#digital-surfaces) · [Editorial](#editorial) · [Emblems & silhouettes](#emblems--silhouettes) · [Everyday graphics](#everyday-graphics) · [Imagined worlds](#imagined-worlds) · [Information design](#information-design) · [Instruments & maps](#instruments--maps) · [Interface systems](#interface-systems) · [Landscape & depth](#landscape--depth) · [Margins & lettering](#margins--lettering) · [Modern movements](#modern-movements) · [Ornament & print](#ornament--print) · [Past & future](#past--future) · [Rhythm & sequence](#rhythm--sequence)
 
 ## Architecture
 
@@ -14,6 +14,7 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/concrete.webp" alt="Brutalism" width="260">](../assets/covers/concrete.webp) | **[Brutalism](https://projects.prisantlabs.com/design-style-library/#style/concrete)**<br>1960s · bold, severe, industrial<br>Web / Desktop / Print<br>AI study | Give the main task the weight of a cantilever. Cut a dark rectangular void into an oversized mass and expose the module that holds it up. |
 | [<img src="../assets/covers/googie.webp" alt="Googie" width="260">](../assets/vectors/googie.svg) | **[Googie](https://projects.prisantlabs.com/design-style-library/#style/googie)**<br>1950s · optimistic, playful, bold<br>Web / Print / Mobile<br>[Editable SVG](../assets/vectors/googie.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/googie) | Point a long rising canopy at the sign. Hold the window grid level below that diagonal so the eye can measure the lift. |
 | [<img src="../assets/covers/liminal.webp" alt="Liminal Spaces" width="260">](../assets/covers/liminal.webp) | **[Liminal Spaces](https://projects.prisantlabs.com/design-style-library/#style/liminal)**<br>2000s · quiet, uncanny, cinematic<br>Web / Mobile<br>AI study | Repeat a fluorescent ceiling grid to a vanishing point. A strip of warm light at one threshold should be the only clue to occupancy. |
+| [<img src="../assets/covers/metabolism.webp" alt="Metabolist Capsules" width="260">](../assets/vectors/metabolism.svg) | **[Metabolist Capsules](https://projects.prisantlabs.com/design-style-library/#style/metabolism)**<br>1970s · modular, optimistic, retro<br>Desktop / Web / Print<br>[Editable SVG](../assets/vectors/metabolism.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/metabolism) | Make a permanent spine visible behind interchangeable rooms. Change the spacing and orientation of a repeated part while its attachment stays legible. |
 
 [Back to the top](#forma-visual-directory)
 
@@ -91,6 +92,7 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 | Preview | Style and qualities | What to try |
 |---|---|---|
 | [<img src="../assets/covers/luggage-label.webp" alt="Airline Luggage Label" width="260">](../assets/vectors/luggage-label.svg) | **[Airline Luggage Label](https://projects.prisantlabs.com/design-style-library/#style/luggage-label)**<br>1930s · bold, optimistic, retro<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/luggage-label.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/luggage-label) | Fit a whole journey inside a cut edge. Curve the route over one silhouette and let a single name fill the lower half. |
+| [<img src="../assets/covers/seed-packet.webp" alt="Illustrated Seed Packet" width="260">](../assets/vectors/seed-packet.svg) | **[Illustrated Seed Packet](https://projects.prisantlabs.com/design-style-library/#style/seed-packet)**<br>1910s · warm, nostalgic, optimistic<br>Print / Mobile / Web<br>[Editable SVG](../assets/vectors/seed-packet.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/seed-packet) | Sell the bloom at a glance. Crop a cluster of flowers into a single window, then give the variety name a ledge of its own. |
 | [<img src="../assets/covers/truck.webp" alt="Pakistani Truck Art Study" width="260">](../assets/covers/truck.webp) | **[Pakistani Truck Art Study](https://projects.prisantlabs.com/design-style-library/#style/truck)**<br>Contemporary · ornate, playful, bold<br>Web / Mobile / Print<br>AI study | Frame one painted landscape in successive bands of floral detail and reflective trim. Place the largest readable word on its own panel. |
 
 [Back to the top](#forma-visual-directory)
@@ -111,6 +113,14 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 
 [Back to the top](#forma-visual-directory)
 
+## Information design
+
+| Preview | Style and qualities | What to try |
+|---|---|---|
+| [<img src="../assets/covers/isotype.webp" alt="Isotype Picture Chart" width="260">](../assets/vectors/isotype.svg) | **[Isotype Picture Chart](https://projects.prisantlabs.com/design-style-library/#style/isotype)**<br>1930s · ordered, clear, bold<br>Web / Desktop / Print<br>[Editable SVG](../assets/vectors/isotype.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/isotype) | Choose a unit, draw it once and repeat it at one size. Align the starts of the rows so a reader can compare the ends before counting. |
+
+[Back to the top](#forma-visual-directory)
+
 ## Instruments & maps
 
 | Preview | Style and qualities | What to try |
@@ -128,6 +138,14 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/manual.webp" alt="Technical manual" width="260">](../assets/covers/manual.webp) | **[Technical manual](https://projects.prisantlabs.com/design-style-library/#style/manual)**<br>1960s · technical, precise, archival<br>Web / Print / Desktop<br>AI study | Explode the object into numbered parts and put a clear imperative next to each step. |
 | [<img src="../assets/covers/topo.webp" alt="Topographic" width="260">](../assets/covers/topo.webp) | **[Topographic](https://projects.prisantlabs.com/design-style-library/#style/topo)**<br>1900s · quiet, technical, organic<br>Web / Print / Mobile<br>AI study | Build an irregular terrain from nesting contour lines and mark one waypoint with a contrasting cross. |
 | [<img src="../assets/covers/map.webp" alt="Transit Atlas" width="260">](../assets/covers/map.webp) | **[Transit Atlas](https://projects.prisantlabs.com/design-style-library/#style/map)**<br>1930s · precise, civic, technical<br>Web / Mobile / Print<br>AI study | Snap two routes to a small set of angles. Emphasize transfers with concentric rings and label endpoints. |
+
+[Back to the top](#forma-visual-directory)
+
+## Interface systems
+
+| Preview | Style and qualities | What to try |
+|---|---|---|
+| [<img src="../assets/covers/epaper.webp" alt="E-paper Reader" width="260">](../assets/vectors/epaper.svg) | **[E-paper Reader](https://projects.prisantlabs.com/design-style-library/#style/epaper)**<br>Contemporary · quiet, minimal, tactile<br>Mobile / Print / Desktop<br>[Editable SVG](../assets/vectors/epaper.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/epaper) | Let the page sit still. Give prose the fullest contrast and turn a change of state into a shape you can recognize between refreshes. |
 
 [Back to the top](#forma-visual-directory)
 
@@ -158,6 +176,7 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/stipple.webp" alt="Hand-Colored Stipple" width="260">](../assets/objects/118188.webp) | **[Hand-Colored Stipple](https://projects.prisantlabs.com/design-style-library/#style/stipple)**<br>1800s · quiet, organic, precise<br>Desktop / Print<br>[Museum record](https://clevelandart.org/art/1939.292) | Build volume from dots. Float the plant beside a ruled strip of measurements. |
 | [<img src="../assets/covers/bamboo.webp" alt="Ink Hanging Scroll" width="260">](../assets/objects/151006.webp) | **[Ink Hanging Scroll](https://projects.prisantlabs.com/design-style-library/#style/bamboo)**<br>Early modern · quiet, organic, precise<br>Desktop / Print<br>[Museum record](https://clevelandart.org/art/1982.54) | Let a spare diagonal gesture cross a tall sheet. Balance it with a narrow information rail. |
 | [<img src="../assets/covers/menu.webp" alt="Lithographic Menu" width="260">](../assets/objects/79095.webp) | **[Lithographic Menu](https://projects.prisantlabs.com/design-style-library/#style/menu)**<br>1900s · playful, warm, editorial<br>Desktop / Print<br>[Museum record](https://clevelandart.org/art/2016.149) | Build an asymmetric corner around an open field. Let the prices define a second straight edge. |
+| [<img src="../assets/covers/chicha.webp" alt="Peruvian Chicha Poster" width="260">](../assets/vectors/chicha.svg) | **[Peruvian Chicha Poster](https://projects.prisantlabs.com/design-style-library/#style/chicha)**<br>1980s · bold, neon, playful<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/chicha.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/chicha) | Draw the name as a single fitted shape. Let the angle of one letter determine the next and leave a clear band for the place and time. |
 | [<img src="../assets/covers/pith.webp" alt="Pith Paper Florals" width="260">](../assets/objects/680376.webp) | **[Pith Paper Florals](https://projects.prisantlabs.com/design-style-library/#style/pith)**<br>1800s · organic, playful, bold<br>Desktop / Print<br>[Museum record](https://clevelandart.org/art/1921.915.f) | Fit a rich irregular mass into a very plain rectangular rule. Save a sliver of air at the tightest point. |
 | [<img src="../assets/covers/mola.webp" alt="Reverse Appliqué" width="260">](../assets/objects/153567.webp) | **[Reverse Appliqué](https://projects.prisantlabs.com/design-style-library/#style/mola)**<br>1900s · bold, tactile, playful<br>Desktop / Print<br>[Museum record](https://clevelandart.org/art/1987.1133) | Build a path from cut layers. Let the second color appear at a turn in the path. |
 
@@ -193,6 +212,7 @@ Browse all 126 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/katagami.webp" alt="Katagami" width="260">](../assets/vectors/katagami.svg) | **[Katagami](https://projects.prisantlabs.com/design-style-library/#style/katagami)**<br>Historic · tactile, precise, organic<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/katagami.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/katagami) | Draw the openings first and follow the narrow bridges of paper between them. Repeat the cut unit until the gaps form a second rhythm. |
 | [<img src="../assets/covers/press.webp" alt="Letterpress" width="260">](../assets/covers/press.webp) | **[Letterpress](https://projects.prisantlabs.com/design-style-library/#style/press)**<br>1800s · tactile, bold, archival<br>Print<br>AI study | Stack large condensed words into a rectangular impression. Interrupt with one band of a second ink. |
 | [<img src="../assets/covers/natural.webp" alt="Natural History Illustration" width="260">](../assets/covers/natural.webp) | **[Natural History Illustration](https://projects.prisantlabs.com/design-style-library/#style/natural)**<br>1800s · quiet, organic, archival, uncanny<br>Web / Desktop / Print<br>AI study | Float one precisely drawn specimen on paper with scale cues and a ring of much smaller comparative details. |
+| [<img src="../assets/covers/rinpa.webp" alt="Rinpa Folding Screen" width="260">](../assets/vectors/rinpa.svg) | **[Rinpa Folding Screen](https://projects.prisantlabs.com/design-style-library/#style/rinpa)**<br>Early modern · quiet, ornate, organic<br>Web / Print / Desktop<br>[Editable SVG](../assets/vectors/rinpa.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/rinpa) | Make an open interval as deliberate as the painted motif. Run a branch across several folds and change the length of each cluster as it falls. |
 | [<img src="../assets/covers/riso.webp" alt="Risograph" width="260">](../assets/covers/riso.webp) | **[Risograph](https://projects.prisantlabs.com/design-style-library/#style/riso)**<br>1980s · playful, tactile, bold<br>Print / Web<br>AI study | Overlap two spot-ink silhouettes and expose a slight registration offset at their edges. |
 | [<img src="../assets/covers/wood.webp" alt="Ukiyo-e" width="260">](../assets/covers/wood.webp) | **[Ukiyo-e](https://projects.prisantlabs.com/design-style-library/#style/wood)**<br>1800s · quiet, poetic, organic<br>Print / Web<br>AI study | Crop the near plane, use flat distant color and a warm circle of light. Carry one ink contour across the gap between them. |
 

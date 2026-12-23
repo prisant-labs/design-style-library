@@ -5,7 +5,8 @@
 .pairNav{padding:18px 0;border-bottom:1px solid var(--line)}
 .pairNav strong{font-size:18px;letter-spacing:-.035em}
 .pairNav strong small{display:inline-block;margin-left:12px;font:13px DMMono}
-.pairRail{gap:5px}
+.pairRail{gap:5px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.pairRail a{justify-content:start}
 .pairRail a{gap:9px;min-height:42px;padding:4px 14px 4px 5px;border-radius:8px}
 .pairRail a:hover{background:var(--soft)}
 .pairRail a[aria-current]{background:var(--ink);color:white}
@@ -55,12 +56,12 @@
 .detail .pairInvite{display:grid;grid-template-columns:85px 1fr 22px;gap:14px;background:var(--soft);padding:10px 13px 10px 10px;border-radius:9px;margin:0 0 14px;font-size:17px;line-height:1.25}
 .pairInvite .art{border-radius:6px}
 .pairInvite small{display:block;margin-bottom:4px}
-@media(max-width:1130px){
+@media(max-width:1260px){
  .pairRail a{gap:5px;padding-right:8px;font-size:13px}
  .pairRail img{width:30px}
  .pairLab{gap:25px}
 }
-@media(max-width:960px){
+@media(max-width:1110px){
  .pairNav,.pairEnd{display:block}
  .pairRail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
  .pairRail a{justify-content:start}

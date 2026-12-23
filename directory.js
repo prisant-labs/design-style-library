@@ -31,7 +31,7 @@ const library=(()=>{
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
   }else{
-   Object.assign(map,{Features:[g.art.vector?'Editable SVG':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+   Object.assign(map,{Features:[g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
@@ -54,6 +54,7 @@ const library=(()=>{
   ['Retro tech',{Mood:['Retro','Technical'],Medium:['Mobile app','Desktop app']}],
   ['Ornament',{Mood:['Ornate','Precious']}],
   ['From the museum',{Source:['Object study']}],
+  ['Open layers',{Features:['Open layers']}],
   ['Editable SVGs',{Features:['Editable SVG']}]
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
@@ -116,7 +117,7 @@ const library=(()=>{
   if(location.hash!==suffix)history.replaceState({},'',location.pathname.split('/').at(-1)+location.search+suffix)
   for(const a of $$('[data-view-link]'))a.setAttribute('href',a.dataset.viewLink+'.html'+suffix)
  }
- const landing=['art-deco','wood','concrete','riso','googie','y2k','natural','swiss-style','art-nouveau','tape','psychedelic-posters','ma','cyano','filete','synth','tile','op-art','liminal','map','pixel-art','motion-study','geological-section','press','crow','bookplate','glass','vaporwave','zine','memphis','craft','bauhaus','new-wave-typo']
+ const landing=['art-deco','wood','concrete','riso','googie','y2k','rinpa','natural','swiss-style','art-nouveau','metabolism','tape','psychedelic-posters','ma','cyano','filete','seed-packet','synth','tile','op-art','liminal','map','pixel-art','motion-study','geological-section','press','crow','bookplate','glass','vaporwave','zine','chicha','memphis','craft','bauhaus','new-wave-typo']
  const guideOrder=uniq([...landing.map(item).filter(Boolean),...guides])
  const wallStart=['swiss-style','cma-680376','y2k','concrete','wood','riso','cma-164667','art-nouveau','cma-668290','natural','tape','night-rain','cma-715339','op-art','psychedelic-posters','swan','katagami','cma-155094','art-deco','cyano','cma-143244','liminal','zine','cma-108099','glass','memphis','cma-156505','synth','cma-314125','cma-109192','cma-154655','cabinet','tile','stipple','pixel-art','cma-124166']
  function stream(){

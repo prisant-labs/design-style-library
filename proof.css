@@ -65,6 +65,21 @@
 .material-katagami .visual:after{background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 4px)}
 .material-filete .pHead{border-bottom:3px double var(--accent)}
 .material-luggage-label .pHead{border-top:4px double}
+.layout-seed-packet .visual{border-radius:2em;outline:.15em double var(--accent);outline-offset:.22em;overflow:hidden}
+.proof.t-seed-packet .proofTitle{text-transform:uppercase;letter-spacing:.015em;font-size:6.2cqi}
+.material-chicha .proofTitle{color:var(--ink);text-shadow:.02em .02em var(--paper),.06em .065em var(--accent)}
+.proof.t-chicha .proofTitle{text-transform:uppercase;letter-spacing:-.02em;font-weight:700}
+.layout-chicha .pHead{border-block:.25em solid var(--accent);font-weight:700}
+.proof.layout-metabolism .rows{border-left:.65em solid var(--ink);padding-left:.45em}
+.proof.layout-metabolism .entry{border-radius:.12em .12em 1.6em .12em;box-shadow:0 .2em 0 var(--ink)}
+.proof.layout-metabolism .entry .num{border:1px solid;border-radius:2em;padding:.18em .3em}
+.proof.material-epaper .visual .art{filter:grayscale(1) contrast(1.15)}
+.layout-epaper .pHead{border-bottom:2px solid var(--ink)}
+.proof.layout-epaper .entry.selected{box-shadow:inset .3em 0 0 currentColor;padding-left:1em}
+.proof.layout-isotype .registerIndex .entry,.proof.layout-isotype .entry{border-top:1px solid var(--ink);font-variant-numeric:tabular-nums}
+.layout-isotype .pHead{padding:.7em;background:var(--ink);color:var(--paper)}
+.material-rinpa .visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#30210730 0,transparent 8.33%,#fff4cc42 16.66%,#35281568 16.67%)}
+.proof.layout-rinpa .visual{border:.32em solid var(--ink)}
 /* Responsive artboards */
 .viewport{container-type:inline-size;width:100%;margin:auto}
 .viewport.m-m{max-width:370px}

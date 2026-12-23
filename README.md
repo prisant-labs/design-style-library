@@ -1,15 +1,15 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 126 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 132 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 126 illustrated guides, including 36 close studies of museum objects and six with editable vector artwork, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 132 illustrated guides, including 36 close studies of museum objects and twelve with editable vector artwork, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | --- | --- | --- |
 | [![Filter sidebar and illustrated style cards](tour/directory.png)](https://projects.prisantlabs.com/design-style-library/directory.html) | [![Image wall with color filters](tour/wall.png)](https://projects.prisantlabs.com/design-style-library/wall.html) | [![Alphabetical list with an open preview](tour/catalog.png)](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | Combine filters and exclude terms. Try [dense desktop layouts without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Density=Dense&omit=neon). | Find similar images, shuffle the board or start with [midnight blue](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=all&near=%23123465). | Read a design rule alongside each picture. Browse [by era](https://projects.prisantlabs.com/design-style-library/catalog.html#view?set=guides&group=era) with the arrow keys. |
 
-Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 691 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
+Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 697 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
 [Open all design tools](https://projects.prisantlabs.com/design-style-library/) · [Bridge a swan and Y2K](https://projects.prisantlabs.com/design-style-library/#drift/swan/y2k/balance/all) · [Take the illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html)
 
@@ -23,13 +23,21 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Open layers
+
+[Hide the wisteria](https://projects.prisantlabs.com/design-style-library/#layers/rinpa/101) and turn on **Compare original**. Drag across the drawing or use the slider’s arrow keys. Watch how much of the moon appears between the flowers. Press **Solo** beside a layer to study it on its own ground. **Reset** brings back all three layers.
+
+[Read a concert poster by its shadow](https://projects.prisantlabs.com/design-style-library/#layers/chicha/101), [remove the rooms from a tower](https://projects.prisantlabs.com/design-style-library/#layers/metabolism/101) or [browse all six drawings](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Open+layers). Each is an original interpretation with source notes and an exercise.
+
+**Copy link** preserves the visible layers. The comparison slider and your project text stay on your device. **Save SVG** exports the base drawing and visible layers with the license. To keep every group for later editing, use **Reset** before saving. **Look twice** takes you to a second guide for comparison and a design brief.
+
 ## Look twice
 
-[Can a building look fast?](https://projects.prisantlabs.com/design-style-library/#pair/googie) Trace a diner roof and the bow of a liner. Try the other five pairs to see how a grid measures time or suggests depth, how two ornaments frame a subject, or how a landscape changes when you cut through it.
+[Can a building look fast?](https://projects.prisantlabs.com/design-style-library/#pair/googie) Trace a diner roof and the bow of a liner. Try the other eleven pairs to see how a grid measures time or suggests depth, how two ornaments frame a subject, or how a landscape changes when you cut through it.
 
 Choose the type, material and structure from either picture. Watch the combination change with your current content. Share combination copies a link to the pairing and ingredient choices. The recipient sees their own content. Use in Mixer replaces your current ingredients and clears their locks. Get brief lets you export a working prototype directly from the comparison.
 
-Filter by **Guide features** to see [the six editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all twelve guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
+Filter by **Guide features** to see [the twelve editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all 24 guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
 
 ## Try an interactive study
 

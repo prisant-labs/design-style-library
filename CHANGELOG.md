@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Open layers
+
+- Hide or isolate parts of six original drawings. Slide the original across your edit, send a link to that combination or save the visible layers as an editable SVG.
+- Added Illustrated Seed Packet, Peruvian Chicha Poster, Metabolist Capsules, E-paper Reader, Isotype Picture Chart and Rinpa Folding Screen. Follow six new comparisons in Look twice and find the drawings with the Open layers filter.
+- The collection now includes 132 illustrated guides, 697 distinct pictures and 12 editable drawings.
+
 ### Large projects
 
 - Try **Field survey · 200** in Mixer. Follow a fictional shoreline across ten visits to each of twenty stations.

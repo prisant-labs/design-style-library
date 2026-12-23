@@ -94,5 +94,101 @@
     ],
     "recipe": "010",
     "task": "Cut the same shape from two sheets. Use one as a stencil, then stack the sheets so that a narrow rim of the lower color shows through."
+  },
+  {
+    "key": "seed-packet",
+    "other": "natural",
+    "theme": "Specimen",
+    "question": "How much can a crop leave out?",
+    "reads": [
+      "The lower bloom runs into the frame. Two clear centers above it are enough to tell us what grows here.",
+      "Space around the moth leaves both wing tips intact. Look for the smaller silhouettes under its wings."
+    ],
+    "traces": [
+      "M87 139Q102 101 126 125Q148 128 133 154L103 158Q88 157 87 139 M111 76L124 68L138 74",
+      "M2 26Q15-8 93 19L133 44M164 44Q259-12 295 22L290 40"
+    ],
+    "recipe": "100",
+    "task": "Use a generous crop where the image promises an experience. Leave a full outline wherever someone needs to identify the subject."
+  },
+  {
+    "key": "chicha",
+    "other": "psychedelic-posters",
+    "theme": "Letterforms",
+    "question": "What holds a loud word together?",
+    "reads": [
+      "The bright faces lean as a group. A dark gap protects the accent above the Í and the opening inside the O.",
+      "Trace the pink passage around the word. It narrows to a thread between the letters and widens again at the corners."
+    ],
+    "traces": [
+      "M135 33L152 17L175 14L153 31Z M129 93L136 35L162 32L155 91Z",
+      "M100 30Q138 62 183 32Q217 6 266 22M130 150Q167 167 194 122"
+    ],
+    "recipe": "011",
+    "task": "Sketch the space between two large letters first. Keep that channel open when the lettering bends or gains a shadow."
+  },
+  {
+    "key": "metabolism",
+    "other": "bento",
+    "theme": "Modules",
+    "question": "Where does a module belong?",
+    "reads": [
+      "A dark shaft connects the cream boxes. Turn two rooms in opposite directions and their shared support still shows.",
+      "These tiles hold together along the narrow seams. The longer tile below the circle spans two of the widths above."
+    ],
+    "traces": [
+      "M154 4V13M153 52V65M154 92V110M154 139V155M154 185V200 M122 103L166 113L196 103",
+      "M91 4V68M226 4V68M91 70H234V135H91Z"
+    ],
+    "recipe": "010",
+    "task": "Give a group of cards one organizing constraint. Compare attaching them to a rail with packing them into a fixed rectangle."
+  },
+  {
+    "key": "epaper",
+    "other": "news",
+    "theme": "Reading",
+    "question": "How do you find your place?",
+    "reads": [
+      "One line separates the book from the controls. The mark on the progress bar stays below the prose.",
+      "A double rule separates the nameplate from the stories. A thin vertical line keeps the narrow report on the right apart."
+    ],
+    "traces": [
+      "M37 31H263M37 157H263M37 170H130",
+      "M2 47H298M2 51H298M254 58V190"
+    ],
+    "recipe": "100",
+    "task": "Keep a landmark fixed at the outer edge. Use lighter rules for divisions inside the reading area."
+  },
+  {
+    "key": "isotype",
+    "other": "data",
+    "theme": "Counting",
+    "question": "Can you count a change?",
+    "reads": [
+      "The rows begin together. Each jump adds three ferries. Find the same end point again in the totals.",
+      "In the small chart above the main field the end of each bar carries the value. The lengths show the differences."
+    ],
+    "traces": [
+      "M69 98H114V90M69 132H185V124M69 166H256V158",
+      "M120 8H132M120 14H138M120 20H134M120 26H129M120 32H138"
+    ],
+    "recipe": "001",
+    "task": "Use one mark per unit while the total is small enough to count. Switch to a continuous length when the reader needs to compare many values."
+  },
+  {
+    "key": "rinpa",
+    "other": "bamboo",
+    "theme": "Intervals",
+    "question": "Can a gap carry the scene?",
+    "reads": [
+      "The shortest spray ends above the opening. The branch on the right cuts into the moon just enough to hold it in place.",
+      "The leaves taper to a pointed edge. Follow the unpainted wedge between the cluster and the inscription."
+    ],
+    "traces": [
+      "M170 98Q194 111 207 87M244 86Q261 136 235 146M235 146Q188 152 187 117",
+      "M143 162Q202 144 226 90L231 120L247 163"
+    ],
+    "recipe": "010",
+    "task": "Reserve an open area before drawing. Give it one irregular edge and check whether a quiet title can sit there without covering a leaf."
   }
 ]
