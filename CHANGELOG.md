@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Find by image
+
+- Search a detail in a local picture or start with one of twelve details across six museum works. Drag a frame, sample a pixel with the magnifier or copy a palette.
+- Follow color, composition or texture. Compare the frame with a match through paired swatches, maps of light and edge directions.
+- Filter results by words or collection, use **Show more** or **Infinite scroll**, and return from a guide without losing the picture or your position. Closing image search clears the picture.
+
 ### Vessel studio
 
 - Find six ceramic forms in Directory. Compare each museum photograph with an original silhouette, then drag five points to change the form in 3D.

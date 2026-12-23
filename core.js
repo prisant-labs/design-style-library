@@ -155,7 +155,7 @@ function toast(txt){
  let n=$('#status')
  if(!n)return
  if($('#modal').open)$('#modal').append(n)
- else document.body.append(n)
+ else ($('#pictureSearch[open]')||document.body).append(n)
  n.textContent=txt
  clearTimeout(toast.timer);toast.timer=setTimeout(()=>{n.textContent=''},2400)
 }
@@ -167,7 +167,7 @@ function download(file,data,type='text/plain'){
 async function copy(t){
  try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}
  catch{
-  let v=document.createElement('textarea');v.value=t;($('#modal').open?$('#modal'):document.body).append(v);v.select()
+  let v=document.createElement('textarea');v.value=t;($('#modal').open?$('#modal'):$('#pictureSearch[open]')||document.body).append(v);v.select()
   if(document.execCommand('copy')){v.remove();toast('Copied to clipboard')}else{toast('Use Ctrl + C to copy the selected text')}
  }
 }

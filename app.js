@@ -14,6 +14,7 @@ const saveButton=k=>ib('save','book',(saved(k)?'Unsave ':'Save ')+allName(k),k,'
 const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compare.includes(k)?'Remove from comparison · ':'Compare ')+allName(k),k,'cmp')
 const holdIcon=()=>icon('trail')
 function header(){
+ pictureFinder.followPage()
  if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
  '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
@@ -175,7 +176,7 @@ function showDetail(k){
   show('Museum work',`<div class="detail"><div><button data-act="inspect" data-id="${g.key}" class="zoomTarget"><img class="museum" src="${g.image}" alt="${e(g.name)}"><span>${icon('focus')} Inspect</span></button></div><div>
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
-  ${studyFor(g)}${research.workLink(g)}
+  ${studyFor(g)}${research.workLink(g)}${pictureFinder.invite(g)}
   ${pottery.museumLink(k)}
   ${g.family==='Painting'&&page!=='room'?route('room/'+k,'Try this painting in the Reading room '+icon('arrow'),'drawerLink'):''}
   ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
@@ -198,6 +199,7 @@ function showDetail(k){
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
  ${g.recipeStudy?cutaway.invite(g):''}
+ ${g.art.work?pictureFinder.invite(item(g.art.work)):''}
  ${g.vessel&&page!=='vessel'?route('vessel/'+k,'<span><small>Vessel studio</small>Shape the profile in 3D</span>'+icon('arrow'),'studyInvite'):''}
  ${g.bindery&&page!=='bindery'?route('bindery/'+k,'<span><small>Bindery</small>Wrap a notebook in this paper</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?signals.invite(k):''}
@@ -300,6 +302,14 @@ function go(dest){
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
+ if(pictureFinder.restore())return
+ if(/^#picture(?:\/|$)/.test(location.hash)){
+  const id=location.hash.split('/')[1]
+  history.replaceState({},'','#explore')
+  go('explore')
+  pictureFinder.open(id)
+  return
+ }
  if(paging.restore())return
  if(page==='recipe'&&cutaway.resume())return
  if(location.hash==='#content'){content.focus();return}
@@ -352,7 +362,7 @@ const actions={
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
  ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,
- picture:visualSearch,close:hide,detail:(key,button)=>{paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
+ picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{if(!pictureFinder.inspect(key,button))paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
   refreshMarks(k);toast(saved(k)?'Saved to your collection':'Removed from saved')

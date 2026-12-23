@@ -21,10 +21,11 @@ def main():
     run("node", "build.js", "--check")
     run("node", "tools/gallery.cjs", "--check")
     run("node", "tools/atlas.cjs", "--check")
+    run("node", "tools/details.cjs", "--check")
     for script in sorted(ROOT.glob("*.js")):
         run("node", "--check", script.name)
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
-    for name in ("check", "directories", "five", "clues", "ingredients", "drift", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "objects", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "vessels"):
+    for name in ("check", "directories", "five", "clues", "ingredients", "drift", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "objects", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "vessels", "finder"):
         run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
     print(f"Forma checks passed in {time.monotonic() - start:.1f}s.")
 

@@ -28,6 +28,8 @@ For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.p
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
+For [Find by image](finder.js), run `python tests/finder.py`. Test the chooser, paste, an unreadable file, a transparent area and the Back button. Check the [museum details](catalog/README.md#find-by-image) offline in all four entry pages. Keep filenames, local pixels and image filter text out of URLs, history, requests, storage and saved projects. Use only museum examples for public screenshots.
+
 For [Vessel studio](vessel.js), run `python tests/vessels.py`. Review the edited silhouette, the section and the downloaded shelf image together. The tests check the OBJ for shared edges, non-degenerate faces, signed volume and consistent size with the SVG. Read the [profile notes](catalog/README.md#vessel-studio) when changing the drawings or controls.
 
 The [shelf model](tools/shelf.py) shares its camera with [the surface renderer](vessel-shape.js). To rebuild only the scene, use Blender 5.1 and `blender --background --factory-startup --python-exit-code 2 --python tools/shelf.py`. This writes a WebP under the ignored verification folder and [a browser copy](assets/shelf.js) for offline export. The standard checks use the bundled copy. The shelf spans 720 mm in the frame. Compare a 200 mm vessel to the ruler at a 10° camera angle.

@@ -57,6 +57,14 @@ In [diagrams.js](../diagrams.js), draw an original 300 × 200 reduction for each
 5. Optionally add a comparison in [pairs.json](pairs.json). For a vector comparison, the first key identifies the drawing and the second key names a related guide. Choose one observable connection, give each image a reading and draw an SVG path over its 300 × 200 frame. Use one digit per role in typography, material and structure order. Zero chooses the first image and one chooses the second. A pairing describes a visual relationship without assuming historical influence. Check both images in a browser at phone and desktop sizes.
 6. Run `python tests/verify.py`. Check titles and counts in the README, gallery, library metadata and browse page. Inspect each pair, its reference, name searches, exported brief and standalone prototype. Recheck all three library views.
 
+### Find by image
+
+Each [example](details.json) points to an existing CC0 image in [the object catalog](objects.json). Give it a stable short ID, a title, an initial lens (`hue`, `form` or `grain`) and two distinct regions. Each box gives left, top, width and height as percentages of the full picture. The first region opens with the example. Write a short observation about what is visible in each frame. Check both frames against the original image on a phone and desktop. Preserve the object link and credit.
+
+Run `node build.js` and `node tools/details.cjs` after editing. The latter bundles the original WebP bytes so a tab opened from disk can sample pixels. The extra bundle loads on demand when someone tries a public example. Run `node tools/details.cjs --check` to check the bundle and `python tests/finder.py` to exercise it offline.
+
+The frame and the library use 108 × 108 samples for light and edge comparisons. Palette matching weighs vivid colors and large differences. A single picked color uses the closest available swatch. In mixed results, the first twelve positions make space for at least one guide in each group of three when available, except in single-color mode. The source and its paired guide are omitted for public examples. A local reference can match its own catalog entry.
+
 ### Vessel studio
 
 The six [vessel profiles](vessels.json) pair original outline drawings with [museum studies](studies.txt). The row key links the two records. Keep visual observations and the reference credit with the guide. Describe differences between interpretation and source, such as the missing handles on the cup. The modeled dimensions, wall, interior and glazes are design choices. No physical measurements are inferred.

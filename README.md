@@ -15,7 +15,7 @@ Switch views to carry your filters along. Values in one group are alternatives u
 
 Turn on **Infinite scroll** just above the first results or beside **Show more**. The next batch appears as you approach the end. The counter shows how much of the current list has loaded. Use **Pause** to keep what’s on the page and return to manual loading, or the up arrow to reach the filters. The switch starts off and stays in this browser when storage is available. It has no effect on shared links.
 
-The same setting works in Directory, Moodboard, Explore, the design index and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.
+The same setting works in Directory, Moodboard, Explore, the design index, Find by image and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.
 
 ## Design tools
 
@@ -61,6 +61,16 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+
+## Find by image
+
+[![A butterfly detail beside a geological cross section with corresponding swatches, light maps and edge directions](tour/picture.png)](https://projects.prisantlabs.com/design-style-library/#picture/bouquet)
+
+[Follow the butterfly](https://projects.prisantlabs.com/design-style-library/#picture/bouquet). Look for **Geological Cross Section** and choose **Why?**. Point at the gold swatch to find the closest color in the diagram. Go back and switch from **Butterfly** to **Leaves**. Try the same change with [the rain and the boat](https://projects.prisantlabs.com/design-style-library/#picture/rain) under **Texture**. The six examples use CC0 images from the Cleveland Museum of Art.
+
+[Bring a picture](https://projects.prisantlabs.com/design-style-library/#picture) by dropping, pasting or opening a PNG, JPEG or WebP. Drag out a frame or tap to place one. Move it with the arrow keys, hold Shift for a larger step, resize with **+** or **−** and use **Home** for the whole picture. Choose **Pick** to sample a single color under magnification. Tap the picture or use the arrows and Enter. Copy a color or the whole palette.
+
+Filter by words, guides or museum collection. Open a result and go back to keep your place. Forma analyzes the picture in this tab at up to 2,400 pixels on its longest side. Closing image search clears it. Your file and filename stay out of links, storage and uploads. The hosted site still requests library images as you browse. The measurements suggest visual similarities. They cannot establish authorship or influence.
 
 ## Vessel studio
 

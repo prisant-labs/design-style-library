@@ -119,7 +119,7 @@ const researchIndex={
 // Classic script for both local files and the hosted edition. Its version follows the records.
 output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
 researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
-const data={guides,works,researchIndex,media,register,vision,pairs,diagramLicense:read('LICENSE')}
+const data={guides,works,researchIndex,media,register,vision,pairs,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))

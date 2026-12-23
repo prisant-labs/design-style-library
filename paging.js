@@ -1,12 +1,12 @@
-/* One browsing preference, independent feeds for page and ingredient dialog.
+/* One browsing preference, independent feeds for the page and both dialogs.
    Each owner appends only its next batch. No replacement of focused cards. */
 const paging=(()=>{
- let main,dialog,peek,visit=0
+ let main,dialog,picture,peek,visit=0
  const supported=typeof IntersectionObserver==='function'
  const enabled=()=>supported&&S.infinite===true
  const toggle=()=>'<label class="flowToggle"><input type="checkbox" role="switch" '+(enabled()?'checked':'')+'><i aria-hidden="true"></i>Infinite scroll</label>'
  function active(){
-  const feed=modal.open?dialog:main
+  const feed=modal.open?dialog:$('#pictureSearch[open]')?picture:main
   return feed?.end.isConnected?feed:null
  }
  function stop(feed){
@@ -46,9 +46,10 @@ const paging=(()=>{
   if(!automatic)first?.focus()
  }
  function mount(host,first,total,count,initial,manual,append,batch=initial){
-  const inDialog=modal.contains(host)
-  stop(inDialog?dialog:main)
-  if(inDialog)dialog=null
+  const panel=host.closest("dialog"),inDialog=!!panel,photo=panel?.id==='pictureSearch'
+  stop(photo?picture:inDialog?dialog:main)
+  if(photo)picture=null
+  else if(inDialog)dialog=null
   else main=null
   if(!first||total<=initial)return
   const summary='<span data-flow-count></span>'
@@ -62,13 +63,14 @@ const paging=(()=>{
    if(!enabled()||active()!==feed||!entries.at(-1).isIntersecting)return
    if(end.contains(document.activeElement)||document.activeElement.closest('footer'))return
    advance(feed,true)
-  },{root:inDialog?modal:null,rootMargin:'0px 0px 360px 0px'})
-  if(inDialog)dialog=feed
+  },{root:panel,rootMargin:'0px 0px 360px 0px'})
+  if(photo)picture=feed
+  else if(inDialog)dialog=feed
   else main=feed
   function preference(checked){
    S.infinite=checked
    persist()
-   for(const current of [main,dialog])if(current?.end.isConnected)sync(current)
+   for(const current of [main,dialog,picture])if(current?.end.isConnected)sync(current)
   }
   for(const input of [start,end].flatMap(n=>$$('input',n))){
    input.onchange=()=>{
@@ -115,10 +117,16 @@ const paging=(()=>{
   return false
  }
  document.addEventListener('close',ev=>{
+  if(ev.target.id==='pictureSearch'){
+   if(!ev.target.open){stop(picture);picture=null}
+   if(main?.end.isConnected)sync(main)
+   return
+  }
   if(ev.target.id!=='modal')return
   if(!modal.open){
    stop(dialog);dialog=null
-   if(peek&&peek.url===location.href&&history.state?.flowDetail===peek.id)history.back()
+   if(picture?.end.isConnected)sync(picture)
+   if(peek&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]'))history.back()
   }
   if(main?.end.isConnected)sync(main)
  },true)

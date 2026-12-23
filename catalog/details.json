@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bouquet",
+    "key": "cma-680376",
+    "title": "Butterfly wings",
+    "lens": "hue",
+    "regions": [
+      {
+        "label": "Butterfly",
+        "box": [48, 15, 25, 21],
+        "note": "Look for the blue tips against the yellow and orange inside each wing."
+      },
+      {
+        "label": "Leaves",
+        "box": [10, 56, 35, 30],
+        "note": "The leaves radiate from two points. Watch the pink petals disappear from the palette."
+      }
+    ]
+  },
+  {
+    "id": "silk",
+    "key": "cma-164667",
+    "title": "Velvet diamonds",
+    "lens": "grain",
+    "regions": [
+      {
+        "label": "Blue edge",
+        "box": [31, 3, 38, 27],
+        "note": "A dark blue rim feathers into a field of gold. Try a smaller frame across one edge."
+      },
+      {
+        "label": "Twin shapes",
+        "box": [4, 28, 92, 43],
+        "note": "Two green centers sit level. Compare the light shapes on either side."
+      }
+    ]
+  },
+  {
+    "id": "light",
+    "key": "cma-173965",
+    "title": "Sunlit gables",
+    "lens": "form",
+    "regions": [
+      {
+        "label": "Rooftops",
+        "box": [8, 34, 35, 45],
+        "note": "Look for the steep ridge where the bright wall meets the shadow of the roof."
+      },
+      {
+        "label": "Horizon",
+        "box": [4, 6, 92, 49],
+        "note": "The tower divides a pale expanse above a narrow strip of dark roofs."
+      }
+    ]
+  },
+  {
+    "id": "rain",
+    "key": "cma-152490",
+    "title": "Curtain of rain",
+    "lens": "grain",
+    "regions": [
+      {
+        "label": "Rain",
+        "box": [22, 17, 28, 35],
+        "note": "Fine upright lines cross the slanting edge of a tree. Try looking for those lines in textiles."
+      },
+      {
+        "label": "Boat",
+        "box": [47, 77, 27, 17],
+        "note": "A sliver of paper cuts across the blue. Compare the shape with the strip of shore above it."
+      }
+    ]
+  },
+  {
+    "id": "arches",
+    "key": "cma-169253",
+    "title": "Gold arcade",
+    "lens": "form",
+    "regions": [
+      {
+        "label": "Arches",
+        "box": [48, 33, 34, 34],
+        "note": "Three narrow spans sit beneath a single orange line. Follow where the darkest shapes fall."
+      },
+      {
+        "label": "Cushions",
+        "box": [8, 47, 25, 26],
+        "note": "Small curls wind across deep red fabric beside a field of yellow. Follow just the red."
+      }
+    ]
+  },
+  {
+    "id": "table",
+    "key": "cma-715339",
+    "title": "Broken planes",
+    "lens": "hue",
+    "regions": [
+      {
+        "label": "Blue shard",
+        "box": [56, 72, 42, 23],
+        "note": "A bright blue plane points into a dark corner. Try picking the blue alone."
+      },
+      {
+        "label": "Dotted wedge",
+        "box": [21, 34, 32, 24],
+        "note": "Dots spread over a pale triangle. Change to Texture to follow those marks."
+      }
+    ]
+  }
+]
