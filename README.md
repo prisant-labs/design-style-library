@@ -1,8 +1,8 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 132 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 144 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 132 illustrated guides, including 36 close studies of museum objects and twelve with editable vector artwork, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 144 illustrated guides, including 48 close studies of museum objects and twelve original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | --- | --- | --- |
@@ -53,11 +53,15 @@ Use **View & share recipe card** to send just the ingredient keys. Your project 
 
 ## Look twice
 
-[Can a building look fast?](https://projects.prisantlabs.com/design-style-library/#pair/googie) Trace a diner roof and the bow of a liner. Try the other eleven pairs to see how a grid measures time or suggests depth, how two ornaments frame a subject, or how a landscape changes when you cut through it.
+[Can a building look fast?](https://projects.prisantlabs.com/design-style-library/#pair/googie) Trace a diner roof and the bow of a liner. Explore the other comparisons to see how a grid measures time or suggests depth, how two ornaments frame a subject, or how a landscape changes when you cut through it.
 
-Choose the type, material and structure from either picture. Watch the combination change with your current content. Share combination copies a link to the pairing and ingredient choices. The recipient sees their own content. Use in Mixer replaces your current ingredients and clears their locks. Get brief lets you export a working prototype directly from the comparison.
+In six of the eighteen comparisons, **Photo** and **Diagram** show the same idea at different levels of detail. Move either slider to reveal both drawings. Try [a carpet and a tapestry at halfway](https://projects.prisantlabs.com/design-style-library/#pair/lotto/101/50), [two ways to paint a figure](https://projects.prisantlabs.com/design-style-library/#pair/black-figure/011/50) or [the highlights in glass](https://projects.prisantlabs.com/design-style-library/#pair/glass-trail/010/52). Changing the material puts a different illustrated border on your project.
 
-Filter by **Guide features** to see [the twelve editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all 24 guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
+Open [any of the twelve diagram guides](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Structure+diagram) to download its diagram or border as an editable SVG. For a border in your own colors, choose an independent palette in Mixer, then **Get design brief → Border SVG**. The drawing and border are original interpretations. The museum record has the photograph, materials and credit.
+
+Choose the type, material and structure from either picture. Watch the combination change with your current content. Share combination copies a link to the pairing, ingredient choices and diagram slider position. The recipient sees their own content. Use in Mixer replaces your current ingredients and clears their locks. Get brief lets you export a working prototype directly from the comparison.
+
+Filter by **Guide features** to see [the twelve editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all 36 guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
 
 ## Try an interactive study
 

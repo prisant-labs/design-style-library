@@ -6746,6 +6746,645 @@
   ]
  },
  {
+  "key": "lotto",
+  "name": "Lotto Carpet Lattice",
+  "family": "Ornament & print",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-172571",
+   "x": 50,
+   "y": 50,
+   "palette": "interpretation"
+  },
+  "look": "Gold lines branch across the red carpet. The smaller dark lozenges along each side repeat at a different pace.",
+  "turn": "millefleurs",
+  "palette": [
+   "#651a1c",
+   "#ffe9bb",
+   "#e2b25c",
+   "#142133"
+  ],
+  "layout": "frame",
+  "font": "caps",
+  "density": 3,
+  "moods": [
+   "rich",
+   "rhythmic",
+   "dark"
+  ],
+  "materials": [
+   "wool",
+   "knot"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "Lotto pattern",
+   "Ushak carpet",
+   "Uşak"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Classical Turkish Carpet with the Lotto Pattern",
+    "url": "https://clevelandart.org/art/2015.61"
+   }
+  ],
+  "rule": "Give every panel the same branching spine. Put the chapter markers in a slower rhythm down the edge.",
+  "type": "Match the width of upright capitals to one repeat. Keep a plain strip behind the line.",
+  "exercise": "Draw six connected tiles and four edge marks. Crop one tile off each end. Does the pattern still carry on?",
+  "caution": "If every junction becomes a button, a decorative lattice starts promising links it cannot deliver.",
+  "variants": "Woven program / repeating book cloth",
+  "best": [
+   "w",
+   "p"
+  ]
+ },
+ {
+  "key": "millefleurs",
+  "name": "Millefleurs Tapestry",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-122570",
+   "x": 32,
+   "y": 49,
+   "palette": "interpretation"
+  },
+  "look": "Two pale shields stand apart at the same height. Fine leaves fill even the strip of tapestry between them.",
+  "turn": "lotto",
+  "palette": [
+   "#263835",
+   "#f4e6c4",
+   "#eca875",
+   "#73836b"
+  ],
+  "layout": "seal",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "lush",
+   "poetic",
+   "dark"
+  ],
+  "materials": [
+   "wool",
+   "silk"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "mille fleurs",
+   "thousand flowers",
+   "Medici tapestry"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Millefleurs Tapestry with Medici Coat of Arms",
+    "url": "https://clevelandart.org/art/1942.824"
+   }
+  ],
+  "rule": "Scatter many small shapes at a low contrast. Reserve the two lightest patches for two equally important choices.",
+  "type": "Place short serif headings inside the clear patches. Give both the same weight and line count.",
+  "exercise": "Reduce a two-track program to the size of a stamp. Can you find both entrances before you can read either name?",
+  "caution": "A third patch of the same brightness turns a clear pair into an accidental triangle.",
+  "variants": "Two seasonal menus / paired exhibition rooms",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "black-figure",
+  "name": "Black-Figure Silhouette",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-457392",
+   "x": 44,
+   "y": 50,
+   "palette": "interpretation"
+  },
+  "look": "A round shield almost merges with the dark folds of Athena’s garment. A thin warm rim keeps the two masses apart.",
+  "turn": "red-figure",
+  "palette": [
+   "#e6c89f",
+   "#211d1c",
+   "#8c3c20",
+   "#b48555"
+  ],
+  "layout": "seal",
+  "font": "caps",
+  "density": 2,
+  "moods": [
+   "bold",
+   "graphic",
+   "restrained"
+  ],
+  "materials": [
+   "ceramic",
+   "pigment"
+  ],
+  "era": "Ancient",
+  "aliases": [
+   "black figure pottery",
+   "white-ground lekythos",
+   "Athena"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Black-Figure White-Ground Lekythos (Oil Vessel): Athena between Cocks and Hieropoioi (Officials)",
+    "url": "https://clevelandart.org/art/2022.42"
+   }
+  ],
+  "rule": "Draw one strong dark sign. Cut a single line of ground back into it where two shapes need separating.",
+  "type": "Choose broad capitals with open counters. Match their darkest weight to the sign at small sizes.",
+  "exercise": "Print an emblem at 20 mm. Fill in all interior lines, then restore only the one that changes what you see.",
+  "caution": "An outline as heavy as the silhouette splits one sign into competing pieces.",
+  "variants": "Shield stamp / one-color wayfinding",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "red-figure",
+  "name": "Red-Figure Frieze",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-538229",
+   "x": 49,
+   "y": 55,
+   "palette": "interpretation"
+  },
+  "look": "Warm figures cross a black band. Slim wedges of black run up between their feet while fine dark lines describe limbs inside the group.",
+  "turn": "black-figure",
+  "palette": [
+   "#1f1715",
+   "#f1c097",
+   "#d98450",
+   "#7f4230"
+  ],
+  "layout": "strips",
+  "font": "book",
+  "density": 2,
+  "moods": [
+   "lively",
+   "rhythmic",
+   "dark"
+  ],
+  "materials": [
+   "ceramic",
+   "clay"
+  ],
+  "era": "Ancient",
+  "aliases": [
+   "red figure pottery",
+   "stamnos",
+   "komos"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Red-Figure Stamnos (Mixing/Storage Vessel): Komos (Musicians and Revelers)",
+    "url": "https://clevelandart.org/art/2023.3"
+   }
+  ],
+  "rule": "Start with a dark strip. Leave a chain of warm figures in it, then draw the few joints that tell the action.",
+  "type": "Set a single line of small book type below the strip. Keep ascenders out of the gaps between feet.",
+  "exercise": "Put four stages of one action in a band. Remove the frame lines and see whether the gaps still mark time.",
+  "caution": "Equal gaps everywhere make a moving group look like a row of unrelated icons.",
+  "variants": "Parade banner / movement score",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "boteh",
+  "name": "Boteh Shawl Border",
+  "family": "Ornament & print",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-129346",
+   "x": 82,
+   "y": 18,
+   "palette": "interpretation"
+  },
+  "look": "A narrow red repeat turns the corners of a wide blue field. The wider bands at the ends leave the middle almost empty.",
+  "turn": "chintz",
+  "palette": [
+   "#123f60",
+   "#faf2d6",
+   "#e59476",
+   "#972d3d"
+  ],
+  "layout": "frame",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "rich",
+   "dark"
+  ],
+  "materials": [
+   "wool",
+   "twill"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "Kashmir shawl",
+   "shawl with boteh",
+   "twill border"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Shawl with boteh",
+    "url": "https://clevelandart.org/art/1952.190"
+   }
+  ],
+  "rule": "Spend the detail at the two ends of a wide composition. Join them with a hairline band and protect the unbroken center.",
+  "type": "Set a short title with generous word spaces. Align it to the inner edge of the end band.",
+  "exercise": "Make a wrap for a panoramic photograph. Fold both ends out of sight. Does the open middle still have a deliberate edge?",
+  "caution": "Shrinking every repeat onto a narrow screen can turn the border into a fuzzy line. Keep fewer repeats.",
+  "variants": "Wide title page / cloth-bound invitation",
+  "best": [
+   "w",
+   "p"
+  ]
+ },
+ {
+  "key": "chintz",
+  "name": "Chintz Arch",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-171386",
+   "x": 50,
+   "y": 37,
+   "palette": "interpretation"
+  },
+  "look": "A pointed cream field rises inside the red curtain. Flowering stems climb within it. Smaller arches in the side bands echo the point.",
+  "turn": "boteh",
+  "palette": [
+   "#f8e6c6",
+   "#37212b",
+   "#902a37",
+   "#315574"
+  ],
+  "layout": "folio",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "floral",
+   "warm"
+  ],
+  "materials": [
+   "cotton",
+   "dye"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "chintz door curtain",
+   "Isfahan textile",
+   "floral arch"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Chintz door curtain",
+    "url": "https://clevelandart.org/art/2014.20"
+   }
+  ],
+  "rule": "Repeat the profile of a large opening in a narrow index beside it. Use the highest point to locate the lead image.",
+  "type": "Center a short title below the peak. Keep the smaller index labels level with one another.",
+  "exercise": "Build an exhibition page with one tall opening and three small ones. Hide the flowers. Does the hierarchy still read?",
+  "caution": "Setting a long headline up the slope forces the reader to follow the frame instead of the sentence.",
+  "variants": "Doorway poster / illustrated chapter index",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "glass-trail",
+  "name": "Looped Glass",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-105876",
+   "x": 55,
+   "y": 30,
+   "palette": "interpretation"
+  },
+  "look": "A thick glass strand drops from the rim, rises and falls again. The dips vary in depth. The vessel stays visible through the loops.",
+  "turn": "ribbed-glass",
+  "palette": [
+   "#e0dfcc",
+   "#303734",
+   "#536343",
+   "#a98055"
+  ],
+  "layout": "panorama",
+  "font": "round",
+  "density": 2,
+  "moods": [
+   "fluid",
+   "tactile",
+   "luminous"
+  ],
+  "materials": [
+   "glass"
+  ],
+  "era": "Ancient",
+  "aliases": [
+   "Roman glass",
+   "glass vase",
+   "looping trail"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Vase",
+    "url": "https://clevelandart.org/art/1923.960"
+   }
+  ],
+  "rule": "Hang one continuous line from a fixed edge. Let the space inside each loop reveal a different part of the field below.",
+  "type": "Use open rounded letters outside the loops. Save the deepest dip for a short label on a level baseline.",
+  "exercise": "Draw a route through five stops without lifting your pen. Change only the depth of each bend to show the longest stay.",
+  "caution": "A crossing can suggest an interchange. Leave daylight between runs that never connect.",
+  "variants": "Glass ribbon / winding itinerary",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "ribbed-glass",
+  "name": "Ribbed Cobalt Glass",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-137115",
+   "x": 58,
+   "y": 63,
+   "palette": "interpretation"
+  },
+  "look": "Blue ribs fan out below a narrow neck. A bright horizontal ring interrupts them all at exactly the same height.",
+  "turn": "glass-trail",
+  "palette": [
+   "#101044",
+   "#e9ecff",
+   "#7dabff",
+   "#3235ae"
+  ],
+  "layout": "strips",
+  "font": "geo",
+  "density": 2,
+  "moods": [
+   "cool",
+   "luminous",
+   "dark"
+  ],
+  "materials": [
+   "glass"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "cobalt bottle",
+   "fluted glass",
+   "blue glass"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Bottle",
+    "url": "https://clevelandart.org/art/1961.83"
+   }
+  ],
+  "rule": "Pull a row of light rules toward one neck. Interrupt every rule with a single crossbar to mark a change of state.",
+  "type": "Track geometric capitals across the bar. Give the word a solid ground so a rib cannot pass for a letter stroke.",
+  "exercise": "Build a poster from parallel rules. Bend the ends toward one point. Can you show where the neck begins using just one bar?",
+  "caution": "Fine alternating ribs can shimmer at small sizes. Halve their number before exporting a thumbnail.",
+  "variants": "Prismatic spine / radial meter",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "mezzotint",
+  "name": "Mezzotint Dusk",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-148143",
+   "x": 47,
+   "y": 48,
+   "palette": "interpretation"
+  },
+  "look": "The hill and water nearly share a black. A narrow lift in the sky describes the ridge. A small boat is darker still.",
+  "turn": "chiaroscuro",
+  "palette": [
+   "#202329",
+   "#f1e8d2",
+   "#bfaa8b",
+   "#555457"
+  ],
+  "layout": "panorama",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "atmospheric",
+   "dark"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "Screel Hill",
+   "Urr Water",
+   "etching and mezzotint"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Screel Hill and Urr Water from Kypford",
+    "url": "https://clevelandart.org/art/1975.142.2"
+   }
+  ],
+  "rule": "Keep two large planes close in value. Save one short interval of extra light for the place where the horizon turns.",
+  "type": "Move the smallest label into a plain margin. Give it far more contrast than the distant ridge.",
+  "exercise": "Make a dusk cover in four grays. Merge the middle two. Which one edge must you restore for the hill to return?",
+  "caution": "A nearly black landscape can disappear on a dim screen. Never use the ridge alone to indicate progress.",
+  "variants": "Night crossing / low-key cover",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "chiaroscuro",
+  "name": "Chiaroscuro Woodcut",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-162394",
+   "x": 58,
+   "y": 43,
+   "palette": "interpretation"
+  },
+  "look": "A few flat browns turn the sleeve around the wrist. Narrow pale shapes interrupt a middle tone, each pointing along a fold.",
+  "turn": "mezzotint",
+  "palette": [
+   "#f2e1c3",
+   "#382e26",
+   "#835637",
+   "#bfa278"
+  ],
+  "layout": "folio",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "sculptural",
+   "warm",
+   "dramatic"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "four shades of brown",
+   "tone blocks",
+   "Saint Peter"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Saint Peter",
+    "url": "https://clevelandart.org/art/2002.9"
+   }
+  ],
+  "rule": "Lay in a middle value first. Use a dark shape to turn the plane and small wedges of light to show the direction of the turn.",
+  "type": "Pair a heavy serif title with a plain caption. Match the thick stroke to the width of the darkest fold.",
+  "exercise": "Describe a folded sheet with four flat shapes. Remove the outline. Does the fold still rise from the page?",
+  "caution": "A highlight around the whole perimeter makes the form look cut out. Break it at the turn.",
+  "variants": "Folded program / tonal frontispiece",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "photomontage",
+  "name": "Portrait Photomontage",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-325414",
+   "x": 49,
+   "y": 47,
+   "palette": "interpretation"
+  },
+  "look": "Small photographic portraits overlap into one dense mass. The light faces stay distinct even where the darker coats join.",
+  "turn": "fish-repeat",
+  "palette": [
+   "#e9d6b3",
+   "#3b251f",
+   "#764127",
+   "#af8a60"
+  ],
+  "layout": "folio",
+  "font": "block",
+  "density": 3,
+  "moods": [
+   "dense",
+   "archival",
+   "playful"
+  ],
+  "materials": [
+   "photograph",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "mosaique",
+   "albumen montage",
+   "carte-de-visite"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Mosaique: The Imperial Court of Napoleon III",
+    "url": "https://clevelandart.org/art/2019.69"
+   }
+  ],
+  "rule": "Give many small subjects one shared outer contour. Overlap the dark edges first and leave each focal detail clear.",
+  "type": "Put one condensed heading beneath the entire cluster. Use a numbered key for individual names.",
+  "exercise": "Assemble a cast poster from twelve cutouts. Squint until the details merge. What shape describes the cast as a whole?",
+  "caution": "Equal overlaps can hide the smallest subject. Check every face at the final printed size.",
+  "variants": "Company portrait / cast directory",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "fish-repeat",
+  "name": "Block-Printed Fish Repeat",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-111339",
+   "x": 53,
+   "y": 49,
+   "palette": "interpretation"
+  },
+  "look": "Dark fish point in one direction. The next row shifts sideways so that the broad bodies sit above the narrow gaps in the row below.",
+  "turn": "photomontage",
+  "palette": [
+   "#e6d2aa",
+   "#4a2b29",
+   "#81422b",
+   "#b28b61"
+  ],
+  "layout": "strips",
+  "font": "hand",
+  "density": 2,
+  "moods": [
+   "playful",
+   "rhythmic",
+   "warm"
+  ],
+  "materials": [
+   "cotton",
+   "ink"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "fish textile",
+   "Mamluk cotton",
+   "block printing"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Fragment",
+    "url": "https://clevelandart.org/art/1929.845"
+   }
+  ],
+  "rule": "Stagger every other row by half a unit. Give the empty channels as much care as the printed shapes.",
+  "type": "Reserve one empty row for a loose handwritten title. Keep the reading line straight even when the pattern shifts.",
+  "exercise": "Tile a mark across a wrapper. Join left edge to right. Can the eye find the seam before it finds a fish?",
+  "caution": "A half-step at the edge can double the gap at a seam. Check the repeat across two copies.",
+  "variants": "Offset endpaper / continuous wrap",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
   "key": "luggage-label",
   "materialNote": "Keep ink areas flat. Repeat a few pale bands against the darkest shape to suggest speed.",
   "name": "Airline Luggage Label",

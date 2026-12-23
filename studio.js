@@ -117,7 +117,7 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
  const [t,a,l]=mix.map(item),k=l.layout
  const rs=p.records,idx=selected>=0&&selected<rs.length?selected:0
  const vars=Object.entries(tokens(mix)).map(([k,v])=>'--'+k+':'+v).join(';')
- const title=`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
+ const title=diagrams.band(mix)+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
  const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
  const lead=proofLead(mix,medium,idx,rs)
  let rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
@@ -136,11 +136,12 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
 function mixDescription(mix){
  const [t,a,l,c]=mix.map(item)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
- const rules=[t.type,material,l.art.vector?l.rule:arrangements[l.layout][0]]
+ const rules=[t.type,material,l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
 }
 function materialNote(g){
+ if(diagrams.notes[g.key])return diagrams.notes[g.key]
  if(g.materialNote)return g.materialNote
  return ({walnut:'Let warm wood enclose black metal and use amber only on the active key.',velvet:'Light the identification slip against deep green velvet. Use a thin brass rail.',machine:'Bevel the edge of each bank and keep the label on a flat, matte inset.',stock:'Use the tooth of the stock in the printed area. Keep small text sharply registered.',crt:'Use thin scan lines around the readout. Give live type a solid field.',draft:'Reduce the ruling to a faint grid behind the white marks.',cement:'Cut heavy slab edges around a quiet, flat reading surface.',shiny:'Restrict reflections to the outer edge of the display surface.',dots:'Overlap two screens to get a third ink color. Keep tiny labels on one plate.',plain:'Let the leading image carry the texture and keep text fields solid.'})[skin(g)]
 }

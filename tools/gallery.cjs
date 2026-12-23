@@ -4,7 +4,7 @@ const covers=!check&&!process.argv.includes('--markdown')
 const sharp=covers?require('sharp'):null
 const fs=require('node:fs')
 const guides=require('../catalog/guides.json')
-const pairs=new Set(require('../catalog/pairs.json').map(p=>p.key))
+const pairs=new Map(require('../catalog/pairs.json').flatMap(p=>[[p.key,p.key],[p.other,p.key]]))
 const works=new Map(require('../catalog/objects.json').map(w=>[w.key,w]))
 const base='https://projects.prisantlabs.com/design-style-library/'
 const labels={w:'Web',d:'Desktop',m:'Mobile',p:'Print'}
@@ -20,8 +20,9 @@ async function build(){
   for(const g of sorted.filter(g=>g.family===family)){
    const art=g.art,w=works.get(art.work),dest='assets/covers/'+g.key+'.webp'
    let picture
-   if(covers&&w)picture=sharp(w.image)
-   else if(covers&&art.sheet){
+   const render=covers&&(!process.argv.includes('--missing')||!fs.existsSync(dest))
+   if(render&&w)picture=sharp(w.image)
+   else if(render&&art.sheet){
     picture=sharp(art.sheet)
     const {width,height}=await picture.metadata(),i=art.panel-1
     const seam=art.sheet.endsWith('/7.webp')?.475:art.sheet.endsWith('/12.webp')?.489:.5
@@ -31,7 +32,7 @@ async function build(){
    }
    if(picture)await picture.resize(560,374,{fit:'cover'}).webp({quality:85}).toFile(dest)
    else if(!fs.existsSync(dest))throw new Error('Missing guide cover '+dest)
-   const link=w?'[Museum record]('+w.url+')':art.sheet?'AI study':art.vector?'[Editable SVG](../'+art.vector+')'+(pairs.has(g.key)?' · [Look twice]('+base+'#pair/'+g.key+')':''):'Code-drawn motif'
+   const link=(w?'[Museum record]('+w.url+')':art.sheet?'AI study':art.vector?'[Editable SVG](../'+art.vector+')':'Code-drawn motif')+(pairs.has(g.key)?' · [Look twice]('+base+'#pair/'+pairs.get(g.key)+')':'')
    lines.push('| [<img src="../'+dest+'" alt="'+g.name+'" width="260">](../'+(w?w.image:art.vector||dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
   }
   lines.push('','[Back to the top](#forma-visual-directory)')

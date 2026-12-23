@@ -5,7 +5,7 @@ const library=(()=>{
  const views={directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
  const pages={directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'}
  const namedTypes={grotesk:'Grotesque',serif:'Display serif',book:'Book serif',caps:'Capitals',block:'Condensed',hand:'Handwritten',mono:'Monospace',geo:'Geometric',round:'Rounded'}
- const eraOrder=['Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
+ const eraOrder=['Ancient','Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
  const groups={alpha:'A–Z',era:'Era',family:'Family'}
  const shades={Red:'#dc3a32',Orange:'#f58235',Yellow:'#efc953',Green:'#4d9a63',Teal:'#1baca4',Blue:'#356bc9',Purple:'#8350ba',Pink:'#ef7ca8',Brown:'#845036',Black:'#1a1b1d',Gray:'#9b9c9e',White:'#faf9f3'}
@@ -31,7 +31,7 @@ const library=(()=>{
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
   }else{
-   Object.assign(map,{Features:[g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+   Object.assign(map,{Features:[g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
@@ -146,7 +146,7 @@ const library=(()=>{
   if(!selected?.length)return true
   return selected[k==='Mood'&&state.allMoods?'every':'some'](value=>values.includes(value))
  }
- const stamp=g=>g.image?g.year:({Medieval:1200,Historic:1400,'Early modern':1600,Contemporary:2025,Speculative:3000})[g.era]||parseInt(g.era)||0
+ const stamp=g=>g.image?g.year:g.art.work?item(g.art.work).year:({Medieval:1200,Historic:1400,'Early modern':1600,Contemporary:2025,Speculative:3000})[g.era]||parseInt(g.era)||0
  function filtered(){
   const excluded=words(state.omit).concat(parse(state.text).neg)
   const query=parse(state.text).q, keys=words(query).filter(w=>!['and','or','the','a','of','with','for'].includes(w))

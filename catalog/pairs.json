@@ -190,5 +190,107 @@
     ],
     "recipe": "010",
     "task": "Reserve an open area before drawing. Give it one irregular edge and check whether a quiet title can sit there without covering a leaf."
+  },
+  {
+    "key": "lotto",
+    "other": "millefleurs",
+    "theme": "Anchors",
+    "question": "Where can the eye come to rest?",
+    "reads": [
+      "Follow the line from one junction to the next. Each offers the same invitation to keep going.",
+      "Look for the two brightest shapes. The field continues behind them, but the eye keeps coming back to those two points."
+    ],
+    "traces": [
+      "M92 21L147 72L205 21 M92 21V121L147 72L205 121V21 M92 121L147 173L205 121",
+      "M55 81L80 81L80 101Q68 120 55 101Z M221 81L246 81L246 101Q233 120 221 101Z"
+    ],
+    "recipe": "101",
+    "task": "Give a festival program a repeating ground. Break the rhythm twice, once for each stage. Check that the two breaks still stand out at thumbnail size.",
+    "diagram": true
+  },
+  {
+    "key": "black-figure",
+    "other": "red-figure",
+    "theme": "Figure",
+    "question": "Which side of the line is the figure?",
+    "reads": [
+      "The dark curve of the shield meets a pale ground. Within the circle a thin, lighter line draws a second shape.",
+      "Here the bodies are light. Watch the dark ground reach up between two legs and turn into a sharp wedge."
+    ],
+    "traces": [
+      "M161 102C161 143 104 143 104 102C104 62 161 62 161 102Z M124 82Q145 75 127 94T140 104T139 119",
+      "M105 152L122 121L128 111L126 129L114 152 M144 152L167 126L172 119L166 135L156 152"
+    ],
+    "recipe": "011",
+    "task": "Draw the same two walkers in ink on paper, then as openings in a dark band. Keep the stride readable in both versions.",
+    "diagram": true
+  },
+  {
+    "key": "boteh",
+    "other": "chintz",
+    "theme": "Borders",
+    "question": "How much room can a border leave?",
+    "reads": [
+      "Watch the thin band turn a corner. Most of the blue stays free, even with several rows of ornament.",
+      "Follow the cream arch up to its point. The sides step in to give the flowers a shape of their own."
+    ],
+    "traces": [
+      "M14 26H285V175H14Z M14 26L28 40 M285 26L272 40 M14 175L27 162 M285 175L272 162",
+      "M88 192V84L103 73L110 54L124 50L131 37L143 35L151 23L159 35L171 37L178 50L192 54L199 73L213 84V192"
+    ],
+    "recipe": "100",
+    "task": "Frame a title twice. In the first version keep the middle completely open. In the second, shape the opening around a single image.",
+    "diagram": true
+  },
+  {
+    "key": "glass-trail",
+    "other": "ribbed-glass",
+    "theme": "Glass",
+    "question": "What makes a line feel like glass?",
+    "reads": [
+      "Look through the long bend at the left. One edge catches the light while its neighbor falls into shadow. Each loop takes a different path.",
+      "The bright and dark edges run in pairs here too. Follow one from the lip at the shoulder to the widest part of the bottle."
+    ],
+    "traces": [
+      "M72 6C61 78 54 104 76 92C98 80 82 0 100 6C120 10 145 95 167 105 M184 104C152 56 155 20 170 20S181 77 206 70Q220 66 220 15",
+      "M109 76Q150 84 191 76 M118 80Q85 136 85 192 M134 82Q117 142 117 192 M166 82Q183 142 183 192 M182 80Q215 136 215 192"
+    ],
+    "recipe": "010",
+    "task": "Keep two strokes a fixed distance apart as they bend. Try a loose line on a transparent panel, then repeat the same bend to make a ribbed screen.",
+    "diagram": true
+  },
+  {
+    "key": "mezzotint",
+    "other": "chiaroscuro",
+    "theme": "Tone",
+    "question": "How few tones will hold a shape?",
+    "reads": [
+      "Let the sky darken until the peak is barely visible. There is still one sliver of light above the water at the right.",
+      "Start on the pale strip that runs down the arm. The adjacent browns change direction abruptly at the wrist."
+    ],
+    "traces": [
+      "M12 91L44 91L74 84L108 86L140 76L151 77L164 82L199 87L218 97L244 98L288 90 M167 82L288 75",
+      "M189 0L158 27L142 30L123 52L109 51L94 69 M209 37L189 46L162 49L139 57L114 54 M141 78L165 86L189 81"
+    ],
+    "recipe": "100",
+    "task": "Make a cover with just four swatches. Cluster three together for a dusk scene, then space all four apart to describe a sharp fold.",
+    "diagram": true
+  },
+  {
+    "key": "photomontage",
+    "other": "fish-repeat",
+    "theme": "Spacing",
+    "question": "When do many shapes read as one?",
+    "reads": [
+      "Try to follow a single row across the crowd. Shoulders interlock. The pale dots of faces are easier to count than the bodies.",
+      "Start at the middle of a fish. Drop to the next row and look for the gap between nose and tail. The stagger keeps the bodies apart."
+    ],
+    "traces": [
+      "M48 79L69 68L91 75L110 64L125 70L144 56L164 66L183 59L201 69L219 61L234 76L255 67",
+      "M74 56H183L133 112H240L184 162H291 M74 56L23 112H133L77 162H184"
+    ],
+    "recipe": "001",
+    "task": "Arrange a cast of twelve. First let the shoulders overlap into one group, then open up the gaps and offset every second row. Which version makes a missing member easier to spot?",
+    "diagram": true
   }
 ]

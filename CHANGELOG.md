@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### From object to diagram
+
+- Added twelve museum studies and six comparisons. Follow two shield shapes through a tapestry, switch figure and ground on a pair of vessels or find the fold in four shades of brown.
+- Move one slider to simplify both images. Share the exact reveal and the three ingredient choices. Download each diagram and its matching border as an editable SVG with source information.
+- Use any of the new materials to put its border on a website, mobile, desktop or PDF preview. Choose a separate palette to recolor the border, then download it from the design brief. The standalone HTML keeps the design.
+- Added the Structure diagram filter, chronological sorting by museum start year for object studies, and an Ancient era filter. The library now has 144 guides and 18 pairs. The 601 museum works and 697 distinct source pictures are unchanged.
+
 ### Borrow one part
 
 - Preview a guide’s type, surface, layout or colors on the current project. Take just one part, lock it and undo the change. A separate palette can come from any guide or museum work.

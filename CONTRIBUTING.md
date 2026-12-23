@@ -4,6 +4,8 @@ Use the [catalog guide](catalog/README.md) for illustrations, interpretation, so
 
 ## Local checks
 
+Run `python tests/objects.py` for museum comparisons. Follow [the catalog instructions](catalog/README.md#museum-comparisons) for paired records and SVGs. Check both sliders, the trace alignment, the photo credit and the exported border in a second palette.
+
 The static site has no runtime installation step. The checks use Node.js 22, Python 3.12 and Playwright’s Chromium. From the repository root run
 
 ```sh

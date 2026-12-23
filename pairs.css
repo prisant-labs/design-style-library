@@ -2,8 +2,14 @@
 .paired{max-width:1480px;margin:auto}
 .pairNav,.pairEnd,.pairHead,.pairName,.pairRail,.pairProof label{display:flex;align-items:center;gap:16px}
 .pairNav,.pairEnd,.pairHead,.pairName{justify-content:space-between}
-.pairNav{padding:18px 0;border-bottom:1px solid var(--line)}
-.pairNav strong{font-size:18px;letter-spacing:-.035em}
+.pairNav{padding:12px 0;border-bottom:1px solid var(--line);gap:32px}
+.pairScroll{display:flex;align-items:center;gap:8px;min-width:0}
+.pairStep{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);flex:none}
+.pairStep:hover{background:var(--soft)}
+.pairNav .pairRail{position:relative;min-width:0;display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0;padding:5px 4px;gap:3px}
+.pairNav .pairRail a{flex:none}
+.pairNav .pairRail{-webkit-mask-image:linear-gradient(to right,transparent,#000 15px,#000 calc(100% - 15px),transparent);padding-inline:16px}
+.pairNav strong{flex:none;font-size:18px;letter-spacing:-.035em}
 .pairNav strong small{display:inline-block;margin-left:12px;font:13px DMMono}
 .pairRail{gap:5px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .pairRail a{justify-content:start}
@@ -22,8 +28,17 @@
 .pairStage article{display:flex;flex-direction:column;align-items:flex-start}
 .pairPicture{width:100%;aspect-ratio:1.5;position:relative;border-radius:12px;background:var(--soft)}
 .pairPicture img,.trace{width:100%;height:100%;position:absolute;inset:0;border-radius:inherit;object-fit:cover}
-.pairPicture span{position:absolute;right:13px;bottom:13px;background:#fffefd;color:#171714;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:0 1px 8px #0002;opacity:0}
-.pairPicture:is(:hover,:focus-visible) span{opacity:1}
+.pairHead p{font-size:clamp(15px,1.28vw,21px);margin-top:10px;color:#58584f;letter-spacing:-.018em;text-wrap:pretty}
+.pairPicture .inspectCue{position:absolute;right:13px;bottom:13px;background:#fffefd;color:#171714;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:0 1px 8px #0002;opacity:0}
+.pairPicture:is(:hover,:focus-visible) .inspectCue{opacity:1}
+.pairPicture .structure{position:absolute;inset:0;border-radius:inherit;overflow:hidden;clip-path:inset(0 calc(100% - var(--reveal,0%)) 0 0)}
+.structure svg{display:block;width:100%;height:100%}
+.partial .pairPicture::after{content:"";position:absolute;inset:0 auto 0 var(--reveal);width:2px;background:white;box-shadow:0 0 3px #0008;pointer-events:none}
+.diagramControl{display:flex;align-items:center;width:100%;gap:9px;padding:8px 0 0}
+.diagramControl button{padding:6px 10px;border-radius:6px;font-size:14px;min-height:38px;background:var(--soft)}
+.diagramControl button[aria-pressed=true]{color:white;background:var(--ink)}
+.diagramControl button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.diagramRange{cursor:ew-resize;accent-color:#bd3c18;height:38px;flex:1;margin:0;min-width:0}
 .trace{display:none;pointer-events:none;fill:none;stroke:#17160f;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
 .trace path+path{stroke:#fff;stroke-width:1.85;stroke-dasharray:6 3}
 .pairStage.traced .trace{display:block}
@@ -35,7 +50,8 @@
 .pairStage p{margin:3px 0 10px;max-width:55ch}
 .pairStage small{margin-top:auto}
 .pairStage small,.pairStage small a{min-height:28px;font-size:13px}
-.pairStage small{display:flex;align-items:center}
+.pairStage small{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+.pairStage [data-act=saveDiagram]{font-size:13px;color:#a03612;min-height:32px}
 .pairStage small :is(.ic){width:15px;height:15px}
 .pairLab{display:grid;grid-template-columns:minmax(350px, .88fr) minmax(0,1.4fr);gap:clamp(30px,6vw,100px);align-items:start;padding:42px 0;border-block:1px solid var(--line);margin:34px 0}
 .pairMix>small:first-child,.pairInvite small{color:#983a15;font:12px/1.35 DMMono,monospace;text-transform:uppercase;letter-spacing:.04em}
@@ -51,6 +67,11 @@
 .pairProof .stage{padding:clamp(12px,2vw,28px);margin:14px 0 8px}
 .pairProof small,.pairMix>small{display:block}
 .pairEnd{margin:0 0 48px}
+.guideBand{margin-top:14px}
+.guideBand .materialBand{display:block;width:100%;height:auto;border-radius:3px}
+.guideBand .line{gap:8px 16px;margin-top:6px}
+.guideBand .text{font-size:13px;min-height:36px;color:#a03612}
+.guideBand small{margin-left:auto}
 .vectorDownload{width:100%;margin-top:12px;justify-content:start}
 .vectorDownload small{margin-left:auto}
 .detail .pairInvite{display:grid;grid-template-columns:85px 1fr 22px;gap:14px;background:var(--soft);padding:10px 13px 10px 10px;border-radius:9px;margin:0 0 14px;font-size:17px;line-height:1.25}
@@ -63,6 +84,7 @@
 }
 @media(max-width:1110px){
  .pairNav,.pairEnd{display:block}
+ .pairScroll{margin-top:6px}
  .pairRail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
  .pairRail a{justify-content:start}
  .pairLab{grid-template-columns:minmax(285px, .95fr) minmax(0,1.2fr)}
@@ -71,7 +93,12 @@
 @media(max-width:800px){
  .pairRail{grid-template-columns:repeat(3,minmax(0,1fr))}
  .pairLab{grid-template-columns:minmax(0,1fr);padding:26px 0}
- .pairNav{padding:14px 0}
+ .pairNav{padding:12px 0 6px}
+ .pairScroll{gap:4px;margin-top:4px}
+ .pairStep{height:36px;width:36px}
+ .pairStage small{column-gap:10px}
+ .pairStage small a,.pairStage [data-act=saveDiagram]{font-size:12px;gap:5px}
+ .diagramControl button{font-size:13px}
  .pairStage p{font-size:15px}
  .pairName{gap:2px}
  .pairName .name{font-size:19px;gap:5px}
@@ -79,6 +106,13 @@
 }
 @media(max-width:600px){
  .pairHead{align-items:start;flex-direction:column;gap:12px;padding:20px 0 15px}
+ .pairNav{display:flex;gap:6px}
+ .pairNav strong{font-size:16px}
+ .pairNav strong small{display:block;margin:4px 0 0;font-size:12px}
+ .pairNav .pairRail{padding:0;mask:none;overflow:visible}
+ .pairNav .pairRail a:not([aria-current]){display:none}
+ .pairNav .pairRail a[aria-current]{gap:6px;padding-inline:6px 9px}
+ .pairScroll{margin:0;gap:7px}
  .pairHead h1{font-size:32px}
  .pairRail{gap:4px}
  .pairRail a{padding:4px;font-size:12px;min-height:38px}
@@ -98,6 +132,8 @@
  .pairMix .line button{padding-inline:12px}
  .detail .pairInvite{grid-template-columns:68px 1fr 18px;gap:8px;font-size:15px}
  .pairInvite small{font-size:11px}
+ .pairNav .pairRail img{display:none}
+ .pairScroll{gap:4px}
 }
 @media(max-width:365px){
  .pairRail a{font-size:11px;gap:4px;padding:3px}

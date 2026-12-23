@@ -64,7 +64,7 @@ function fetchKit(){
   let script=document.createElement('script')
   script.onload=()=>resolve(window.FORMA_KIT)
   script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
-  script.src='kit.js?v=7'
+  script.src='kit.js?v=8'
   document.head.append(script)
  })
  return pendingKit

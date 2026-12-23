@@ -39,25 +39,31 @@ const guides=lines('directions').map(([key,layout,era,density,moods,materials,pa
 })
 if(guides.length!==styles.length||new Set(guides.map(s=>s.key)).size!==styles.length)throw Error('Mismatch in directions')
 const works=load('catalog/objects.json')
+const studies=lines('studies')
 const kind={panorama:'Landscape & depth',strips:'Rhythm & sequence',seal:'Emblems & silhouettes',folio:'Margins & lettering',frame:'Ornament & print'}
-for (const row of lines('studies')){
- const [key,name,id,focus,layout,font,density,moods,materials,aliases,look,rule,type,exercise,caution,variants,turn]=row
+for (const row of studies){
+ const [key,name,id,focus,layout,font,density,moods,materials,aliases,look,rule,type,exercise,caution,variants,turn,colors]=row
  const work=works.find(w=>w.key==='cma-'+id)
- if(row.length!==17||!work||!guides.some(g=>g.key===turn)||!kind[layout])throw Error('Invalid study '+key)
+ if(![17,18].includes(row.length)||!work||work.license!=='CC0'||!kind[layout]||
+    !/^[a-z0-9-]+$/.test(key)||guides.some(g=>g.key===key||g.art.work===work.key)||
+    turn===key||!(guides.some(g=>g.key===turn)||studies.some(s=>s[0]===turn)))throw Error('Invalid study '+key)
+ if(colors!==undefined&&!/^[a-f0-9]{6}( [a-f0-9]{6}){3}$/i.test(colors))throw Error('Invalid study palette '+key)
  const [x,y]=focus.split(' ').map(Number)
  const sorted=work.colors.slice().sort((a,b)=>light(a)-light(b))
  function light(c){return [1,3,5].reduce((l,k,i)=>l+[.299,.587,.114][i]*parseInt(c.slice(k,k+2),16),0)}
  const dark=moods.includes('dark'), accent=sorted.slice(1,5).sort((a,b)=>chroma(b)-chroma(a))[0]
  function chroma(c){let v=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16));return Math.max(...v)-Math.min(...v)}
- const palette=[dark?sorted[0]:sorted.at(-1),dark?sorted.at(-1):sorted[0],accent,sorted.find((v,i)=>i>0&&i<5&&v!==accent)||sorted[2]]
- const era=work.year<1500?'Medieval':work.year<1800?'Early modern':Math.floor(work.year/100)*100+'s'
+ const palette=colors?colors.split(' ').map(c=>'#'+c.toLowerCase()):[dark?sorted[0]:sorted.at(-1),dark?sorted.at(-1):sorted[0],accent,sorted.find((v,i)=>i>0&&i<5&&v!==accent)||sorted[2]]
+ const era=work.year<500?'Ancient':work.year<1500?'Medieval':work.year<1800?'Early modern':Math.floor(work.year/100)*100+'s'
  const mediaByLayout={strips:'wdp',panorama:'wm',folio:'dp',seal:'mpw',frame:'wp'}
- guides.push({key,name,family:kind[layout],art:{kind:'Museum study',work:work.key,x,y},look,turn,palette,
+ guides.push({key,name,family:kind[layout],art:{kind:'Museum study',work:work.key,x,y,...(colors?{palette:'interpretation'}:{})},look,turn,palette,
   layout,font,density:+density,moods:moods.split(' '),materials:materials.split(' '),era,aliases:aliases.split(', '),
   refs:[{name:'Cleveland Museum of Art · '+work.name,url:work.url}],rule,type,exercise,caution,variants,best:[...mediaByLayout[layout]]})
 }
 const vectorAssets=load('catalog/vector-assets.json')
 const vision=load('catalog/vision.json')
+// Museum studies use their source pixels and do not require another image measurement.
+for(const g of guides)if(g.art.work)vision[g.key]=vision[g.art.work]
 for(const record of load('catalog/vector-studies.json')){
  const {key}=record, asset=vectorAssets[key]
  if(!asset||!/^[a-z0-9-]+$/.test(key)||guides.some(g=>g.key===key))throw Error('Invalid vector study '+key)
@@ -79,7 +85,7 @@ const dictionary=load('catalog/lexicon.json')
 const connections=load('catalog/connections.json')
 for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]
 const register=[0,9,47,95,121,168,198,241,285,327,357,395].map(i=>works[i].key)
-const data={guides,works,dictionary,media,register,vision,pairs}
+const data={guides,works,dictionary,media,register,vision,pairs,diagramLicense:read('LICENSE')}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
@@ -95,7 +101,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js"></script>\n':'')+'<script src="directory.js?v=6"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js"></script>\n':'')+'<script src="directory.js?v=7"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

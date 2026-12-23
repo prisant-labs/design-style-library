@@ -113,7 +113,7 @@ function five(origin,hold='',pool=guides){
 function artView(g,cls=''){
  if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`
  const a=g.art
- if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name)+' · museum detail"></span>'
+ if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name+' · '+g.look)+'"></span>'
  if(a.vector)return '<span class="art '+cls+'"><img loading="lazy" src="'+a.vector+'" alt="'+e(a.alt)+'"></span>'
  if(a.sheet){
   let i=a.panel-1

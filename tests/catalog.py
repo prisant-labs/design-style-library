@@ -63,10 +63,24 @@ for row in vectors:
    assert not name.lower().startswith('on') and not re.search(r'(?:https?:|file:|data:|javascript:)',value,re.I)
    if name.endswith('href'):assert value.startswith('#')
 pairs=read('pairs')
+by_key={g['key']:g for g in guides}
+objects={w['key']:w for w in works}
+assert sum(bool(p.get('diagram')) for p in pairs)==6
+assert len({k for p in pairs for k in (p['key'],p['other'])})==2*len(pairs)
 assert len(set(p['key'] for p in pairs))==len(pairs)
 assert {g['key'] for g in vectors if 'layers' in g}<={p['key'] for p in pairs}
 for p in pairs:
- assert p['key'] in vector_assets and p['other'] in {g['key'] for g in guides} and p['key']!=p['other']
+ assert p['key'] in by_key and p['other'] in by_key and p['key']!=p['other']
+ if p.get('diagram'):
+  for key,other in [(p['key'],p['other']),(p['other'],p['key'])]:
+   g=by_key[key]
+   w=objects[g['art']['work']]
+   assert g['turn']==other and g['refs'][0]['url']==w['url']
+   assert w['license']=='CC0' and g['art']['palette']=='interpretation'
+   assert (g['era']=='Ancient')==(w['year']<500)
+   assert asset('assets/covers/'+key+'.webp').suffix=='.webp'
+ else:
+  assert p['key'] in vector_assets
  assert len(p['reads'])==len(p['traces'])==2 and all(p['reads']) and p['question'] and p['task']
  assert all(re.fullmatch('[MLCSQTHVZ0-9 .,-]+',d) for d in p['traces'])
  assert re.fullmatch('[01]{3}',p['recipe']) and len(set(p['recipe']))==2
@@ -94,7 +108,10 @@ assert {v['work'] for v in connections.values()}<=set(w['key'] for w in works)
 built=json.loads(Path('data.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
 assert built['guides']==guides and built['works']==works
 assert built['pairs']==pairs
-assert built['vision']=={**read('vision'),**{k:v['signal'] for k,v in vector_assets.items()}}
+assert built['diagramLicense']==Path('LICENSE').read_text('utf8')
+vision=read('vision')
+assert built['vision']=={**vision,**{k:v['signal'] for k,v in vector_assets.items()},
+                         **{g['key']:vision[g['art']['work']] for g in guides if 'work' in g['art']}}
 for v in works+guides:
  if v.get('image') or v.get('art',{}).get('work') or v.get('art',{}).get('sheet') or v.get('art',{}).get('vector'):
   signal=built['vision'][v['key']]
