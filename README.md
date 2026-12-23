@@ -2,6 +2,10 @@
 
 [Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 174 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
+**New here?** Open [Explore](https://projects.prisantlabs.com/design-style-library/#explore) and choose **Which view?** to compare ways in. In [Tools](https://projects.prisantlabs.com/design-style-library/#tools), expand **How it works** before choosing an editor. For a longer introduction, follow the [illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html).
+
+**Working on Forma?** Read the [architecture map](ARCHITECTURE.md), [catalog authoring guide](catalog/README.md), [contributor checks](CONTRIBUTING.md) or [agent checklist](AGENTS.md).
+
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 174 illustrated guides, including 60 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
@@ -102,7 +106,7 @@ Save set bookmarks the individual picks. Copy the view link to share their order
 
 - **Paint** keeps a separate sketch for each of the [six works](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Value+studio). Pick a brush, change its size and draw. **Trace** shows a faint reference. **Start from the study** lays down the current pass. Undo works on strokes, clear and the starting study.
 - Focus the paper and use **1**, **2** or **3** for the three tones. Move with the arrows and press Space to dab. Hold Shift while moving to draw. Try **Overlay my sketch** to check placement against the example.
-- **Export** saves the drawing as an editable SVG or a 2,400-pixel PNG. Sketches last until reload and stay out of links and browser storage. Export before leaving the page. **Worksheet** prints the source, two practice frames and a fold-under example on A4 or US Letter.
+- **Export** offers an editable SVG or a 2,400-pixel PNG. When comparing your sketch, it starts with **Your sketch**. Choose **Study** for the example or **Side by side** for both drawings with tone percentages and the source. Sketches last until reload and stay out of links and browser storage. Export before leaving the page. **Worksheet** prints the source, two practice frames and a fold-under example on A4 or US Letter.
 
 The illustrations are original interpretations after six CC0 works at the Cleveland Museum of Art. Each studio links to the museum record.
 

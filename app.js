@@ -15,6 +15,7 @@ const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compa
 const holdIcon=()=>icon('trail')
 function header(){
  pictureFinder.followPage()
+ orientation.render(page)
  if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
  '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+

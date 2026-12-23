@@ -2,6 +2,8 @@
 
 Use the [catalog guide](catalog/README.md) for illustrations, interpretation, source records, reuse terms and measurements. Include an observable decision and a practical exercise with each new guide. Link to specific sources wherever possible.
 
+Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL to a file download. For navigation and in-app guidance, update [orientation.js](orientation.js) and run `python tests/orientation.py`. Check the standalone library chooser, in-app navigation, all tool cards and the Value studio comparison download.
+
 ## Local checks
 
 Run `python tests/objects.py` for museum comparisons. Follow [the catalog instructions](catalog/README.md#museum-comparisons) for paired records and SVGs. Check both sliders, the trace alignment, the photo credit and the exported border in a second palette.

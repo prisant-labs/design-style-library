@@ -64,11 +64,15 @@ const valueStudio=(()=>{
  function picture(paint,portable=false){
   const [w,h]=art.size
   const label=guide.name+' · '+(paint?'Practice sketch':'Value study '+step+' of 3')
+  const body=paint?sketch(palette(),portable):study(step,palette(),portable)
+  return drawing(label,w,h,body,paint,portable)
+ }
+ function drawing(label,w,h,body,paint,portable){
   const reference=work.name+' · '+byline()+' · Cleveland Museum of Art · CC0 · '+work.url
   const credit='Original three-tone interpretation by Forma contributors. Source image and metadata from the Cleveland Museum of Art. The museum did not produce this study.'
   const meta=portable?'<metadata>'+e(credit+'\n'+(paint?'Any added brush marks belong to the sketch.\n':'')+'Forma study drawings\n'+LIBRARY.diagramLicense)+'</metadata>':''
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+e(label)+'">'+
-   '<title>'+e(label)+'</title><desc>'+e(reference)+'</desc>'+meta+(paint?sketch(palette(),portable):study(step,palette(),portable))+'</svg>'
+   '<title>'+e(label)+'</title><desc>'+e(reference)+'</desc>'+meta+body+'</svg>'
  }
  function headerRow(){
   const thumbs=html(list,g=>pick('pick',thumb(g),'',g.key,selected(guide===g)+' title="'+e(g.name)+'" aria-label="'+e(g.name)+'"'))
@@ -91,9 +95,9 @@ const valueStudio=(()=>{
  }
  // Estimate area on a small offscreen version of the drawing. Use separate RGB
  // channels so softened edges cannot introduce an extra middle tone.
- function distribution(){
-  const marks=mode==='paint'?visibleMarks():[]
-  const count=mode==='paint'?marks[0]?.base||0:step
+ function distribution(paint=mode==='paint'){
+  const marks=paint?visibleMarks():[]
+  const count=paint?marks[0]?.base||0:step
   const cv=document.createElement('canvas')
   const [w,h]=art.size,scale=180/Math.max(w,h)
   cv.width=Math.round(w*scale);cv.height=Math.round(h*scale)
@@ -180,6 +184,7 @@ const valueStudio=(()=>{
   section.classList.toggle('vaGrid',grid)
   section.classList.toggle('vaTrace',trace)
   $('#vaArt').innerHTML=picture(mode==='paint')
+  if(mode==='overlay'&&against)$('.vaWindow > svg').outerHTML=picture(true)
   for(const b of $$('[data-va=pass]'))pressed(b,+b.dataset.val===step)
   for(const b of $$('.vaViews button'))pressed(b,{gray,soft,grid}[b.dataset.va])
   meter()
@@ -324,10 +329,37 @@ const valueStudio=(()=>{
    '<div class="vaKey"><div>'+answer+'<small>One interpretation · Forma</small></div>'+note+'</div></section>',
    'vaPrint',btn('print','Print sheet','black'))
  }
- async function save(kind){
-  const paint=mode==='paint'
-  const svg=picture(paint,true)
-  const name='forma-'+guide.key+(paint?'-sketch':'-pass-'+step)
+ // Both studies use the same coordinate system. Nested viewports clip brush
+ // marks at the paper edge and keep the two ground rectangles independent.
+ function comparison(){
+  const [w,h]=art.size
+  const paper=680,high=Math.round(paper*h/w),foot=high+220
+  const ink=palette()
+  const text=(x,y,size,line,style='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+style+'>'+e(line)+'</text>'
+  const panels=html([true,false],(paint,i)=>{
+   const areas=distribution(paint)
+   let x=0
+   const bars=html(areas,(value,j)=>{
+    const length=paper*value/100
+    const block='<rect x="'+x+'" y="'+(high+14)+'" width="'+length+'" height="20" fill="'+ink[j]+'"/>'
+    x+=length
+    return block+text(j*225,high+70,22,labels[j]+' '+value+'%')
+   })
+   return '<g id="'+(paint?'sketch':'study')+'" transform="translate('+(i?764:56)+' 192)">'+
+    text(0,-18,27,paint?'Your sketch':'Forma study · Pass '+step+' of 3','font-weight="bold"')+
+    '<svg width="'+paper+'" height="'+high+'" viewBox="0 0 '+w+' '+h+'" overflow="hidden">'+
+    (paint?sketch(ink):study(step,ink))+'</svg>'+bars+'</g>'
+  })
+  const body='<g font-family="Arial, sans-serif" fill="#211f1a">'+rect('#f6f3eb')+
+   text(56,52,21,'FORMA    /    VALUE STUDIO','fill="#a23a19" letter-spacing="3"')+
+   text(56,114,52,guide.name,'font-family="Georgia,serif"')+
+   text(1444,108,22,'Estimated tone areas','text-anchor="end"')+panels+
+   '<path d="M56 '+(foot+76)+'h1388" stroke="#aba598"/>'+
+   text(56,foot+118,25,'After '+work.name)+text(56,foot+154,22,byline()+' · Cleveland Museum of Art · CC0')+
+   text(56,foot+190,22,work.url)+'</g>'
+  return drawing(guide.name+' · Your sketch and the Forma study',1500,foot+232,body,true,true)
+ }
+ async function save(kind,svg,name){
   if(kind==='svg'){download(name+'.svg',svg,'image/svg+xml');return}
   const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
   try{
@@ -347,12 +379,29 @@ const valueStudio=(()=>{
  }
  function menu(){
   current=null
-  const paint=mode==='paint'
-  const note=paint?'Your current sketch, including any starting shapes. The tracing image and grid stay out of the file.':'The study through pass '+step+' of 3, with every tone visible. Each pass has its own group in the SVG.'
+  const choices=hasWork()?[['sketch','Your sketch'],['study','Study'],['pair','Side by side']]:[]
+  const tabs=choices.length?'<div class="vaTargets" role="group" aria-label="What to export">'+
+   html(choices,([id,title])=>pick('target',title,'',id))+'</div>':''
   const info='After '+work.name+' · Cleveland Museum of Art · CC0'
-  show(paint?'Export your sketch':'Export the study','<div class="vaExport">'+picture(paint)+'<p>'+note+'</p>'+
-   '<small>'+e(info)+'</small><div class="line">'+pick('save','Editable SVG','black','svg')+
-   pick('save','PNG · 2400 px','outline','png')+'</div></div>','vaExportDialog')
+  show('Export drawing','<div class="vaExport">'+tabs+
+   '<div class="vaProof"></div><p role="status"></p><div class="line">'+
+   pick('save',icon('download')+' Editable SVG','black','svg')+pick('save','PNG · 2400 px','outline','png')+
+   '</div><small>'+e(info)+'</small></div>','vaExportDialog')
+  // One snapshot supplies both the preview and the two file encoders.
+  const panel=$('.vaExport',modal)
+  function choose(id){
+   for(const b of $$('[data-va=target]',panel))pressed(b,b.dataset.val===id)
+   const pair=id==='pair',paint=id==='sketch'
+   const svg=pair?comparison():picture(paint,true)
+   const name='forma-'+guide.key+(pair?'-comparison-'+step:paint?'-sketch':'-pass-'+step)
+   $('.vaProof',panel).innerHTML=svg
+   $('p',panel).textContent=pair?'Your sketch beside pass '+step+' of the study, with estimated areas for each tone and the museum source.':
+    paint?'Your sketch and any starting shapes. The grid and tracing image stay out of the file.':
+    'The study through pass '+step+' of 3, with every tone visible. Each pass has its own group in the SVG.'
+   for(const b of $$('[data-va=save]',panel))b.onclick=()=>save(b.dataset.val,svg,name)
+  }
+  for(const b of $$('[data-va=target]',panel))b.onclick=()=>choose(b.dataset.val)
+  choose(mode==='paint'||against?'sketch':'study')
  }
  document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-va]')
@@ -396,7 +445,7 @@ const valueStudio=(()=>{
     if(mode==='paint'&&!hasWork())toast('Make a mark or start from the study first.')
     else menu()
     break
-   case 'save':save(value);break
+
   }
  })
  return {open,invite}

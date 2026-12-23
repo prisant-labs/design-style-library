@@ -2,6 +2,15 @@
 
 Keep the app usable by opening the checked-in HTML directly, offline, in a modern browser. All artwork, guide state, local image matching and prototype export must work without an account or paid service. Preserve existing links and saved collections.
 
+## Trace a change
+
+Use [the architecture map](ARCHITECTURE.md) to locate an owner and a focused test. Begin with an existing public route. Reproduce the problem from a clean tab, then try the same action after navigating from Explore or a filtered library.
+
+- When changing routes, test a pasted URL, an invalid key, Back and Forward. Check which state remains after reload.
+- When adding a tool, register its entry and outputs in [toolbox.js](toolbox.js) and explain the task and first useful action in [orientation.js](orientation.js). Check the help in both the standalone chooser and the app.
+- When changing an export, open the actual file offline. Compare it with the preview, including the selected variation and credits. Verify what personal content is included.
+- See [contributing](CONTRIBUTING.md) for setup, generation commands and the test matrix. Keep browser captures local unless intentionally publishing a reviewed example.
+
 ## Source of truth
 
 - Read [the catalog guide](catalog/README.md) before editing guide records. Generated files include catalog/guides.json, catalog/media.json, catalog/vector-assets.json, catalog/gallery.md, data.js, terms.js, kit.js and the three library HTML pages. Edit the authoring files and build.js first.

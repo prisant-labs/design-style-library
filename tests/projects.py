@@ -58,8 +58,8 @@ def exercise(studio):
         p.locator('[data-va=mode][data-val=overlay]').click()
         p.locator('[data-va=against]').click()
         assert p.locator('.vaWindow > svg polyline').count() == 3
-        p.locator('[data-va=mode][data-val=paint]').click()
         p.locator('[data-va=export]').click()
+        assert p.locator('.vaExport polyline').count() == 3
         svg = download('[data-va=save][data-val=svg]')
         assert svg.count(b'<polyline') == 3 and b'CC0' in svg
 

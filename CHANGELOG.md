@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Choosing a view and keeping a drawing
+
+- Added **Which view?** to compare the ways to explore Forma. Every tool card now includes a **How it works** explanation.
+- Added a public architecture map and expanded contributor and agent guidance.
+- Fixed exporting a sketch from Overlay. Choose the sketch, study or a side-by-side sheet with tone estimates and source credit. Grayscale now updates both drawings.
+
 ### Start with a project
 
 - Added visual starting points in Tools for graphic design, interiors, physical objects and painting. Compare three variations per project, follow the source, copy the selected example or open the editor with its settings.

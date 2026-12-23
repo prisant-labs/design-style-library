@@ -111,7 +111,7 @@ const toolbox=(()=>{
    id:'painting',variants:['sky','bridge','figures'],name:'Painting',try:'See three painting steps',task:'Sketch in three tones',guide:'sky-shape',start:2,
    tools:'values layers inks night picture atlas diagrams index',
    title:'Paint the space between trees',
-   step:'Choose Paint to sketch, then Overlay to compare. Return to Paint and export your sketch as SVG or PNG.',
+   step:'Choose Paint to sketch, then Overlay my sketch to compare. Export your drawing alone or beside the study as SVG or PNG.',
    path:n=>'values/sky-shape/study/'+n,
    options:[
     [1,'Sky','Cut a light shape into a middle tone. The dark edges of two trees appear without a single branch.'],
@@ -236,7 +236,9 @@ const toolbox=(()=>{
   const more=examples?route('tools/'+tool.id,examples+' '+(tool.id==='trails'?'trails':tool.id==='pairs'||tool.id==='diagrams'?'pairs':'designs')+icon('arrow'),'tkMore'):''
   const project=!choice&&!view.project&&view.query.trim()&&projects.find(p=>projectTools(p)[0]===tool.id)
   const tryIt=project?route('tools/project/'+project.id,project.try+' '+icon('arrow'),'tkTry'):''
-  return '<article>'+go+'<div class="tkFoot"><small>'+foot+'</small>'+more+'</div>'+tryIt+'</article>'
+  const [purpose,action]=orientation.tools[tool.id]
+  const help=choice?'':'<details class="tkHelp"><summary>How it works</summary><p><strong>'+e(purpose)+'</strong>'+e(action)+'</p></details>'
+  return '<article>'+go+'<div class="tkFoot"><small>'+foot+'</small>'+more+'</div>'+tryIt+help+'</article>'
  }
 
  // A guide can have a useful starting point even without a specialized editor.

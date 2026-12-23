@@ -81,8 +81,24 @@
 .vaPractice>div:last-child{max-width:240px}
 .vaPractice button{width:100%;margin-bottom:5px}
 .vaPractice small{display:block;margin-top:9px}
-.vaExport>svg{display:block;margin:auto;width:100%;height:auto;max-height:46vh}
-.vaExport .line{margin-top:16px}
+dialog.vaExportDialog{width:min(780px,96vw)}
+.vaExport .vaProof{background:#e7e4de;border-radius:8px;display:grid;place-items:center;padding:14px}
+.vaProof>svg{display:block;width:100%;height:auto;max-height:46dvh;filter:drop-shadow(0 2px 4px #24180521)}
+.vaTargets{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:16px}
+.vaTargets button{flex:1;border-radius:7px;min-height:40px;padding:0 4px}
+.vaTargets button:hover{background:#fff9}
+.vaTargets button[aria-pressed=true]{background:var(--ink);color:white}
+.vaExport .line{margin:14px 0;flex-wrap:wrap}
+.vaExport p{margin:14px 0;font-size:15px;line-height:1.45}
+.vaExport small{font-size:13px;line-height:1.4;display:block}
+@media(max-width:540px){
+ .vaTargets button,.vaExport .line button{font-size:13px}
+ .vaExport .line{gap:6px}
+ .vaExport .line button{flex:auto;padding-inline:6px}
+ .vaExport .vaProof{padding:6px}
+ .vaExport p{font-size:14px}
+ .vaExport small{font-size:12px}
+}
 .vaPrint{width:min(96vw,840px)}
 .vaSheet small{display:block;color:#555;margin-top:6px}
 .vaExercise h2{margin:8px 0}
