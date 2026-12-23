@@ -61,10 +61,11 @@ const contrast=(c,d)=>(Math.max(lum(c),lum(d))+.05)/(Math.min(lum(c),lum(d))+.05
 const safeInk=(b,c)=>contrast(b,c)>=4.5?c:lum(b)>.179?'#000000':'#ffffff'
 function tokens(mix){
  const [t,a,l]=mix.map(item)
- let [bg,ink,accent,second]=a.palette||a.colors
- if(a.image){
-  const sorted=[...a.colors].sort((a,b)=>lum(a)-lum(b))
-  bg=a.light<120?sorted[0]:sorted.at(-1)
+ const colors=mix[3]?item(mix[3]):a
+ let [bg,ink,accent,second]=colors.palette||colors.colors
+ if(colors.image){
+  const sorted=[...colors.colors].sort((a,b)=>lum(a)-lum(b))
+  bg=colors.light<120?sorted[0]:sorted.at(-1)
   ink=bg===sorted[0]?sorted.at(-1):sorted[0]
   ;[accent,second]=sorted.slice(2,4)
  }
@@ -133,21 +134,24 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
  return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}" style="${vars}">${body}</div></div>`
 }
 function mixDescription(mix){
- const [t,a,l]=mix.map(item)
- return [t.type,a.image?`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`,l.art.vector?l.rule:arrangements[l.layout][0]]
+ const [t,a,l,c]=mix.map(item)
+ const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
+ const rules=[t.type,material,l.art.vector?l.rule:arrangements[l.layout][0]]
+ if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
+ return rules
 }
 function materialNote(g){
  if(g.materialNote)return g.materialNote
  return ({walnut:'Let warm wood enclose black metal and use amber only on the active key.',velvet:'Light the identification slip against deep green velvet. Use a thin brass rail.',machine:'Bevel the edge of each bank and keep the label on a flat, matte inset.',stock:'Use the tooth of the stock in the printed area. Keep small text sharply registered.',crt:'Use thin scan lines around the readout. Give live type a solid field.',draft:'Reduce the ruling to a faint grid behind the white marks.',cement:'Cut heavy slab edges around a quiet, flat reading surface.',shiny:'Restrict reflections to the outer edge of the display surface.',dots:'Overlap two screens to get a third ink color. Keep tiny labels on one plate.',plain:'Let the leading image carry the texture and keep text fields solid.'})[skin(g)]
 }
 function brief(mix,m=S.medium){
- const [t,a,l]=mix.map(item)
- const p=project(),z=tokens(mix),all=uniq([t,a,l]),rules=mixDescription(mix)
+ const l=item(mix[2])
+ const p=project(),z=tokens(mix),all=uniq(mix.map(item)),rules=mixDescription(mix)
  const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector?'\n  '+r.note:'')))
  return [
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
- ...rules.map((r,i)=>'- '+roleNames[i]+' from '+allName(mix[i])+' - '+r),
+ ...rules.map((r,i)=>'- '+parts.label(i,mix)+' from '+allName(mix[i])+' - '+r),
  '## Build for '+mediumNames[m],m==='p'&&p.records.length>12?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
  m==='p'?'Check each record number and test a grayscale print.':arrangements[l.layout][1],
  '## Starting values',`Paper ${z.paper} · ink ${z.ink} · accent ${z.accent} · on accent ${z.marked} · secondary ${z.secondary}. Body contrast ${contrast(z.paper,z.ink).toFixed(1)}:1. Recheck against textures and states.`,
@@ -167,13 +171,13 @@ function controls(isCompare=false){
 const mixName=m=>uniq(m).map(allName).join(' × ')
 const starter=[['news','synth','map'],getMix('cabinet'),['mag','riso','wood'],['term','cyano','radar']]
 function mixer(){
- return `<div class="title"><h1>Style mixer</h1><div class="line">${btn('load',icon('dice')+' Try a recipe','outline')}${btn('saveMix',icon('book')+' Save mix','black')}</div></div>
- ${controls()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[item(S.mix[2]).layout][1]}</div></div>
- <aside><div class="between"><h2>Ingredients</h2>${btn('roll',icon('shuffle')+' Shuffle unlocked','text','','',''+(S.locks.every(Boolean)?'disabled':''))}</div>
- ${html(S.mix,(k,i)=>`<div class="ingredient">${btn('pick',artView(item(k))+'<span><small>'+roleNames[i]+'</small><strong>'+e(allName(k))+'</strong></span>'+icon('down'),'picker',i,'Choose '+roleNames[i])}${ib('lock',S.locks[i]?'lock':'unlock',(S.locks[i]?'Unlock ':'Lock ')+roleNames[i],i,S.locks[i]?'held':'')}</div>`)}
- ${palette(Object.values(tokens(S.mix)).slice(0,4))}
+ if(parts.missing(S.mix))return parts.recovery()
+ return `<div class="title"><h1>Style mixer</h1><div class="line">${parts.history()}${btn('load',icon('dice')+' Try a recipe','outline')}${btn('saveMix',icon('book')+' Save mix','black')}</div></div>
+ ${controls()}${parts.dock()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[item(S.mix[2]).layout][1]}</div></div>
+ <aside>${parts.editor()}
  <div class="line actions">${btn('brief',icon('copy')+' Get design brief','black grow','mix')}${btn('export','Export '+icon('download'),'outline','mix')}</div>
- <div class="matter">${html(mixDescription(S.mix),(s,i)=>'<h3>'+roleNames[i]+'</h3><p>'+e(s)+'</p>')}<h3>${mediumNames[S.medium]}</h3><p>${surfaceNotes[S.medium]}</p></div>
+ <div class="partShare">${btn('recipeCard',icon('out')+' View & share recipe card','text')}<small>Shares ingredients only</small></div>
+ <div class="matter">${html(mixDescription(S.mix),(s,i)=>'<h3>'+parts.label(i)+'</h3><p>'+e(s)+'</p>')}<h3>${mediumNames[S.medium]}</h3><p>${surfaceNotes[S.medium]}</p></div>
  </aside></div>`
 }
 function comparison(){

@@ -83,7 +83,7 @@ async function exportPrototype(mix,m){
     const path=node.getAttribute('src')
     if(kit.images[path]){images[path]=kit.images[path];node.removeAttribute('src');node.dataset.photo=path;node.loading='eager'}
     else{
-     const a=item(mix[1])
+     const a=item(parts.paletteKey(mix))
      const colors=a.colors||a.palette
      node.parentElement.outerHTML='<span class="art tokenTile" style="background:linear-gradient(130deg,'+colors.join(',')+')"></span>'
     }
@@ -146,12 +146,15 @@ async function exportPrototype(mix,m){
  .printRegister tr{break-inside:avoid;page-break-inside:avoid}
  .printRegister td,.printRegister th{padding:6pt 5pt 6pt 0;vertical-align:top;border-bottom:.5pt solid #918c83}
  .printRegister tbody th{font:9pt DMMono,monospace}
+ .projectCredits{align-items:stretch;gap:12px;line-height:1.4}
+ .projectCredits>div{flex:1 1 210px;padding:14px;border-top:1px solid #c4c2b8;overflow-wrap:anywhere}
+ .projectCredits a{color:inherit;text-decoration:underline;display:inline;font:inherit}
  .printRegister small{display:block;color:#373735;font:8.5pt/1.4 DMMono,monospace;margin-top:3pt}
  .printRegister thead tr:last-child th:first-child{width:12%}
  .printRegister td:last-child{padding-right:0}
  }
  </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
- <div id="view"></div><div class="controls">${e(mixName(mix))} · Forma study · ${S.case==='Museum register'?'Cleveland Museum of Art · CC0':S.case==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
+ <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · Forma study · ${S.case==='Museum register'?'Cleveland Museum of Art · CC0':S.case==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
  <script id="project" type="application/json">${payload}</script><script>(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()});</script></body></html>`
  download('forma-prototype.html',file,'text/html')
 }

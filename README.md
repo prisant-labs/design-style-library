@@ -33,6 +33,16 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Borrow one part
+
+[Open a recipe card](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map,riso) combining newspaper type, a synthesizer surface, a transit map layout and Risograph colors. The preview uses the current project on your device. **Open in Mixer** replaces the working ingredients and clears the locks. Undo restores the previous combination during this visit.
+
+[Open the Risograph guide](https://projects.prisantlabs.com/design-style-library/#style/riso). Under **Borrow one part**, try **Colors**. Use **Show current** to compare with your existing design. **Use & lock** keeps the new choice fixed when you shuffle. **Use material colors** removes the palette override.
+
+In Mixer, choose a part to browse samples. Compare your own title in the available typefaces. Search for a layout like “connected stops” or filter palettes by paper brightness, ink contrast or resemblance to your current palette. The color samples show the four applied colors after ink correction. The ratio compares solid paper and ink. Check texture, images and selected states in the final layout.
+
+Use **View & share recipe card** to send just the ingredient keys. Your project text, brief, locks and saved collection stay on your device. **Save mix** stores the combination and lock settings here. Earlier three-part saves still use the material’s colors. If a source is unavailable, pick a replacement or fill the missing parts with defaults. Save the repaired copy separately.
+
 ## Open layers
 
 [Hide the wisteria](https://projects.prisantlabs.com/design-style-library/#layers/rinpa/101) and turn on **Compare original**. Drag across the drawing or use the slider’s arrow keys. Watch how much of the moon appears between the flowers. Press **Solo** beside a layer to study it on its own ground. **Reset** brings back all three layers.
@@ -76,7 +86,7 @@ Extract the ZIP and open `browse.html` in a modern browser. It runs locally with
 - **Object studies** zoom in on a detail and translate it into a specific exercise. Use the arrow keys to pan and the plus or minus keys to zoom.
 - **Trails** connect five directions. Branch from any stop to keep a quality and vary the rest. Save a trail or move three stops into comparison.
 - **Compare** keeps the selected item synchronized across up to three directions. Switch between website, phone, desktop and PDF. Try the twelve-record museum register.
-- **Mixer** assigns typography, material and structure independently. Lock any ingredient, shuffle the others and press Ctrl + Z to undo that shuffle. Edit content before exporting. Download the Markdown brief, JSON with tokens or a working HTML prototype. A downloaded prototype can print the whole sequence. The in-app preview shows a sample spread.
+- **Mixer** assigns typography, material, structure and an optional palette. Press Ctrl + Z to undo an ingredient change and Ctrl + Shift + Z to redo it. Export CSS variables with source credits and font fallbacks, a Markdown brief, JSON with tokens and role assignments, or a working HTML prototype. The CSS file contains no fonts or project copy. A downloaded prototype can print the whole sequence. The in-app preview shows a sample spread.
 - **Index** adds another research path. The “With artwork” option shows terms with a related collection record. Add a citation to your project brief or borrow the work's palette.
 
 Selections and project copy are stored in this browser on this device. Browser rules for local files vary. Moving the folder, clearing site data or switching profiles can hide prior saves. Export a collection from Saved and keep a copy of any important brief. No image is sent to a service. Outside research links require internet access. The hosted site uses no analytics or upload service. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Storage is shared by browser origin. Use the offline version for sensitive content.

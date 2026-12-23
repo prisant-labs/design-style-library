@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Borrow one part
+
+- Preview a guide’s type, surface, layout or colors on the current project. Take just one part, lock it and undo the change. A separate palette can come from any guide or museum work.
+- Browse actual title samples, layout sketches and palette combinations. Filter colors by paper brightness, text contrast or similarity to the working palette.
+- Saved mixes remember locks. Older mixes retain their original three choices. Missing ingredients can be replaced individually.
+- Recipe cards share source keys and open without replacing the reader’s active design. CSS exports include font fallbacks and credits. JSON and downloaded HTML identify the source of each ingredient.
+- Fixed overlapping study links on guide pages and made the preview easier to reach on narrow screens.
+
 ### Three clues
 
 - Search by eye within Directory filters. Choose color, light and texture from pictures before seeing the names. Isolate the palettes or light maps, zoom out of a detail, skip a clue or change just one.

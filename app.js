@@ -1,6 +1,6 @@
 "use strict"
 const content=$('#content'),modal=$('#modal')
-let page='explore',q='',filters={},limit=32,section='guides',mixPick=0,trail=null,queue=[],current=null,expanded='',mixForExport,filterOpen=false,restoring=null,refGroup='',previousMix=null
+let page='explore',q='',filters={},limit=32,section='guides',mixPick=0,trail=null,queue=[],current=null,expanded='',mixForExport,filterOpen=false,restoring=null,refGroup=''
 const filterItems={
  Mood:opt(uniq(guides.flatMap(g=>g.moods)).sort()),
  Material:opt(uniq(guides.flatMap(g=>g.materials)).sort()),
@@ -88,7 +88,7 @@ function savedPage(){
  let list=S.saved.map(item).filter(Boolean)
  queue=list
  return `<div class="title"><h1>Saved</h1>${list.length||S.mixes.length?btn('backup',icon('download')+'Export collection','outline'):''}</div>
- ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,(mx,i)=>'<div class="between savedMix">'+btn('savedMix',e(mixName(mx))+' '+icon('arrow'),'text',i)+ib('removeMix','close','Remove saved mix',i)+'</div>'):''}
+ ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,parts.saved):''}
  ${list.some(g=>!g.group)?'<h2>Visuals</h2>'+grid(list.filter(g=>!g.group)):''}
  ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}
  ${!list.length&&!S.mixes.length?'<div class="empty">'+icon('book')+'<h2>Start a collection</h2><p>Bookmark a style, a museum work or an index entry. Your picks stay in this browser.</p>'+route('explore','Explore styles','black')+'</div>':''}
@@ -172,6 +172,7 @@ function showDetail(k){
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}
+  ${parts.tray(g)}
   <h3>Borrow the balance</h3><p>The ${['left','middle','right'][peak]} third has the most variation between neighboring rows of pixels. Try anchoring the main image there and leave the quieter area for type.</p><small>Local image analysis · estimated colors, including the background</small>
   <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+' Use in mixer','black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
   <p>${external(g.url,'Cleveland Museum of Art · '+g.accession)}<br>${e(g.credit)} · CC0</p></div></div>`,'wide',extra);return
@@ -192,6 +193,7 @@ function showDetail(k){
  ${page!=='pair'?pairs.invite(k):''}
  ${g.lesson&&page!=='lesson'?'<a class="studyInvite" href="#lesson/'+g.key+'"><span><small>Interactive study</small>'+e(g.lesson.title)+'</span>'+icon('arrow')+'</a>':''}
  <div class="line actions">${btn('remix',icon('mix')+' Use in mixer','black',k)}${btn('compare',icon('compare')+(S.compare.includes(k)?' Added':' Compare'),'outline',k)}${btn('brief','Get brief','text',k)}</div>
+ ${parts.tray(g)}
  <h3>Typography</h3><p>${e(g.type)}</p><h3>Composition · ${layoutNames[g.layout]}</h3><p>${e(arrangements[g.layout][0])}</p>
  <div class="exercise"><h3>Try this</h3>${e(g.exercise)}</div>
  <h3>Watch for</h3><p>${e(g.caution)}</p>
@@ -208,17 +210,11 @@ function affinity(k){
  show('Color relatives',`<div class="seed">${artView(g)}<div><h2>${e(g.name)}</h2>${colorBands(src)}</div></div><p>Closest palettes by perceptual color distance. A visual resemblance doesn’t imply a historical link.</p>${grid(queue)}`,'wide echoes')
 }
 function getRecipe(id){
- return id==='mix'?S.mix:id==='pair'?pairs.recipe():id==='clues'&&$('#clues')?threeClues.recipe():getMix(id)
-}
-function chooseIngredient(i){
- mixPick=+i;current=null
- show('Choose '+roleNames[i].toLowerCase(),search('Search ingredients…')+'<div id="choices"></div>','wide')
- $('#query',modal).value='';$('#query',modal).focus();choices('')
-}
-function choices(s){
- const arr=rank(s).map(r=>r.g)
- if(mixPick===1)arr.push(...queryCollection(works,s).filter(w=>s||saved(w.key)).slice(0,24))
- $('#choices').innerHTML='<p>'+(mixPick===1?'Includes saved museum works. Search to find others.':'Choose a visual guide.')+'</p><div class="picks">'+html(arr,g=>btn('ingredient',artView(g)+'<span>'+e(g.name)+'</span>','pick',g.key))+'</div>'+(!arr.length?'No ingredients found. Try a simpler term.':'')
+ if(id==='mix')return S.mix
+ if(id==='pair')return pairs.recipe()
+ if(id==='clues'&&$('#clues'))return threeClues.recipe()
+ if(id==='recipe'&&page==='recipe')return parts.recipe()
+ return getMix(id)
 }
 function edit(){
  let c=S.custom,p=project(),mine=S.case==='Your content'
@@ -233,7 +229,7 @@ function showBrief(id){
  mixForExport=getRecipe(id)
  show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),S.medium)}</select>${btn('edit','Edit content','outline')}</div>
  <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport))}</textarea>
- <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
+ <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
 }
 function editCompare(){
  show('Choose up to three styles',`<div class="between"><span id="count">${S.compare.length} selected</span>${btn('viewCompare','View comparison','black')}</div><div class="picks">${html(guides,g=>btn('compare',artView(g)+'<span>'+e(g.name)+'</span>','pick '+(S.compare.includes(g.key)?'picked':''),g.key))}</div>`,'wide')
@@ -248,8 +244,8 @@ function draw(){
  document.body.dataset.view=page==='library'?document.documentElement.dataset.library:''
  header()
  if(page==='library')return library.draw()
- content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails})[page]()
- if(page==='mixer'||page==='compare')$$('[data-proof],#working').forEach(p=>revealRecord(p))
+ content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails,recipe:parts.card})[page]()
+ if(page==='mixer'||page==='compare'||page==='recipe')$$('[data-proof],#working').forEach(p=>revealRecord(p))
  if(page==='explore')results()
  if(page==='index')showTerms()
 }
@@ -261,7 +257,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair|layers)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
+ if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|recipe)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -270,6 +266,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='recipe')return parts.openCard(location.hash.slice(8))
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to))return
  if(r==='lesson'&&item(id)?.lesson){lessons.open(id);return}
@@ -285,7 +282,7 @@ function urlChange(){
 window.addEventListener('popstate',urlChange)
 function reset(v=''){q=v;filters={};limit=32;section='guides';shuffled=null;refGroup='';illustrated=false;draw()}
 function setMix(mx){
- S.mix=mx.slice();S.locks=[false,false,false];previousMix=null;persist();go('mixer')
+ parts.update(mx);persist();go('mixer')
 }
 function refreshMarks(k){
  persist();header()
@@ -299,7 +296,7 @@ function step(delta){
  if(pos>=0&&queue.length>1)showDetail(queue[(pos+delta+queue.length)%queue.length].key)
 }
 const actions={
- ...driftActions,...pairs.actions,...layers.actions,
+ ...driftActions,...pairs.actions,...layers.actions,...parts.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -320,13 +317,7 @@ const actions={
   }
   toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
- saveMix:()=>{
-  if(!S.mixes.some(m=>m.join()===S.mix.join()))S.mixes.unshift(S.mix.slice())
-  persist();header();toast('Mix saved')
- },
- removeMix:i=>{S.mixes.splice(+i,1);persist();draw()},
- savedMix:i=>setMix(S.mixes[+i]),
- backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(item))},null,2),'application/json'),
+ backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(item)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
  reset:()=>reset(),
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
@@ -356,15 +347,11 @@ const actions={
   setMix(getMix(k))
  },
  launch:s=>{let [k,m]=s.split('|');S.medium=m;setMix(getMix(k))},
- borrow:k=>setMix([S.mix[0],k,S.mix[2]]),
  choose:editCompare,viewCompare:()=>go('compare'),
  load:()=>show('Start with a recipe','<div class="recipes">'+html(starter,(m,i)=>btn('recipe','<span class="stack">'+html(m,k=>artView(item(k)))+'</span>'+e(['The instrument guide','Museum after hours','Ink in a quiet room','Botanical telemetry'][i])+' '+icon('arrow'),'path',i))+'</div>'),
  recipe:i=>{S.medium=+i===1?'d':'m';if(S.case!=='Your content')S.case=+i===1?'Museum register':'Field guide';S.selected=0;setMix(starter[+i])},
- pick:chooseIngredient,
- ingredient:k=>{S.mix[mixPick]=k;persist();hide();draw()},
- lock:i=>{S.locks[i]=!S.locks[i];persist();draw();$$('[data-act=lock]')[i].focus({preventScroll:true})},
- roll:()=>{previousMix=S.mix.slice();S.mix=S.mix.map((k,i)=>S.locks[i]?k:sample(guides.filter(g=>g.key!==k)).key);persist();draw();$('[data-act=roll]').focus({preventScroll:true})},
- undo:()=>{if(previousMix){S.mix=previousMix;previousMix=null;persist();draw()}},
+ pick:i=>parts.choose(i),
+ ingredient:k=>parts.pick(k,mixPick),
  medium:m=>{S.medium=m;persist();draw();$('[data-act=medium][data-id="'+m+'"]').focus({preventScroll:true})},
  entry:(i,b)=>{
   S.selected=+i;persist()
@@ -390,9 +377,9 @@ const actions={
  prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
  export:showBrief,copyBrief:()=>copy($('#brief').value),
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
- json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(item),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
+ json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(item),ingredients:parts.record(mixForExport),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
- keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo the last shuffle in Mixer'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
+ keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(dictionary.length)} historical index terms. No generated combinations count toward those totals.</p>
  <h3>Design guides</h3><p>The collection includes original interpretations and twelve editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The 36 object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
@@ -408,7 +395,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
  let t=ev.target
  if(t.id==='query'){
-  if(modal.open){choices(t.value);return}
+  if(modal.open){parts.choices(t.value);return}
   q=t.value;limit=32;shuffled=null
   if(page==='index')showTerms();else results()
  }
@@ -432,13 +419,17 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
  hide()
  if($('#clues .clueMix'))return threeClues.updateProof()
- if(!['compare','mixer'].includes(page))go('mixer');else draw()
+ if(!['compare','mixer','recipe'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
- if(ev.ctrlKey||ev.metaKey){if(ev.key==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();actions.undo()}return}
+ if(ev.ctrlKey||ev.metaKey){if(ev.key.toLowerCase()==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();if(ev.shiftKey)actions.redo();else actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
  if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
+ if(modal.open&&modal.classList.contains('partWindow')){
+  if(ev.key==='ArrowLeft')$('[data-act=prevPart]',modal)?.click()
+  if(ev.key==='ArrowRight')$('[data-act=nextPart]',modal)?.click()
+ }
  if(modal.open&&current){
   if(ev.key==='ArrowLeft')step(-1)
   if(ev.key==='ArrowRight')step(1)

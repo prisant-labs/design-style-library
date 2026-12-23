@@ -105,7 +105,7 @@ const lessons=(()=>{
     <section><small>In practice</small><h2>Borrow the ${l.role===2?'structure':'material'}</h2><p>${e(l.transfer)}</p>
      <div class="studyMedia">${html(medium,m=>control('apply',mediumNames[m],'data-medium="'+m+'" aria-pressed="'+(S.medium===m)+'"'))}</div>
      <p id="studyUse" aria-live="polite">${e(l.apply[S.medium])}</p>
-     <p class="studyReplace">Replace ${e(allName(S.mix[l.role]))} in the Mixer’s ${e(roleNames[l.role].toLowerCase())} slot and lock it. Other ingredients stay in place. Download the SVG to keep your exact settings.</p>
+     <p class="studyReplace">Replace ${e(parts.sourceName(S.mix[l.role],l.role))} in the Mixer’s ${e(parts.label(l.role).toLowerCase())} slot and lock it. Other ingredients stay in place. Download the SVG to keep your exact settings.</p>
      <div class="line">${control('ingredient','Use in Mixer '+icon('arrow'),'','black')}${btn('brief','Get full brief','outline',key)}</div>
     </section>
    </div>
@@ -134,13 +134,11 @@ const lessons=(()=>{
    return
   }
   if(key==='ingredient'){
-   S.mix[l.role]=g.key
-   S.locks[l.role]=true
+   parts.assign(l.role,g.key,true)
    S.medium=$('.studyMedia [aria-pressed=true]').dataset.medium
-   previousMix=null
    persist()
    go('mixer')
-   toast(roleNames[l.role]+' locked · '+g.name)
+   toast(parts.label(l.role)+' locked · '+g.name)
    return
   }
   if(key==='reset')state=defaults()

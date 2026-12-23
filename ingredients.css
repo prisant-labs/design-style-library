@@ -1,0 +1,267 @@
+/* Ingredient samples share the same visual language on a guide and in Mixer. */
+.detail .studyInvite{display:flex}
+.detail .studyInvite,.detail .pairInvite{text-decoration:none}
+.detail .studyInvite:hover,.detail .pairInvite:hover{box-shadow:0 0 0 2px currentColor}
+.partTray{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:12px;margin:20px 0;padding:18px 0;border-block:1px solid var(--line)}
+.partTray>strong{font-size:17px;letter-spacing:-.035em}
+.partTray>small{text-align:right}
+.partChoices{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.partTile{background:white;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:9px;overflow:hidden;justify-content:flex-start;gap:0}
+.partTile:hover{border-color:var(--ink);box-shadow:0 3px 10px #0001}
+.partTile>:last-child{display:flex;align-items:center;min-height:38px;font-size:13px;line-height:1.12;font-weight:600;letter-spacing:-.02em;padding:6px 3px}
+.partTile:only-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:15px;padding:7px}
+.partPhoto,.partLayout,.partType,.partBands{display:block;width:50px;height:44px;flex:none;border-radius:6px;overflow:hidden;object-fit:cover}
+.partType{display:grid;place-items:center;background:#1e1e1b;color:#f8f4e8;font-size:25px;line-height:1;letter-spacing:-.04em}
+.partBands{display:flex}
+.partBands i{flex:1}
+.partLayout{padding:8px 10px;background:#ebe9e1;color:#262626}
+.partTile>:first-child{width:100%;height:62px;border-radius:0}
+.partTile .partLayout{padding:13px}
+.partTile .partType{font-size:32px}
+.partTile:only-child .partBands{border-radius:5px;height:34px;width:42%}
+.partWindow .inside{padding:0}
+.partLab{display:grid;grid-template-columns:minmax(330px,37%) minmax(0,1fr);min-height:540px}
+.partPlan{padding:clamp(18px,2.35vw,38px);overflow-wrap:anywhere}
+.partFrom,.partList>div,.partHistory,.partSaved,.partSaved button>span,.mixRepair>div:not(.line){display:flex;gap:14px;align-items:center}
+.partFrom summary{cursor:pointer;margin-top:6px;font-size:14px}
+.partFrom .partPhoto{height:70px;width:76px;border-radius:9px}
+.partFrom h2{font-size:clamp(25px,2.3vw,40px)}
+.partChange{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.partChange>small,.partFrom small,.mixRepair small{display:block;font:12px DMMono;letter-spacing:.035em;text-transform:uppercase;margin-bottom:6px}
+.partChange>div{font-size:18px;letter-spacing:-.035em}
+.partChange .ic{margin:0 4px;color:#bb3312}
+.partPlan p{font-size:14px;line-height:1.5}
+.partList{display:grid;gap:4px;margin:20px 0 22px}
+.partList>div{padding:10px 14px 10px 10px;border-radius:9px;line-height:1.26;letter-spacing:-.02em;font-size:15px;font-weight:610}
+.partList .ic{margin-left:auto}
+.partList small,.partSaved small{display:block;margin-bottom:2px;font-size:12px;font-weight:460;letter-spacing:0}
+.partSelected{background:#ffeadc;box-shadow:inset 0 0 0 1px #f6bda3}
+.partSelected small,.partSelected .ic{color:#a63713}
+.partPlan>small{display:block;margin-top:10px}
+.partPlan .line{gap:8px}
+.partStage{background:#eae8e1;padding:24px clamp(16px,2.3vw,36px);display:flex;flex-direction:column}
+.partStage .between{margin-bottom:20px;flex-wrap:nowrap}
+.partStage .between strong{font-size:17px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.partStage .outline{flex:none;background:white}
+.partStage .outline[aria-pressed=true]{background:var(--ink);color:white}
+#partProof{margin-block:auto;padding:12px;min-height:0}
+#partProof:has(.m-p){max-height:68dvh;overflow:auto}
+#partProof .m-m{max-width:clamp(242px,28dvh,370px)}
+.partHistory{gap:16px;margin-right:14px}
+.partHistory button:disabled{opacity:.46}
+.ingredient .picker>span:not(.partBands,.partType){min-width:0;overflow-wrap:anywhere}
+.ingredient{gap:6px}
+.ingredient .partLayout,.ingredient .partType,.ingredient .partBands,.ingredient .partPhoto{width:62px;height:52px}
+.ingredient .partType{font-size:28px}
+.ingredient .partLayout{padding:12px}
+.ingredient .ib:not(.held){color:#696963}
+.ingredient .ib.held{color:var(--ink)}
+.partColor{border-top:1px solid var(--line);padding-top:10px;gap:6px}
+.partWarning{padding:12px 14px;border-left:3px solid #a34b14;background:#ffe8cf;color:#582910;font-size:14px}
+.partSaved>button:first-child{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;text-align:left;overflow-wrap:anywhere;padding:10px;line-height:1.35;border-radius:8px}
+.partSaved>button:first-child:hover{background:var(--soft)}
+.partSaved button>span{gap:10px}
+.partSaved b{grid-column:5;display:flex;align-items:center;gap:8px;font-weight:560}
+.mixRepair{max-width:670px;margin:30px auto 70px;background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,42px)}
+.mixRepair h2{font-size:clamp(26px,2.6vw,38px)}
+.mixRepair p{margin:12px 0 22px}
+.mixRepair>div:not(.line){border-top:1px solid var(--line);padding-block:16px;flex-wrap:wrap}
+.mixRepair span{flex:1;min-width:112px;overflow-wrap:anywhere}
+.mixRepair>.line{margin-top:15px}
+.mixRepair>div>.ic:first-child{background:var(--soft);width:50px;height:44px;border-radius:6px;padding:13px}
+@media(max-width:1100px){
+ .partSaved>button:first-child{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+ .partSaved b{grid-column:3;grid-row:1/3}
+ .partTray{gap:9px}
+ .partChoices{gap:6px}
+ .partTile>:last-child{font-size:12px}
+ .partPlan .line button{padding:0 10px}
+}
+.partShare{display:flex;align-items:center;gap:2px 12px;flex-wrap:wrap}
+.partShare small{font-size:12px}
+.sharedRecipe>.title{margin-bottom:6px}
+.sharedRecipe h1:focus,.recipeError h1:focus{outline:none}
+.sharedRecipe>p{max-width:none;margin:10px 0 30px}
+.recipeError{padding:80px 0}
+.recipeError>p{margin:22px 0}
+.recipeBench{display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);gap:clamp(26px,4vw,65px);align-items:start}
+.recipeParts article{padding:20px 0;border-top:1px solid var(--line)}
+.recipePart{width:100%;gap:16px;justify-content:flex-start;text-align:left}
+.recipePart>:first-child{width:84px;height:74px;font-size:40px;border-radius:10px}
+.recipePart:hover strong{text-decoration:underline}
+.recipePart .partLayout{padding:18px}
+.recipePart span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.recipePart strong{display:block;font-size:23px;letter-spacing:-.045em;margin:2px 0 4px}
+.recipePart small:first-child{font:12px DMMono;text-transform:uppercase;letter-spacing:.04em}
+.recipePart .ic{flex:none}
+.recipeParts p{font-size:14px;margin:12px 0 0;line-height:1.47}
+.recipeDemo>.between{margin-bottom:15px}
+.recipeDemo .stage{padding:clamp(12px,2vw,28px)}
+.recipeDemo .m-m{max-width:340px}
+@media(max-width:1080px){
+ .recipeBench{grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:22px}
+ .recipePart>:first-child{width:60px;height:56px;font-size:28px}
+ .recipePart .partLayout{padding:11px}
+ .recipePart strong{font-size:18px}
+ .recipeDemo .seg{flex:1}
+ .recipeDemo .seg button{font-size:12px;flex:1;white-space:nowrap;flex-direction:column;gap:2px;padding:6px 3px}
+}
+@media(max-width:820px){
+ .recipeBench{display:flex;flex-direction:column}
+ .recipeDemo,.recipeParts{width:100%}
+ .recipeParts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .recipeParts article{padding:10px 0 0}
+ .recipeParts article p{display:none}
+ .recipeDemo .seg.media{margin:0;min-width:0}
+ .recipeDemo .between{gap:4px;flex-wrap:nowrap}
+ .partShare{margin-top:8px}
+}
+@media(max-width:620px){
+ .sharedRecipe>.title .line{gap:6px}
+ .sharedRecipe>.title button{font-size:13px;padding:0 10px}
+ .sharedRecipe>p{margin:0 0 16px;font-size:13px}
+ .recipePart{align-items:flex-start;gap:7px}
+ .recipePart>:first-child{width:36px;height:40px;font-size:20px}
+ .recipePart .partLayout{padding:4px}
+ .recipePart .ic,.recipePart small:last-child{display:none}
+ .recipePart strong{font-size:15px;letter-spacing:-.02em}
+ .recipePart small:first-child{font-size:10px;letter-spacing:0}
+ .recipeParts{gap:8px}
+ .recipeDemo .between>.ib{display:none}
+ .recipeDemo .seg button{font-size:11px}
+ .recipeDemo .stage{padding:9px}
+}
+/* Search by role. The candidate is applied only after inspecting the proof. */
+.partSearch,.partByline{display:flex;align-items:center;gap:16px}
+.partSearch{justify-content:space-between;flex-wrap:wrap}
+.partSearch .search{flex-basis:330px}
+#partScopes{gap:14px}
+#partScopes button{color:var(--muted);border-bottom:2px solid transparent}
+#partScopes [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+.partNote{margin-block:18px;gap:8px;font-size:14px}
+.partNote p{margin:0}
+.partShelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.partOption{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;text-align:left;overflow-wrap:anywhere;border-radius:9px}
+.partOption:hover strong{text-decoration:underline}
+.partOption>:first-child{width:100%;height:126px;border-radius:9px;box-shadow:0 0 0 1px #0001}
+.partOption .partLayout{padding:24px 18px}
+.partOption .partSpecimen{background:#222320;color:#fffdf8;font-size:clamp(21px,2.2vw,34px);display:flex;align-items:center;justify-content:center;overflow:hidden;letter-spacing:-.035em;text-align:center;line-height:1.1;padding:16px;font-weight:650}
+.partInUse{position:absolute;top:6px;right:6px;background:white;color:var(--ink);padding:3px 7px;font-size:11px;border-radius:5px;box-shadow:0 0 0 1px #0001}
+.partByline{gap:10px}
+.partByline .partPhoto{width:46px;height:42px}
+.partByline strong{font-size:15px;line-height:1.19;display:block;letter-spacing:-.025em}
+.partByline small{display:block;line-height:1.35;margin-top:2px}
+.partChooser [data-act=partMore]{margin-top:26px;width:100%}
+.partDock,.partReturn{display:none}
+@media(max-width:920px){
+ .partDock{display:flex;justify-content:space-between;gap:8px;margin-bottom:14px}
+ .partDock button>span{display:flex;gap:4px}
+ .partDock button>span>*{width:34px;height:34px;font-size:18px}
+ .partDock .partLayout{padding:5px}
+ .partDock button{font-size:14px;letter-spacing:-.02em}
+ .partDock .outline{min-height:36px;padding-inline:12px}
+ .partReturn{display:inline-flex;align-self:flex-start;margin-top:8px}
+ .desk aside:has(.partColor){grid-row:2}
+ .desk .stage{grid-row:1}
+ .desk #working,.desk h2{scroll-margin-block-start:16px}
+ .desk #working:focus,.desk h2:focus{outline:none}
+ .partSearch{gap:12px}
+ .partShelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:690px){
+ .partShelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .partOption>:first-child{height:110px}
+ .partByline .partPhoto{display:none}
+ .partByline strong{font-size:14px}
+ .partByline small{font-size:12px}
+ .partNote p{font-size:13px;flex:1}
+ .partOption .partSpecimen{padding-inline:10px}
+ .partSearch{gap:6px}
+ .partNote{margin:12px 0 16px}
+}
+@media(max-width:440px){
+ .partDock button>span>*{width:28px;height:30px;font-size:15px}
+ .partDock button{gap:6px;font-size:13px}
+ .partDock .outline{padding-inline:8px}
+ .partDock .outline .ic{width:15px}
+ .partDock button>span{gap:3px}
+ .partDock button.text .ic{display:none}
+ .partDock button{min-height:40px}
+ .partHistory{gap:10px}
+ .partHistory .ic{width:15px}
+ .partHistory button{font-size:13px}
+}
+@media(max-width:365px){.partDock button>span>*{width:24px;height:26px}.partDock .outline .ic{display:none}}
+@media(max-width:920px){
+ .desk aside:has(.partColor){display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .desk .ingredient{padding-block:8px}
+ .desk aside .actions{margin-top:14px}
+ .desk .picker .ic{display:block}
+ .ingredient .partLayout,.ingredient .partType,.ingredient .partBands,.ingredient .partPhoto{width:54px;height:42px}
+ .ingredient .picker{gap:12px}
+ .partPlan{padding:18px}
+ .partPlan .line button{font-size:13px}
+}
+@media(max-width:735px){
+ .partLab{display:flex;flex-direction:column}
+ .partStage{padding:14px}
+ .partStage .between{margin-bottom:5px;gap:6px}
+ .partStage .between strong{font-size:16px}
+ .partStage .between .outline{font-size:13px;padding:0 10px;min-height:38px}
+ .partFrom .partPhoto{width:54px;height:52px}
+ .partFrom h2{font-size:24px}
+ .partChange{margin-top:14px;padding-top:12px}
+ .partChange>div{font-size:17px}
+ .partPlan p{margin:8px 0 12px;font-size:13px}
+ .partList{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+ .partList>div{font-size:13px;gap:7px;padding:7px}
+ .partList>div>:first-child{width:32px;height:34px;font-size:17px}
+ .partList .partLayout{padding:5px}
+ .partList small{font-size:11px}
+ .partList .ic{display:none}
+ .partHistory{gap:14px;margin-right:0}
+ .partPlan>small{font-size:12px}
+ #partProof{padding:6px;max-height:none;overflow:visible}
+ #partProof:has(.m-p){max-height:70dvh;overflow:auto}
+ .partSaved>button:first-child{grid-template-columns:1fr;gap:10px}
+ .partSaved b{grid-column:1;grid-row:auto}
+ .partSaved .partPhoto{height:37px;width:40px}
+ .partSaved{gap:4px;align-items:flex-start}
+ .partSaved .ib{margin-top:8px}
+}
+@media(max-width:470px){
+ .partHistory{flex-basis:100%;order:3}
+ .partTray>small{font-size:12px}
+ .partTile>:first-child{height:50px}
+ .partTile .partLayout{padding:9px}
+ .partTile .partType{font-size:27px}
+ .partTray>strong{font-size:15px}
+ .desk .ingredient .ib{width:32px}
+ .desk .picker strong{font-size:15px}
+ .partColor{gap:4px}
+ .partColor button,.partColor small{font-size:12px}
+ .partPlan{padding:14px}
+ .partPlan .line button{font-size:13px;padding:0 9px}
+}
+@media(max-width:365px){
+ .partPlan .line .ic{display:none}
+ .partPlan .line button{font-size:12px}
+ .partPlan .line{gap:5px}
+ .partChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .partTray>small{display:none}
+ .partList>div>:first-child{width:25px;height:30px}
+ .partList>div{gap:5px}
+ .partColor small{max-width:112px}
+}
+.partColorSample{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:minmax(0,1fr) 21px;overflow:hidden}
+.partColorSample>span:not(.partBands){display:grid;place-items:center;font-size:40px;line-height:1;font-weight:650;letter-spacing:-.04em}
+.partColorSample b{font:21px DMMono,monospace}
+.partColorSample .partBands{height:100%;width:100%;grid-column:1/-1;border-radius:0}
+.partByline strong,.partSpecimen>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.partByline strong{overflow-wrap:anywhere}
+@media(max-width:680px){
+ .partColorSample>span:not(.partBands){font-size:31px}
+ .partColorSample b{font-size:16px}
+ .partSearch #paletteFilter{font-size:13px;min-height:38px}
+ #partScopes{gap:12px}
+}
