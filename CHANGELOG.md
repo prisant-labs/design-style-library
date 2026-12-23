@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Transit Atlas
+
+- Follow a named line in Mixer, Compare, shared recipes and exported HTML. Choose a stop with a tap or the keyboard. Move through longer projects six at a time.
+- Print a 70 mm wide route ticket from Mixer or save it as an editable SVG with your selected stop, title and labels. The standalone prototype also saves a ticket offline.
+- Restored the connecting line on paper, aligned it with wrapped rows and corrected the selected folio. The [pocket guide](output/pdf/hidden-flora.pdf) now points to the next stop on every detail page and back to the index at the marsh.
+
 ### Design tools
 
 - Open Tools from Explore, Directory, Moodboard, Catalog or Browse. Search 20 activities and open 46 specific examples across six collections. Filter by goal and output, including SVG, PNG, printable sheets and working HTML.

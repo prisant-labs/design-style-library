@@ -142,12 +142,60 @@
 .k-poster .lead{grid-template-columns:1.5fr 1fr}
 .k-poster .rows{border-bottom:4px solid}
 .k-poster .entry{font-weight:700}
-.k-route .rows{position:relative;border:none}
+.k-route .rows{position:relative;border:none;isolation:isolate}
 .k-route .entry{border:0;position:relative;padding:.5em 0 .5em .3em;gap:1em;background:transparent;color:var(--ink)}
-.k-route .num{position:relative;box-shadow:0 0 0 .18em var(--ink);background:var(--paper);color:var(--ink);border-radius:50%;width:2.15em;height:2.15em;display:grid;place-items:center;flex:none}
-.k-route .entry:not(:last-child):after{content:"";position:absolute;top:50%;left:1em;height:100%;width:.36em;z-index:-1;background:var(--accent)}
+.k-route .num{position:relative;z-index:1;box-shadow:0 0 0 .18em var(--ink);background:var(--paper);color:var(--ink);border-radius:50%;width:2.36em;height:2.36em;display:grid;place-items:center;flex:none}
+/* The vertical track spans each row in two halves, even for wrapped titles. */
+.k-route .entry:not(:first-child):before,.k-route .entry:not(:last-child):after{content:"";position:absolute;left:calc(.3em + 1.18 * max(.82em,10px) - .16em);width:.32em;height:50%;background:var(--accent)}
+.k-route .entry:before{top:0}
+.k-route .entry:after{bottom:0}
+
+/* In Transit Atlas the names are the controls. Station numbers keep repeated
+   names distinct when the route is viewed in a narrow comparison column. */
+.routeStrip{grid-column:1/-1;min-width:0;container-type:inline-size;color:var(--ink)}
+.routeStrip .lineJump{display:none}
+.lineMap{font:500 clamp(10px,3.35cqi,14px)/1.1 DM,sans-serif;position:relative;height:10.4em}
+.lineMap svg,.lineNodes{position:absolute;inset:0;width:100%;height:100%}
+.lineMap svg{pointer-events:none;fill:none;stroke:color-mix(in srgb,var(--accent) 65%,var(--ink));stroke-width:5;stroke-linejoin:round}
+.lineNodes{display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr))}
+.lineNodes .lineStop{position:relative;display:block;font:inherit;color:inherit;text-align:center;min-width:0}
+.lineStop{--level:39.024%}
+.lineStop.low{--level:60.976%}
+.lineStop:only-child{--level:50%}
+.lineDot{position:absolute;top:var(--level);left:50%;transform:translate(-50%,-50%);width:2.46em;height:2.46em;display:grid;place-items:center;font:500 .93em/1 DMMono,monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:50%}
+.lineName{position:absolute;z-index:1;bottom:calc(100% - var(--level) + 1.6em);width:182%;left:-41%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.14}
+.below .lineName{top:calc(var(--level) + 1.6em);bottom:auto}
+.lineStop:first-child .lineName{left:0;width:141%;text-align:left}
+.lineStop:last-child .lineName{left:auto;right:0;width:141%;text-align:right}
+.lineStop:only-child .lineName{width:100%;text-align:center}
+.lineStop[aria-current] .lineDot{background:var(--accent);color:var(--marked);border-color:var(--paper);outline:2px solid var(--ink);outline-offset:1px}
+.lineStop[aria-current] .lineName{font-weight:800;text-decoration:underline;text-underline-offset:.09em}
+.lineStop:hover .lineDot,.lineStop:focus-visible .lineDot{background:var(--ink);color:var(--paper)}
+.lineStop:focus-visible{outline:none}
+.lineStop:focus-visible .lineDot{outline:2px dashed var(--ink);outline-offset:3px}
+.linePager button:focus-visible{outline:2px dashed var(--ink);outline-offset:-1px}
+.linePager,.onward{display:flex;align-items:center;justify-content:space-between;gap:.45em;border-top:1px solid var(--rule);font:normal max(.8em,10px)/1.3 DMMono,monospace}
+.linePager button{font:inherit;min-height:36px;padding:.4em}
+.linePager button:hover:not(:disabled){color:var(--paper);background:var(--ink)}
+.onward{margin-top:1em;padding:.8em 0;color:var(--ink)}
+.onward span,.paper-ref{white-space:nowrap}
+.onward b{flex:1;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.m-p .layout-map .entry .paper-ref{font:normal max(.75em,10px)/1.3 DMMono,monospace;display:block}
+:is(.m-p,.m-d,.m-m) .routeStrip{margin-bottom:.7em}
+.m-p .layout-map .caption{margin-top:1em}
+@container(max-width:215px){
+ .lineMap{height:5em}
+ .lineName{display:none}
+ .lineDot{font-size:8.5px;border-width:1px}
+ .linePager{flex-wrap:wrap;justify-content:center}
+ .linePager button{padding:0}
+}
+@container(max-width:380px){
+ .m-d .layout-map .pBody{display:flex;flex-direction:column-reverse;align-items:stretch}
+ .m-d .layout-map .lead{position:static}
+}
 .k-route .selected .num{color:var(--marked);background:var(--accent);outline:.12em solid var(--paper);outline-offset:0}
-.k-route .selected .rName{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.18em;text-underline-offset:.23em}
+.k-route .selected .rName{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:.09em;text-underline-offset:.23em}
 .k-route .visual:after{position:absolute;content:"";inset:0;box-shadow:inset 0 0 0 .34em var(--rule);z-index:1}
 .k-route .caption{border-left:.4em solid var(--accent);padding-left:1em}
 .k-columns .proofTitle,.t-news .proofTitle{text-align:center;border-block:3px double var(--ink);padding:.07em 0 .18em;font-weight:500}
@@ -256,9 +304,9 @@
 .m-d .rows .entry{display:block}
 .m-d .entry .rMeta{max-width:none;display:block}
 .m-d .entry .num{display:inline-block;margin-right:.4em}
-.m-d .k-route .entry:after{left:1.02em;top:1em}
-.m-d .k-route .entry{padding-left:2.6em}
-.m-d .k-route .entry .num{position:absolute;left:.36em;display:grid}
+.m-d .k-route .rows .entry{padding-left:max(3em,31px)}
+.m-d .k-route .entry .rMeta{margin-top:.35em}
+.m-d .k-route .entry .num{position:absolute;left:.34em;display:grid;top:50%;transform:translateY(-50%)}
 .m-d .k-drawer .rows,.m-d .k-blocks .rows{display:block}
 .m-d .k-drawer .mini,.m-d .k-blocks .mini{width:30%}
 .m-d .caption strong{font-size:1.4em}
@@ -375,4 +423,37 @@ body:has(.enlarging[open])>:not(dialog),.enlarging .dialogbar,.enlarging .action
 .enlarging .m-p .proof{display:block;font-size:11pt}
 .enlarging .m-p .page{break-after:page;padding:6%}
 .enlarging .m-p .page:last-child{break-after:auto}
+}
+/* The ticket uses its own medium so print leaves the project untouched. */
+.ticketLink{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--soft);color:var(--ink);border-radius:10px;justify-content:flex-start;width:100%;margin:14px 0 4px;text-align:left}
+.ticketLink:hover{box-shadow:inset 0 0 0 1px currentColor}
+.ticketLink small{display:block;margin-top:1px;font-size:12px}
+.ticketLink svg:last-child{margin-left:auto}
+.ticketDialog{width:min(710px,96vw)}
+.ticketDesk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:26px}
+#ticketPrint{display:grid;place-items:center;padding:20px;background:#e8e6de;border-radius:8px}
+#ticketPrint>svg{width:min(100%,250px);height:auto;max-height:64dvh;filter:drop-shadow(0 8px 7px #2b201d36)}
+.ticketPanel{min-width:0}
+.ticketPanel h3{font-size:26px;letter-spacing:-.04em}
+.ticketPanel p{margin:5px 0 22px}
+.ticketPanel label{font-size:14px;display:block;font-weight:600;margin-bottom:14px}
+.ticketPanel select{display:block;margin-top:5px;width:100%;text-overflow:ellipsis;font-weight:400}
+.ticketPanel .line{flex-wrap:wrap;margin:22px 0 12px}
+.ticketPanel small{display:block;line-height:1.45}
+@media(max-width:600px){
+ .ticketDesk{grid-template-columns:minmax(0,1fr);gap:14px}
+ #ticketPrint{padding:12px}
+ #ticketPrint>svg{max-height:36dvh}
+ .ticketPanel h3{font-size:21px}
+ .ticketPanel p{font-size:14px;margin-bottom:10px}
+ .ticketPanel label{margin-bottom:9px}
+ .ticketPanel .line{margin:14px 0}
+}
+@media print{
+ body:has(.ticketDialog[open]){overflow:visible}
+ body:has(.ticketDialog[open])>:not(dialog),.ticketDialog .dialogbar,.ticketPanel{display:none}
+ .ticketDialog[open]{position:static;overflow:visible;width:100%;max-width:none;max-height:none;border-radius:0;box-shadow:none}
+ .ticketDialog::backdrop{background:white}
+ .ticketDialog .inside,.ticketDesk,#ticketPrint{display:block;background:white;padding:0}
+ #ticketPrint>svg{display:block;margin:auto;width:70mm;height:auto;max-height:none;filter:none;print-color-adjust:exact}
 }

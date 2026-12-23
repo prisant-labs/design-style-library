@@ -110,9 +110,21 @@ function revealRecord(parent,showDetail=false){
 
 function navigateRecord(event){
  const row=event.target.closest('.entry')
- if(!row||event.ctrlKey||event.metaKey||event.altKey)return false
+ if(event.ctrlKey||event.metaKey||event.altKey)return false
+ const stop=event.target.closest('button.lineStop')
+ if(stop){
+  const count=stop.closest('.proof').querySelectorAll('.entry').length
+  const move={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1,Home:-count,End:count,PageUp:-6,PageDown:6}
+  if(!Object.hasOwn(move,event.key))return false
+  event.preventDefault()
+  const jump=stop.closest('.routeStrip').querySelector('.lineJump')
+  jump.dataset.id=Math.max(0,Math.min(count-1,+stop.dataset.id+move[event.key]))
+  jump.click()
+  return true
+ }
+ if(!row)return false
  const rack=row.closest('.drawerRack'),grid=row.closest('.k-drawer')
- if(!rack&&!row.closest('.registerIndex')&&!grid)return false
+ if(!rack&&!row.closest('.registerIndex,.layout-map')&&!grid)return false
  const rows=row.parentElement.querySelectorAll('.entry')
  const columns=rack?3:grid&&rows.length>1&&rows[1].offsetTop===rows[0].offsetTop?
   Array.from(rows).filter(b=>b.offsetTop===rows[0].offsetTop).length:1
@@ -131,15 +143,23 @@ function navigateRecord(event){
  return true
 }
 
+function recordTarget(b){
+ if(b.closest('.routeStrip'))return '.lineStop[aria-current]'
+ if(b.matches('.pNext'))return '.pNext'
+ return b.closest('.steps')?'.steps .lit':'.entry.selected'
+}
+
 function proofLead(mix,medium,idx,rs,scenario=S.case){
  const [,a,l]=mix.map(mixItem),k=l.layout
  const [name,meta,note,obj]=rs[idx]||['No entries','Add an item to your project','']
  const art=rs.length?specimenArt(idx,mix,obj,'',[name,meta].filter(Boolean).join(' · '),scenario):''
+ const line=l.key==='map'?transitLine(rs,idx,medium,scenario):''
+ const onward=l.key==='map'&&medium==='p'?transitNext(rs,idx,scenario):''
  const mount=l.drawer?' data-slot="'+idx+'"':''
  const number=l.drawer?(rs.length?nightRegister.code(idx):'Empty'):null
  const source=obj&&l.drawer?'<a href="'+e(obj.url)+'" target="_blank" rel="noopener noreferrer">Museum record ↗</a>':''
  const position=a.edition?' data-ink-position="'+inkPress.sunAt(idx).join(',')+'"':''
- return `<div class="lead"${position}${mount}>${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${number||(k==='route'?'Stop':k==='plate'?'Fig.':'№')+' '+pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>'+source:''}${l.drawer&&rs.length&&medium!=='p'?'<button class="drawerBack">Back to mount ↑</button>':''}</div></div>`
+ return `<div class="lead"${position}${mount}>${line}${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${!rs.length?'Empty':number||(k==='route'?'Stop':k==='plate'?'Fig.':'№')+' '+pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>'+source:''}${l.drawer&&rs.length&&medium!=='p'?'<button class="drawerBack">Back to mount ↑</button>':''}</div>${onward}</div>`
 }
 
 function proof(mix,medium=S.medium,selected=S.selected,p=project(),scenario=S.case){
@@ -154,20 +174,24 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project(),scenario=S.ca
  let rows=mounted?nightRegister.rack(rs,idx,mix,scenario):`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
   let active=i===idx
   let inner=`${!l.drawer&&(k==='drawer'||k==='blocks'||k==='strips')?specimenArt(i,mix,obj,'mini',[name,meta].filter(Boolean).join(' · '),scenario):''}<span class="num">${k==='shell'?'&gt; ':''}${l.drawer?nightRegister.code(i):pad(i)}</span><span class="rName">${e(name)}</span><span class="rMeta">${e(meta||'Details pending')}</span>`
+  if(medium==='p'&&l.key==='map'&&rs.length<=12)inner+='<span class="paper-ref">'+transitReference(scenario)+pad(i+1)+'</span>'
   return medium==='p'?`<div class="entry ${active?'selected':''}">${inner}</div>`:btn('entry',inner,'entry '+(active?'selected':''),i,'','aria-pressed="'+active+'"')
  })}</div>`
  if(!mounted&&rs.length>12){
   const nav=medium==='p'?'':`<div class="registerNav">${btn('entry','First','registerFirst',0,'First record')}<span>${rs.length} records</span>${btn('entry','Last','registerLast',rs.length-1,'Last record')}</div>`
   rows='<div class="registerIndex">'+nav+rows+'</div>'
  }
- const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
- let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(mounted||medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
+ const section=l.key==='map'&&scenario==='Your content'&&rs.length<=12?'§ ':''
+ const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${section}${n}</div></div>`
+ let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,rs.length<=12?pad(idx+1):'02'):heading+title+'<div class="pBody">'+(mounted||medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
  return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}${l.program?' foldedProof':''}${l.drawer?' drawerProof':''}"${l.drawer?' data-lining="'+l.drawer.lining.toLowerCase()+'"':''} style="${vars}${l.drawer?';--nearby:'+l.drawer.amount/100:''}">${body}</div></div>`
 }
 function mixDescription(mix){
  const [t,a,l,c]=mix.map(mixItem)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
- const rules=[t.type,material,l.drawer||l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
+ const rules=[t.type,material,l.key==='map'?
+  'Let reading order set the route. Label up to six stops at once and ring the current one. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.':
+  l.drawer||l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
 }
@@ -185,7 +209,7 @@ function brief(mix,m=S.medium){
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
  ...rules.map((r,i)=>'- '+parts.label(i,mix)+' from '+allName(mix[i])+' - '+r),
  '## Build for '+mediumNames[m],m==='p'&&(l.drawer||p.records.length>12)?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
- m==='p'?'Check each record number and test a grayscale print.':arrangements[l.layout][1],
+ m==='p'?'Check each record number and test a grayscale print.':l.key==='map'?'Let readers pick a stop by name, move with arrow keys and jump to either end with Home and End.':arrangements[l.layout][1],
  '## Starting values',`Paper ${z.paper} · ink ${z.ink} · accent ${z.accent} · on accent ${z.marked} · secondary ${z.secondary}. Body contrast ${contrast(z.paper,z.ink).toFixed(1)}:1. Recheck against textures and states.`,
  'Display '+({Georgia:'Georgia',Caveat:'Caveat',DM:'DM Sans',Grenze:'Grenze Gotisch',Space:'Space Grotesk',DMMono:'DM Mono',Barlow:'Barlow Condensed',Bodoni:'Bodoni Moda'})[z.display]?.toString()+' / reading '+(z.reading==='DM'?'DM Sans':'Georgia'),
  '## Preserve the supplied copy',...p.records.map((r,i)=>(l.drawer?nightRegister.code(i):pad(i))+' · '+r.slice(0,3).join(' · ')),
@@ -205,9 +229,10 @@ const starter=[['news','synth','map'],getMix('cabinet'),['mag','riso','wood'],['
 function mixer(){
  if(parts.missing(S.mix))return parts.recovery()
  return `<div class="title"><h1>Style mixer</h1><div class="line">${parts.history()}${btn('load',icon('dice')+' Try a recipe','outline')}${btn('saveMix',icon('book')+' Save mix','black')}</div></div>
- ${controls()}${parts.dock()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[mixItem(S.mix[2]).layout][1]}</div></div>
+ ${controls()}${parts.dock()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':S.mix[2]==='map'&&S.case==='Your content'?'Section numbers stay with the entries when text flows across pages.':'Facing pages · printed cross-references'):S.mix[2]==='map'?'Choose a stop · arrow keys move along the line · Home and End jump to the terminals':arrangements[mixItem(S.mix[2]).layout][1]}</div></div>
  <aside>${parts.editor()}
  <div class="line actions">${btn('brief',icon('copy')+' Get design brief','black grow','mix')}${btn('export','Export '+icon('download'),'outline','mix')}</div>
+ ${S.mix[2]==='map'&&project().records.length?btn('ticket','<svg width="25" height="34" viewBox="0 0 25 34" aria-hidden="true"><path d="M2 1H23V22Q18 25 23 28V33H2V28Q7 25 2 22Z" fill="currentColor"/><path d="M7 6V12L12 17H19M6 25H19" stroke="var(--paper)" stroke-width="2" fill="none"/><circle cx="12" cy="17" r="4" fill="var(--hot)"/></svg><span>Make a route ticket<small>Print a bookmark or save an SVG</small></span>'+icon('arrow'),'ticketLink'):''}
  <div class="partShare">${btn('recipeCard',icon('out')+' View & share recipe card','text')}<small>Shares ingredients only</small></div>
  <div class="matter">${html(mixDescription(S.mix),(s,i)=>'<h3>'+parts.label(i)+'</h3><p>'+e(s)+'</p>')}<h3>${mediumNames[S.medium]}</h3><p>${surfaceNotes[S.medium]}</p></div>
  </aside></div>`

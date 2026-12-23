@@ -386,10 +386,10 @@ const actions={
  entry:(i,b)=>{
   if(b.closest('#nightDesk,#cabinetProject'))return nightRegister.choose(+i,!!b.closest('#nightDesk'))
   if(b.closest('#programProject'))return playbill.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
-  if(b.closest('#inkProject'))return inkPress.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
+  if(b.closest('#inkProject'))return inkPress.choose(+i,recordTarget(b))
   S.selected=+i;persist()
   let par=b.closest('[data-proof],#working,.enlarging .stage')
-  const target=b.classList.contains('pNext')?'.pNext':b.closest('.steps')?'.steps .lit':'.entry.selected'
+  const target=recordTarget(b),onLine=!!b.closest('.routeStrip')
   const data=project()
   $$('[data-proof],#working,.enlarging .stage').forEach(p=>{
    const mix=p.id==='working'?S.mix:getRecipe(p.dataset.proof||expanded)
@@ -403,11 +403,11 @@ const actions={
     })
     if($('.pNext',p))$('.pNext',p).dataset.id=String((+i+1)%data.records.length)
    }else p.innerHTML=proof(mix,S.medium,S.selected,data)
-   revealRecord(p,p===par)
+   revealRecord(p,p===par&&!onLine)
   })
   $(target,par)?.focus({preventScroll:true})
  },
- edit,brief:showBrief,expand:enlarge,
+ edit,brief:showBrief,expand:enlarge,ticket:openTicket,
  prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
  export:showBrief,copyBrief:()=>copy($('#brief').value),
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),

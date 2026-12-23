@@ -167,11 +167,20 @@ The [picture index](https://projects.prisantlabs.com/design-style-library/#index
 
 Turn **With artwork** off to search the [full index](https://projects.prisantlabs.com/design-style-library/#index). Try a work title such as “Tomb with Sphinxes” or an artist’s name to find linked entries. Share a field with its address or use **Copy public link** on an individual entry. Search text and category choices stay out of those links.
 
+## Take the route with you
+
+Open [Hidden Flora](https://projects.prisantlabs.com/design-style-library/examples/field-guide.html), switch to **Mobile app** and choose **Painted fern** on the line. The instrument key lights up, the needle turns and the description follows. Use arrow keys to move one stop, Page Up and Page Down to move six, or Home and End to reach the terminals. On a very narrow strip the numbers stand in for the names.
+
+- **Save route ticket SVG** keeps the current stop and up to five neighbors on an ivory bookmark. [See a ticket](https://projects.prisantlabs.com/design-style-library/examples/route-ticket.svg) or [read the seven-page A5 edition](https://projects.prisantlabs.com/design-style-library/output/pdf/hidden-flora.pdf).
+- To try your own text, [preview Newspaper × Analog Synthesizer × Transit Atlas](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map). Open it in Mixer and choose **Edit content**. The line follows your list in order. The bends carry no distance or geographic information.
+- With **Transit Atlas** as structure, choose **Make a route ticket** in Mixer. Pick a different highlight without moving your project selection. Choose ivory or your project colors. Print at actual size or save the SVG. The ticket takes the title, names and captions. It shortens long labels and leaves out notes. Editable SVG text may look different in software that ignores embedded fonts.
+- The PDF view shows an index and one detail. In the exported working HTML choose **Print full guide** for the whole sequence. Personal projects use section numbers marked § because text can run across pages. The printed index can shorten long labels. Full entries follow. For more than twelve stops the print edition uses a continuous register.
+
 ## Test a design with 200 records
 
 In [Mixer](https://projects.prisantlabs.com/design-style-library/#mixer), choose **Field survey · 200** from the content menu. Select **Last** to visit West spit. Step back with the up arrow and watch the shoreline move. The maps show a fictional survey. Switch between phone, desktop and website to see whether the same caption is still easy to find.
 
-With a record focused, use Home or End to jump to either end of the list. Page Up and Page Down move ten records at a time. For the survey that takes you to the same visit at another station.
+With a record focused in the list, use Home or End to jump to either end of the list. Page Up and Page Down move ten records at a time. For the survey that takes you to the same visit at another station.
 
 Choose **Edit content** to try your own records. Use one line per record in the form `Title | Caption | Details`. If two titles match, give them distinct captions. The downloaded HTML contains your text.
 

@@ -10,7 +10,7 @@ Original combination. Resolve conflicts by letting structure control order, typo
 
 - Material & color from Analog Synthesizer - Use wood, metal, plastic. Let warm wood enclose black metal and use amber only on the active key.
 
-- Structure from Transit Atlas - Thread a numbered route through the stops. A change of section gets a transfer ring, a line name and a return link.
+- Structure from Transit Atlas - Let reading order set the route. Label up to six stops at once and ring the current one. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.
 
 ## Build for PDF
 
@@ -18,7 +18,7 @@ Use a facing spread with a numbered index and a full detail page. Replace live c
 
 Design a cover and an interior page with running heads, repeatable margins, page references and readable notes. Supply selectable text, tagged headings, correct reading order and descriptive alternatives. Flatten interactive ideas to numbered steps or cross-references.
 
-Give every index entry a page or figure reference. Test the result on a grayscale print.
+Check each record number and test a grayscale print.
 
 ## Starting values
 

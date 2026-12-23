@@ -23,16 +23,18 @@ function prototypeRuntime(revealRecord,navigateRecord,drawerEvent){
    const first=$('.page')
    first.querySelector('.pHead b').textContent=data.count+' entries'
    first.querySelectorAll('.entry').forEach((row,j)=>{
+    if(row.querySelector('.paper-ref'))return
     const ref=document.createElement('span')
     ref.className='paper-ref';ref.textContent='p. '+String(j+2).padStart(2,'0');row.append(ref)
    })
+   page.querySelector('.folio').textContent=data.title+' · '+data.section+String(i+2).padStart(2,'0')
    page.classList.add('screen-detail')
    for(let j=0;j<data.count;j++){
     let p=page.cloneNode(true)
     p.classList.remove('screen-detail');p.classList.add('printonly')
     p.querySelector('.lead').outerHTML=model.leads[j]
     p.querySelector('.pHead').textContent='Entry / '+String(j+1).padStart(2,'0')
-    p.querySelector('.folio').textContent=data.title+' · '+String(j+2).padStart(2,'0')
+    p.querySelector('.folio').textContent=data.title+' · '+data.section+String(j+2).padStart(2,'0')
     page.parentNode.append(p)
    }
    if(data.field)root.querySelectorAll('.page:not(.screen-detail)').forEach((pg,n)=>{
@@ -48,17 +50,25 @@ function prototypeRuntime(revealRecord,navigateRecord,drawerEvent){
  root.onclick=ev=>{
   const b=ev.target.closest('[data-act=entry]')
   if(b&&data.count){
-   const kind=b.matches('.pNext')?'.pNext':b.closest('.steps')?'.steps button.lit':'.selected'
+   const kind=recordTarget(b),onLine=!!b.closest('.routeStrip')
    if($('.drawerRack')){
     $('.drawerFind').value=''
     $('.drawerResults').replaceChildren()
    }
    paint(Number(b.dataset.id));$(kind)?.focus({preventScroll:true})
-   revealRecord(root,true)
+   revealRecord(root,!onLine)
   }
  }
  for(const k of ['input','change','keydown','click'])root.addEventListener(k,drawerEvent)
  root.addEventListener('keydown',navigateRecord)
+ const saveTicket=document.getElementById('saveTicket')
+ if(saveTicket)saveTicket.onclick=async()=>{
+  const records=Array.from(root.querySelectorAll('.entry'),row=>[
+   row.querySelector('.rName').textContent,row.querySelector('.rMeta').textContent
+  ])
+  const svg=await routeTicket({title:data.title,records},selected,data.ticket,true,document.querySelector('style').textContent)
+  download('forma-ticket.svg',svg,'image/svg+xml')
+ }
  preview.onchange=()=>paint(selected)
  document.querySelector('#print').onclick=()=>{preview.value='p';paint(selected);window.print()}
  paint(selected)
@@ -69,7 +79,7 @@ function fetchKit(){
   let script=document.createElement('script')
   script.onload=()=>resolve(window.FORMA_KIT)
   script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
-  script.src='kit.js?v=13'
+  script.src='kit.js?v=14'
   document.head.append(script)
  })
  return pendingKit
@@ -109,7 +119,9 @@ async function exportPrototype(mix,m,sample=null){
  <tr><th scope="col">${drawer?'Drawer':'No.'}</th><th scope="col">Record</th><th scope="col">Notes</th></tr></thead>
  <tbody>${html(p.records,([name,meta,note],i)=>'<tr><th scope="row">'+(drawer?nightRegister.code(i):pad(i))+'</th><td><strong>'+e(name)+'</strong><small>'+e(meta||'Details pending')+'</small></td><td>'+e(note||'')+'</td></tr>')}</tbody>
  </table>`:''
- const title=e(p.title),payload=JSON.stringify({states,images,selected,register,field:scenario==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
+ const ticket=mix[2]==='map'&&p.records.length?ink:null
+ const section=ticket&&scenario==='Your content'?'§ ':''
+ const title=e(p.title),payload=JSON.stringify({states,images,selected,register,ticket,section,field:scenario==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
  const file=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} · Design proof</title>
  <style>${kit.css}
@@ -135,7 +147,21 @@ async function exportPrototype(mix,m,sample=null){
  .m-p .page .entry{color:#2c2721!important;background:transparent!important;box-shadow:none!important;padding:1.05em 0 1.05em .3em;gap:1em;border-top:1px solid #824c2e55}
  .m-p .page .rMeta{font-size:8.5pt}
  .m-p .page .selected .rName{text-decoration:none}
- .m-p .page .entry:after{display:none}
+ .m-p .proof:not(.k-route) .page .entry:after{display:none}
+ .m-p .k-route .page .entry{border-top:0}
+ .m-p .k-route .page .entry:before,.m-p .k-route .page .entry:after{background:#824c2e}
+ .m-p .layout-map .routeStrip,.m-p .layout-map .onward{--paper:#f6efdd;--ink:#2c2721;--accent:#824c2e;--marked:#f6efdd;--rule:#824c2e}
+ .m-p .layout-map .lineMap{font-size:8pt;height:9.8em}
+ .m-p .layout-map .printonly .pHead{display:none}
+ .m-p .layout-map .printonly .visual{width:68%}
+ .m-p .layout-map .printonly .caption{margin:.65em 0 0;padding-block:.12em}
+ .m-p .layout-map .printonly .caption p{margin-bottom:.2em}
+ .m-p .layout-map .printonly .onward{margin-top:.7em;padding:.65em 0 .2em}
+ .m-p .layout-map .printonly .folio{padding-top:.5em}
+ .m-p .layout-map .page:has(.entry:nth-child(8)) .entry{padding-block:.37em;font-size:9.5pt;line-height:1.22;gap:.72em}
+ .m-p .layout-map .page:has(.entry:nth-child(8)) :is(.rName,.rMeta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .m-p .layout-map .printonly:has(.art img) .caption strong{font-size:16pt;line-height:1.1}
+ .m-p .layout-map .printonly:has(.art img) .caption p{font-size:10pt;line-height:1.35}
  .m-p .page .num{background:#28251e!important;color:#f6efdd!important;outline:1px solid #824c2e}
  .paper-ref{display:inline;white-space:nowrap;font:8pt DMMono;color:#814326}
  .fieldpad{display:block;margin:.8em 0 .4em;padding-top:.65em;border-top:2px solid #83441e}
@@ -161,8 +187,8 @@ async function exportPrototype(mix,m,sample=null){
  .printRegister thead tr:last-child th:first-child{width:12%}
  .printRegister td:last-child{padding-right:0}
  }
- </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
+ </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select>${ticket?'<button class="outline" id="saveTicket">Save route ticket SVG</button>':''}<button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
  <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · Forma study · ${scenario==='Museum register'?'Cleveland Museum of Art · CC0':scenario==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
- <script id="project" type="application/json">${payload}</script><script>${syncDrawer.toString()}\n(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()},${drawerEvent.toString()});</script></body></html>`
+ <script id="project" type="application/json">${payload}</script><script>${ticket?routeTicket.toString()+'\n'+download.toString()+'\n':''}${recordTarget.toString()}\n${syncDrawer.toString()}\n(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()},${drawerEvent.toString()});</script></body></html>`
  download('forma-prototype.html',file,'text/html')
 }
