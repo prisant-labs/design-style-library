@@ -694,5 +694,353 @@
         87
       ]
     }
+  },
+  "sachplakat": {
+    "alt": "A scarlet pencil sharpener sits on dark green beneath an enormous cream word. One curled shaving travels off the left edge.",
+    "svg": "2f4070e9855b0098742697ece5f6e963f49ab282888932dc8b7324d937d3692a",
+    "cover": "2db9f9bf67c32a947930149aab435b7a1d158ad0409622929cf576a1166bbef7",
+    "signal": {
+      "tone": [
+        12,
+        37,
+        33,
+        13,
+        12,
+        4,
+        1,
+        -13,
+        -7,
+        -10,
+        -8,
+        -9,
+        -18,
+        -19,
+        -21,
+        -6
+      ],
+      "edge": [
+        5,
+        9,
+        9,
+        5,
+        8,
+        8,
+        10,
+        2,
+        4,
+        15,
+        6,
+        4,
+        1,
+        6,
+        3,
+        4
+      ],
+      "angle": [
+        43,
+        10,
+        18,
+        19,
+        5,
+        5
+      ],
+      "texture": [
+        100,
+        68,
+        19,
+        22,
+        75
+      ]
+    }
+  },
+  "rotulo": {
+    "alt": "Hand-painted red letters cast a blue shadow on a yellow bakery wall. A striped awning spans the sign and a framed picture of a concha.",
+    "svg": "f34cb13fde4e4f9855be6aa683b37aa9aba18bf9c4f2d1f313d58c477d7f2a12",
+    "cover": "c087f7e9572402a406a275ea38e2fdf7773e7b1d93d873b0ed9eb6b0ca0dd104",
+    "signal": {
+      "tone": [
+        7,
+        10,
+        -3,
+        6,
+        1,
+        -0.0,
+        3,
+        19,
+        3,
+        -13,
+        -0.0,
+        -1,
+        -2,
+        -11,
+        -7,
+        -12
+      ],
+      "edge": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        6,
+        6,
+        4,
+        5,
+        7,
+        6,
+        6,
+        9,
+        11,
+        9,
+        10
+      ],
+      "angle": [
+        26,
+        13,
+        13,
+        40,
+        4,
+        5
+      ],
+      "texture": [
+        149,
+        65,
+        41,
+        39,
+        123
+      ]
+    }
+  },
+  "prairie": {
+    "alt": "Low roofs cut through a setting sun. Brick courses, long ledges and amber windows repeat the same horizontal line around one tall chimney.",
+    "svg": "d3244ac8a58807b1945537436c738ae529fb7cb65f0733196d3071eb9ed26d9e",
+    "cover": "b307364ad17e4c576d2eab6cc4eb3dc1b72ad3b4bc127fa9e246e74b7a8f2bb1",
+    "signal": {
+      "tone": [
+        27,
+        22,
+        35,
+        22,
+        -9,
+        -4,
+        -2,
+        -9,
+        9,
+        11,
+        0,
+        2,
+        -31,
+        -21,
+        -20,
+        -31
+      ],
+      "edge": [
+        1,
+        2,
+        1,
+        2,
+        8,
+        12,
+        14,
+        9,
+        6,
+        10,
+        10,
+        6,
+        1,
+        8,
+        8,
+        1
+      ],
+      "angle": [
+        24,
+        6,
+        8,
+        54,
+        4,
+        4
+      ],
+      "texture": [
+        94,
+        58,
+        22,
+        26,
+        51
+      ]
+    }
+  },
+  "planisphere": {
+    "alt": "A pair of gilded sky discs with radial grids, imaginary star fields, fine orbital guides and a small sun and moon between them. Not a navigation chart.",
+    "svg": "0630e13201dba426952b86121300ef10fded90f61ee2627e811a9c0ed84d92b7",
+    "cover": "e373768e347a1cd507b83304ddcc4527a9cab9d83bd07c949fd3421e2d1203bf",
+    "signal": {
+      "tone": [
+        -5,
+        20,
+        22,
+        -5,
+        -5,
+        -4,
+        -2,
+        -5,
+        -3,
+        -2,
+        -3,
+        -3,
+        -2,
+        0,
+        -2,
+        -3
+      ],
+      "edge": [
+        4,
+        14,
+        15,
+        4,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        5,
+        6,
+        6,
+        5
+      ],
+      "angle": [
+        30,
+        17,
+        14,
+        25,
+        7,
+        7
+      ],
+      "texture": [
+        43,
+        32,
+        19,
+        17,
+        35
+      ]
+    }
+  },
+  "apothecary": {
+    "alt": "A cream ticket hangs at an angle on a green glass bottle. A moon and stag sit between two leafy sprays, above red capitals and a small second line.",
+    "svg": "07d4b567855b7c7a77c137e7e8ed0785ce68b37e40810eecb1e5431acd7e2b8f",
+    "cover": "cb9d5e4c52e5f5d39e2a131e63098336237f3eb3d8da88703b05934a54f51cf9",
+    "signal": {
+      "tone": [
+        5,
+        -31,
+        -6,
+        15,
+        -17,
+        3,
+        9,
+        16,
+        -19,
+        34,
+        33,
+        20,
+        -27,
+        -13,
+        -19,
+        -3
+      ],
+      "edge": [
+        3,
+        8,
+        7,
+        2,
+        4,
+        9,
+        14,
+        5,
+        4,
+        11,
+        11,
+        5,
+        3,
+        4,
+        5,
+        4
+      ],
+      "angle": [
+        42,
+        11,
+        13,
+        23,
+        5,
+        6
+      ],
+      "texture": [
+        136,
+        71,
+        18,
+        20,
+        71
+      ]
+    }
+  },
+  "gis-layout": {
+    "alt": "A winding river crosses a block grid. Mint parcels, orange insets and hatched rectangles repeat inside a boxed legend. A locator marks the district.",
+    "svg": "bb6eeed04c5f7751f907a46c7aca0794fa0350aad19fb7ab2176851c7145c611",
+    "cover": "29c884148563933543f24608caf8b788129245f1fe5589244797aa605eeba902",
+    "signal": {
+      "tone": [
+        -9,
+        -19,
+        -12,
+        3,
+        17,
+        16,
+        -4,
+        10,
+        16,
+        9,
+        -8,
+        -5,
+        11,
+        4,
+        -7,
+        -22
+      ],
+      "edge": [
+        7,
+        9,
+        7,
+        8,
+        5,
+        5,
+        7,
+        5,
+        6,
+        7,
+        6,
+        6,
+        4,
+        4,
+        6,
+        9
+      ],
+      "angle": [
+        30,
+        10,
+        15,
+        36,
+        5,
+        5
+      ],
+      "texture": [
+        184,
+        56,
+        29,
+        32,
+        43
+      ]
+    }
   }
 }

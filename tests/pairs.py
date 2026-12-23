@@ -33,7 +33,8 @@ with sync_playwright() as pw:
         page.goto(base + 'directory.html#view?set=guides&Features=Editable+SVG')
         page.wait_for_selector('#libSearch')
         keys = page.evaluate('queue.map(g=>g.key)')
-        assert set(keys) == {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
+        room_keys = {'sachplakat', 'rotulo', 'prairie', 'planisphere', 'apothecary', 'gis-layout'}
+        assert set(keys) == room_keys | {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
                              'seed-packet', 'chicha', 'metabolism', 'epaper', 'isotype', 'rinpa'}, keys
         shot('directory')
         for query, key in [('型紙', 'katagami'), ('琳派', 'rinpa'), ('afiche chicha', 'chicha'), ('filete porteno', 'filete')]:
@@ -53,7 +54,7 @@ with sync_playwright() as pw:
         ready()
         page.evaluate("S.custom.title='Preserved';S.saved=['riso'];persist()")
         original = page.evaluate('S.mix.slice()')
-        for key in keys:
+        for key in (k for k in keys if k not in room_keys):
             page.locator('.pairNav .pairRail a[href="#pair/' + key + '"]').click()
             ready()
             assert page.url.endswith('#pair/' + key)

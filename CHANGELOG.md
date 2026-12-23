@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Print Room
+
+- Set one title and caption across six original illustrations. Try four alternate ink sets, change the words in an enlarged view and copy in your current project title. Edits stay in the tab and in any files you download.
+- Download an editable SVG, a 2700 × 1800 PNG or a printable HTML sheet of all six. The sheet opens offline without scripts.
+- Find the new guides with the Print Room filter. They cover Sachplakat, Rótulo mexicano, Prairie School, Celestial Planisphere, Apothecary Label and GIS Map Layout. The collection now has 150 illustrated guides, 18 editable vector illustrations and 703 distinct pictures including 601 museum works.
+
 ### From object to diagram
 
 - Added twelve museum studies and six comparisons. Follow two shield shapes through a tapestry, switch figure and ground on a pair of vessels or find the fold in four shades of brown.

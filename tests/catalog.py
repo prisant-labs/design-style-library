@@ -48,6 +48,14 @@ for row in vectors:
  assert root.find('{*}desc').text==visuals['alt']==g['art']['alt']
  assert len(visuals['alt'])>40 and root.find('{*}title').text
  assert root.find('{*}metadata').text.strip()==Path('LICENSE').read_text('utf8').strip()
+ if 'printRoom' in g:
+  inks=g['printRoom']['inks']
+  assert len(set(inks))==len(inks)==4 and set(inks)==set(g['palette'])
+  assert len(g['printRoom']['description'])>40 and g['printRoom']['tip'] and root.get('viewBox')=='0 0 900 600'
+  marks=[n for n in root.iter() if n.get('data-print')]
+  assert {n.get('data-print') for n in marks}=={'title','caption'}
+  assert all(n.tag.endswith('}text') and 0<float(n.get('data-width'))<=900 and n.text for n in marks)
+  assert len({(n.get('data-print'),n.text) for n in marks})==2
  if 'layers' in g:
   assert len(g['layers'])==3 and len({label for label,_ in g['layers']})==3
   assert all(label and note.strip() for label,note in g['layers'])

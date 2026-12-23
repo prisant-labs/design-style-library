@@ -670,5 +670,365 @@
         "The six folds divide the field at equal intervals. The flowers follow a different rhythm. See where a seam passes through the moon."
       ]
     ]
+  },
+  {
+    "key": "sachplakat",
+    "name": "Sachplakat",
+    "family": "Ornament & print",
+    "layout": "stage",
+    "font": "block",
+    "era": "1910s",
+    "density": 1,
+    "moods": [
+      "bold",
+      "direct",
+      "playful"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "Plakatstil",
+      "object poster",
+      "Sachplakate",
+      "German poster style"
+    ],
+    "palette": [
+      "#105346",
+      "#fff0bb",
+      "#ff532b",
+      "#102421"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Let a single useful thing occupy the advertising space. Give it one identifying word and one shape that tells us how the object works.",
+    "type": "Use a solid, heavy face at the width of the object or wider. Put any indispensable qualifier far below in small, widely spaced type.",
+    "materialNote": "Make paper show between two large fields of ink. Reserve the brightest sliver for a blade, a bend or a catch of light.",
+    "exercise": "Cover the name. Can a viewer identify the tool from the opening and the shaving alone? Remove one more detail before adding the name back.",
+    "caution": "A busy scene can drown the product. Remove the table, hand and room before enlarging the object.",
+    "variants": "Single hard shadow / bold cutout with one moving part",
+    "refs": [
+      {
+        "name": "Cooper Hewitt · Seduced by an Object Poster",
+        "url": "https://www.cooperhewitt.org/2013/05/16/seduced-by-an-object-poster/",
+        "note": "The exhibition essay compares a minimal match advertisement with a typewriter poster. Here a fictional sharpener stands in for the product."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#102421",
+        "#fff0bb",
+        "#ff532b",
+        "#105346"
+      ],
+      "description": "A pencil sharpener sits beneath an oversized title. One curled shaving travels off the left edge.",
+      "tip": "The shaving enters from the left and stops at the sharpener. Try a three-letter name. Does it still balance that curve?"
+    }
+  },
+  {
+    "key": "rotulo",
+    "name": "Rótulo mexicano",
+    "family": "Margins & lettering",
+    "layout": "frame",
+    "font": "block",
+    "era": "Contemporary",
+    "density": 2,
+    "moods": [
+      "playful",
+      "bold",
+      "warm"
+    ],
+    "materials": [
+      "paint",
+      "plaster"
+    ],
+    "aliases": [
+      "rotulismo",
+      "rótulos mexicanos",
+      "pintura de rótulos",
+      "Mexican sign painting",
+      "letrero pintado"
+    ],
+    "palette": [
+      "#ffbc31",
+      "#143a59",
+      "#cf3025",
+      "#fff3d8"
+    ],
+    "best": [
+      "w",
+      "m"
+    ],
+    "rule": "Fit the name to a real patch of wall. Let a painted image tell someone what the shop sells before they reach the entrance.",
+    "type": "Give a short name the broadest brush. Tilt its baseline with a rising stroke, then place the trade on a quieter band above it. Keep accents clear of the band.",
+    "materialNote": "Build the relief in three passes. Lay down a displaced shadow, leave a light keyline and paint the letter face last.",
+    "exercise": "Sketch the window first. Fit a name beside it. Stand across the street and see whether the word and the loaf still make one sign.",
+    "caution": "A shadow running into the letter counters can turn an O into a spot. Open the counters before adding more outline.",
+    "variants": "Bakery wall with an awning / compact market cart panel",
+    "refs": [
+      {
+        "name": "Emilio Ocampo · Rótulos Chidos",
+        "url": "https://www.emilioocampo.work/curatorial/rotulos-chidos",
+        "note": "Ocampo documents hand-painted signs in Mexico in their everyday settings. This invented bakery uses an awning, a service window and a tiled base to set the bounds of the lettering."
+      },
+      {
+        "name": "Letterform Archive · Mexican Rótulos",
+        "url": "https://letterformarchive.org/shop/mexican-rotulos-an-endangered-species/",
+        "note": "A discussion of the people and places behind the painted signs on Mexico City stalls and carts. One imagined shop cannot describe the range of local sign painters."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#143a59",
+        "#fff3d8",
+        "#cf3025",
+        "#ffbc31"
+      ],
+      "description": "Painted letters cast a deep shadow across a bakery wall. A striped awning spans the sign and a framed picture of a concha.",
+      "tip": "The word gets the wall. The concha gets the window. Try a longer name and watch how the shadow stays inside its bay."
+    }
+  },
+  {
+    "key": "prairie",
+    "name": "Prairie School",
+    "family": "Architecture",
+    "layout": "panorama",
+    "font": "book",
+    "era": "1900s",
+    "density": 1,
+    "moods": [
+      "quiet",
+      "warm",
+      "geometric"
+    ],
+    "materials": [
+      "brick",
+      "glass",
+      "wood"
+    ],
+    "aliases": [
+      "Prairie style",
+      "Prairie architecture",
+      "Robie House",
+      "horizontal eaves"
+    ],
+    "palette": [
+      "#152637",
+      "#ffdfa2",
+      "#d26234",
+      "#6da69a"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "rule": "Project one long roof past the walls. Repeat the same low horizon in a sill, a ledge and the joints between bricks.",
+    "type": "Use a restrained serif with open spacing on a long baseline. Let a small second line sit between two straight rules.",
+    "materialNote": "Alternate broad dark eaves with slivers of lit glass. Keep the brick courses finer and closer together than the window bars.",
+    "exercise": "Replace a building with five horizontal strokes and one upright. Shorten the two longest strokes until the shelter disappears, then bring them back.",
+    "caution": "Too many full-width rules flatten the depth. Stop each ledge at a different distance from the chimney.",
+    "variants": "Brick at sunset / winter eaves above a pale field",
+    "refs": [
+      {
+        "name": "Frank Lloyd Wright Trust · Frederick C. Robie House",
+        "url": "https://www.flwright.org/explore/frederick-c-robie-house",
+        "note": "The Trust describes an emphasis on the horizontal from the overhanging roof to the masonry joints. The house here is a new composition, including its window pattern."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#152637",
+        "#ffdfa2",
+        "#d26234",
+        "#6da69a"
+      ],
+      "description": "Low roofs cut through a setting sun. Brick courses, long ledges and windows echo a horizontal line around one tall chimney.",
+      "tip": "The chimney holds three long runs in place. Try a wide name so the lower line echoes the roof."
+    }
+  },
+  {
+    "key": "planisphere",
+    "name": "Celestial Planisphere",
+    "family": "Instruments & maps",
+    "layout": "seal",
+    "font": "serif",
+    "era": "Early modern",
+    "density": 3,
+    "moods": [
+      "poetic",
+      "dark",
+      "technical"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "brass"
+    ],
+    "aliases": [
+      "star atlas",
+      "celestial chart",
+      "sky map",
+      "planisphère",
+      "hemisphere chart"
+    ],
+    "palette": [
+      "#101e3a",
+      "#ffedc8",
+      "#d29b54",
+      "#407885"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "rule": "Hold a complex sky inside one rim. Tie the outer divisions to the spokes and use a second, smaller disc to explain a different cycle.",
+    "type": "Place the name outside the rim in generously spaced serif capitals. Keep angular labels short and let a fixed horizontal caption explain the chart.",
+    "materialNote": "Use the palest ink for the few brightest points. Set the fine grid one step above the ground so it disappears first at a distance.",
+    "exercise": "Give twelve stars three levels of brightness. Hide the grid and check which pattern survives. Add only enough of the grid to locate it again.",
+    "caution": "When the spokes outshine the stars the reader sees a wheel. Reduce the grid contrast before making every point larger.",
+    "variants": "Twin hemispheres / one sky with three small instruments",
+    "refs": [
+      {
+        "name": "Royal Museums Greenwich · Northern celestial hemisphere",
+        "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-543543",
+        "note": "The record pairs the main chart with tables and smaller diagrams. Here two invented skies share the page with a small sun and moon. The points do not give real star positions."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#101e3a",
+        "#ffedc8",
+        "#d29b54",
+        "#407885"
+      ],
+      "description": "Two discs with radial grids, imaginary stars, fine orbital guides and a small sun and moon between them. A fictional sky.",
+      "tip": "Both discs share the same scale. The large stars belong to imaginary constellations. Try a title as wide as the distance between the two centers."
+    }
+  },
+  {
+    "key": "apothecary",
+    "name": "Apothecary Label",
+    "family": "Everyday graphics",
+    "layout": "frame",
+    "font": "serif",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "ornate",
+      "archival",
+      "warm"
+    ],
+    "materials": [
+      "paper",
+      "glass",
+      "ink"
+    ],
+    "aliases": [
+      "pharmacy label",
+      "druggist label",
+      "prescription label",
+      "étiquette de pharmacie"
+    ],
+    "palette": [
+      "#fff1cd",
+      "#163a33",
+      "#9d302d",
+      "#d6a257"
+    ],
+    "best": [
+      "p",
+      "m"
+    ],
+    "rule": "Build a nameplate around an identifying emblem. Let the ornament fill the shoulders of the label while the center stays open for the name.",
+    "type": "Choose a strong serif for the name. Separate it from the smaller descriptor with one heavy rule and one fine one.",
+    "materialNote": "Set the warm paper against a darker container. Use an ink border well inside the cut edge so small shifts in trimming leave the name intact.",
+    "exercise": "Make three labels that share one frame. Cover their names. Can a reader still pick out the moon from two different emblems?",
+    "caution": "Decoration can make an invented label look authoritative. Keep this exercise on fictional stationery and away from medicine instructions.",
+    "variants": "Hanging herbarium ticket / framed paper seal",
+    "refs": [
+      {
+        "name": "Wellcome Collection · Labels for pharmaceutical packaging",
+        "url": "https://wellcomecollection.org/works/aqm22vuj",
+        "note": "This collection gathers color lithographs for many products. Compare repeated label formats with the emblem and name on this imaginary herbarium ticket."
+      },
+      {
+        "name": "Culture.RF · Write-on label",
+        "url": "https://ar.culture.ru/en/subject/signatura",
+        "note": "The museum text describes custom pharmacy labels with identifying images and floral ornament. The moon, stag and leafy sprays are original."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#163a33",
+        "#fff1cd",
+        "#9d302d",
+        "#d6a257"
+      ],
+      "description": "A ticket hangs at an angle on a glass bottle. A moon and stag sit between two leafy sprays above the title and a smaller line.",
+      "tip": "The hole and string make a second axis above the stag. Compare a short name with the same word doubled. The rules stay fixed."
+    }
+  },
+  {
+    "key": "gis-layout",
+    "name": "GIS Map Layout",
+    "family": "Instruments & maps",
+    "layout": "plate",
+    "font": "grotesk",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "clear",
+      "systematic"
+    ],
+    "materials": [
+      "screen",
+      "paper"
+    ],
+    "aliases": [
+      "geographic information system",
+      "GIS cartography",
+      "map legend",
+      "land use map",
+      "thematic mapping"
+    ],
+    "palette": [
+      "#f7f0d9",
+      "#15393c",
+      "#fa663a",
+      "#76b596"
+    ],
+    "best": [
+      "d",
+      "w",
+      "p"
+    ],
+    "rule": "Give each class a fill and a second identifying mark. Carry both into the legend at the same scale. Put the overview in a separate corner.",
+    "type": "Use a compact sans serif for the place and monospaced labels for equal-length codes. Align the legend entries at one left edge.",
+    "materialNote": "Keep the river continuous under the map marks. Use hatching for one land use, a small inset for another and fine divisions for a third.",
+    "exercise": "Print the district in grayscale. Can you find one workshop and one garden from the legend? Check the locator at arm’s length.",
+    "caution": "A decorative hatch can look like a fourth class. Match spacing and angle between the key and every mapped parcel.",
+    "variants": "Land use panel / field survey with an inset locator",
+    "refs": [
+      {
+        "name": "QGIS · Overview of the print layout",
+        "url": "https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html",
+        "note": "The layout tools combine map views, legends, labels and scale bars. This fictional district separates the locator from the main legend and repeats the same symbols in the map."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#15393c",
+        "#f7f0d9",
+        "#fa663a",
+        "#76b596"
+      ],
+      "description": "A winding river crosses a block grid. Patterned parcels repeat inside a boxed legend. A locator marks the fictional district.",
+      "tip": "The title has a fixed column. The three patterns must still identify the parcels when you try Carbon ink."
+    }
   }
 ]

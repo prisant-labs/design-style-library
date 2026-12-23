@@ -1,0 +1,79 @@
+/* The Print Room keeps titles and swatches in a single control strip above the proofs. */
+.printRoom{margin:clamp(24px,3vw,54px) 0}
+.printHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.printTop,.printFoot,.printTools,.printNote{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.printTop>div{display:flex;align-items:baseline;gap:clamp(18px,2vw,36px)}
+.printTop p{margin:0;font-size:clamp(15px,1.2vw,19px);letter-spacing:-.025em}
+.printTop button{flex:none}
+.printBar{display:grid;grid-template-columns:1fr minmax(370px,34%);column-gap:3%;row-gap:6px;padding:18px 0 10px;margin:22px 0;border:none;min-inline-size:0;border-block:1px solid var(--line)}
+.printFields,.inkList,.printGrid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.printFields label,.printOptions strong{display:block;font-size:13px;line-height:1.5;font-weight:650}
+.printFields input{display:block;width:100%;height:54px;background:white;font-size:17px;font-weight:480;margin-top:5px}
+.inkList{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:5px}
+.printInks{display:flex;flex-direction:column;gap:3px;font-size:12px;height:54px;padding:6px;border:1px solid transparent;border-radius:8px}
+.printInks:hover{background:var(--soft)}
+.printInks[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.printInks span{display:flex;width:100%;height:17px;border-radius:3px;overflow:hidden}
+.printInks i{flex:1}
+.printTools{grid-column:1/-1;justify-content:flex-start;gap:0 20px;flex-wrap:wrap}
+.printTools .text{font-size:13px}
+.printTools small{margin-left:auto}
+.printGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.printPicture{display:block;width:100%;border-radius:9px;overflow:hidden;position:relative;background:var(--soft);cursor:zoom-in}
+.printPicture img,.printLarge img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.printPicture span{position:absolute;right:12px;bottom:12px;border-radius:50%;padding:10px;line-height:1;background:var(--paper);box-shadow:0 2px 12px #0002;opacity:0;transition:opacity .18s}
+.printPicture:hover span,.printPicture:focus-visible span{opacity:1}
+.printFoot{padding:5px 0 0;gap:6px}
+.printGuide,.printLink{min-height:38px;text-align:left;gap:5px}
+.printGuide{font-size:clamp(15px,1.1vw,19px);font-weight:650;letter-spacing:-.035em}
+.printGuide .ic{width:15px;color:var(--muted)}
+.printLink{font-size:13px;flex:none;color:#504f4b;padding:0 9px;border-radius:6px}
+.printLink:hover{background:var(--soft)}
+.printGuide:hover{color:#bb3415}
+.printNote{align-items:start;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:14px}
+.printNote p{max-width:55ch}
+.printLarge{display:grid;grid-template-columns:1fr minmax(295px,26%);gap:28px;align-items:center}
+.printLarge .printFields{gap:9px}
+.printLarge .printFields input{font-size:16px;padding:0 10px;height:44px}
+.printLarge p{margin:12px 0 24px;font-size:18px;letter-spacing:-.025em;color:var(--ink)}
+.printLarge small{display:block;margin:10px 0}
+.printLarge .line{flex-wrap:wrap}
+.printLarge .line:last-child{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;justify-content:space-between}
+@media(max-width:1080px){
+ .printGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .printTop>div{display:block}
+ .printTop p{margin-top:4px}
+ .printFields input{font-size:16px;padding:0 10px}
+ .printBar{grid-template-columns:1fr 330px}
+ .inkList{gap:4px}
+}
+@media(max-width:850px){
+ .printBar,.printLarge{grid-template-columns:1fr;gap:10px}
+ .printTools small{margin:0}
+ .printLarge p{margin-bottom:12px}
+ .printLarge .line:last-child{margin-top:14px}
+}
+@media(max-width:620px){
+ .printTop{align-items:flex-start;position:relative;display:block}
+ .printTop button{position:absolute;right:0;top:0;font-size:13px}
+ .printTop h1{font-size:clamp(30px,8.5vw,40px)}
+ .printTop p{margin-top:10px}
+ .printBar{margin:14px 0 20px;padding:12px 0}
+ .printFields{gap:8px}
+ .printFields input{height:44px}
+ .printFields input::placeholder{font-size:13px}
+ .inkList{gap:2px}
+ .printInks{padding:5px}
+ .printTools{gap:0 12px;justify-content:space-between}
+ .printTools small{width:100%;font-size:12px}
+ .printGrid{grid-template-columns:1fr}
+ .printNote{display:block}
+ .printLarge .line{gap:6px}
+ .printLarge .black,.printLarge .outline{padding:0 10px}
+}
+@media(max-width:370px){
+ .printTop button{padding:0 9px}
+ .printTools .text{font-size:12px;gap:4px}
+ .printTools{column-gap:8px}
+ .printInks{font-size:11px}
+}
