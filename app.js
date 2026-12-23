@@ -14,8 +14,9 @@ const saveButton=k=>ib('save','book',(saved(k)?'Unsave ':'Save ')+allName(k),k,'
 const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compare.includes(k)?'Remove from comparison · ':'Compare ')+allName(k),k,'cmp')
 const holdIcon=()=>icon('trail')
 function header(){
+ if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
- '<nav>'+html([['explore','Explore'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'</nav>'+
+ '<nav>'+html([['explore','Explore'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
 function card(g,why=''){
@@ -239,7 +240,9 @@ function enlarge(k){
 }
 
 function draw(){
+ document.body.dataset.view=page==='library'?document.documentElement.dataset.library:''
  header()
+ if(page==='library')return library.draw()
  content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails})[page]()
  if(page==='explore')results()
  if(page==='index')showTerms()
@@ -253,6 +256,10 @@ function go(dest){
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
+ if(location.hash==='#content'){content.focus();return}
+ if(document.documentElement.dataset.library&&(!location.hash||location.hash.startsWith('#view?'))){
+  hide();page='library';library.read();draw();return
+ }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
  if(r==='studies'){go('explore');actions.section('studies');return}
@@ -270,6 +277,7 @@ function setMix(mx){
 }
 function refreshMarks(k){
  persist();header()
+ if(page==='library')library.updateMarks()
  if(page==='saved'||page==='compare')draw()
  $$('button[data-id="'+k+'"].bookmark').forEach(b=>b.outerHTML=saveButton(k))
  $$('button[data-id="'+k+'"].cmp').forEach(b=>b.outerHTML=cmpButton(k))
@@ -403,7 +411,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
  if(ev.ctrlKey||ev.metaKey){if(ev.key==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
- if(ev.key==='/'&&!modal.open){ev.preventDefault();if(!$('#query'))go('explore');$('#query').focus()}
+ if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='library'){$('#libSearch').focus();return}if(!$('#query'))go('explore');$('#query').focus()}
  if(modal.open&&current){
   if(ev.key==='ArrowLeft')step(-1)
   if(ev.key==='ArrowRight')step(1)

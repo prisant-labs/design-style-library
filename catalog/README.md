@@ -24,6 +24,10 @@ The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a t
 
 For a close study, add a single row to [studies.txt](studies.txt) using the header and an existing object. Choose a detail at x and y percentages, describe what is observable, and mark the creative application separately. The final field links to a contrasting or related guide. The generated palette comes from the object. Its era label is a broad search cue. The museum date takes precedence.
 
+### Guide covers
+
+After rebuilding guide data, run `npm install --no-save --package-lock=false sharp` and `node tools/gallery.cjs` from the project root. Sharp is needed only for this authoring step. The generator crops the original panels and museum images into [guide covers](../assets/covers) and writes the [illustrated directory](gallery.md). Each thumbnail inherits the rights of its source. For a code-drawn motif, supply a matching 560 × 374 WebP cover with the guide key as its filename. Review each crop and run `python tests/directories.py`.
+
 ### Visual measurements
 
 [vision.json](vision.json) stores a four-by-four map of light and edge density, a six-bin edge direction histogram and texture measurements from a 108-pixel square. Color follows the guide or work palette. All cues combines these distances. Contrast prioritizes similar color with a change of composition. A bridge selects existing works near three intermediate positions in distance from the endpoints. Visual proximity is an interpretation. Cropping, framing and the photographic background affect results.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Browse Forma · Design Style Library</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="forma.css">
+<style>
+body{background:#fbfaf6}
+main,header div,footer{width:min(92%,1480px);margin:auto}
+header div,section>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{min-height:72px}
+h1{padding:clamp(36px,4.7vw,78px) 0 14px;font-size:clamp(40px,5.1vw,78px)}
+h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.055em}
+.introduction{font-size:clamp(16px,1.4vw,21px);letter-spacing:-.022em;margin:0}
+section{margin:34px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;align-items:start}
+article a{display:block;isolation:isolate}
+article img{display:block;width:100%;height:auto;aspect-ratio:1440/975;object-fit:cover;outline:1px solid #15120a29;outline-offset:-1px;border-radius:9px;transition:transform .28s}
+article a:hover img{transform:translateY(-5px)}
+article strong{display:flex;align-items:center;justify-content:space-between;font-size:clamp(21px,1.8vw,32px);letter-spacing:-.05em;margin-top:18px}
+article p{font-size:16px;line-height:1.46;letter-spacing:-.01em;margin:7px 0}
+article small{display:block;font:12px DMMono;text-transform:uppercase;color:#a63718;margin:16px 0 -7px}
+section+section{border-top:1px solid var(--line);padding-top:28px;margin-top:46px}
+.start{display:flex;justify-content:flex-start;margin-top:15px;gap:9px}
+.start a{background:white;border-color:#d1d1c8;min-height:38px;border-radius:7px}
+.examples .cards{margin-top:20px}
+.examples img{aspect-ratio:2/1;object-position:center 35%}
+.examples strong{font-size:23px}
+footer{padding-block:23px 40px}
+@media(max-width:820px){.cards{grid-template-columns:1fr;gap:24px}main,header div,footer{width:min(91%,600px)}.start{gap:6px}.start a{padding:0 9px;font-size:13px}article strong{font-size:26px}.logo{font-size:24px}.logo img{width:28px}header div{min-height:60px}header .outline{padding:0 12px;min-height:36px}}
+</style>
+</head>
+<body>
+<header><div><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="32">Forma</a><a href="index.html" class="outline">All design tools ↗</a></div></header>
+<main>
+<h1>Browse the library</h1>
+<p class="introduction">Three views of the same 120 design guides and 601 museum works. Start with Directory if you have a brief in mind.</p>
+<section aria-label="Library views">
+<div class="cards">
+<article><a href="directory.html"><img src="tour/directory.png" alt="Thumbnail grid with filters, palettes and style names"><strong>Directory <span>↗</span></strong></a>
+<p>Pick a medium, mood, material, or type style. Combine filters, rule out unwanted traits and save a search.</p></article>
+<article><a href="wall.html"><img src="tour/wall.png" alt="A dark pinboard of prints, patterns and design examples"><strong>Moodboard <span>↗</span></strong></a>
+<p>Scan the pictures, choose a color, or find images that resemble a favorite. Turn titles on whenever you want names.</p></article>
+<article><a href="catalog.html"><img src="tour/catalog.png" alt="Alphabetical style list with a large reading pane"><strong>Catalog <span>↗</span></strong></a>
+<p>Browse alphabetically, by era, or by family. Select a row for the design rule and palette, then open the full guide.</p></article>
+</div></section>
+<section>
+<h2>Try a filtered view</h2>
+<div class="start">
+<a class="outline" href="directory.html#view?set=guides&amp;Mood=Quiet&amp;Density=Airy">Quiet &amp; spacious</a>
+<a class="outline" href="directory.html#view?set=guides&amp;Medium=Desktop+app&amp;Density=Dense&amp;omit=neon">Dense desktop, no neon</a>
+<a class="outline" href="wall.html#view?set=works&amp;Process=Woodblock">Woodblock prints</a>
+<a class="outline" href="wall.html#view?set=all&amp;near=%23123465">Midnight blue</a>
+<a class="outline" href="catalog.html#view?set=guides&amp;group=era">Styles by era</a>
+<a class="outline" href="catalog.html#view?set=guides&amp;group=family&amp;Source=Object+study">Museum studies by family</a>
+</div></section>
+<section class="examples"><h2>Tours &amp; example projects</h2>
+<p>Follow a curated route through the library, or open a finished example to see how the same content changes across screens and print.</p>
+<div class="cards">
+<article><a href="index.html#trail/0"><img src="tour/trail.png" loading="lazy" alt="Five illustrated stops in a curated sequence"><small>Guided trail</small><strong>When the lights go out <span>↗</span></strong></a><p>Travel from natural history illustration to Mission Control in five images.</p></article>
+<article><a href="examples/field-guide.html"><img src="tour/instrument.png" loading="lazy" alt="A botanical field guide with synthesizer controls"><small>Example project</small><strong>Hidden Flora <span>↗</span></strong></a><p>A botanical field guide made with newspaper lettering, synthesizer controls and a transit map. Choose Mobile app to play the keys.</p></article>
+<article><a href="examples/night-archive.html"><img src="tour/register.png" loading="lazy" alt="A dark collection register displaying a museum work"><small>Example project</small><strong>Night Archive <span>↗</span></strong></a><p>A dense museum register for the desktop. Select an object to study the image, date and credit together.</p></article>
+</div></section>
+</main>
+<footer><a href="tour.html">Take the full tour ↗</a><a href="https://github.com/prisant-labs/design-style-library/blob/HEAD/catalog/gallery.md">Browse on GitHub ↗</a><a href="https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma">Download offline ZIP ↓</a></footer>
+</body></html>

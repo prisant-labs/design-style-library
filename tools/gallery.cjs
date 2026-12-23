@@ -1,0 +1,37 @@
+/* Build small guide covers and a GitHub-native visual directory. Optional Sharp dependency. */
+const sharp=require('sharp')
+const fs=require('node:fs')
+const guides=require('../catalog/guides.json')
+const works=new Map(require('../catalog/objects.json').map(w=>[w.key,w]))
+const base='https://projects.prisantlabs.com/design-style-library/'
+const labels={w:'Web',d:'Desktop',m:'Mobile',p:'Print'}
+const slug=s=>s.toLowerCase().replace(/[&,]/g,'').replaceAll(' ','-')
+async function build(){
+ fs.mkdirSync('assets/covers',{recursive:true})
+ const sorted=guides.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'))
+ const families=[...new Set(guides.map(g=>g.family))].sort()
+ const lines=['# Forma visual directory','Browse all '+guides.length+' guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.','','[Directory]('+base+'directory.html) · [Moodboard]('+base+'wall.html) · [Catalog]('+base+'catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)','','The 84 illustrated concepts are AI interpretations. The 36 museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.','',families.map(f=>'['+f+'](#'+slug(f)+')').join(' · ')]
+ for(const family of families){
+  lines.push('','## '+family,'','| Preview | Style and qualities | What to try |','|---|---|---|')
+  for(const g of sorted.filter(g=>g.family===family)){
+   const art=g.art,w=works.get(art.work),dest='assets/covers/'+g.key+'.webp'
+   let picture
+   if(w)picture=sharp(w.image)
+   else if(art.sheet){
+    picture=sharp(art.sheet)
+    const {width,height}=await picture.metadata(),i=art.panel-1
+    const seam=art.sheet.endsWith('/7.webp')?.475:art.sheet.endsWith('/12.webp')?.489:.5
+    const top=i<2?0:Math.round(seam*height),bottom=i<2?Math.round(seam*height):height
+    const half=Math.floor(width/2)
+    picture=picture.extract({left:i%2*half+5,top:top+5,width:half-10,height:bottom-top-10})
+   }
+   if(picture)await picture.resize(560,374,{fit:'cover'}).webp({quality:85}).toFile(dest)
+   else if(!fs.existsSync(dest))throw new Error('Missing motif cover '+dest)
+   const link=w?'[Museum record]('+w.url+')':art.sheet?'AI study':'Code-drawn motif'
+   lines.push('| [<img src="../'+dest+'" alt="'+g.name+'" width="260">](../'+(w?w.image:dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
+  }
+  lines.push('','[Back to the top](#forma-visual-directory)')
+ }
+ fs.writeFileSync('catalog/gallery.md',lines.join('\n')+'\n')
+}
+build().catch(e=>{console.error(e);process.exitCode=1})

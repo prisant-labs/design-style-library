@@ -1,0 +1,466 @@
+/* Three independent entry points, one filter model. Only catalog identifiers and
+   filter values enter links. Project notes and images stay in the browser. */
+const library=(()=>{
+ const view=document.documentElement.dataset.library,wall=view==='wall',book=view==='catalog'
+ const views={directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
+ const pages={directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'}
+ const namedTypes={grotesk:'Grotesque',serif:'Display serif',book:'Book serif',caps:'Capitals',block:'Condensed',hand:'Handwritten',mono:'Monospace',geo:'Geometric',round:'Rounded'}
+ const eraOrder=['Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
+ const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
+ const groups={alpha:'A–Z',era:'Era',family:'Family'}
+ const shades={Red:'#dc3a32',Orange:'#f58235',Yellow:'#efc953',Green:'#4d9a63',Teal:'#1baca4',Blue:'#356bc9',Purple:'#8350ba',Pink:'#ef7ca8',Brown:'#845036',Black:'#1a1b1d',Gray:'#9b9c9e',White:'#faf9f3'}
+ const bullets={Medium:'Best for',Hue:'Color',Mood:'Mood',Density:'Density',Family:'Family',Era:'Era',Material:'Material',Type:'Typography',Composition:'Composition',Source:'Source',Light:'Brightness',Contrast:'Contrast',Detail:'Detail',Kind:'Object type',Region:'Place or culture',When:'Object date',Process:'Technique'}
+ const universal=['Hue','Light','Contrast','Detail','Source']
+ const guideFacets=['Medium','Hue','Mood','Density','Era','Family','Type','Material','Composition','Light','Contrast','Detail','Source']
+ const workFacets=['Hue','Kind','Region','When','Process','Light','Contrast','Detail']
+ const methods=['woodblock','woodcut','etching','engraving','lithograph','ink','watercolor','gold','albumen','silk','cotton','velvet','linen','porcelain','enamel','silver','bronze','lacquer','embroidery','glaze']
+ const palettes=new Map()
+ const swatchName=c=>{
+  const [r,g,b]=rgb(c).map(v=>v/255)
+  const hi=Math.max(r,g,b),lo=Math.min(r,g,b),v=hi-lo
+  if(hi<.17)return 'Black'
+  if(v<.09||v/hi<.16)return hi>.82?'White':hi<.33?'Black':'Gray'
+  const hue=60*((hi===r?(g-b)/v:hi===g?2+(b-r)/v:4+(r-g)/v)+6)%360
+  return hue<15||hue>=345?'Red':hue<47&&hi<.72?'Brown':hue<42?'Orange':hue<70?'Yellow':hue<157?'Green':hue<189?'Teal':hue<255?'Blue':hue<296?'Purple':'Pink'
+ }
+ const timeOf=w=>w.year<0?'Before 1 CE':w.year<1000?'1–999':w.year<1500?'1000–1499':Math.floor(w.year/100)*100+'s'
+ const measurements=new Map(),bank=new Map(),all=[...guides,...works]
+ for(const g of all){
+  const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
+  const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}
+  if(g.image){
+   Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
+  }else{
+   Object.assign(map,{Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+  }
+  measurements.set(g,map)
+  bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
+  palettes.set(g,inks(g).map(colorSpace))
+ }
+ const choices={}
+ for(const k of Object.keys(bullets)){
+  choices[k]=uniq(all.flatMap(g=>measurements.get(g)[k]||[])).sort((a,b)=>a.localeCompare(b))
+ }
+ choices.Hue=Object.keys(shades)
+ choices.Era.sort((a,b)=>eraOrder.indexOf(a)-eraOrder.indexOf(b))
+ choices.Medium=Object.values(mediumNames)
+ choices.Density=['Airy','Balanced','Dense']
+ choices.When.sort((a,b)=>['Before 1 CE','1–999','1000–1499','1500s','1600s','1700s','1800s','1900s','2000s'].indexOf(a)-['Before 1 CE','1–999','1000–1499','1500s','1600s','1700s','1800s','1900s','2000s'].indexOf(b))
+ const facets=()=>state.source==='guides'?guideFacets:state.source==='works'?workFacets:universal
+ const launches=[
+  ['Quiet & spacious',{Mood:['Quiet'],Density:['Airy']}],
+  ['Ink on paper',{Material:['Paper'],Medium:['PDF']}],
+  ['Dense interfaces',{Medium:['Desktop app'],Density:['Dense']}],
+  ['Retro tech',{Mood:['Retro','Technical'],Medium:['Mobile app','Desktop app']}],
+  ['Ornament',{Mood:['Ornate','Precious']}],
+  ['From the museum',{Source:['Object study']}]
+ ]
+ const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
+ let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
+ const openGroups=new Set(['Medium','Mood','Hue','Kind'])
+ const expandedValues=new Set()
+ const checked=(k,value)=>state.facets[k]?.includes(value)
+ const label=g=>g.image?g.date:g.era
+ const dimensions=()=>Object.keys(state.facets).reduce((sum,k)=>sum+state.facets[k].length,0)+(state.saved?1:0)+(state.unseen?1:0)+(state.omit?1:0)+(state.allMoods?1:0)
+ const sorts={featured:'Featured',name:'Name A–Z',early:'Oldest first',late:'Newest first',light:'Lightest first',dark:'Darkest first',texture:'Most detailed',random:'Shuffled'}
+ const pick=(list,k,fallback)=>Object.hasOwn(list,k)?k:fallback
+ function read(input=location.hash.slice(6)){
+  const v=new URLSearchParams(input)
+  state=originals()
+  state.source=pick(sourceNames,v.get('set'),state.source)
+  state.group=pick(groups,v.get('group'),'alpha')
+  state.sort=pick(sorts,v.get('sort'),'featured')
+  state.text=(v.get('q')||'').slice(0,160)
+  state.omit=(v.get('omit')||'').slice(0,120)
+  if(/^#[a-f0-9]{6}$/i.test(v.get('near')))state.near=v.get('near')
+  if(measurements.has(item(v.get('focus'))))state.focus=v.get('focus')
+  for(const flag of ['saved','unseen','allMoods'])state[flag]=v.get(flag)==='1'
+  state.seed=Math.abs(Number.parseInt(v.get('seed'))||0)%100000
+  for(const k of facets()){
+   const values=choices[k].filter(s=>v.getAll(k).includes(s))
+   if(values.length){state.facets[k]=values;openGroups.add(k)}
+  }
+  limit=36;selected=''
+ }
+ function encode(){
+  const v=new URLSearchParams()
+  v.set('set',state.source)
+  for(const [k,list] of Object.entries(state.facets))for(const value of list)v.append(k,value)
+  for(const [k,val] of Object.entries({q:state.text,omit:state.omit,group:state.group==='alpha'?'':state.group,sort:state.sort==='featured'?'':state.sort,near:state.near,focus:state.focus,seed:state.seed,saved:+state.saved,unseen:+state.unseen,allMoods:+state.allMoods}))if(val)v.set(k,val)
+  return v.toString()
+ }
+ const active=()=>dimensions()||state.text||state.near||state.focus||state.sort!=='featured'||state.source!==originals().source||state.group!=='alpha'
+ const fragment=()=>'#view?'+encode()
+ function header(){
+  $('#bar').innerHTML='<a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Forma</a>'+
+    '<nav aria-label="Library views">'+html(Object.entries(views),([key,name])=>'<a data-view-link="'+key+'" href="'+key+'.html'+(active()?e(fragment()):'')+'" '+(key===view?'class="active" aria-current="page"':'')+'>'+name+'</a>')+'</nav>'+
+    '<div class="actions line">'+route('saved',icon('book')+'Saved'+(S.saved.length?' <span>'+S.saved.length+'</span>':''))+route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline')+'<a class="allTools" href="index.html">All tools '+icon('out')+'</a></div>'
+ }
+ function sync(){
+  const suffix=active()?fragment():''
+  if(location.hash!==suffix)history.replaceState({},'',location.pathname.split('/').at(-1)+location.search+suffix)
+  for(const a of $$('[data-view-link]'))a.setAttribute('href',a.dataset.viewLink+'.html'+suffix)
+ }
+ const landing=['art-deco','wood','concrete','riso','y2k','natural','swiss-style','art-nouveau','tape','psychedelic-posters','ma','cyano','synth','tile','op-art','liminal','map','pixel-art','motion-study','press','crow','bookplate','glass','vaporwave','zine','memphis','craft','bauhaus','new-wave-typo']
+ const guideOrder=uniq([...landing.map(item).filter(Boolean),...guides])
+ const wallStart=['swiss-style','cma-680376','y2k','concrete','wood','riso','cma-164667','art-nouveau','cma-668290','natural','tape','night-rain','cma-715339','op-art','psychedelic-posters','swan','cma-155094','art-deco','cyano','cma-143244','liminal','zine','cma-108099','glass','memphis','cma-156505','synth','cma-314125','cma-109192','cma-154655','cabinet','tile','stipple','pixel-art','cma-124166']
+ function stream(){
+  if(state.source==='guides')return guideOrder
+  if(state.source==='works')return orderedWorks
+  const interleaved=guides.flatMap((g,i)=>[g,...orderedWorks.slice(i*5,i*5+5)])
+  const ids=new Set()
+  const want=state.facets.Source
+  const candidates=uniq([...wallStart.map(item).filter(Boolean),...interleaved,...all])
+  if(want||state.saved) candidates.sort((a,b)=>{
+   const relevant=g=>(!state.saved||saved(g.key))&&(!want||satisfies(g,'Source'))
+   return Number(relevant(b))-Number(relevant(a))
+  })
+  return candidates.filter(g=>{
+   const key=g.art?.work||g.key
+   if(ids.has(key))return false
+   ids.add(key);return true
+  })
+ }
+ function satisfies(g,k){
+  const values=measurements.get(g)[k]||[]
+  const selected=state.facets[k]
+  if(!selected?.length)return true
+  return selected[k==='Mood'&&state.allMoods?'every':'some'](value=>values.includes(value))
+ }
+ const stamp=g=>g.image?g.year:({Medieval:1200,Historic:1400,'Early modern':1600,Contemporary:2025,Speculative:3000})[g.era]||parseInt(g.era)||0
+ function filtered(){
+  const excluded=words(state.omit).concat(parse(state.text).neg)
+  const query=parse(state.text).q, keys=words(query).filter(w=>!['and','or','the','a','of','with','for'].includes(w))
+  const neutral=stream().filter(g=>{
+   const txt=bank.get(g)
+   if(state.saved&&!saved(g.key)||state.unseen&&S.history.includes(g.key))return false
+   if(excluded.some(w=>txt.split(' ').includes(w)))return false
+   return keys.every(w=>txt.includes(w)||(aliases[w]&&txt.includes(aliases[w])))
+  })
+  const fields=Object.keys(state.facets)
+  const found=neutral.filter(g=>fields.every(k=>satisfies(g,k)))
+  const counts={}
+  for(const k of facets()){
+   const available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
+   counts[k]=new Map()
+   for(const g of available)for(const val of (measurements.get(g)[k]||[])){
+    if(k==='Mood'&&state.allMoods&&!checked(k,val)&&!satisfies(g,k))continue
+    counts[k].set(val,1+(counts[k].get(val)||0))
+   }
+  }
+  const light=g=>measured(g)?.texture[0]||0
+  const detail=g=>measured(g)?.texture[3]||0
+  const random=g=>Math.sin((all.indexOf(g)+1)*(state.seed+1)*118.73)
+  const order={name:(a,b)=>a.name.localeCompare(b.name),early:(a,b)=>stamp(a)-stamp(b),late:(a,b)=>stamp(b)-stamp(a),light:(a,b)=>light(b)-light(a),dark:(a,b)=>light(a)-light(b),texture:(a,b)=>detail(b)-detail(a),random:(a,b)=>random(a)-random(b)}
+  let list=found
+  if(state.near){
+   const rgb=colorSpace(state.near)
+   const distance=new Map(found.map(g=>[g,Math.min(...palettes.get(g).map(p=>rms(p,rgb)))]))
+   list.sort((a,b)=>distance.get(a)-distance.get(b))
+  }else if(state.focus){
+   list=scoreImages(item(state.focus),found,'balance').map(v=>v.g)
+  }else if(order[state.sort])list.sort(order[state.sort])
+  else if(query)list.sort((a,b)=>Number(fmt(b.name).includes(query))-Number(fmt(a.name).includes(query)))
+  return {counts,list}
+ }
+ const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
+ const cover=(g,alt='')=>'<img loading="lazy" decoding="async" alt="'+e(alt)+'" src="'+(g.image?g.image:'assets/covers/'+g.key+'.webp')+'">'
+ const command=(action,text,cls='',arg='',label='',attrs='')=>'<button class="'+cls+'" data-lib="'+action+'" data-value="'+e(arg)+'" '+(label?'aria-label="'+e(label)+'" title="'+e(label)+'"':'')+' '+attrs+'>'+text+'</button>'
+ const mini=(act,ico,title,key='',cls='')=>command(act,icon(ico),'ib '+cls,key,title)
+ const presetId=()=>launches.findIndex(([,x])=>JSON.stringify(x)===JSON.stringify(state.facets))
+ const strip=()=>'<div class="libLaunch">'+html(launches,([name],i)=>command('start',e(name),presetId()===i?'hotPick':'',i))+'</div>'
+ const sources=()=>'<div class="libSources">'+html(Object.entries(sourceNames),([key,label])=>command('source',label,state.source===key?'chosenSource':'',key,'','aria-pressed="'+(state.source===key)+'"'))+'</div>'
+ const searchBar=()=>`<div class="search lSearch">${icon('search')}<input type="search" id="libSearch" autocomplete="off" maxlength="160" spellcheck="false" aria-label="Search the collection" placeholder="Search styles, moods, materials…" value="${e(state.text)}"><kbd>/</kbd>${ib('picture','picture','Find by image')}</div>`
+ const anyFilter=()=>dimensions()||state.text||state.near||state.focus
+ const toolRow=()=>mini('copy','copy','Copy link to this view')+mini('savedViews','book','Save or open a search')+mini('random','dice','Open a random result')
+ const colorRow=()=>'<div class="lColors">'+html(Object.entries(shades),([shade,hex])=>command('switch','<i style="background:'+hex+'"></i>',checked('Hue',shade)?'marked':'','Hue|'+shade,shade,'aria-pressed="'+!!checked('Hue',shade)+'"'))+'<label title="Sort by a custom color" class="rainbow"><input aria-label="Sort by closest color" type="color" value="'+(state.near||'#fd542e')+'" data-near></label></div>'
+ const facetsButton=()=>command('open',icon('filters')+' Filters'+(dimensions()?' ('+dimensions()+')':''),'outline showFacets')
+ const sortBox=()=>'<select id="libSort" aria-label="Sort results">'+options([...((state.near||state.focus)?[['match','Closest first']]:[]),...Object.entries(sorts)],state.near||state.focus?'match':state.sort)+'</select>'
+ const sizeBox=()=>'<div class="lSizes">'+[["grid","Larger pictures"],["compact","Smaller pictures"]].map(([ico,title],i)=>mini('size',ico,title,i,i===size?'chosenSize':'')).join('')+'</div>'
+ function drawer(counts){
+  return `<div class="lFacetHead between"><h2>Filters</h2>${command('reset','Reset all','text')}</div>
+   <div class="lFlags">${flag('saved','Saved only')}${flag('unseen','Hide recently viewed')}</div>
+   ${html(facets(),k=>`<details class="lGroup" data-group="${k}" ${openGroups.has(k)?'open':''}><summary>${bullets[k]}${state.facets[k]?'<b>'+state.facets[k].length+'</b>':''}${icon('down')}</summary>
+    ${k==='Hue'?colorRow()+'<small>Includes any palette swatch</small>':facetItems(k,counts[k])}
+    </details>`)}
+   <div class="lWithout"><label for="lOmit">Exclude words</label><input id="lOmit" maxlength="120" value="${e(state.omit)}" placeholder="Neon, metal, …"></div>
+   ${command('savedViews',icon('book')+' Saved searches','outline lSaveFilter')}`
+ }
+ function flag(k,name){
+  return '<label class="lCheck"><input type="checkbox" data-flag="'+k+'" '+(state[k]?'checked':'')+'>'+e(name)+'</label>'
+ }
+ function facetItems(k,counts){
+  const limit=k==='Mood'?8:6
+  const values=choices[k].slice()
+  if(!['Era','Medium','Density','When'].includes(k))values.sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0))
+  const slice=expandedValues.has(k)?values:values.filter((v,i)=>i<limit||checked(k,v))
+  if(expandedValues.has(k)&&values.length>10)values.sort((a,b)=>a.localeCompare(b))
+  return (k==='Mood'?flag('allMoods','Require every mood'):'')+
+   html(slice,v=>'<label class="lCheck"><input type="checkbox" data-check="'+e(k+'|'+v)+'" '+(checked(k,v)?'checked':!counts.get(v)?'disabled':'')+'><span>'+e(v)+'</span><small>'+(counts.get(v)||0)+'</small></label>')+
+   (values.length>limit?command('expandGroup',expandedValues.has(k)?'Show less':'All '+values.length+' '+bullets[k].toLowerCase()+' options','lMore',k):'')
+ }
+ function chipsHTML(){
+  const chip=(key,label)=>command('remove',e(label)+icon('close'),'lChip',key,'Remove '+label)
+  return '<div class="lChips">'+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v)))+
+   (state.omit?chip('omit','Without '+state.omit):'')+(state.near?chip('near','Closest to '+state.near):'')+
+   (state.focus?chip('focus','Like '+item(state.focus).name):'')+(state.saved?chip('saved','Saved'):'')+(state.unseen?chip('unseen','Unseen'):'')+
+   (state.allMoods?chip('allMoods','All moods'):'')+(anyFilter()?command('reset','Clear all','lClear'):'')+'</div>'
+ }
+ function swatches(g){
+  return '<div class="lDots">'+html(inks(g),c=>command('near','<i style="background:'+c+'"></i>','',c,'Sort by '+c))+'</div>'
+ }
+ function tile(g,i){
+  const title=e(g.name)
+  return `<article class="listing">
+    <div class="lPicture"><button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${title}">${cover(g)}</button>
+     <div class="lOverlay">${mini('like','drift','Find similar images',g.key)}${g.image?'':cmpButton(g.key)}</div>
+    </div>
+    <div class="lByline">${btn('detail',title,'lItemTitle',g.key)}${saveButton(g.key)}</div>
+    <div class="lSub"><span>${e(sub(g))}</span>${swatches(g)}</div>
+   </article>`
+ }
+ function pin(g,i){
+  const ratios=[.84,1.22,1.08,.74,1.38,.96,1.36,.88,1.12,.79]
+  const ratio=g.key==='swiss-style'?1.5:ratios[(i*3+Math.floor(i/6))%ratios.length]
+  return `<article class="pin" style="--ratio:${ratio}">
+   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${e(g.name)}">${cover(g)}</button>
+   <div class="pinActions">${mini('like','drift','Find similar images',g.key)}${saveButton(g.key)}</div>
+   <div class="pinTitle">${btn('detail',e(g.name),'lItemTitle',g.key)}${swatches(g)}</div></article>`
+ }
+ function wallHTML(list){
+  const w=content.clientWidth
+  const n=w<540?2:w<840?3:w<1130?4:5
+  const columns=Array.from({length:n+size-(n===2?size:0)},()=>[])
+  list.forEach((g,i)=>columns[i%columns.length].push(pin(g,i)))
+  return '<div class="pinGrid '+(labels?'titled':'')+'" style="--cols:'+columns.length+'">'+html(columns,col=>'<div>'+col.join('')+'</div>')+'</div>'
+ }
+ const alpha=g=>fmt(g.name).charAt(0).toUpperCase()||'#'
+ const groupKey=g=>state.near||state.focus?'Closest first':state.group==='era'?(g.image?timeOf(g):g.era):state.group==='family'?g.family:alpha(g)
+ const preview=g=>{
+  const info=g.image?[g.artist||g.place,g.technique].join(' · '):g.rule
+  return `<aside class="lSpecimen" aria-label="Selected entry">
+   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${e(g.name)}">${cover(g)}</button>
+   <div class="specText"><div class="between"><small>${e(sub(g))}</small>${saveButton(g.key)}</div>
+   <h2>${e(g.name)}</h2><p>${e(info)}</p>${swatches(g)}
+   <div class="line">${btn('detail',g.image?'View work':'Read guide','black',g.key)}
+    ${g.image?btn('borrow','Use palette','outline',g.key):btn('remix','Use style','outline',g.key)}${mini('like','drift','Find similar images',g.key)}</div></div></aside>`
+ }
+ function bookHTML(list){
+  const map=new Map()
+  for(const g of list){
+   const k=groupKey(g)
+   if(!map.has(k))map.set(k,[])
+   map.get(k).push(g)
+  }
+  const keys=[...map.keys()].sort((a,b)=>state.group==='era'?stamp(map.get(a)[0])-stamp(map.get(b)[0]):a.localeCompare(b))
+  if(!state.near&&!state.focus&&state.sort==='featured')for(const entries of map.values())entries.sort((a,b)=>a.name.localeCompare(b.name))
+  queue=keys.flatMap(k=>map.get(k))
+  if(!queue.includes(item(selected)))selected=queue[0].key
+  const jumps=state.group==='alpha'&&!state.near&&!state.focus?uniq([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...keys]):keys
+  const renderRow=g=>`<div class="lRow${g.key===selected?' currentRow':''}">
+    ${command('select',cover(g)+'<span>'+e(g.name)+'</span><small>'+e(g.family)+'</small><small>'+e(label(g))+'</small>','rowName',g.key,'Preview '+g.name,'aria-pressed="'+(g.key===selected)+'"')}
+    ${saveButton(g.key)}${ib('detail','out','Open '+g.name,g.key)}</div>`
+  return `<div class="jumpBar">${html(jumps,k=>command('jump',e(k),'',k,'Go to '+k,map.has(k)?'':'disabled'))}</div>
+  <div class="lShelf"><div class="lRows">${html(keys,k=>'<section data-shelf="'+e(k)+'"><h2>'+e(k)+'<small>'+map.get(k).length+'</small></h2>'+html(map.get(k),renderRow)+'</section>')}</div>${preview(item(selected))}</div>`
+ }
+ const resultCount=()=>number(matches.length)+' '+(matches.length===1?'result':'results')
+ function showList(){
+  const list=book?matches:matches.slice(0,limit)
+  queue=list
+  let body
+  if(list.length===0)body='<div class="empty"><h2>No results with this combination</h2><p>Try dropping a filter or exploring the research index.</p><div class="line">'+command('reset','Reset filters','black')+'<a href="index.html#index" class="outline">Open index</a></div></div>'
+  else if(book)body=bookHTML(list)
+  else{
+   body=wall?wallHTML(list):'<div class="lGrid '+(size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
+   if(matches.length>limit)body+='<div class="load">'+command('more','Show more '+icon('plus'),'outline')+number(limit)+' of '+number(matches.length)+'</div>'
+  }
+  $('#libList').innerHTML=body
+ }
+ const groupSwitch=()=>'<div class="lSources">'+html(Object.entries(groups),([key,name])=>command('group',name,!state.near&&!state.focus&&state.group===key?'chosenSource':'',key,'','aria-pressed="'+(!state.near&&!state.focus&&state.group===key)+'"'))+'</div>'
+ function refresh({resetScroll=false}={}){
+  const {list,counts}=filtered()
+  matches=list
+  $('#lAmount').textContent=resultCount()
+  const prior=$('#libFacets')?.scrollTop||0
+  const activeNode=document.activeElement
+  const facetEl=$('#libFacets')
+  const keep=activeNode&&facetEl?.contains(activeNode)
+  const focusKey=keep&&['check','flag','group','lib'].find(k=>activeNode.dataset[k])
+  const range=keep&&activeNode.id==='lOmit'?[activeNode.selectionStart,activeNode.selectionEnd]:null
+  const drawerScroll=modal.open?modal.scrollTop:0
+  if(facetEl)facetEl.innerHTML=drawer(counts)
+  if(facetEl)facetEl.scrollTop=prior
+  if(keep){
+   if(range){$('#lOmit').focus({preventScroll:true});$('#lOmit').setSelectionRange(...range)}
+   else if(focusKey){
+    const next=$$('[data-'+focusKey+']',facetEl).find(n=>n.dataset[focusKey]===activeNode.dataset[focusKey]&&n.dataset.value===activeNode.dataset.value)
+    next?.focus({preventScroll:true})
+   }
+   if(modal.open)modal.scrollTop=drawerScroll
+  }
+  if($('#drawerApply'))$('#drawerApply').textContent='Show '+resultCount()
+  if($('#libSearch').value!==state.text)$('#libSearch').value=state.text
+  $('#libButtons').innerHTML=sources()+(wall?colorRow():book?groupSwitch():strip())
+  $('#libTools').innerHTML=`<div class="lSummary">${facetsButton()}<span role="status">${resultCount()}</span></div>
+   <div class="lToolsRight">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
+   ${book?'':sortBox()+sizeBox()}${toolRow()}</div>`
+  $('#libTags').innerHTML=chipsHTML()
+  showList()
+  sync()
+  if(resetScroll){window.scrollTo(0,0)}
+ }
+ function draw(){
+  document.title=pages[view]+' · Forma'
+  content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${searchBar()}</div>
+   <div id="libButtons"></div>
+   <div class="libBody">${view==='directory'?'<aside id="libFacets" aria-label="Filter the collection"></aside>':''}
+    <section class="libResults" aria-label="Browse results">
+     <div id="libTools"></div><div id="libTags"></div><div id="libList"></div>
+    </section>
+   </div>`
+  refresh()
+ }
+ function updateMarks(){
+  if(state.saved||state.unseen)refresh()
+ }
+ function toggle(arg){
+  const [k,val]=arg.split('|')
+  if(!facets().includes(k)||!choices[k].includes(val))return
+  let values=state.facets[k]||[]
+  values=values.includes(val)?values.filter(x=>x!==val):[...values,val]
+  if(!values.length)delete state.facets[k];else state.facets[k]=values
+ }
+ function noSort(){
+  state.near='';state.focus='';state.seed=0;state.sort='featured'
+ }
+ function source(key){
+  state.source=key
+  for(const k in state.facets)if(!facets().includes(k))delete state.facets[k]
+  if(key!=='guides')state.allMoods=false
+ }
+ function filterSheet(){
+  const existing=$('#libFacets')
+  if(existing)existing.remove()
+  const {counts}=filtered()
+  show('Filter the collection','<aside id="libFacets" aria-label="Filter the collection">'+drawer(counts)+'</aside><button class="black" id="drawerApply" data-act="close">Show '+resultCount()+'</button>','libDrawer')
+  modal.addEventListener('close',()=>{
+   const sheet=$('#libFacets',modal)
+   if(!sheet){if(page==='library'&&view==='directory'&&!$('#libFacets',content))draw();return}
+   if(view==='directory'&&page==='library')$('.libBody').prepend(sheet)
+   else sheet.remove()
+   if(page==='library')window.scrollTo(0,0)
+  },{once:true})
+ }
+ function chooseRow(key){
+  if(innerWidth<800){showDetail(key);return}
+  selected=key
+  const old=$('.currentRow')
+  old?.classList.remove('currentRow')
+  if(old)$('button',old).setAttribute('aria-pressed','false')
+  const target=$('[data-lib=select][data-value="'+key+'"]')
+  target.parentElement.classList.add('currentRow')
+  target.setAttribute('aria-pressed','true')
+  $('.lSpecimen').outerHTML=preview(item(key))
+ }
+ function shelves(){
+  show('Saved searches',`<p>Keep these filters in this browser and reopen them in any library view.</p>
+  <form id="libSave"><input name="title" aria-label="Search name" required maxlength="60" placeholder="Name this search"><button class="black">Save search</button></form>
+  <div class="lBookmarks">${html(S.searches||[],(v,i)=>'<div>'+command('restore',e(v.name)+' '+icon('arrow'),'text',i)+mini('forget','close','Remove '+v.name,i)+'</div>')}</div>`)
+  $('#libSave').onsubmit=event=>{
+   event.preventDefault()
+   const name=new FormData(event.target).get('title').trim()
+   if(!name)return
+   S.searches=[{name,params:encode()},...(S.searches||[]).filter(v=>v.name!==name)]
+   persist();hide();toast('Search saved')
+  }
+  $('#libSave input').focus()
+ }
+ function arrange(sort){
+  noSort();state.sort=sort
+  if(sort==='random')state.seed=1+Math.floor(Math.random()*99998)
+ }
+ function change(resetScroll=false){
+  limit=36;selected='';refresh({resetScroll})
+ }
+ const actionsLib={
+  switch:toggle,source,group:k=>{noSort();state.group=k},labels:()=>{labels=!labels},size:k=>{size=+k},
+  reset:()=>{const group=state.group,source=state.source;state={...originals(),source,group}},
+  start:k=>{const chosen=presetId()===+k;state={...originals(),source:'guides'};if(!chosen)state.facets=JSON.parse(JSON.stringify(launches[k][1]))},
+  remove:k=>{if(k.includes('|'))toggle(k);else state[k]=originals()[k]},
+  expandGroup:k=>expandedValues.has(k)?expandedValues.delete(k):expandedValues.add(k),
+  shuffle:()=>arrange('random'),
+  near:c=>{const prev=state.near;noSort();if(prev!==c)state.near=c},
+  like:k=>{noSort();state.focus=k},
+  restore:i=>{const params=S.searches[i].params;hide();read(params)}
+ }
+ document.addEventListener('click',ev=>{
+  if(page!=='library')return
+  const button=ev.target.closest('[data-lib]')
+  if(!button)return
+  const {lib:action,value}=button.dataset
+  if(action==='open')return filterSheet()
+  if(action==='savedViews')return shelves()
+  if(action==='forget'){S.searches.splice(+value,1);persist();return shelves()}
+  if(action==='copy')return copy('https://projects.prisantlabs.com/design-style-library/'+view+'.html'+fragment())
+  if(action==='random')return matches.length?showDetail(sample(matches).key):toast('Clear a filter to see results')
+  if(action==='select')return chooseRow(value)
+  if(action==='jump'){
+   const section=$$('[data-shelf]').find(n=>n.dataset.shelf===value)
+   section?.scrollIntoView({block:'start'})
+   const target=$('.rowName',section)
+   if(innerWidth>=800&&target)chooseRow(target.dataset.value)
+   target?.focus({preventScroll:true});return
+  }
+  if(action==='more'){
+   const first=matches[limit]
+   limit+=36;showList()
+   if(first)$('#libList .lOpen[data-id="'+first.key+'"]')?.focus({preventScroll:true})
+   return
+  }
+  if(Object.hasOwn(actionsLib,action)){
+   actionsLib[action](value)
+   if(action==='expandGroup')return refresh()
+   change(!modal.open)
+   if(!modal.open&&ev.detail===0)$$('[data-lib="'+action+'"]').find(b=>b.dataset.value===value)?.focus({preventScroll:true})
+  }
+ })
+ document.addEventListener('change',ev=>{
+  if(page!=='library')return
+  const el=ev.target
+  if(el.dataset.check)toggle(el.dataset.check)
+  else if(el.dataset.flag)state[el.dataset.flag]=el.checked
+  else if(el.hasAttribute('data-near')){noSort();state.near=el.value}
+  else if(el.id==='libSort')arrange(el.value)
+  else return
+  change(!modal.open)
+  if(el.id==='libSort')$('#libSort').focus({preventScroll:true})
+ })
+ document.addEventListener('input',ev=>{
+  if(page!=='library')return
+  const el=ev.target
+  if(el.id==='libSearch')state.text=el.value
+  else if(el.id==='lOmit')state.omit=el.value
+  else return
+  change()
+ })
+ document.addEventListener('toggle',ev=>{
+  const d=ev.target
+  if(!d.isConnected||!d.dataset.group)return
+  if(d.open)openGroups.add(d.dataset.group);else openGroups.delete(d.dataset.group)
+ },true)
+ document.addEventListener('keydown',ev=>{
+  if(page!=='library'||modal.open||!book||!ev.target.matches('.rowName'))return
+  if(!['ArrowDown','ArrowUp','ArrowRight'].includes(ev.key))return
+  ev.preventDefault()
+  if(ev.key==='ArrowRight')return showDetail(ev.target.dataset.value)
+  const rows=$$('.rowName')
+  const next=rows[rows.indexOf(ev.target)+(ev.key==='ArrowDown'?1:-1)]
+  if(next){next.focus();if(innerWidth>=800)chooseRow(next.dataset.value)}
+ })
+ let resizeJob
+ window.addEventListener('resize',()=>{
+  clearTimeout(resizeJob)
+  if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
+ })
+ return {header,read,draw,updateMarks}
+})()

@@ -1,14 +1,23 @@
 # Forma · Design Style Library
 
-[Explore Forma](https://prisant-labs.github.io/design-style-library/) · [Bridge a swan and Y2K](https://prisant-labs.github.io/design-style-library/#drift/swan/y2k/balance/all) · [Take the illustrated tour](https://prisant-labs.github.io/design-style-library/tour.html)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 120 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 120 illustrated guides, including 36 close studies, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+
+| [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
+| --- | --- | --- |
+| [![Filter sidebar and illustrated style cards](tour/directory.png)](https://projects.prisantlabs.com/design-style-library/directory.html) | [![Image wall with color filters](tour/wall.png)](https://projects.prisantlabs.com/design-style-library/wall.html) | [![Alphabetical list with an open preview](tour/catalog.png)](https://projects.prisantlabs.com/design-style-library/catalog.html) |
+| Combine filters and exclude terms. Try [dense desktop layouts without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Density=Dense&omit=neon). | Find similar images, shuffle the board or start with [midnight blue](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=all&near=%23123465). | Read a design rule alongside each picture. Browse [by era](https://projects.prisantlabs.com/design-style-library/catalog.html#view?set=guides&group=era) with the arrow keys. |
+
+Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 685 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
+
+[Open all design tools](https://projects.prisantlabs.com/design-style-library/) · [Bridge a swan and Y2K](https://projects.prisantlabs.com/design-style-library/#drift/swan/y2k/balance/all) · [Take the illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html)
 
 ![Drift connects a swan illustration to Y2K through three images.](tour/bridge.png)
 
 ## Run it offline
 
-[Open the library](index.html) in a modern browser. It runs locally with no server, account, key or package installation. Keep the files together when moving it. [Take the illustrated tour](tour.html) or open [the catalog and authoring guide](catalog/README.md).
+Extract the ZIP and open `browse.html` in a modern browser. It runs locally with no server, account, key or package installation. Keep the files together when moving it. Open `index.html` for the design tools or see [the catalog and authoring guide](catalog/README.md).
 
 - **Explore** a feeling or drop an image onto the page to match its colors, composition or texture. Search accepts everyday terms and exclusions such as “quiet, dense, no neon.” Filters constrain the guide list. Museum search uses object metadata.
 - **Drift** follows visual relationships. Change the image or add a second endpoint to bridge the two. Save five discoveries together or try the resulting mix. A public link shares the route without your project copy.
@@ -22,9 +31,13 @@ Selections and project copy are stored in this browser on this device. Browser r
 
 ### Examples
 
+[When the lights go out](https://projects.prisantlabs.com/design-style-library/#trail/0) is a guided tour of five styles. Hidden Flora and Night Archive are example projects made in the Mixer. Switch the medium in either project to see the same material adapted to a different format.
+
 [Hidden Flora working prototype](examples/field-guide.html) · [Printable pocket guide](output/pdf/hidden-flora.pdf) · [Design brief](examples/example.md) · [Project JSON](examples/example.json) · [Night Archive working prototype](examples/night-archive.html)
 
 ### Build and verify
+
+`node build.js` also builds the three library entry pages. See [cover generation](catalog/README.md#guide-covers) after artwork changes. Run `python tests/directories.py` for the library views, filters and responsive layouts.
 
 The launch files are prebuilt. Run `node build.js` after changing guide records, medium rules or export styles. The builder generates the classic scripts for local-file loading, including a lazy export kit with fonts and museum samples. Use `python tests/catalog.py` for data checks and `python tests/check.py` for the offline Chromium flow. Browser tests use Playwright’s bundled Chromium. Run `python tests/drift.py` for image search, navigation and sharing checks. Test output stays in the ignored verification folder.
 
