@@ -56,6 +56,14 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Reading room
+
+[Bring a painting into the room](https://projects.prisantlabs.com/design-style-library/#room). Pick the wall, chair or vase in the room or use the three labeled swatches. Point at the painting to magnify a detail, then click or tap to sample it. With the painting focused, use arrow keys to move the selected pin. Hold Shift for a larger step. Rotate the colors to see a small accent fill the wall.
+
+[![A vase and chair pick up colors from a painting of flowers and butterflies](tour/room.png)](https://projects.prisantlabs.com/design-style-library/#room)
+
+Open any of the [83 paintings](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=works&Kind=Painting) and follow its Reading room link. Six have handpicked starting points. The others start with a light, a dark and a colorful patch. **Save board** gives you a PNG with the room, pins, swatches and museum credit. **Copy link** carries just the painting and the six pin coordinates. These are averages from a small screen image. The same light and furniture stay in place. Check real materials before matching paint.
+
 ## Bindery
 
 [Choose a jacket on the shelf](https://projects.prisantlabs.com/design-style-library/#bindery/shelf). Six copies of the same notebook show what changes when you swap the paper. Follow a pair of studies to compare [drops and teeth](https://projects.prisantlabs.com/design-style-library/#pair/spot-marbling), [pulling and combing](https://projects.prisantlabs.com/design-style-library/#pair/pulled-paste) or [printed and gilt patterns](https://projects.prisantlabs.com/design-style-library/#pair/italian-block).

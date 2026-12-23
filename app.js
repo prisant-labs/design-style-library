@@ -166,6 +166,7 @@ function showDetail(k){
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}${research.workLink(g)}
+  ${g.family==='Painting'&&page!=='room'?route('room/'+k,'Try this painting in the Reading room '+icon('arrow'),'drawerLink'):''}
   ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
   ${parts.tray(g)}
   <h3>Borrow the balance</h3><p>The ${['left','middle','right'][peak]} third has the most variation between neighboring rows of pixels. Try anchoring the main image there and leave the quieter area for type.</p><small>Local image analysis · estimated colors, including the background</small>
@@ -260,6 +261,7 @@ function draw(){
 }
 function go(dest){
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
+ if(dest==='room'||dest.startsWith('room/'))return readingRoom.open(dest,true)
  if(dest==='bindery'||dest.startsWith('bindery/'))return bindery.open(dest.split('/')[1],true)
  if(dest.startsWith('recipe/'))return parts.openCard(dest.slice(7),true)
  if(/^trail\/\d+$/.test(dest)&&editorial[+dest.slice(6)])return actions.curated(dest.slice(6))
@@ -281,7 +283,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -293,6 +295,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='room')return readingRoom.open(location.hash.slice(1))
  if(r==='bindery')return bindery.open(id)
  if(r==='recipe')return parts.openCard(location.hash.slice(8))
  if(r==='atlas')return atlas.open(location.hash.slice(1))
@@ -333,7 +336,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,
+ ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]

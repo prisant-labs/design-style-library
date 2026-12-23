@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Reading room
+
+- Bring any of the 83 paintings into a [furnished reading corner](https://projects.prisantlabs.com/design-style-library/#room). Choose wall, chair and ceramic colors from the picture with a magnifier or keyboard.
+- Try six handpicked starting arrangements, rotate colors or compare with the neutral room. Save a PNG with the museum source and swatches, or share the pin positions in a link. The room runs offline.
+
 ### Bindery and decorated papers
 
 - Explore six new illustrated paper guides in all three libraries and Atlas. Compare marbled, pasted, printed and gilt surfaces with three new pairs. Each includes source observations and editable drawings.

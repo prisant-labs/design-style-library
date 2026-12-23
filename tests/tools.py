@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         shot('desktop')
         p.keyboard.press('/')
         assert p.evaluate('document.activeElement.id')=='toolSearch'
-        for query,tool in [('book jacket','bindery'),('transparent icon','icon'),('brochure','program'),('ink color','inks'),
+        for query,tool in [('interior design','room'),('book jacket','bindery'),('transparent icon','icon'),('brochure','program'),('ink color','inks'),
                            ('clock','clock'),('csv','ridge'),('diagram','diagrams'),('rótulo','print-room'),
                            ('build a website','mixer'),('photo','picture'),('night palette','night'),
                            ('compare styles','compare'),('mezzotint','diagrams'),('3 clues','clues')]:
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         assert count()==total
         p.locator('[data-goal="Make"]').click()
         p.select_option('#toolOutput','PNG')
-        assert sorted(ids())==['compose','print-room']
+        assert sorted(ids())==['compose','print-room','room']
         search('printer <svg onload=bad> Private word')
         assert not count() and p.locator('.tkNone svg[onload]').count()==0
         assert 'Private word' not in p.evaluate("JSON.stringify([location.href,history.state])")
