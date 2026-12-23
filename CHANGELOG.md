@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Start with a project
+
+- Added visual starting points in Tools for graphic design, interiors, physical objects and painting. Compare three variations per project, follow the source, copy the selected example or open the editor with its settings.
+- Each project includes eight related tools with goal and output filters. Search across the collection if nothing in a project matches.
+- Improved everyday searches including “change type”, “choose a wall color”, “change bottle shape” and “fine art”. Matching studios link back to the variations.
+
 ### Styles across media
 
 - Added three original concept renders to the guide galleries. Switch a Y2K radio to gray, change a brass Art Deco light to graphite and follow a museum fern into a linen pattern.

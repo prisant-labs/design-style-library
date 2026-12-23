@@ -71,6 +71,8 @@ For [index changes](catalog/README.md#design-index), run `python tests/research.
 
 For [Design tools](toolbox.js), use existing routes, real artwork and the outputs you can obtain in that tool. Derive example lists from their guide, pair or trail records. Keep typed search text and per-visit snapshots out of links and persistent storage. Run `python tests/tools.py` and check the header in each library at phone and tablet widths. Test a filtered library, a partially answered Three clues round, a guide preview, an empty search and browser Back.
 
+Project variations in [the tool finder](toolbox.js) use stable links and real editor settings. Keep their order, short link names and preview filenames in sync. Use `python tools/project-previews.py` to capture the twelve examples in a fresh offline session. Check the fictional poster title, painting credits, wall swatches and scale reference before publishing. Run `python tests/projects.py` to exercise every handoff, a download per editor, direct links, search privacy and Back.
+
 ## Send a change
 
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.

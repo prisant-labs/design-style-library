@@ -1,4 +1,4 @@
-/* A visual index of tasks. Only the shelf name is public. Search text,
+/* A visual index of tasks. Only curated routes are public. Search text,
    focus, filters and the starting list belong to this tab, even on Back. */
 const toolbox=(()=>{
  const goals=['All','Make','Discover','Study']
@@ -18,13 +18,13 @@ const toolbox=(()=>{
   })
   return [
    tool('compose','Make','Poster Bench','Design a poster series','#compose','swiss-style art-nouveau wood','SVG PNG HTML Print',
-    'posters type test station title distance typography layout platform wall series folio lettering',series('poster','compose')),
+    'graphic design posters change type font test station title distance typography layout platform wall series folio lettering',series('poster','compose')),
    tool('values','Make','Value studio','Paint in three tones','#values','sky-shape chalk-profile ink-diagonal','SVG PNG Print',
-    'painting drawing artist practice brush light shade shadow value contrast sketch negative space art worksheet trace chalk landscape ink',series('values')),
+    'fine art design painting drawing artist practice brush light shade shadow value contrast sketch negative space art worksheet trace chalk landscape ink',series('values')),
    tool('vessel','Make','Vessel studio','Shape a ceramic in 3D','#vessel','bottle-form fluted-body stem-cup','SVG OBJ PNG',
-    'vase pottery potter wheel clay lathe profile silhouette section dimensions 3d model physical object design ceramics flutes mesh jar porcelain glaze',series('vessel')),
+    'industrial product change bottle vase pottery potter wheel clay lathe profile silhouette section dimensions 3d model physical object design ceramics flutes mesh jar porcelain glaze',series('vessel')),
    tool('room','Make','Reading room','Color a room from a painting','#room','cma-680376 cma-715339 cma-132924','PNG',
-    'interior design decoration art palette chair wall paint furniture ceramic vase fabric material swatches museum'),
+    'interior design choose change decoration art palette chair wall paint furniture ceramic vase fabric material swatches museum'),
    tool('bindery','Make','Bindery','Wrap a notebook','#bindery/shelf','dutch-gilt spot-marbling combed-paste','SVG Print',
     'book jacket print notebook cover wallpaper pattern paper label name A6 letter endpaper marbling binding',series('bindery')),
    tool('atlas','Discover','Atlas','Draw a path by color','#atlas','rotulo streamline wood millefleurs planisphere','Print',
@@ -68,10 +68,98 @@ const toolbox=(()=>{
   ]
  }
 
+ // Each setting opens the exact study used for its preview. Poster text and
+ // paint strokes are private to the editor and never part of these examples.
+ const projects=[
+  {
+   id:'graphic',variants:['left','offset','center'],name:'Graphic design',try:'Try three alignments',task:'Design a poster',guide:'swiss-style',start:0,
+   tools:'compose print-room inks bindery mixer program five pairs',
+   title:'Move the type on a poster',
+   step:'The layout opens with your current title. Move the Grid column slider, then choose Study & save for SVG or PNG.',
+   path:n=>'compose/swiss-style/'+n+'-30-61/color',
+   options:[
+    [0,'Left edge','The red leaves stretch off the page. The headline has almost the full width to itself.'],
+    [2,'Off center','Look down the left edge of the title. The leaves hinge on that line and the caption starts there too.'],
+    [4,'Center','The leaves balance each other. The words have half the space, so the title shrinks.']
+   ]
+  },
+  {
+   id:'interiors',variants:['paper','petal','leaf'],colors:['#FBEED2','#E4B0AD','#366D51'],name:'Interiors',try:'Try three wall colors',task:'Choose a wall color',guide:'cma-680376',start:2,
+   tools:'room night picture atlas clues diagrams drift index',
+   title:'Bring a painting into a room',
+   step:'Choose Wall and sample another spot in the painting. Save board keeps the room, palette and art credit in one PNG.',
+   path:xy=>'room/cma-680376/'+xy+'-794-653-551-496',
+   options:[
+    ['259-145','Paper','The wall picks up the paper around the flowers. Notice how clearly the green chair stands out.'],
+    ['468-532','Petal','A pink petal warms the whole wall. Look at the red vase against that softer version of its color.'],
+    ['794-653','Leaf','The chair and wall share one green. The branches almost disappear and the red vase comes forward.']
+   ]
+  },
+  {
+   id:'objects',variants:['tapered','round','wide'],name:'Physical objects',try:'Try three silhouettes',task:'Shape a bottle',guide:'bottle-form',start:1,
+   tools:'vessel bindery diagrams pairs picture index drift night',
+   title:'Give a bottle its silhouette',
+   step:'Change Body under Widths and check At scale against the ruler. Export the model as OBJ or the section as SVG.',
+   path:n=>'vessel/bottle-form/iron.0.240.11/0,0,'+n+',0,0/scale',
+   options:[
+    [-24,'Tapered','The sides turn inward above the base. The bottle looks weighted toward the foot.'],
+    [0,'Round','The curve runs up into a narrow neck. Watch where it changes direction.'],
+    [32,'Wide','The shoulder reaches out like a brim. All three bottles are still 240 mm tall.']
+   ]
+  },
+  {
+   id:'painting',variants:['sky','bridge','figures'],name:'Painting',try:'See three painting steps',task:'Sketch in three tones',guide:'sky-shape',start:2,
+   tools:'values layers inks night picture atlas diagrams index',
+   title:'Paint the space between trees',
+   step:'Choose Paint to sketch, then Overlay to compare. Return to Paint and export your sketch as SVG or PNG.',
+   path:n=>'values/sky-shape/study/'+n,
+   options:[
+    [1,'Sky','Cut a light shape into a middle tone. The dark edges of two trees appear without a single branch.'],
+    [2,'Bridge','A beam of shadow joins the trees. Where could a little light get through the dark band beneath it?'],
+    [3,'Figures','The tiny silhouettes on the bridge give the whole scene its scale. Try covering them with a fingertip.']
+   ]
+  }
+ ]
+ const projectHash=(p,i)=>'#tools/project/'+p.id+(i===p.start?'':'/'+p.variants[i])
+ const projectTools=p=>p.tools.split(' ')
+ const preview=(p,i)=>'tour/'+p.id+'-'+i+(['graphic','painting'].includes(p.id)?'.png':'.jpg')
+ function invitations(){
+  return '<div class="tkProjects" role="navigation" aria-label="Start a project">'+html(projects,p=>
+   route('tools/project/'+p.id,'<img alt="" src="'+preview(p,p.start)+'"><span><strong>'+p.name+'</strong>'+p.task+'</span>'+icon('arrow'),'tkInvite'))+'</div>'
+ }
+ function projectPanel(p){
+  const studio=tools.find(t=>t.id===projectTools(p)[0])
+  const g=item(p.guide)
+  const label=g.image?'View museum work · '+g.license:'Read style guide'
+  return '<section class="tkProject" data-project="'+p.id+'" aria-labelledby="projectTitle">'+
+   '<div class="tkScene">'+html(p.options,([,name],i)=>'<img src="'+preview(p,i)+'" alt="'+e(p.task+' · '+name)+'"'+(view.setting===i?'':' hidden')+'>')+'</div>'+
+   '<div class="tkBrief"><small>'+studio.name+' · Try three variations</small><h2 id="projectTitle">'+p.title+'</h2>'+
+    '<div class="tkChoices" role="group" aria-label="Preview a variation">'+html(p.options,([n,name],i)=>
+     '<button data-setting="'+i+'" data-preset="'+p.path(n)+'" aria-pressed="'+(view.setting===i)+'">'+(p.colors?'<i style="background:'+p.colors[i]+'"></i>':'')+name+'</button>')+'</div>'+
+    '<p role="status" id="toolNote">'+p.options[view.setting][2]+'</p>'+
+    '<div class="line">'+route(p.path(p.options[view.setting][0]),'Open in '+studio.name+' '+icon('out'),'black tkEdit')+
+    '<button class="text tkShare" data-tool-copy>'+icon('copy')+' Copy variation link</button></div>'+
+    '<p class="tkStep">'+p.step+'</p>'+
+    btn('detail',thumb(g)+'<span><small>'+label+'</small><strong>'+e(g.name)+' '+icon('out')+'</strong></span>','tkRead',g.key)+
+   '</div></section>'
+ }
+ function selectSetting(i){
+  const p=view.project
+  view.setting=i
+  view.hash=projectHash(p,i)
+  history.replaceState(history.state,'',view.hash)
+  $$('.tkScene img').forEach((img,j)=>img.hidden=j!==i)
+  $$('[data-setting]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+  const [n,,note]=p.options[i]
+  $('#toolNote').textContent=note
+  $('.tkEdit').href='#'+p.path(n)
+ }
+
  const ignore=new Set(words('a an the of with at by to from i want can how do me my for as in and your it please'))
- const synonyms={create:'make',designs:'design',colour:'color',colours:'color',colourscheme:'palette',colors:'color',pictures:'picture',photograph:'photo',
+ const synonyms={walls:'wall',interiors:'interior',objects:'object',products:'product',fonts:'font',bottles:'bottle',
+  create:'make',designs:'design',colour:'color',colours:'color',colourscheme:'palette',colors:'color',pictures:'picture',photograph:'photo',
   printable:'print',printing:'print',printed:'print',svgz:'svg',vectors:'vector',icons:'icon',charts:'chart',apps:'app',websites:'website'}
- const tokens=s=>words(s).filter(w=>!ignore.has(w)).map(w=>synonyms[w]||w)
+ const tokens=s=>words(s).filter(w=>!ignore.has(w)).map(w=>Object.hasOwn(synonyms,w)?synonyms[w]:w)
  function score(tokens,words){
   let n=0
   for(const token of tokens){
@@ -85,7 +173,8 @@ const toolbox=(()=>{
  function results(){
   const terms=tokens(view.query)
   const list=[]
-  for(const tool of tools){
+  const pool=view.project?projectTools(view.project).map(id=>tools.find(t=>t.id===id)):tools
+  for(const tool of pool){
    if(view.shelf&&tool.id!==view.shelf)continue
    if(view.goal!=='All'&&tool.goal!==view.goal||view.output&&!tool.outputs.includes(view.output))continue
    const main=tokens([tool.name,tool.goal,tool.title,tool.terms,...tool.outputs].join(' '))
@@ -145,7 +234,9 @@ const toolbox=(()=>{
   const outputs=tool.outputs.filter(x=>x!=='Print'||!tool.outputs.includes('HTML'))
   const foot=view.links?.[tool.id]?'Uses your filters':outputs.join(' · ')
   const more=examples?route('tools/'+tool.id,examples+' '+(tool.id==='trails'?'trails':tool.id==='pairs'||tool.id==='diagrams'?'pairs':'designs')+icon('arrow'),'tkMore'):''
-  return '<article>'+go+'<div class="tkFoot"><small>'+foot+'</small>'+more+'</div></article>'
+  const project=!choice&&!view.project&&view.query.trim()&&projects.find(p=>projectTools(p)[0]===tool.id)
+  const tryIt=project?route('tools/project/'+project.id,project.try+' '+icon('arrow'),'tkTry'):''
+  return '<article>'+go+'<div class="tkFoot"><small>'+foot+'</small>'+more+'</div>'+tryIt+'</article>'
  }
 
  // A guide can have a useful starting point even without a specialized editor.
@@ -181,7 +272,7 @@ const toolbox=(()=>{
   return id
  }
  function origin(){
-  if(page==='tools')return view.shelf?'':'Design tools'
+  if(page==='tools')return view.shelf?'':view.project?.name||'Design tools'
   if(page!=='explore'&&page!=='library')return ''
   const saved={url:location.href,page,top:scrollY}
   if(page==='library')saved.library=library.position()
@@ -210,25 +301,32 @@ const toolbox=(()=>{
   const guide=matchGuide()
   $('#toolStart').innerHTML=guide?start(guide):''
   const filtering=!!(view.query||view.output||view.goal!=='All')
+  const intro=$('.tkIntro')
+  if(intro)intro.hidden=!!view.query.trim()
   const count=list.length
   const noun=view.shelf||list.some(r=>r.choice)?'result':'tool'
   for(const b of $$('[data-goal]'))b.setAttribute('aria-pressed',String(b.dataset.goal===view.goal))
   $('#toolCount').textContent=(guide?'1 style'+(count?' · ':''):'')+(count||!guide?count+' '+noun+(count===1?'':'s'):'')
   $('#toolReset').hidden=!filtering
   const grid=$('#toolList')
+  const expand=view.project&&view.query.trim()?'<button class="outline" data-tool-wide>Search all tools '+icon('arrow')+'</button>':''
+  const tip=view.project?'Try a different phrase or search outside this project.':'Clear the filters or try a word like poster, clock or ink.'
   const offer=view.query.trim()?'<button class="outline" data-tool-explore>Search styles '+icon('arrow')+'</button>':''
   grid.innerHTML=count?html(list,card):guide?'':
-   '<div class="tkNone"><h2>No matching tools</h2><p>Clear the filters or try a word like poster, clock or ink.</p><div class="line">'+offer+'<button class="black" data-tool-reset>Show all '+(view.shelf?'examples':'tools')+'</button></div></div>'
+   '<div class="tkNone"><h2>No matching tools</h2><p>'+tip+'</p><div class="line">'+expand+offer+'<button class="black" data-tool-reset>Show all '+(view.shelf?'examples':view.project?'project tools':'tools')+'</button></div></div>'
  }
  function frame(shelf){
+  const project=view.project
   const exit=view.back?'<button class="text" data-tool-return>'+icon('back')+e(view.back)+'</button>':
-   shelf?route('tools',icon('back')+'Design tools','text'):''
-  const title=shelf?shelf.name:'Design tools'
+   shelf||project?route('tools',icon('back')+'Design tools','text'):''
+  const title=shelf?.name||project?.name||'Design tools'
   document.title=title+' · Forma'
   content.innerHTML='<section class="tkPage">'+
    '<div class="tkHead"><div><h1>'+e(title)+'</h1>'+exit+'</div>'+
     '<div class="search">'+icon('search')+'<input id="toolSearch" type="search" autocomplete="off" spellcheck="false" maxlength="100" aria-label="Search design tools" placeholder="'+
-    (shelf?'Search these examples…':'Try “poster”, “SVG” or “Bauhaus”…')+'" value="'+e(view.query)+'"><kbd>/</kbd></div></div>'+
+    (shelf?'Search these examples…':project?'Search these tools…':'Try “poster”, “SVG” or “Bauhaus”…')+'" value="'+e(view.query)+'"><kbd>/</kbd></div></div>'+
+   (shelf?'':'<div class="tkIntro">'+(project?projectPanel(project):invitations())+'</div>')+
+   (project?'<div class="tkScope"><h2>Tools for '+project.name.toLowerCase()+'</h2>'+route('tools','All design tools '+icon('arrow'),'text')+'</div>':'')+
    '<div class="tkBar">'+(shelf?'':'<div role="group" aria-label="Goal">'+html(goals,g=>'<button data-goal="'+g+'">'+g+'</button>')+'</div>'+
    '<select id="toolOutput" aria-label="Output">'+options([['','Any output'],...formats.map(x=>[x,x==='Print'?'Printable':x])],view.output)+'</select>')+
    '<div class="tkCount"><button class="text" data-tool-reset id="toolReset">Clear all '+icon('close')+'</button><small role="status" id="toolCount"></small></div></div>'+
@@ -239,6 +337,15 @@ const toolbox=(()=>{
   root.addEventListener('click',ev=>{
    const button=ev.target.closest('button')
    if(!button)return
+   if(button.hasAttribute('data-tool-copy'))copy(publicLink(view.hash))
+   if(button.hasAttribute('data-tool-wide')){
+    const phrase=view.query
+    go('tools')
+    $('#toolSearch').value=view.query=phrase
+    render()
+    $('#toolSearch').focus()
+   }
+   if(button.hasAttribute('data-setting'))selectSetting(+button.dataset.setting)
    if(button.hasAttribute('data-tool-return'))history.back()
    if(button.hasAttribute('data-tool-explore')){
     go('explore')
@@ -281,7 +388,10 @@ const toolbox=(()=>{
  function open(dest,navigate=false){
   tools??=catalog()
   const shelf=tools.find(t=>t.id===dest.split('/')[1]&&t.choices.length)
-  const hash='#tools'+(shelf?'/'+shelf.id:'')
+  const project=projects.find(p=>dest==='tools/project/'+p.id||p.variants.some(k=>dest==='tools/project/'+p.id+'/'+k))
+  const index=project?.variants.indexOf(dest.split('/')[3])
+  const setting=index>=0?index:project?.start
+  const hash=project?projectHash(project,setting):'#tools'+(shelf?'/'+shelf.id:'')
   if(navigate&&location.hash===hash){
    $('#toolSearch').focus()
    return
@@ -289,8 +399,8 @@ const toolbox=(()=>{
   const old=!navigate&&visits.get(history.state?.toolsVisit)
   if(old&&old.hash===hash)view=old
   else{
-   const links=navigate&&page==='library'?library.toolLinks():null
-   view={hash,shelf:shelf?.id,query:'',goal:'All',output:'',links,back:navigate?origin():''}
+   const links=navigate&&page==='library'?library.toolLinks():navigate&&page==='tools'?view.links:null
+   view={hash,project,setting,shelf:shelf?.id,query:'',goal:'All',output:'',links,back:navigate?origin():''}
    history[navigate?'pushState':'replaceState']({toolsVisit:remember(view)},'',hash)
   }
   hide()

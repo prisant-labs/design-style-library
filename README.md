@@ -42,6 +42,17 @@ The book and record sleeve are Forma design concepts. These examples reuse libra
 
 [Open the visual tool finder](https://projects.prisantlabs.com/design-style-library/#tools) from Explore or any library. Search by what you want to do, then narrow by output. Try **transparent icon**, **brochure** or **night palette**. Use **T** to jump to Tools from the app, **/** to search and **Enter** to open the first match.
 
+Start with a project and switch between three examples before opening an editor. **Copy variation link** shares the illustrated starting point. Your title, drawings and searches stay out of that link.
+
+| Project | Try changing | Take away |
+| --- | --- | --- |
+| [Graphic design](https://projects.prisantlabs.com/design-style-library/#tools/project/graphic/offset) | Slide a title along a Swiss poster grid | An editable SVG, PNG or printable folio |
+| [Interiors](https://projects.prisantlabs.com/design-style-library/#tools/project/interiors/petal) | Borrow pink from a flower for a wall and leave the chair green | A PNG board with palette and source |
+| [Physical objects](https://projects.prisantlabs.com/design-style-library/#tools/project/objects/wide) | Widen the body of a bottle and check it beside a ruler | An OBJ model, SVG section or PNG view |
+| [Painting](https://projects.prisantlabs.com/design-style-library/#tools/project/painting/bridge) | Build a bridge from three tones and compare it with your sketch | An SVG or PNG drawing |
+
+Each project suggests eight tools from the same collection. Search within the project or choose **All design tools** for the full list. Back returns to your variation.
+
 [![The tool finder shows a poster wall, a color map, a pixel icon and a museum drawer.](tour/tools.png)](https://projects.prisantlabs.com/design-style-library/#tools)
 
 - Choose **Make**, **Discover** or **Study**. Open the count under a picture to browse a set, such as [six printable designs](https://projects.prisantlabs.com/design-style-library/#tools/print-room), [ten trails](https://projects.prisantlabs.com/design-style-library/#tools/trails) or [six diagram pairs](https://projects.prisantlabs.com/design-style-library/#tools/diagrams).
