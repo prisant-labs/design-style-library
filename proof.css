@@ -213,6 +213,13 @@
 .inkEditionProof .entry.selected,.inkEditionProof .pNext{background:var(--ink);color:var(--paper);box-shadow:inset .35em 0 var(--accent)}
 .inkEditionProof .entry.selected .num{background:var(--ink);color:var(--paper)}
 .inkEditionProof .caption{background:var(--paper);color:var(--ink)}
+.foldedProof .billCrown{display:block;width:100%;height:auto;margin:1em 0 .3em;color:var(--ink)}
+.foldedProof .proofDeck+.billCrown{transform:rotate(180deg);margin:.4em 0 1.1em}
+.proof.foldedProof .proofTitle{text-align:center;max-width:94%;margin:auto;border:0;line-height:1.08}
+.proof.foldedProof .proofDeck{text-align:center;margin:.7em 0 .25em}
+.proof.foldedProof .entry{text-align:left;border-top-color:var(--ink)}
+.proof.foldedProof .num{font-variant-numeric:tabular-nums;align-self:flex-start;border-inline-end:1px solid;padding-right:.7em;min-width:3em;text-align:center}
+.foldedProof .entry.selected .rName{text-decoration:underline;text-underline-offset:.15em}
 .proof .botanical,.proof .visual .botanical{aspect-ratio:12/7;background:var(--paper)}
 .proof .caption,.proof .rName,.proof .rMeta{min-width:0}
 .proof .visual img:not(.sheet){object-fit:contain;background:var(--tint)}

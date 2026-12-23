@@ -46,6 +46,18 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Folded programs
+
+[Open the Art Deco program](https://projects.prisantlabs.com/design-style-library/#lesson/art-deco/gala/4/color). Drag the cover left or use the arrow keys over the program. Select an inner page to read it up close. The back doubles as an admission ticket. Choose which entry it features.
+
+[![Hidden Flora with a stepped cinema marquee](tour/folded-program.png)](https://projects.prisantlabs.com/design-style-library/#lesson/art-deco/seaside/3/color)
+
+- **Edit content** previews the marquee as you type. Move the cursor through your records to inspect the inside panels. Escape cancels the draft.
+- Try [Matinee in one ink](https://projects.prisantlabs.com/design-style-library/#lesson/art-deco/matinee/5/mono). **Cover SVG** saves an editable drawing. **Get print sheets** downloads a standalone HTML file with up to six entries per folded sheet. Use landscape A4, print backgrounds and flip on the short edge. Check a single copy first. Fonts depend on your system and long lines can shorten on paper.
+- **Use in Mixer** locks the structure and preserves the other ingredients. [Try the Seaside crown with a Reef print](https://projects.prisantlabs.com/design-style-library/#recipe/news,riso~reef~-12,art-deco~seaside~3~color). One ink applies to the paper program and the frame around the digital heading. Your project keeps its chosen colors.
+
+Design links carry settings only. Downloaded programs include your text.
+
 ## Ink editions
 
 [Make your own field cards](https://projects.prisantlabs.com/design-style-library/#lesson/riso/lagoon/4) with a pair of inks and a single project. Choose **Edit content** to set the title and add one line per card. Slide the first plate to see where the inks overlap. Turn on the 4× loupe and move over the image by pointer, touch or arrow keys.
@@ -102,7 +114,7 @@ Filter by **Guide features** to see [the eighteen editable SVGs](https://project
 - [Risograph](https://projects.prisantlabs.com/design-style-library/#lesson/riso) lets you separate a two-color coastline, move one ink and see where another color appears.
 - [Museum After Hours](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet) lets you light a specimen drawer and see what happens when the labels fade.
 
-Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The Risograph ink pair and offset travel with its material. The other two sliders affect only the study drawings.
+Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The Risograph ink pair and offset travel with its material. The Art Deco cover, step count and ink mode travel with its structure. The Museum After Hours light control affects only the study drawing.
 
 ## Words in pictures
 

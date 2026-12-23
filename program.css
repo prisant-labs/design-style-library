@@ -1,0 +1,75 @@
+/* Fold line at the center of the spread. Both faces of the leaf use the same hinge. */
+#foldStage{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;user-select:none;touch-action:pan-y;cursor:grab;--open:.95;border-radius:12px;aspect-ratio:1.32;background:linear-gradient(126deg,#f1ece2,#d2ccc2 70%,#e6ded5);perspective:max(2600px,255vw)}
+#foldStage:before{content:"";position:absolute;width:45%;aspect-ratio:452/640;box-shadow:1px 16px 22px -6px #33261b45;pointer-events:none}
+#foldStage:is([data-face=inside],[data-face=left],[data-face=right]):before{width:91%;aspect-ratio:904/640;transform:scale(var(--open))}
+#foldStage.turning{cursor:grabbing}
+#foldStage.turning:before{opacity:0}
+#foldStage.turning .billBook{transition:none;transform:scale(calc(1 - (1 - var(--open)) * var(--swing))) translateX(calc(var(--swing) * 50%))}
+#foldStage.turning .billBook .billLeaf{transition:none;transform:translateZ(.3px) rotateY(calc(var(--swing) * -179deg))}
+#foldStage:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.billBook{width:46%;aspect-ratio:452/640;position:relative;transform-style:preserve-3d}
+.billLeaf,.billFace{position:absolute;inset:0;transform-style:preserve-3d}
+.billFace{background:white;backface-visibility:hidden;box-shadow:0 1px 4px #23170e2e}
+.billFace svg{pointer-events:none;display:block;width:100%;height:100%}
+.billLeaf{transform-origin:left center;transform:translateZ(.3px)}
+#billLeft{transform:rotateY(180deg)}
+#billBack{transform:rotateY(-180deg) translateZ(.4px)}
+#billLeft:after,#billRight:after,#billFront:after,#billBack:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#1910005e,transparent 9%,#ffffff09 16%,transparent 70%,#08000009)}
+#billRight:after,#billFront:after{transform:scaleX(-1)}
+#billFront:after,#billBack:after{opacity:.38}
+#foldStage[data-face=back] .billBook{transform:rotateY(180deg)}
+#foldStage:is([data-face=inside],[data-face=left],[data-face=right]) .billLeaf{transform:translateZ(.3px) rotateY(-179deg)}
+#foldStage[data-face=inside] .billBook{transform:scale(var(--open)) translateX(50%)}
+#foldStage[data-face=left] .billBook{transform:scale(1.06) translateX(100%)}
+#foldStage[data-face=right] .billBook{transform:scale(1.06)}
+@media(prefers-reduced-motion:no-preference){
+ .billBook,.billLeaf{transition:transform .55s cubic-bezier(.25,.71,.22,1)}
+}
+.billChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.billChoices button{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:9px;padding:5px 5px 10px;font-weight:640;font-size:15px}
+.billChoices em{font:normal 12px DM,sans-serif;color:#59594e}
+.billChoices button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.billChoices span{display:grid;place-items:center;background:var(--stock);color:var(--letter);--accent:var(--flash);border-radius:5px;height:43px;width:100%;margin-bottom:4px}
+.billChoices svg{width:85%;height:23px}
+#programSteps{padding:0;accent-color:var(--ink);cursor:ew-resize;margin:0 0 12px;width:100%;min-height:28px;border:none}
+#billAmount{font:15px DMMono,monospace}
+.programDesk label[for=programEntry]{margin:21px 0 9px}
+#programEntry{width:100%;min-width:0;text-overflow:ellipsis}
+#programAll{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.lesson #billRange,.lesson #billNote{font-size:14px;margin:9px 0 17px;color:#55554d}
+.billViews{margin:12px 0 0}
+.billZoom:not([hidden]){display:flex;justify-content:center;gap:10px;margin:8px 0 0}
+.billZoom button{padding:6px 15px;font-size:13px;min-height:36px}
+.billZoom button[aria-pressed=true]{background:var(--ink);color:white}
+#programTitle:focus{outline:none}
+dialog.wide.billEditing{width:min(1020px,95vw)}
+.billEditing .inside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:5%}
+.billEditing aside{position:sticky;top:84px;text-align:center}
+#programDraft{margin:auto;max-width:min(100%,47svh);box-shadow:0 8px 26px #33261b2b}
+#programDraft svg{display:block;width:100%}
+#draftNotice{font-size:14px;color:#55554d}
+@media(max-width:710px){
+ .billEditing .inside{display:flex;flex-direction:column-reverse;gap:18px}
+ .billEditing #edit,.billEditing aside{width:100%}
+ .billEditing aside{position:static;display:flex;align-items:center;gap:12px;text-align:left}
+ #programDraft{width:42%;margin:0;flex:none}
+}
+.lesson[data-key=art-deco] .studyFoot{display:block}
+.lesson[data-key=art-deco] .lessonSources{display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
+.lesson[data-key=art-deco] .lessonSources :is(h2,small),.lesson[data-key=art-deco] .lessonSources>p{grid-column:1/-1}
+@media(max-width:800px){
+ .lesson[data-key=art-deco] .lessonSources{display:block}
+}
+@media(max-width:550px),(min-width:801px) and (max-width:944px){
+ #foldStage{aspect-ratio:.87;perspective:1550px}
+ .billBook{width:70%}
+ #foldStage{--open:.655}
+ #foldStage:before{width:68%}
+ #foldStage:is([data-face=inside],[data-face=left],[data-face=right]):before{width:139%}
+ .billViews button{padding-inline:2px}
+}
+@media(max-width:375px){
+ .billViews button{font-size:12px}
+ .billChoices{gap:4px}
+ .billChoices button{font-size:13px}
+}

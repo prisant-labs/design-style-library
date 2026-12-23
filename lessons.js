@@ -64,14 +64,16 @@ const lessons=(()=>{
   if(g.key==='riso')for(const [i,b] of $$('.studyOptions button').entries())b.style.setProperty('--spot',lessonPlates.pairs[state.preset][i])
   if(g.key==='art-deco')$$('[data-study=preset]').forEach(b=>b.disabled=state.mono)
   if(g.key==='riso')inkPress.refresh(state)
+  if(g.key==='art-deco')playbill.refresh(state)
  }
  function open(key,navigate=false,edition=null){
   g=item(key)
   l=g.lesson
   state=defaults()
-  if(key==='riso'&&edition)Object.assign(state,edition)
+  const desk=key==='art-deco'?playbill:inkPress
+  if(edition)Object.assign(state,edition)
   hide()
-  const target=edition?'#'+inkPress.address(edition):'#lesson/'+key
+  const target=edition?'#'+desk.address(edition):'#lesson/'+key
   if(navigate&&location.hash!==target)history.pushState({},'',target)
   page='lesson'
   document.body.dataset.view=''
@@ -99,15 +101,16 @@ const lessons=(()=>{
      <p id="plateStatus" role="status"></p>
      <div class="studyActions">${control('fault',l.fault,'aria-pressed="false"','outline')}${control('reset','Reset','', 'text')}</div>
      <p id="studyProblem" hidden>${e(l.problem)}</p>
+     ${key==='art-deco'?'<button class="black inkJump" data-program="jump">Fold your program '+icon('arrow')+'</button>':''}
      ${key==='riso'?'<button class="black inkJump" data-ink="jump">Make your field card '+icon('arrow')+'</button>':''}
     </section>
    </div>
-   ${key==='riso'?inkPress.setup(S.medium)+inkPress.practice(l,control):''}
+   ${key==='riso'?inkPress.setup(S.medium)+inkPress.practice(l,control):key==='art-deco'?playbill.setup(S.medium,l,control):''}
    <div class="studyFoot">
     <section class="lessonSources"><small>Context &amp; evidence</small><h2>Look at the source</h2><p>${e(l.context)}</p>
      ${html(l.sources,([name,url,note])=>'<div>'+external(url,name)+'<p>'+e(note)+'</p></div>')}
     </section>
-    ${key==='riso'?'':`<section><small>In practice</small><h2>Borrow the ${l.role===2?'structure':'material'}</h2><p>${e(l.transfer)}</p>
+    ${key!=='cabinet'?'':`<section><small>In practice</small><h2>Borrow the ${l.role===2?'structure':'material'}</h2><p>${e(l.transfer)}</p>
      <div class="studyMedia">${html(medium,m=>control('apply',mediumNames[m],'data-medium="'+m+'" aria-pressed="'+(S.medium===m)+'"'))}</div>
      <p id="studyUse" aria-live="polite">${e(l.apply[S.medium])}</p>
      <p class="studyReplace">Replace ${e(parts.sourceName(S.mix[l.role],l.role))} in the Mixer’s ${e(parts.label(l.role).toLowerCase())} slot and lock it. Other ingredients stay in place. Download the SVG to keep your exact settings.</p>
@@ -119,14 +122,16 @@ const lessons=(()=>{
   paint()
   content.focus({preventScroll:true})
   window.scrollTo(0,0)
-  if(edition)inkPress.jump()
+  if(edition)desk.jump()
  }
  document.addEventListener('input',event=>{
-  if(page!=='lesson'||!['adjustStudy','inkShift'].includes(event.target.id))return
+  if(page!=='lesson'||!['adjustStudy','inkShift','programSteps'].includes(event.target.id))return
   state.amount=event.target.valueAsNumber
   paint()
  })
  document.addEventListener('click',event=>{
+  const program=event.target.closest('[data-program]')
+  if(page==='lesson'&&program)return playbill.action(program,paint)
   const ink=event.target.closest('[data-ink]')
   if(page==='lesson'&&ink)return inkPress.action(ink,paint)
   const b=event.target.closest('[data-study]')
@@ -136,6 +141,7 @@ const lessons=(()=>{
    for(const other of $$('.studyMedia button'))other.setAttribute('aria-pressed',String(other===b))
    $('#studyUse').textContent=l.apply[b.dataset.medium]
    if(g.key==='riso')inkPress.apply(b.dataset.medium)
+   if(g.key==='art-deco')playbill.apply(b.dataset.medium)
    return
   }
   if(key==='export'){
@@ -143,7 +149,7 @@ const lessons=(()=>{
    return
   }
   if(key==='ingredient'){
-   parts.assign(l.role,g.key==='riso'?inkPress.tag(state):g.key,true)
+   parts.assign(l.role,g.key==='riso'?inkPress.tag(state):g.key==='art-deco'?playbill.tag(state):g.key,true)
    S.medium=$('.studyMedia [aria-pressed=true]').dataset.medium
    persist()
    go('mixer')
@@ -159,5 +165,5 @@ const lessons=(()=>{
   }
   paint()
  })
- return {open,redraw:()=>inkPress.refresh(state,true)}
+ return {open,redraw:()=>(g.key==='art-deco'?playbill:inkPress).refresh(state,true)}
 })()

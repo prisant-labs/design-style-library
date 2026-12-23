@@ -10,7 +10,7 @@ const parts=(()=>{
  }
  function valid(key,i){
   const g=mixItem(key)
-  return !!g&&!g.group&&(!g.edition||i===1)&&(!g.image||i===1||i===3)
+  return !!g&&!g.group&&(!g.edition||i===1)&&(!g.program||i===2)&&(!g.image||i===1||i===3)
  }
  const missing=mix=>mix.some((key,i)=>!valid(key,i))
  const sourceName=(key,i)=>valid(key,i)?allName(key):'Missing '+label(i).toLowerCase()
@@ -344,7 +344,8 @@ const parts=(()=>{
   const color=separate?btn('rejoin','Use material colors','text','','Remove the separate palette and its lock'):btn('pick',icon('plus')+' Separate colors','text',3,'Choose a palette without changing material')
   const z=tokens(S.mix)
   return `<div class="between"><h2>Ingredients</h2>${btn('roll',icon('shuffle')+' Shuffle unlocked','text','','',S.locks.every(Boolean)?'disabled':'')}</div>
-   ${rows}${mixItem(S.mix[1]).edition?route(inkPress.address(mixItem(S.mix[1]).edition),'Edit ink settings '+icon('arrow'),'inkEdit text'):''}<div class="between partColor"><small>${separate?'Independent palette':'Linked to material'}</small>${color}</div>
+   ${rows}${mixItem(S.mix[2]).program?route(playbill.address(mixItem(S.mix[2]).program),'Edit program '+icon('arrow'),'inkEdit text'):''}
+   ${mixItem(S.mix[1]).edition?route(inkPress.address(mixItem(S.mix[1]).edition),'Edit ink settings '+icon('arrow'),'inkEdit text'):''}<div class="between partColor"><small>${separate?'Independent palette':'Linked to material'}</small>${color}</div>
    ${palette(Object.values(z).slice(0,4))}
    ${btn('jumpProof','See preview '+icon('arrow'),'text partReturn')}
    ${contrast(z.paper,z.accent)<1.4?'<p class="partWarning">The accent may blend into the paper. Use a label or border to show selection.</p>':''}`
@@ -354,7 +355,7 @@ const parts=(()=>{
    const key=mix[i],g=mixItem(key)
    const work=g.image?g:g.art.work?item(g.art.work):null
    const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0'].filter(Boolean).join(' · '):'Forma · design interpretation'
-   return {version:1,role,key,label:label(i,mix),name:g.name,credit,...(g.edition?{edition:g.edition}:{}),url:work?.url||publicLink(g.edition?'#'+inkPress.address(g.edition):'#style/'+key)}
+   return {version:1,role,key,label:label(i,mix),name:g.name,credit,...(g.edition?{edition:g.edition}:{}),...(g.program?{program:g.program}:{}),url:work?.url||publicLink(g.program?'#'+playbill.address(g.program):g.edition?'#'+inkPress.address(g.edition):'#style/'+key)}
   })
  }
  function credits(mix){
@@ -364,7 +365,8 @@ const parts=(()=>{
   const z=tokens(mix)
   const sources=record(mix).map(r=>r.label+' · '+r.name+' · '+r.credit+' · '+r.url)
   const vars=Object.entries(z).map(([key,value])=>'  --forma-'+key+': '+(['display','reading'].includes(key)?family(value):value)+';')
-  const ed=mixItem(mix[1]).edition
+  const ed=mixItem(mix[1]).edition,program=mixItem(mix[2]).program
+  if(program)vars.push('  --forma-crown-steps: '+program.amount+';','  --forma-crown-accent: var(--forma-'+(program.mono?'ink':'accent')+');')
   if(ed)vars.push('  /* Illustration inks and offsets in the 960 × 640 study grid */',
    '  --forma-ink-first: '+ed.firstInk+';','  --forma-ink-second: '+ed.secondInk+';',
    '  --forma-plate-x: '+ed.amount+';','  --forma-plate-y: '+ed.vertical+';')

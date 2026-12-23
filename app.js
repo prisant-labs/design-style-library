@@ -208,6 +208,7 @@ function affinity(k){
 function getRecipe(id){
  if(id==='mix')return S.mix
  if(id==='edition')return inkPress.mix()
+ if(id==='program')return playbill.mix()
  if(id==='pair')return pairs.recipe()
  if(id==='clues'&&$('#clues'))return threeClues.recipe()
  if(id==='recipe'&&page==='recipe')return parts.recipe()
@@ -215,16 +216,18 @@ function getRecipe(id){
 }
 function edit(){
  let c=S.custom,p=project(),mine=S.case==='Your content'
- show('Edit content',`<form id="edit"><label>Project title<input name="title" value="${e(p.title)}" required></label>
+ const form=`<form id="edit"><label>Project title<input name="title" value="${e(p.title)}" required></label>
  <label>Subtitle<input name="subtitle" value="${e(p.subtitle)}"></label>
  <label>Records · one per line<small>Separate title, caption and details with a vertical bar |</small><textarea name="list" rows="7">${e(mine?c.list:p.records.map(r=>r.slice(0,3).join(' | ')).join('\n'))}</textarea></label>
- <label>Project brief · included with every export<textarea name="brief" rows="3" placeholder="Audience, task, constraints…">${e(c.brief)}</textarea></label>
- <button class="black" type="submit">Use this content ${icon('arrow')}</button></form>`)
+ <label>Project brief · included in the design brief<textarea name="brief" rows="3" placeholder="Audience, task, constraints…">${e(c.brief)}</textarea></label>
+ <button class="black" type="submit">Use this content ${icon('arrow')}</button></form>`
+ if(page==='lesson'&&$('#foldStage'))return playbill.edit(form)
+ show('Edit content',form)
 }
 function showBrief(id){
  current=null
  mixForExport=getRecipe(id)
- const chosenMedium=id==='edition'?inkPress.medium():S.medium
+ const chosenMedium=id==='edition'?inkPress.medium():id==='program'?playbill.medium():S.medium
  show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select>${btn('edit','Edit content','outline')}</div>
  <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport,chosenMedium))}</textarea>
  <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
@@ -257,7 +260,7 @@ function go(dest){
  if(dest==='print-room'||dest.startsWith('print-room/'))return printRoom.open(dest.split('/')[1],true)
  if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
- if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest));return}
+ if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest)||playbill.fromPath(dest));return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
@@ -276,7 +279,7 @@ function urlChange(){
  if(r==='print-room')return printRoom.open(id)
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to,false,mode))return
- if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1)));return}
+ if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1))||playbill.fromPath(location.hash.slice(1)));return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
@@ -367,6 +370,7 @@ const actions={
  ingredient:k=>parts.pick(k,mixPick),
  medium:m=>{S.medium=m;persist();draw();$('[data-act=medium][data-id="'+m+'"]').focus({preventScroll:true})},
  entry:(i,b)=>{
+  if(b.closest('#programProject'))return playbill.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
   if(b.closest('#inkProject'))return inkPress.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
   S.selected=+i;persist()
   let par=b.closest('[data-proof],#working,.enlarging .stage')
@@ -433,7 +437,7 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
  hide()
  if($('#clues .clueMix'))return threeClues.updateProof()
- if(page==='lesson'&&$('#inkProject'))return lessons.redraw()
+ if(page==='lesson'&&$('#inkProject,#programProject'))return lessons.redraw()
  if(!['compare','mixer','recipe'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{

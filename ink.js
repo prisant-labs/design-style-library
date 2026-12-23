@@ -295,4 +295,4 @@ const inkPress=(()=>{
  }
  return {address,tag,sunAt,material,fromPath,imprint,setup,practice,apply,mix,action,refresh,choose,jump,medium:()=>medium}
 })()
-const mixItem=key=>item(key)||inkPress.material(key)
+const mixItem=key=>item(key)||inkPress.material(key)||playbill.structure(key)

@@ -47,8 +47,9 @@ const cases={
  'Your content':null
 }
 function project(){
- if(cases[S.case])return cases[S.case]
- const c=S.custom
+ return cases[S.case]||customProject(S.custom)
+}
+function customProject(c){
  return {title:c.title||'Untitled project',subtitle:c.subtitle||'',records:c.list.split('\n').filter(t=>t.trim()).map(t=>t.split('|').map(x=>x.trim()).slice(0,3))}
 }
 const getMix=key=>[key,key,key]
@@ -128,7 +129,8 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
  const [t,a,l]=mix.map(mixItem),k=l.layout
  const rs=p.records,idx=selected>=0&&selected<rs.length?selected:0
  const vars=Object.entries(tokens(mix)).map(([k,v])=>'--'+k+':'+v).join(';')
- const title=(a.edition?inkPress.imprint(a.edition,idx):diagrams.band(mix))+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
+ const border=l.program?playbill.crown(l.program):''
+ const title=(a.edition?inkPress.imprint(a.edition,idx):diagrams.band(mix))+border+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`+border
  const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
  const lead=proofLead(mix,medium,idx,rs)
  let rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
@@ -142,12 +144,12 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
  }
  const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
  let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
- return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}" style="${vars}">${body}</div></div>`
+ return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}${l.program?' foldedProof':''}" style="${vars}">${body}</div></div>`
 }
 function mixDescription(mix){
  const [t,a,l,c]=mix.map(mixItem)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
- const rules=[t.type,material,l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
+ const rules=[t.type,material,l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
 }
@@ -157,7 +159,7 @@ function materialNote(g){
  return ({walnut:'Let warm wood enclose black metal and use amber only on the active key.',velvet:'Light the identification slip against deep green velvet. Use a thin brass rail.',machine:'Bevel the edge of each bank and keep the label on a flat, matte inset.',stock:'Use the tooth of the stock in the printed area. Keep small text sharply registered.',crt:'Use thin scan lines around the readout. Give live type a solid field.',draft:'Reduce the ruling to a faint grid behind the white marks.',cement:'Cut heavy slab edges around a quiet, flat reading surface.',shiny:'Restrict reflections to the outer edge of the display surface.',dots:'Overlap two screens to get a third ink color. Keep tiny labels on one plate.',plain:'Let the leading image carry the texture and keep text fields solid.'})[skin(g)]
 }
 function brief(mix,m=S.medium){
- const l=item(mix[2])
+ const l=mixItem(mix[2])
  const p=project(),z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
  const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector?'\n  '+r.note:'')))
  return [
@@ -185,7 +187,7 @@ const starter=[['news','synth','map'],getMix('cabinet'),['mag','riso','wood'],['
 function mixer(){
  if(parts.missing(S.mix))return parts.recovery()
  return `<div class="title"><h1>Style mixer</h1><div class="line">${parts.history()}${btn('load',icon('dice')+' Try a recipe','outline')}${btn('saveMix',icon('book')+' Save mix','black')}</div></div>
- ${controls()}${parts.dock()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[item(S.mix[2]).layout][1]}</div></div>
+ ${controls()}${parts.dock()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[mixItem(S.mix[2]).layout][1]}</div></div>
  <aside>${parts.editor()}
  <div class="line actions">${btn('brief',icon('copy')+' Get design brief','black grow','mix')}${btn('export','Export '+icon('download'),'outline','mix')}</div>
  <div class="partShare">${btn('recipeCard',icon('out')+' View & share recipe card','text')}<small>Shares ingredients only</small></div>

@@ -68,6 +68,14 @@ The three pilots use [lessons.json](lessons.json). Each key matches one guide. I
 
 Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../lessons.js). The saved SVG uses the same geometry as the study. It includes the active observation and source links in its description. Keep SVG downloads self-contained, with no scripts or remote assets. Run `node build.js`, then cover the controls, exported document, device widths, keyboard use and Mixer transfer in [the browser checks](../tests/lessons.py). A study extends its guide without increasing the collection count.
 
+### Folded programs
+
+[The program renderer](../program.js) draws an original cover, ticket and two inner panels from the current project. Each sheet holds six records in reading order. The outside places the ticket on the left. Keep the print file script-free and arrange all its sheets in outside / inside pairs. Mark shortened text in both the preview and print instructions. The deliberate off-axis mistake stays in the teaching plate.
+
+A configured structure such as `art-deco~seaside~3~color` belongs in the third slot. Its other segments are the cover (`gala`, `seaside` or `matinee`), an integer from 0 through 6, and `color` or `mono`. Resolve it with `mixItem`. The underlying guide remains `art-deco`. On digital proofs, mirror the profile around the title and let one ink use the text color for both outlines. The typography, material and optional fourth palette keep their independent settings.
+
+Run [the program checks](../tests/programs.py) and inspect the two faces of the folded PDF, the cover, a narrow spread, the live editing preview and the mixed prototype with a Risograph edition.
+
 ### Ink editions
 
 [The field card and plate generator](../ink.js) reads the same three pairs as [the teaching illustration](../plates.js). It draws text once on a stationary plate. Shared registration crosses sit outside the moving group. The composite simulates overprint with multiply blending. The deliberate double-type mistake and the teaching plate visibility switches stay in the exercise.

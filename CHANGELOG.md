@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Folded programs
+
+- Turn the Art Deco study into a folded program. Drag the cover open, edit the title with a live preview, inspect the inner panels and feature one entry on the ticket.
+- Choose a tower, a sailboat or stage curtains. Change the steps, check the entire sheet in one ink and download an SVG cover or a two-sided print file.
+- Take the stepped structure into Mixer, including saved recipes, design links, briefs, tokens and working HTML. Keep your own type, material, palette and locks. A Risograph edition and a folded program can share one recipe.
+
 ### Ink editions
 
 - Turn project records into two-ink field cards. Zoom into the dot screen with a pointer, touch or keyboard. The sun moves independently of the lettering.
