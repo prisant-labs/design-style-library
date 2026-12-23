@@ -167,6 +167,16 @@ The [picture index](https://projects.prisantlabs.com/design-style-library/#index
 
 Turn **With artwork** off to search the [full index](https://projects.prisantlabs.com/design-style-library/#index). Try a work title such as “Tomb with Sphinxes” or an artist’s name to find linked entries. Share a field with its address or use **Copy public link** on an individual entry. Search text and category choices stay out of those links.
 
+## Take a recipe apart
+
+[Inside the mix](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map) shows how three guides shape a working field guide. Select a stop, choose **All off**, then bring back **Transit Atlas**. What tells you where you are? Try **Only** on **Analog Synthesizer**. A lit key and a needle can answer the same question.
+
+[![The Newspaper masthead, Transit Atlas route and Analog Synthesizer control bank marked on the same mobile screen](tour/inside-the-mix.png)](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map)
+
+- Follow a letter to its guide or start there from [Newspaper](https://projects.prisantlabs.com/design-style-library/#style/news), [Transit Atlas](https://projects.prisantlabs.com/design-style-library/#style/map) or [Analog Synthesizer](https://projects.prisantlabs.com/design-style-library/#style/synth). Each has a source to examine and a part to try in your own project.
+- Choose **Field cards** to print three illustrated exercises on one A4 sheet. Use actual size with background graphics on. The cards use fictional sample text.
+- The switches affect this preview across all four media. Colors stay fixed. The recipe link carries only the full list of ingredients, including a separate palette if present. Project exports include your content. **Open in Mixer** applies the full recipe and clears ingredient locks. Use **Undo** to restore your previous mix.
+
 ## Take the route with you
 
 Open [Hidden Flora](https://projects.prisantlabs.com/design-style-library/examples/field-guide.html), switch to **Mobile app** and choose **Painted fern** on the line. The instrument key lights up, the needle turns and the description follows. Use arrow keys to move one stop, Page Up and Page Down to move six, or Home and End to reach the terminals. On a very narrow strip the numbers stand in for the names.

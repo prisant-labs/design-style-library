@@ -203,7 +203,7 @@ function materialNote(g){
 function brief(mix,m=S.medium){
  const l=mixItem(mix[2])
  const p=project(),z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
- const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector?'\n  '+r.note:'')))
+ const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector||g.recipeStudy&&r===g.refs[0]?'\n  '+r.note:'')))
  return [
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
@@ -233,7 +233,7 @@ function mixer(){
  <aside>${parts.editor()}
  <div class="line actions">${btn('brief',icon('copy')+' Get design brief','black grow','mix')}${btn('export','Export '+icon('download'),'outline','mix')}</div>
  ${S.mix[2]==='map'&&project().records.length?btn('ticket','<svg width="25" height="34" viewBox="0 0 25 34" aria-hidden="true"><path d="M2 1H23V22Q18 25 23 28V33H2V28Q7 25 2 22Z" fill="currentColor"/><path d="M7 6V12L12 17H19M6 25H19" stroke="var(--paper)" stroke-width="2" fill="none"/><circle cx="12" cy="17" r="4" fill="var(--hot)"/></svg><span>Make a route ticket<small>Print a bookmark or save an SVG</small></span>'+icon('arrow'),'ticketLink'):''}
- <div class="partShare">${btn('recipeCard',icon('out')+' View & share recipe card','text')}<small>Shares ingredients only</small></div>
+ <div class="partShare">${btn('recipeCard',icon('out')+(cutaway.supports(S.mix)?' Take the mix apart':' View & share recipe card'),'text')}<small>Shares ingredients only</small></div>
  <div class="matter">${html(mixDescription(S.mix),(s,i)=>'<h3>'+parts.label(i)+'</h3><p>'+e(s)+'</p>')}<h3>${mediumNames[S.medium]}</h3><p>${surfaceNotes[S.medium]}</p></div>
  </aside></div>`
 }

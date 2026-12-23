@@ -27,6 +27,11 @@
       "variants": "Broadsheet / tabloid",
       "refs": [
         {
+          "name": "New-York Daily Times · 18 September 1851",
+          "url": "https://commons.wikimedia.org/wiki/File:The_New-York_Daily_Times_first_issue.jpg",
+          "note": "On the first issue, the name spans several columns. The thin row beneath carries the date and price. In Forma, a short description takes that position."
+        },
+        {
           "name": "Library of Congress · Chronicling America",
           "url": "https://www.loc.gov/collections/chronicling-america/about-this-collection/"
         },
@@ -58,6 +63,15 @@
         "kind": "AI illustration",
         "sheet": "assets/plates/4.webp",
         "panel": 2
+      },
+      "recipeStudy": {
+        "part": "Masthead",
+        "role": "Typography",
+        "title": "Give the name one unmistakable voice",
+        "on": "The blackletter name sits between twin rules. Squint at the page. Can you still pick out the title before you read a word?",
+        "off": "The same words now start flush left in one plain face. Can you still find the name of the publication before the first entry?",
+        "test": "Make a title twice as long. Keep the name distinctive and the date easy to scan without shrinking both.",
+        "transfer": "Use a display face once. Give dates, prices and labels a quiet line of their own."
       }
     },
     {
@@ -88,8 +102,9 @@
       "variants": "Portable keyboard / modular patch bay",
       "refs": [
         {
-          "name": "Moog · Minimoog Model D manual",
-          "url": "https://api.moogmusic.com/sites/default/files/2022-11/Minimoog_Model_D_Manual.pdf"
+          "name": "Moog · Minimoog Model D manual, p. 15",
+          "url": "https://cdn.inmusicbrands.com/Moog/Model%20D/Minimoog_Model_D_Manual.pdf#page=15",
+          "note": "Moog groups the front panel by function, with separate banks for oscillators, mixing and output. Forma borrows the grouping for a silent selector. The amber key is our invention."
         }
       ],
       "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
@@ -112,6 +127,15 @@
         "kind": "AI illustration",
         "sheet": "assets/plates/4.webp",
         "panel": 1
+      },
+      "recipeStudy": {
+        "part": "Control bank",
+        "role": "Material",
+        "title": "Make a choice feel physical",
+        "on": "The keys share one recessed panel. The lit key marks the selection and the needle shows its position in the full set.",
+        "off": "The picture stays. Without the dial, keys and wood edges, what else tells you how far you are through the collection?",
+        "test": "Design six controls. Cover the color with a sheet of tracing paper. Can someone still pick out the active one?",
+        "transfer": "Group controls by task. Let a light and a change of position describe the same state."
       }
     },
     {
@@ -142,6 +166,11 @@
       "variants": "Subway diagram / venue map",
       "refs": [
         {
+          "name": "Design Museum · London Transport",
+          "url": "https://designmuseum.org/london-transport",
+          "note": "In the 1933 pocket diagram, Harry Beck gave central stations more space and used diamonds for interchanges. The double ring here marks your position on one line."
+        },
+        {
           "name": "London Transport Museum · Beck’s diagram",
           "url": "https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/106"
         },
@@ -169,6 +198,15 @@
         "kind": "AI illustration",
         "sheet": "assets/plates/4.webp",
         "panel": 3
+      },
+      "recipeStudy": {
+        "part": "Route",
+        "role": "Structure",
+        "title": "Trade distance for order",
+        "on": "Find the double ring on the line. Match its number to the list. Where would you go to retrace your steps?",
+        "off": "The entries keep their order, but the overview and connecting track are gone. Where would you look to see what comes next?",
+        "test": "Sketch a route through six tasks. Swap the middle two. Redraw the line without changing the names or losing the destination.",
+        "transfer": "Preserve the sequence. Move labels into open space and mark the current stop by shape as well as color."
       }
     }
   ],
@@ -237,7 +275,7 @@
       ]
     ]
   },
-  "brief": "# Hidden Flora · PDF\n\nA pocket guide to the river path\n\n## Direction\n\nOriginal combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.\n\n- Typography from Newspaper - Use a blackletter nameplate once. Set stories in a stout serif, with a heavy lead and closely spaced deck above tabular dates.\n\n- Material & color from Analog Synthesizer - Use wood, metal, plastic. Let warm wood enclose black metal and use amber only on the active key.\n\n- Structure from Transit Atlas - Let reading order set the route. Label up to six stops at once and ring the current one. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.\n\n## Build for PDF\n\nUse a facing spread with a numbered index and a full detail page. Replace live controls with printed cross-references. Repeat the running head and page numbers.\n\nDesign a cover and an interior page with running heads, repeatable margins, page references and readable notes. Supply selectable text, tagged headings, correct reading order and descriptive alternatives. Flatten interactive ideas to numbered steps or cross-references.\n\nCheck each record number and test a grayscale print.\n\n## Starting values\n\nPaper #242421 · ink #f6ebd1 · accent #e08444 · on accent #000000 · secondary #99603b. Body contrast 13.1:1. Recheck against textures and states.\n\nDisplay Grenze Gotisch / reading Georgia\n\n## Preserve the supplied copy\n\n01 · Moss garden · Trailhead · 07:15 · Look for silver tips where the stone wall meets the last steps.\n\n02 · Painted fern · North bank · 07:40 · Blue-green fronds collect in the shade of the footbridge.\n\n03 · Sedge meadow · East fork · 08:05 · Follow the raised walk through the tall seed heads.\n\n04 · Ghost orchid · Location withheld · No current sighting. Keep the habitat undisturbed.\n\n05 · Alder stand · Long bend · 09:20 · Look downstream for the first break in the canopy.\n\n06 · Salt marsh · Tidal gate · 09:55 · Return by the white marker at the waterline.\n\nThe example program is fictional. Replace it with approved project content.\n\n## Proof it\n\nMap one decision to each stop. Repeat the transfer label at both ends of a branch. Ask a reader to find their way back using just the line names and stop numbers.\n\nCollapse to one reading order on narrow screens.\n\nNever hide a value under a moving control or depend on rotary touch gestures.\n\nDifferentiate routes with labels and patterns alongside color.\n\nCan a reader find the item in grayscale, in extracted text and after a page break?\n\nTest a very long title, an unavailable date and the empty state. Keep all names and credits intact.\n\n## Reference paths\n\n- Library of Congress · Chronicling America · https://www.loc.gov/collections/chronicling-america/about-this-collection/\n\n- Niccolò Miranda · https://www.niccolomiranda.com/\n\n- Fonts In Use · https://fontsinuse.com/\n\n- Moog · Minimoog Model D manual · https://api.moogmusic.com/sites/default/files/2022-11/Minimoog_Model_D_Manual.pdf\n\n- London Transport Museum · Beck’s diagram · https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/106\n\n- Information is Beautiful Awards · https://www.informationisbeautifulawards.com/showcase\n\nThese are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.",
+  "brief": "# Hidden Flora · PDF\n\nA pocket guide to the river path\n\n## Direction\n\nOriginal combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.\n\n- Typography from Newspaper - Use a blackletter nameplate once. Set stories in a stout serif, with a heavy lead and closely spaced deck above tabular dates.\n\n- Material & color from Analog Synthesizer - Use wood, metal, plastic. Let warm wood enclose black metal and use amber only on the active key.\n\n- Structure from Transit Atlas - Let reading order set the route. Label up to six stops at once and ring the current one. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.\n\n## Build for PDF\n\nUse a facing spread with a numbered index and a full detail page. Replace live controls with printed cross-references. Repeat the running head and page numbers.\n\nDesign a cover and an interior page with running heads, repeatable margins, page references and readable notes. Supply selectable text, tagged headings, correct reading order and descriptive alternatives. Flatten interactive ideas to numbered steps or cross-references.\n\nCheck each record number and test a grayscale print.\n\n## Starting values\n\nPaper #242421 · ink #f6ebd1 · accent #e08444 · on accent #000000 · secondary #99603b. Body contrast 13.1:1. Recheck against textures and states.\n\nDisplay Grenze Gotisch / reading Georgia\n\n## Preserve the supplied copy\n\n01 · Moss garden · Trailhead · 07:15 · Look for silver tips where the stone wall meets the last steps.\n\n02 · Painted fern · North bank · 07:40 · Blue-green fronds collect in the shade of the footbridge.\n\n03 · Sedge meadow · East fork · 08:05 · Follow the raised walk through the tall seed heads.\n\n04 · Ghost orchid · Location withheld · No current sighting. Keep the habitat undisturbed.\n\n05 · Alder stand · Long bend · 09:20 · Look downstream for the first break in the canopy.\n\n06 · Salt marsh · Tidal gate · 09:55 · Return by the white marker at the waterline.\n\nThe example program is fictional. Replace it with approved project content.\n\n## Proof it\n\nMap one decision to each stop. Repeat the transfer label at both ends of a branch. Ask a reader to find their way back using just the line names and stop numbers.\n\nCollapse to one reading order on narrow screens.\n\nNever hide a value under a moving control or depend on rotary touch gestures.\n\nDifferentiate routes with labels and patterns alongside color.\n\nCan a reader find the item in grayscale, in extracted text and after a page break?\n\nTest a very long title, an unavailable date and the empty state. Keep all names and credits intact.\n\n## Reference paths\n\n- New-York Daily Times · 18 September 1851 · https://commons.wikimedia.org/wiki/File:The_New-York_Daily_Times_first_issue.jpg\n  On the first issue, the name spans several columns. The thin row beneath carries the date and price. In Forma, a short description takes that position.\n\n- Library of Congress · Chronicling America · https://www.loc.gov/collections/chronicling-america/about-this-collection/\n\n- Niccolò Miranda · https://www.niccolomiranda.com/\n\n- Fonts In Use · https://fontsinuse.com/\n\n- Moog · Minimoog Model D manual, p. 15 · https://cdn.inmusicbrands.com/Moog/Model%20D/Minimoog_Model_D_Manual.pdf#page=15\n  Moog groups the front panel by function, with separate banks for oscillators, mixing and output. Forma borrows the grouping for a silent selector. The amber key is our invention.\n\n- Design Museum · London Transport · https://designmuseum.org/london-transport\n  In the 1933 pocket diagram, Harry Beck gave central stations more space and used diamonds for interchanges. The double ring here marks your position on one line.\n\n- London Transport Museum · Beck’s diagram · https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/106\n\n- Information is Beautiful Awards · https://www.informationisbeautifulawards.com/showcase\n\nThese are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.",
   "medium": "p",
   "tokens": {
     "paper": "#242421",

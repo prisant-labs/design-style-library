@@ -185,6 +185,7 @@ function showDetail(k){
  <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
+ ${g.recipeStudy?cutaway.invite(g):''}
  ${page!=='pair'?signals.invite(k):''}
  ${g.poster&&page!=='compose'?route('compose/'+k,'<span><small>Poster Bench</small>'+e(g.poster.title)+' with your own words</span>'+icon('arrow'),'studyInvite'):''}
  ${g.printRoom&&page!=='print-room'?route('print-room/'+k,'<span><small>Print Room</small>Set your own words in six illustrations</span>'+icon('arrow'),'studyInvite'):''}
@@ -198,7 +199,7 @@ function showDetail(k){
  <h3>Watch for</h3><p>${e(g.caution)}</p>
  <h3>Variations</h3><p>${e(g.variants)}</p>
  <h3>Start with</h3><div class="line">${html(g.best,m=>btn('launch',icon(mediumIcons[m])+mediumNames[m],'soft',k+'|'+m))}</div>
- <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.poster?.sources.some(s=>s[1]===r.url)||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
+ <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.recipeStudy&&r===g.refs[0]||g.poster?.sources.some(s=>s[1]===r.url)||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
  <small>Era and qualities describe this interpretation. Reference links lead to further reading.</small></div></div>`,'wide',extra)
 }
 function affinity(k){
@@ -248,9 +249,11 @@ function draw(){
  if(page!=='library')document.title='Forma · Design Style Library'
  document.body.dataset.view=page==='library'?document.documentElement.dataset.library:''
  header()
+ cutaway.release()
  if(page==='library')return library.draw()
  content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails,recipe:parts.card})[page]()
  if(page==='mixer'||page==='compare'||page==='recipe')$$('[data-proof],#working').forEach(p=>revealRecord(p))
+ if(page==='recipe')cutaway.mount()
  if(page==='explore')results()
  if(page==='index')showTerms()
 }
@@ -280,6 +283,7 @@ function go(dest){
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
+ if(page==='recipe'&&cutaway.resume())return
  if(location.hash==='#content'){content.focus();return}
  if(location.hash==='#tools'||location.hash.startsWith('#tools/'))return toolbox.open(location.hash.slice(1))
  if(page==='tools'&&toolbox.resume())return
@@ -326,7 +330,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,
+ ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -405,6 +409,7 @@ const actions={
    }else p.innerHTML=proof(mix,S.medium,S.selected,data)
    revealRecord(p,p===par&&!onLine)
   })
+  if(page==='recipe')cutaway.align()
   $(target,par)?.focus({preventScroll:true})
  },
  edit,brief:showBrief,expand:enlarge,ticket:openTicket,

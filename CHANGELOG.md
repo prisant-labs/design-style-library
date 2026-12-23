@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Inside the mix
+
+- Take [Newspaper × Analog Synthesizer × Transit Atlas](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map) apart on the same project. Switch layers off, isolate one or rebuild from a plain page. Keep the selected record and colors as you compare four formats.
+- Follow the letters on the preview to three guides with new source observations. Return to the recipe from a guide or borrow one part for Mixer. Recipe links and project exports keep all the ingredients.
+- Print three illustrated field cards on one A4 sheet. Each includes a design move, a source to examine and a small exercise.
+
 ### Transit Atlas
 
 - Follow a named line in Mixer, Compare, shared recipes and exported HTML. Choose a stop with a tap or the keyboard. Move through longer projects six at a time.

@@ -216,7 +216,8 @@ const parts=(()=>{
  // loads a stranger's content or modifies the reader's working mix.
  let shared=null
  const fragment=mix=>'#recipe/'+mix.join(',')
- function openCard(raw,navigate=false){
+ function openCard(raw,navigate=false,inspect=''){
+  cutaway.begin(inspect)
   const keys=raw.split(',',5)
   shared=(keys.length===3||keys.length===4)&&!missing(keys)?keys:null
   hide()
@@ -235,6 +236,7 @@ const parts=(()=>{
    return `<article>${btn('detail',swatch(g,i)+'<span><small>'+e(label(i,shared))+'</small><strong>'+e(compactName(g))+'</strong><small>'+e(info)+'</small></span>'+icon('out'),'recipePart',g.key,'Open '+g.name)}<p>${e(rules[i])}</p></article>`
   })
   const media=html(Object.keys(mediumNames),m=>btn('medium',icon(mediumIcons[m])+mediumNames[m],S.medium===m?'on':'',m,'','aria-pressed="'+(S.medium===m)+'"'))
+  if(cutaway.supports(shared))return cutaway.card(shared,media)
   return `<section class="sharedRecipe">
    <div class="title"><h1 tabindex="-1">Recipe card</h1><div class="line">
     ${btn('copyRecipe',icon('copy')+' Copy recipe link','outline')}

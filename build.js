@@ -74,6 +74,15 @@ const pairs=load('catalog/pairs.json')
 for(const pair of pairs){
  if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
 }
+const recipes=load('catalog/recipe-studies.json')
+for(const key of ['news','synth','map']){
+ const guide=guides.find(g=>g.key===key),study=recipes[key],ref=study?.reference
+ if(!guide||!ref?.url?.startsWith('https://')||!ref.name?.trim()||!ref.note?.trim()||
+  !['part','role','title','on','off','test','transfer'].every(field=>study[field]?.trim()))throw Error('Invalid recipe study '+key)
+ const {reference,...details}=study
+ guide.recipeStudy=details
+ guide.refs=[reference,...guide.refs.filter(r=>r.url!==reference.url)]
+}
 for(const [key,lesson] of Object.entries(load('catalog/lessons.json'))){
  const guide=guides.find(g=>g.key===key)
  if(!guide||lesson.points.length!==3||!lesson.sources.length||![1,2].includes(lesson.role))throw Error('Invalid lesson '+key)
