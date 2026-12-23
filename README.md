@@ -1,15 +1,15 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 156 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 162 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 156 illustrated guides, including 48 close studies of museum objects and 24 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 162 illustrated guides, including 48 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | --- | --- | --- |
 | [![Filter sidebar and illustrated style cards](tour/directory.png)](https://projects.prisantlabs.com/design-style-library/directory.html) | [![Image wall with color filters](tour/wall.png)](https://projects.prisantlabs.com/design-style-library/wall.html) | [![Alphabetical list with an open preview](tour/catalog.png)](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | Combine filters and exclude terms. Try [dense desktop layouts without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Density=Dense&omit=neon). | Find similar images, shuffle the board or start with [midnight blue](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=all&near=%23123465). | Read a design rule alongside each picture. Browse [by era](https://projects.prisantlabs.com/design-style-library/catalog.html#view?set=guides&group=era) with the arrow keys. |
 
-Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 709 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
+Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 715 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
 ## Design tools
 
@@ -27,7 +27,7 @@ Switch views to carry your filters along. Values in one group are alternatives u
 
 ## Atlas
 
-[Draw a path across all 156 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
+[Draw a path across all 162 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
 
 [![Five stops from a painted sign to a star chart on the color map](tour/atlas.png)](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere)
 
@@ -55,6 +55,19 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+
+## Bindery
+
+[Choose a jacket on the shelf](https://projects.prisantlabs.com/design-style-library/#bindery/shelf). Six copies of the same notebook show what changes when you swap the paper. Follow a pair of studies to compare [drops and teeth](https://projects.prisantlabs.com/design-style-library/#pair/spot-marbling), [pulling and combing](https://projects.prisantlabs.com/design-style-library/#pair/pulled-paste) or [printed and gilt patterns](https://projects.prisantlabs.com/design-style-library/#pair/italian-block).
+
+[![Six notebooks dressed in marbling, paste papers, printed sprigs and gilt flowers](tour/bindery.png)](https://projects.prisantlabs.com/design-style-library/#bindery/shelf)
+
+1. Measure a closed notebook. Pick A6, Pocket, Passport or enter a custom face between 70 and 110 mm wide and 100 and 178 mm tall. The spine has its own control from 0 to 14 mm.
+2. Choose an ivory or dark bookplate, set two lines of type or leave the paper bare. Enlarge a pattern to pan it. Use **Back** to see the reverse and **Layout** to check the flat jacket.
+3. Print on one landscape A4 or US Letter sheet at actual size with browser headers off. Check the 20 mm line, score at the inner ticks and trim at the four corners. Fold the outer flaps over the edges of the covers. Try plain paper first. The preview approximates thickness, and paper stock and printer margins can affect fit.
+4. **Save SVG** gives you the laid-out sheet with editable paths and text. Lettering may vary with installed fonts. The title stays in this tab until reload and goes into a jacket export. A link carries only the paper or view.
+
+[Print all six swatches](https://projects.prisantlabs.com/design-style-library/#bindery/swatches) without a title or custom crop. Cut out the samples and compare them beside a real surface. The patterns are original illustrations. The printed colors approximate materials such as foil.
 
 ## Signal systems
 
@@ -143,13 +156,13 @@ Use **View & share recipe card** to send just the ingredient keys. Your project 
 
 [Can a building look fast?](https://projects.prisantlabs.com/design-style-library/#pair/googie) Trace a diner roof and the bow of a liner. Explore the other comparisons to see how a grid measures time or suggests depth, how two ornaments frame a subject, or how a landscape changes when you cut through it.
 
-In six of the 21 comparisons, **Photo** and **Diagram** show the same idea at different levels of detail. Move either slider to reveal both drawings. Try [a carpet and a tapestry at halfway](https://projects.prisantlabs.com/design-style-library/#pair/lotto/101/50), [two ways to paint a figure](https://projects.prisantlabs.com/design-style-library/#pair/black-figure/011/50) or [the highlights in glass](https://projects.prisantlabs.com/design-style-library/#pair/glass-trail/010/52). Changing the material puts a different illustrated border on your project.
+In six of the 24 comparisons, **Photo** and **Diagram** show the same idea at different levels of detail. Move either slider to reveal both drawings. Try [a carpet and a tapestry at halfway](https://projects.prisantlabs.com/design-style-library/#pair/lotto/101/50), [two ways to paint a figure](https://projects.prisantlabs.com/design-style-library/#pair/black-figure/011/50) or [the highlights in glass](https://projects.prisantlabs.com/design-style-library/#pair/glass-trail/010/52). Changing the material puts a different illustrated border on your project.
 
 Open [any of the twelve diagram guides](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Structure+diagram) to download its diagram or border as an editable SVG. For a border in your own colors, choose an independent palette in Mixer, then **Get design brief → Border SVG**. The drawing and border are original interpretations. The museum record has the photograph, materials and credit.
 
 Choose the type, material and structure from either picture. Watch the combination change with your current content. Share combination copies a link to the pairing, ingredient choices and diagram slider position. The recipient sees their own content. Use in Mixer replaces your current ingredients and clears their locks. Get brief lets you export a working prototype directly from the comparison.
 
-Filter by **Guide features** to see [the 24 editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all 42 guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
+Filter by **Guide features** to see [the 30 editable SVGs](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Editable+SVG), [all 48 guides in Look twice](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Look+twice) or [the interactive studies](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Interactive+study). Try searching for 型紙 or filete porteño.
 
 ## Try an interactive study
 

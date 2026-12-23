@@ -40,7 +40,7 @@ with sync_playwright() as pw:
         page.goto(base+'index.html#atlas')
         loc('.atTile').first.wait_for()
         gids=page.evaluate('guides.map(g=>g.key)')
-        assert sorted(keys())==sorted(gids) and len(gids)>=156
+        assert sorted(keys())==sorted(gids) and len(gids)>=162
         assert len([r for r in requests if '/assets/covers/' in r])<=2
         assert len([r for r in requests if '/assets/atlas.webp' in r])==1
         shot('desktop')

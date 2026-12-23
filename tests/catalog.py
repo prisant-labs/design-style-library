@@ -32,6 +32,9 @@ for g in guides:
   assert all(0<=g['art'][axis]<=100 for axis in ('x','y'))
 vectors=read('vector-studies')
 vector_assets=read('vector-assets')
+papers=[g for g in guides if g.get('bindery')]
+assert {g['key'] for g in papers}=={'spot-marbling','nonpareil','pulled-paste','combed-paste','italian-block','dutch-gilt'}
+assert all(g['family']=='Decorated papers' and g['bindery']['tip'] and g['art']['vector'] for g in papers)
 assert set(vector_assets)=={v['key'] for v in vectors}=={g['key'] for g in guides if g['art'].get('vector')}
 for row in vectors:
  key=row['key']

@@ -36,7 +36,9 @@ with sync_playwright() as pw:
         room_keys = {'sachplakat', 'rotulo', 'prairie', 'planisphere', 'apothecary', 'gis-layout'}
         signal_first = {'teletext','split-flap','punch-card'}
         signal_second = {'one-bit','seven-segment','light-pen'}
-        assert set(keys) == room_keys | signal_first | signal_second | {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
+        paper_first = {'spot-marbling', 'pulled-paste', 'italian-block'}
+        paper_second = {'nonpareil', 'combed-paste', 'dutch-gilt'}
+        assert set(keys) == room_keys | signal_first | signal_second | paper_first | paper_second | {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
                              'seed-packet', 'chicha', 'metabolism', 'epaper', 'isotype', 'rinpa'}, keys
         shot('directory')
         for query, key in [('型紙', 'katagami'), ('琳派', 'rinpa'), ('afiche chicha', 'chicha'), ('filete porteno', 'filete')]:
@@ -56,7 +58,7 @@ with sync_playwright() as pw:
         ready()
         page.evaluate("S.custom.title='Preserved';S.saved=['riso'];persist()")
         original = page.evaluate('S.mix.slice()')
-        for key in (k for k in keys if k not in room_keys | signal_second):
+        for key in (k for k in keys if k not in room_keys | signal_second | paper_second):
             page.locator('.pairNav .pairRail a[href="#pair/' + key + '"]').click()
             ready()
             assert page.url.endswith('#pair/' + key)

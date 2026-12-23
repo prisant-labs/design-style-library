@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         shot('desktop')
         p.keyboard.press('/')
         assert p.evaluate('document.activeElement.id')=='toolSearch'
-        for query,tool in [('transparent icon','icon'),('brochure','program'),('ink color','inks'),
+        for query,tool in [('book jacket','bindery'),('transparent icon','icon'),('brochure','program'),('ink color','inks'),
                            ('clock','clock'),('csv','ridge'),('diagram','diagrams'),('rótulo','print-room'),
                            ('build a website','mixer'),('photo','picture'),('night palette','night'),
                            ('compare styles','compare'),('mezzotint','diagrams'),('3 clues','clues')]:
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
         p.go_back()
         assert p.input_value('#toolSearch').endswith('Private word')
         clear()
-        for key,n in [('print-room',6),('compose',3),('layers',6),('diagrams',6),('pairs',15),('trails',p.evaluate('editorial.length'))]:
+        for key,n in [('print-room',6),('compose',3),('layers',6),('diagrams',6),('pairs',18),('bindery',6),('trails',p.evaluate('editorial.length'))]:
             p.locator('a[href="#tools/'+key+'"]').click()
             p.wait_for_selector('#toolSearch')
             assert count()==n,(key,count())

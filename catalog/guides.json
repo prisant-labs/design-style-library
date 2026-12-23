@@ -8956,5 +8956,354 @@
    "vector": "assets/vectors/light-pen.svg",
    "alt": "A stylus points to vertex 6 of a luminous ridge at height 8. The twelve heights are 2, 3, 6, 4, 5, 8, 7, 4, 2, 3, 5, 1."
   }
+ },
+ {
+  "key": "spot-marbling",
+  "name": "Spot Marbling",
+  "family": "Decorated papers",
+  "layout": "plate",
+  "font": "book",
+  "era": "1800s",
+  "density": 1,
+  "moods": [
+   "fluid",
+   "warm",
+   "playful"
+  ],
+  "materials": [
+   "paper",
+   "pigment"
+  ],
+  "aliases": [
+   "stone marbling",
+   "marble paper",
+   "spot pattern",
+   "uncombed marbling",
+   "marbled endpaper"
+  ],
+  "palette": [
+   "#ffe9c2",
+   "#261d30",
+   "#d42e1b",
+   "#e88857"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "rule": "Let a few outsize islands touch the edge. Drop smaller spots into the channels until one dark passage leads across the sheet.",
+  "type": "Give a short, heavy serif title the same weight as the largest drop. Place it on an opaque label so that a passing vein cannot split a letter.",
+  "materialNote": "Crowd the early colors into fine seams between later drops. Reserve the lightest ink for the smallest flecks.",
+  "exercise": "Fill a page with three sizes of spot. Crop it to a phone, then to a landscape strip. Can you still point to one large pool and one narrow channel in each?",
+  "caution": "A grid of equal dots reads as a repeat. Let the biggest shapes push the outlines of their neighbors out of round.",
+  "variants": "Wide stone pools / dense fine spotting",
+  "bindery": {
+   "tip": "Look for a vein crossing the spine. Shift the sheet until one large pool remains beside the label."
+  },
+  "refs": [
+   {
+    "name": "Lady Margaret Hall Library · Book edges and marbled paper",
+    "url": "https://libguides.bodleian.ox.ac.uk/lmh/bookbindings",
+    "note": "In the first marbling sample, small cream spots sit both inside the pink pools and along the seams between them. The sizes vary even within one pool."
+   },
+   {
+    "name": "Watson Library at The Met · Decorated paper techniques",
+    "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+    "note": "In Woolnough’s 1881 plate, the last pale drops squeeze the early colors into narrow threads. Forma uses a geometric drawing to suggest that displacement."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/spot-marbling.svg",
+   "alt": "Rounds of vermilion and ocher crowded into a web of dark veins and scattered with pale drops."
+  }
+ },
+ {
+  "key": "nonpareil",
+  "name": "Nonpareil Marbling",
+  "family": "Decorated papers",
+  "layout": "strips",
+  "font": "caps",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "rhythmic",
+   "intricate",
+   "fluid"
+  ],
+  "materials": [
+   "paper",
+   "pigment"
+  ],
+  "aliases": [
+   "nonpareil pattern",
+   "combed marbling",
+   "fine comb marbling",
+   "marbled book paper",
+   "non pareil"
+  ],
+  "palette": [
+   "#092e3b",
+   "#f9dab1",
+   "#54b2a8",
+   "#c53d53"
+  ],
+  "best": [
+   "w",
+   "p",
+   "d"
+  ],
+  "rule": "Carry a narrow band through several color changes. Pull each part to a point at the same interval so the sheet has a direction even when the colors reverse.",
+  "type": "Keep the title horizontal against the slant. Use a short line of spaced capitals on solid paper and keep the finer strokes well clear of the teeth.",
+  "materialNote": "Nest thin peach stripes between broad dark bands. Set the direction with one comb pass and the pace with the spacing of the teeth.",
+  "exercise": "Cover every second tooth. Compare the apparent direction of the sheet at arm’s length and as a small thumbnail.",
+  "caution": "Tiny stripes blend into gray on a small card. Crop closer and leave at least one broad run of dark color.",
+  "variants": "Fine vertical pull / diagonal feather",
+  "bindery": {
+   "tip": "Follow one pale stripe to its point. Try a larger scale to leave fewer teeth on the front."
+  },
+  "refs": [
+   {
+    "name": "Lady Margaret Hall Library · Book edges and marbled paper",
+    "url": "https://libguides.bodleian.ox.ac.uk/lmh/bookbindings",
+    "note": "Compare the second and third samples with the first Spot pattern. The comb draws the colors into rows of close points. In the third sample those rows also change direction."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/nonpareil.svg",
+   "alt": "Rows of fine turquoise, peach and dark ink sweep diagonally into the close teeth of a comb."
+  }
+ },
+ {
+  "key": "pulled-paste",
+  "name": "Pulled Paste Paper",
+  "family": "Decorated papers",
+  "layout": "folio",
+  "font": "serif",
+  "era": "Early modern",
+  "density": 2,
+  "moods": [
+   "expressive",
+   "organic",
+   "tactile"
+  ],
+  "materials": [
+   "paper",
+   "paste",
+   "pigment"
+  ],
+  "aliases": [
+   "pull apart paste",
+   "mirror blot",
+   "Kleisterpapier",
+   "pulled paper",
+   "paste print"
+  ],
+  "palette": [
+   "#f7be81",
+   "#471826",
+   "#983326",
+   "#fa9864"
+  ],
+  "best": [
+   "p",
+   "w",
+   "d"
+  ],
+  "rule": "Open the two halves around a clear crease. Let a thick mark split into smaller branches as it leaves the fold.",
+  "type": "Keep a wide inner margin. Align small figures and page numbers away from the seam so the spread still works when a binding hides its center.",
+  "materialNote": "Reflect a few broad stains across the hinge. Split their ends into hairlines and let pale streaks show through the dark paste.",
+  "exercise": "Fold a tracing in half. Find a branch that meets its reflection and another that runs past it. Decide how much symmetry the layout needs.",
+  "caution": "A mirror placed through a word cuts the name in half. Reflect just the marks and let each side carry its own reading order.",
+  "variants": "Matched endpapers / broken reflection",
+  "bindery": {
+   "tip": "Keep the crease in the center. Compare the cut sheet with the closed book to see what one half loses."
+  },
+  "refs": [
+   {
+    "name": "Folger Shakespeare Library · A closer look at paste papers",
+    "url": "https://www.folger.edu/blogs/collation/a-closer-look-at-paste-papers/",
+    "note": "The conservators describe separating two pasted surfaces. On the open binding with diagonal waves, dark wisps sit between broad patches and tool marks. Forma isolates the idea of a fold with a deliberately exact reflection."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/pulled-paste.svg",
+   "alt": "Rust and honey branches radiate from a dark central crease, meeting their reflection across it."
+  }
+ },
+ {
+  "key": "combed-paste",
+  "name": "Combed Paste Paper",
+  "family": "Decorated papers",
+  "layout": "panorama",
+  "font": "geo",
+  "era": "Early modern",
+  "density": 2,
+  "moods": [
+   "flowing",
+   "quiet",
+   "rhythmic"
+  ],
+  "materials": [
+   "paper",
+   "paste",
+   "pigment"
+  ],
+  "aliases": [
+   "raked paste",
+   "drawn paste paper",
+   "tool drawn paste paper",
+   "blue endleaf",
+   "comb decorated paper"
+  ],
+  "palette": [
+   "#092c52",
+   "#dee8dd",
+   "#76abc3",
+   "#2f669a"
+  ],
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "rule": "Make an arch with a bundle of parallel tracks. Pull the tracks close at the low point and fan them apart over the rise.",
+  "type": "Use rounded lowercase letters on a plain label set across two crests. Keep the baseline level to give the eye a rest from the rolling ground.",
+  "materialNote": "Use a single family of blues. Let the deepest cuts reveal pale paper and the shallow tracks hold more color.",
+  "exercise": "Place a short line of type between two arches. Move it half a repeat. Which position makes the space on both sides appear equal?",
+  "caution": "Even gaps throughout look like drawn wire. Pinch the lines at each turn and open up the middle of the arch.",
+  "variants": "Long rolling wave / high scallop",
+  "bindery": {
+   "tip": "Try moving a crest just above the label. Check that the next trough clears the lettering."
+  },
+  "refs": [
+   {
+    "name": "Folger Shakespeare Library · A closer look at paste papers",
+    "url": "https://www.folger.edu/blogs/collation/a-closer-look-at-paste-papers/",
+    "note": "The blue pastedown and endleaf show several bands of high arches. Narrow blue streaks bunch near the dips. The Folger conservators suggest that the maker likely used a comb."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/combed-paste.svg",
+   "alt": "Large scallops of midnight blue thin out into a fan of lighter blue streaks before each crest."
+  }
+ },
+ {
+  "key": "italian-block",
+  "name": "Italian Block Paper",
+  "family": "Decorated papers",
+  "layout": "blocks",
+  "font": "book",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "botanical",
+   "playful",
+   "delicate"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "Remondini",
+   "block printed paper",
+   "carta decorata",
+   "Italian printed paper",
+   "patterned book cover"
+  ],
+  "palette": [
+   "#f3e3bf",
+   "#183f36",
+   "#bf3721",
+   "#d8ab6f"
+  ],
+  "best": [
+   "m",
+   "p",
+   "w"
+  ],
+  "rule": "Alternate a full dark stamp with a small open one. Let the paper between the two carry a third, diagonal pattern.",
+  "type": "Pair a small serif name with a single line of italic detail. Make the label just wide enough to hide a whole number of repeats.",
+  "materialNote": "Print a heavy leaf shape in green and a small star in red. Leave a little bare paper around each orange before adding the second color.",
+  "exercise": "Lay a rectangle over four motifs, then move it until only half a flower survives at each corner. Compare the two frames at pocket size.",
+  "caution": "A second large stamp clogs the field. Open up the petals or drop the center from every other flower.",
+  "variants": "Closely set sprigs / scattered rosettes",
+  "bindery": {
+   "tip": "Try to finish a row of fruit just inside the flap. Compare the small red flowers in the spaces between rows."
+  },
+  "refs": [
+   {
+    "name": "Watson Library at The Met · Decorated paper techniques",
+    "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+    "note": "On an Italian wedding book with a Remondini pattern, compact dark stamps alternate with airy red ones. The red marks leave more of the paper visible. Our leaf and citrus stamps are new."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/italian-block.svg",
+   "alt": "Red oranges with green leaves repeat over ivory paper. Small red flowers sit between the fruit."
+  }
+ },
+ {
+  "key": "dutch-gilt",
+  "name": "Dutch Gilt Paper",
+  "family": "Decorated papers",
+  "layout": "frame",
+  "font": "caps",
+  "era": "Early modern",
+  "density": 2,
+  "moods": [
+   "ornamental",
+   "luminous",
+   "dramatic"
+  ],
+  "materials": [
+   "paper",
+   "foil"
+  ],
+  "aliases": [
+   "Dutch gilt",
+   "brocade paper",
+   "Brokatpapier",
+   "gilded endpaper",
+   "embossed paper"
+  ],
+  "palette": [
+   "#3d142f",
+   "#ffda76",
+   "#e5ac4d",
+   "#b56561"
+  ],
+  "best": [
+   "p",
+   "w",
+   "d"
+  ],
+  "rule": "Lead a curling stem across the fold. Cut fine dark channels into each large bloom so a single light color can describe more than a silhouette.",
+  "type": "Center a narrow line of upright capitals on a dark plaque. Let a single light rule echo the thin marks cut into the petals.",
+  "materialNote": "Run a pale edge beside a darker one. Leave the ground visible between petals. The drawn glints suggest foil on a flat screen.",
+  "exercise": "Reduce the ornament to one ink. Shrink it to the width of a bookmark. Open the gaps that disappear between petals.",
+  "caution": "A flat yellow mass loses the impression of a worked surface. Break it with dark grooves before adding highlights.",
+  "variants": "Climbing floral vine / dense brocade field",
+  "bindery": {
+   "tip": "Choose a crop with at least one whole flower clear of the label. Printed color simulates the shine."
+  },
+  "refs": [
+   {
+    "name": "Watson Library at The Met · Decorated paper techniques",
+    "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+    "note": "On the inside of the silver binding, fine lines articulate gold petals on pink paper. The library describes production in Germany despite the name Dutch gilt. Forma uses flat colors and a wash of light."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/dutch-gilt.svg",
+   "alt": "Large gold flower heads nod along a winding stem with engraved leaves on a plum ground."
+  }
  }
 ]

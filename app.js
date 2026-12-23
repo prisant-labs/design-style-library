@@ -186,6 +186,7 @@ function showDetail(k){
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
  ${g.recipeStudy?cutaway.invite(g):''}
+ ${g.bindery&&page!=='bindery'?route('bindery/'+k,'<span><small>Bindery</small>Wrap a notebook in this paper</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?signals.invite(k):''}
  ${g.poster&&page!=='compose'?route('compose/'+k,'<span><small>Poster Bench</small>'+e(g.poster.title)+' with your own words</span>'+icon('arrow'),'studyInvite'):''}
  ${g.printRoom&&page!=='print-room'?route('print-room/'+k,'<span><small>Print Room</small>Set your own words in six illustrations</span>'+icon('arrow'),'studyInvite'):''}
@@ -259,6 +260,7 @@ function draw(){
 }
 function go(dest){
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
+ if(dest==='bindery'||dest.startsWith('bindery/'))return bindery.open(dest.split('/')[1],true)
  if(dest.startsWith('recipe/'))return parts.openCard(dest.slice(7),true)
  if(/^trail\/\d+$/.test(dest)&&editorial[+dest.slice(6)])return actions.curated(dest.slice(6))
  let target=dest
@@ -279,7 +281,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -291,6 +293,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='bindery')return bindery.open(id)
  if(r==='recipe')return parts.openCard(location.hash.slice(8))
  if(r==='atlas')return atlas.open(location.hash.slice(1))
  if(r==='compose')return posterBench.open(location.hash.slice(1))
@@ -330,7 +333,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,
+ ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -420,7 +423,7 @@ const actions={
  print:()=>window.print(),
  keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
- <h3>Design guides</h3><p>The collection includes original interpretations and 24 editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The ${guides.filter(g=>g.look).length} object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
+ <h3>Design guides</h3><p>The collection includes original interpretations and ${guides.filter(g=>g.art.vector).length} editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The ${guides.filter(g=>g.look).length} object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
  <h3>Historical index</h3><p>Contains information from the ${external('https://data.getty.edu/vocabularies/docs/','Getty Art & Architecture Thesaurus')} (CC0). Consulted December 2026. Selected English scope notes may reflect older cataloging language. Study the original context before adapting a motif.</p>
  <p>Fonts distributed with their licenses in assets/type. Saved lists and custom text live in this browser. Dropped pictures are analyzed in this tab and never uploaded. A Drift link contains only catalog keys and controls. Outside reference links require internet access. GitHub Pages logs visitor IP addresses for security.</p><a href="tour.html">Illustrated tour ${icon('out')}</a></div>`)

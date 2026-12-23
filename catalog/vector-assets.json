@@ -1390,5 +1390,353 @@
         48
       ]
     }
+  },
+  "spot-marbling": {
+    "alt": "Rounds of vermilion and ocher crowded into a web of dark veins and scattered with pale drops.",
+    "svg": "fef4d0aeeabfb491fd066c8f98a083ab7d2d4784a271c5b324b7be00b85a5af7",
+    "cover": "75264e5b7744ca5b89b0f606590a4265213b94031eedbb406007531826680045",
+    "signal": {
+      "tone": [
+        1,
+        -3,
+        4,
+        -3,
+        -4,
+        -19,
+        1,
+        8,
+        5,
+        -14,
+        12,
+        0,
+        29,
+        3,
+        2,
+        -23
+      ],
+      "edge": [
+        7,
+        7,
+        5,
+        5,
+        7,
+        6,
+        6,
+        6,
+        5,
+        9,
+        9,
+        7,
+        5,
+        7,
+        6,
+        4
+      ],
+      "angle": [
+        38,
+        18,
+        13,
+        16,
+        6,
+        8
+      ],
+      "texture": [
+        110,
+        51,
+        18,
+        21,
+        131
+      ]
+    }
+  },
+  "nonpareil": {
+    "alt": "Rows of fine turquoise, peach and dark ink sweep diagonally into the close teeth of a comb.",
+    "svg": "afd867fdcd76a45267e7ee7b19b69604fc68c1705847b0f142ebd2b2b0010170",
+    "cover": "084f6aa7266be270249ffed68f972c1210e65fdd0c1efb7514de0bca9eb6a37a",
+    "signal": {
+      "tone": [
+        2,
+        2,
+        -2,
+        -2,
+        -2,
+        -3,
+        2,
+        3,
+        2,
+        3,
+        -2,
+        -3,
+        -2,
+        -2,
+        2,
+        3
+      ],
+      "edge": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        27,
+        33,
+        15,
+        7,
+        6,
+        11
+      ],
+      "texture": [
+        117,
+        21,
+        28,
+        38,
+        33
+      ]
+    }
+  },
+  "pulled-paste": {
+    "alt": "Rust and honey branches radiate from a dark central crease, meeting their reflection across it.",
+    "svg": "079a8025b22c5b5a8e663e7954dd125f2ed3585fe2f1f6133a32064d18e3af3c",
+    "cover": "a2710ccc4520002646e01c37052d8cde80dd274116adc9235eb7a267e6c9bab7",
+    "signal": {
+      "tone": [
+        3,
+        -3,
+        -3,
+        3,
+        1,
+        4,
+        4,
+        1,
+        -7,
+        -5,
+        -5,
+        -7,
+        -4,
+        11,
+        11,
+        -4
+      ],
+      "edge": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        5,
+        5,
+        6,
+        8,
+        7,
+        7,
+        8,
+        8,
+        4,
+        4,
+        8
+      ],
+      "angle": [
+        13,
+        15,
+        26,
+        33,
+        8,
+        5
+      ],
+      "texture": [
+        117,
+        38,
+        42,
+        58,
+        117
+      ]
+    }
+  },
+  "combed-paste": {
+    "alt": "Large scallops of midnight blue thin out into a fan of lighter blue streaks before each crest.",
+    "svg": "39feabba83408b4d56e707cb76da3c892ff54b4a4aaa5e097eeafc20b1e29bd4",
+    "cover": "25c0b4b141b315215ee620c3bad973b2e81068e6072325b021e352240ef014f8",
+    "signal": {
+      "tone": [
+        -1,
+        -2,
+        -1,
+        1,
+        0,
+        0,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        -0.0,
+        -0.0,
+        -1
+      ],
+      "edge": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7
+      ],
+      "angle": [
+        15,
+        27,
+        24,
+        14,
+        10,
+        9
+      ],
+      "texture": [
+        115,
+        17,
+        26,
+        32,
+        74
+      ]
+    }
+  },
+  "italian-block": {
+    "alt": "Red oranges with green leaves repeat over ivory paper. Small red flowers sit between the fruit.",
+    "svg": "5b1e426d9b44df5d7d110e55b8c2be419f2e2aad37653c0a9a69900e8bcd5916",
+    "cover": "866e9c32558da424d45cec629001ed27649034dfa7b30b2e37fcc8f091ede944",
+    "signal": {
+      "tone": [
+        -0.0,
+        1,
+        -3,
+        3,
+        0,
+        0,
+        -2,
+        2,
+        1,
+        -1,
+        -2,
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "edge": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        26,
+        22,
+        18,
+        15,
+        9,
+        10
+      ],
+      "texture": [
+        191,
+        46,
+        30,
+        38,
+        52
+      ]
+    }
+  },
+  "dutch-gilt": {
+    "alt": "Large gold flower heads nod along a winding stem with engraved leaves on a plum ground.",
+    "svg": "0a3589977f09fb0aaa7e9701e4a6ea088585b12d050e1e8e52aa62612be8b51b",
+    "cover": "ce80734e4813734c48539f69a6a5cd6d2d23a11cd9eb3dd35db3dfc43d8cb230",
+    "signal": {
+      "tone": [
+        4,
+        -15,
+        -21,
+        -10,
+        15,
+        1,
+        8,
+        15,
+        -1,
+        -24,
+        -11,
+        3,
+        16,
+        -1,
+        6,
+        14
+      ],
+      "edge": [
+        4,
+        5,
+        5,
+        5,
+        7,
+        7,
+        8,
+        8,
+        5,
+        4,
+        6,
+        6,
+        7,
+        8,
+        8,
+        6
+      ],
+      "angle": [
+        27,
+        23,
+        18,
+        12,
+        9,
+        11
+      ],
+      "texture": [
+        94,
+        46,
+        21,
+        28,
+        71
+      ]
+    }
   }
 }

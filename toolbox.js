@@ -19,6 +19,8 @@ const toolbox=(()=>{
   return [
    tool('compose','Make','Poster Bench','Design a poster series','#compose','swiss-style art-nouveau wood','SVG PNG HTML Print',
     'posters type test station title distance typography layout platform wall series folio lettering',series('poster','compose')),
+   tool('bindery','Make','Bindery','Wrap a notebook','#bindery/shelf','dutch-gilt spot-marbling combed-paste','SVG Print',
+    'book jacket print notebook cover wallpaper pattern paper label name A6 letter endpaper marbling binding',series('bindery')),
    tool('atlas','Discover','Atlas','Draw a path by color','#atlas','rotulo streamline wood millefleurs planisphere','Print',
     'map guides five visual color detail contrast palette squint field sheet'),
    tool('icon','Make','Signal systems','Draw a pixel icon',signal('teletext'),'one-bit teletext','SVG',
@@ -96,7 +98,7 @@ const toolbox=(()=>{
  }
  const photo=(src)=>'<img alt="" loading="lazy" decoding="async" src="'+src+'">'
  const covers=keys=>html(keys,k=>photo('assets/covers/'+k+'.webp'))
- const plates={compose:'composition',inks:'ink-edition',program:'folded-program'}
+ const plates={bindery:'bindery',compose:'composition',inks:'ink-edition',program:'folded-program'}
  function art(tool,choice){
   const {id}=tool
   const keys=(choice||tool).pictures

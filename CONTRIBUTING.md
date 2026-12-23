@@ -26,6 +26,8 @@ For [Poster Bench](catalog/README.md#poster-bench) run `python tests/composition
 
 For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.py`. Check a museum link, a dimly lit selection and a partial drawer. Inspect both `_local/verification/drawer-index.pdf` and `_local/verification/drawer-register.pdf`. Keep catalog order and project order separate.
 
+For [Bindery](bindery.js), run `python tests/bindery.py` and follow the [drawing instructions](catalog/README.md#bindery). Inspect the single-sheet jacket and swatch proofs in `_local/verification`. Check front and back crops against the finished dimensions. Keep the label out of shared links and swatches. Physical print, trim and fit are separate checks.
+
 For [Inside the mix](cutaway.js), run `python tests/cutaway.py`. Check the [source notes](catalog/recipe-studies.json) and the letters on all four previews. Try the switches with the keyboard and follow each letter to a guide. Keep project text out of shared links and printed exercises. Inspect the A4 sheet at `_local/verification/cut-cards.pdf`.
 
 For [Transit Atlas](transit.js), run `python tests/transit.py`. Test the line and the instrument keys in both directions. Compare the portrait and desktop previews with the exported HTML offline. Inspect the seven-page field guide and thirteen-page museum guide in `_local/verification`. Keep the ticket portable. Include font licenses and avoid embedding the entire dataset or private notes. The checked-in examples use the fictional Painted fern selection. Review any sample refresh for private text, links, images and file metadata.

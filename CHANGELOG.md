@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Bindery and decorated papers
+
+- Explore six new illustrated paper guides in all three libraries and Atlas. Compare marbled, pasted, printed and gilt surfaces with three new pairs. Each includes source observations and editable drawings.
+- Try the same label on [six notebook jackets](https://projects.prisantlabs.com/design-style-library/#bindery/shelf). Change the crop, size, spine and lettering. Preview both covers and the flat wrap, then print a single A4 or US Letter sheet or save the SVG.
+- Cut out [six pattern and color samples](https://projects.prisantlabs.com/design-style-library/#bindery/swatches) to compare beside real materials. Your jacket text stays off the sample sheet and out of links.
+
 ### Inside the mix
 
 - Take [Newspaper × Analog Synthesizer × Transit Atlas](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map) apart on the same project. Switch layers off, isolate one or rebuild from a plain page. Keep the selected record and colors as you compare four formats.

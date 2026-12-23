@@ -51,7 +51,7 @@ const pairs=(()=>{
    ${active.diagram?revealControls(g):''}
    <div class="pairName">${btn('detail',e(g.name)+icon('arrow'),'name',g.key)}${saveButton(g.key)}</div>
    <p id="pairReading${index}">${e(active.reads[index])}</p>
-   <small>${source}${active.diagram?btn('saveDiagram',icon('download')+' Diagram SVG','text',g.key,'Download '+g.name+' diagram as editable SVG'):''}${g.layers?route('layers/'+g.key,'Open layers '+icon('arrow'),'layerLink'):''}</small>
+   <small>${source}${active.diagram?btn('saveDiagram',icon('download')+' Diagram SVG','text',g.key,'Download '+g.name+' diagram as editable SVG'):''}${g.bindery?route('bindery/'+g.key,'Wrap a notebook '+icon('arrow'),'layerLink'):''}${g.layers?route('layers/'+g.key,'Open layers '+icon('arrow'),'layerLink'):''}</small>
   </article>`
  }
  const rail=()=>'<div class="pairRail" role="navigation" aria-label="Visual pairs">'+html(series,p=>

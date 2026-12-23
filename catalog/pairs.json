@@ -340,5 +340,53 @@
     ],
     "recipe": "101",
     "task": "Pair a profile with a plain table of readings. Keep the same ordering and labels. Check that a reader can verify the highest point without guessing from the picture."
+  },
+  {
+    "key": "spot-marbling",
+    "other": "nonpareil",
+    "theme": "Ink on water",
+    "question": "What does a comb do to a drop?",
+    "reads": [
+      "Start with the wine-colored pool left of center. A fine warm rim follows it, then widens as it approaches the next drop.",
+      "Pick a single tooth. Its point is repeated in cream, pink and dark green. The slant travels across many teeth at once."
+    ],
+    "traces": [
+      "M55 65C67 52 72 41 87 40Q114 39 114 75C112 96 92 117 83 117C68 117 53 109 54 91Q65 84 55 71Z",
+      "M117 50L129 73L138 44L149 66L159 41L171 61L180 34"
+    ],
+    "recipe": "010",
+    "task": "Make an index of paper samples. Keep the close rhythm for section breaks and give each sample a wide patch of its own. Check the rhythm at thumbnail size."
+  },
+  {
+    "key": "pulled-paste",
+    "other": "combed-paste",
+    "theme": "In the paste",
+    "question": "Where did the tool change direction?",
+    "reads": [
+      "Follow the two brown branches out from the center. They meet their reflections at the crease. A smaller twig forks away on each side.",
+      "Trace one blue arch up and over. The bands open near the crest and meet again where the comb turns. The next arch starts at that same low point."
+    ],
+    "traces": [
+      "M39 58Q85 45 150 66Q215 45 261 58M150 24V174",
+      "M34 102C54 22 85 20 94 112C112 26 146 22 154 121"
+    ],
+    "recipe": "101",
+    "task": "Open a book of field recordings. Use the fold to divide the recording notes from the selected scene. Use a wave as a divider between days."
+  },
+  {
+    "key": "italian-block",
+    "other": "dutch-gilt",
+    "theme": "Printed and gilt",
+    "question": "How much paper shows through?",
+    "reads": [
+      "In the gaps between four dark leafy stamps, red petals turn around a tiny green center. The open spaces link up on the diagonal.",
+      "Follow a vein through a gold petal. The dark ground reappears inside a much larger mark. Two leaves sit at the crossing of the stems."
+    ],
+    "traces": [
+      "M74 71L124 70L125 118L75 120ZM88 96L99 84L112 95L100 107Z",
+      "M74 65L86 88L110 69M64 106L88 88L113 103M183 96L193 81L199 75"
+    ],
+    "recipe": "010",
+    "task": "Choose a cover for a set of seasonal notebooks. Use the smaller unit to set the spacing of the list. Use the broadest leaf to size the title label."
   }
 ]
