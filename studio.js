@@ -37,6 +37,13 @@ const cases={
  'Field guide':{title:'Hidden Flora',subtitle:'A pocket guide to the river path',records:fieldRecords},
  'Museum register':{title:'Night Archive',subtitle:'Collection register · Cleveland Museum of Art',records:specimens.map(w=>[w.name,w.date+' · '+w.accession,[w.artist||w.place,w.technique,w.credit].join(' · '),w])},
  'Festival':{title:'Low Frequency',subtitle:'Pier 04 · Friday 18 September',records:[['Tape loops','18:30 · Wharf','Opening set with two portable reel machines.'],['Night Tide','19:30 · Pier 04','Meet at the west gate for a harbor sound walk.'],['Soft Circuit','20:00 · Hangar','A performance for six analog oscillators.'],['Room Tone','Time pending','An installation inside the old pump house.'],['First Light','22:15 · Wharf','Closing set under the signal tower.']]},
+ 'Field survey · 200':{title:'Tidal archive',subtitle:'Fictional survey · 20 stations, ten visits each',records:Array.from({length:200},(_,i)=>{
+  const stop=Math.floor(i/10),visit=i%10+1
+  const region=['Salt marsh','Dune pool','Estuary','Tidal creek','Rocky shore'][Math.floor(stop/4)]
+  const station=['North inlet','East bank','South point','West spit'][stop%4]
+  const note=['Photograph the wrack line at low tide.','Check the position of the measuring stake.','Compare the shoreline with the previous visit.','Record the depth beside the marker.','Sketch the boundary of the exposed sand.'][i%5]
+  return [region+' · '+station,'Station '+String(stop+1).padStart(2,'0')+' / Visit '+String(visit).padStart(2,'0'),note]
+ })},
  'Your content':null
 }
 function project(){
@@ -68,20 +75,59 @@ function skin(a){
  return ({synth:'walnut',cabinet:'velvet',tape:'machine',news:'stock',term:'crt',oscilloscope:'crt',radar:'crt',cyber:'crt',blue:'draft',concrete:'cement',glass:'shiny',y2k:'shiny',riso:'dots'})[a.key]||(['paper','parchment'].some(v=>a.materials.includes(v))?'stock':a.materials.includes('metal')?'machine':'plain')
 }
 const pad=i=>String(i+1).padStart(2,'0')
-function proof(mix,medium=S.medium,selected=S.selected){
- const [t,a,l]=mix.map(item),k=l.layout
- const p=project(),rs=p.records,idx=selected<rs.length?selected:0
+// The standalone proof reuses these DOM helpers without any library globals.
+function revealRecord(parent,showDetail=false){
+ const index=parent.querySelector('.registerIndex')
+ if(!index)return
+ const rows=index.querySelector('.rows'),active=rows.querySelector('.selected')
+ if(!active)return
+ const bounds=rows.getBoundingClientRect(),r=active.getBoundingClientRect()
+ if(r.top<bounds.top||r.bottom>bounds.bottom)rows.scrollTop+=r.top-bounds.top-(bounds.height-r.height)/2
+ // Loading a different face can add a line to every row before this one.
+ if(document.fonts.status==='loading')document.fonts.ready.then(()=>{
+  if(active.isConnected&&active.matches('.selected'))revealRecord(parent)
+ })
+ if(showDetail){
+  const caption=parent.querySelector('.caption')
+  const box=caption.getBoundingClientRect()
+  if(box.top<0||box.bottom>innerHeight)caption.scrollIntoView({block:'center',behavior:'instant'})
+ }
+}
+
+function navigateRecord(event){
+ const row=event.target.closest('.entry')
+ if(!row||!row.closest('.registerIndex')||event.ctrlKey||event.metaKey||event.altKey)return false
+ const rows=row.parentElement.querySelectorAll('.entry')
+ const move={ArrowUp:-1,ArrowDown:1,Home:-rows.length,End:rows.length,PageUp:-10,PageDown:10}
+ if(!Object.hasOwn(move,event.key))return false
+ event.preventDefault()
+ rows[Math.min(rows.length-1,Math.max(0,Number(row.dataset.id)+move[event.key]))].click()
+ return true
+}
+
+function proofLead(mix,medium,idx,rs){
+ const [,a,l]=mix.map(item),k=l.layout
  const [name,meta,note,obj]=rs[idx]||['No entries','Add an item to your project','']
+ const art=rs.length?specimenArt(idx,mix,obj,'',[name,meta].filter(Boolean).join(' · ')):''
+ return `<div class="lead">${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${k==='route'?'Stop':k==='plate'?'Fig.':'№'} ${pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>':''}</div></div>`
+}
+
+function proof(mix,medium=S.medium,selected=S.selected,p=project()){
+ const [t,a,l]=mix.map(item),k=l.layout
+ const rs=p.records,idx=selected>=0&&selected<rs.length?selected:0
  const vars=Object.entries(tokens(mix)).map(([k,v])=>'--'+k+':'+v).join(';')
- const art=rs.length?specimenArt(idx,mix,obj):''
  const title=`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
- const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${pad(idx)} &nbsp;/&nbsp; ${rs.length}</b></div>`
- let lead=`<div class="lead">${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption"><small>${k==='route'?'Stop':k==='plate'?'Fig.':'№'} ${pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>':''}</div></div>`
- const rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
+ const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
+ const lead=proofLead(mix,medium,idx,rs)
+ let rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
   let active=i===idx
-  let inner=`${k==='drawer'||k==='blocks'||k==='strips'?specimenArt(i,mix,obj,'mini'):''}<span class="num">${k==='shell'?'&gt; ':''}${pad(i)}</span><span class="rName">${e(name)}</span><span class="rMeta">${e(meta||'Details pending')}</span>`
+  let inner=`${k==='drawer'||k==='blocks'||k==='strips'?specimenArt(i,mix,obj,'mini',[name,meta].filter(Boolean).join(' · ')):''}<span class="num">${k==='shell'?'&gt; ':''}${pad(i)}</span><span class="rName">${e(name)}</span><span class="rMeta">${e(meta||'Details pending')}</span>`
   return medium==='p'?`<div class="entry ${active?'selected':''}">${inner}</div>`:btn('entry',inner,'entry '+(active?'selected':''),i,'','aria-pressed="'+active+'"')
  })}</div>`
+ if(rs.length>12){
+  const nav=medium==='p'?'':`<div class="registerNav">${btn('entry','First','registerFirst',0,'First record')}<span>${rs.length} records</span>${btn('entry','Last','registerLast',rs.length-1,'Last record')}</div>`
+  rows='<div class="registerIndex">'+nav+rows+'</div>'
+ }
  const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
  let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
  return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}" style="${vars}">${body}</div></div>`
@@ -102,8 +148,8 @@ function brief(mix,m=S.medium){
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
  ...rules.map((r,i)=>'- '+roleNames[i]+' from '+allName(mix[i])+' - '+r),
- '## Build for '+mediumNames[m],surfaceNotes[m],media[m].rule,
- m==='p'?'Give every index entry a page or figure reference. Test the result on a grayscale print.':arrangements[l.layout][1],
+ '## Build for '+mediumNames[m],m==='p'&&p.records.length>12?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
+ m==='p'?'Check each record number and test a grayscale print.':arrangements[l.layout][1],
  '## Starting values',`Paper ${z.paper} · ink ${z.ink} · accent ${z.accent} · on accent ${z.marked} · secondary ${z.secondary}. Body contrast ${contrast(z.paper,z.ink).toFixed(1)}:1. Recheck against textures and states.`,
  'Display '+({Georgia:'Georgia',Caveat:'Caveat',DM:'DM Sans',Grenze:'Grenze Gotisch',Space:'Space Grotesk',DMMono:'DM Mono',Barlow:'Barlow Condensed',Bodoni:'Bodoni Moda'})[z.display]?.toString()+' / reading '+(z.reading==='DM'?'DM Sans':'Georgia'),
  '## Preserve the supplied copy',...p.records.map((r,i)=>pad(i)+' · '+r.slice(0,3).join(' · ')),
@@ -122,7 +168,7 @@ const mixName=m=>uniq(m).map(allName).join(' × ')
 const starter=[['news','synth','map'],getMix('cabinet'),['mag','riso','wood'],['term','cyano','radar']]
 function mixer(){
  return `<div class="title"><h1>Style mixer</h1><div class="line">${btn('load',icon('dice')+' Try a recipe','outline')}${btn('saveMix',icon('book')+' Save mix','black')}</div></div>
- ${controls()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?'Facing pages · printed cross-references':arrangements[item(S.mix[2]).layout][1]}</div></div>
+ ${controls()}<div class="desk"><div class="stage">${ib('expand','expand','Enlarge preview','mix','expand')}<div id="working">${proof(S.mix)}</div><div class="previewNote">${S.medium==='p'?(project().records.length>12?'Export the working HTML and print a register with repeating headings.':'Facing pages · printed cross-references'):arrangements[item(S.mix[2]).layout][1]}</div></div>
  <aside><div class="between"><h2>Ingredients</h2>${btn('roll',icon('shuffle')+' Shuffle unlocked','text','','',''+(S.locks.every(Boolean)?'disabled':''))}</div>
  ${html(S.mix,(k,i)=>`<div class="ingredient">${btn('pick',artView(item(k))+'<span><small>'+roleNames[i]+'</small><strong>'+e(allName(k))+'</strong></span>'+icon('down'),'picker',i,'Choose '+roleNames[i])}${ib('lock',S.locks[i]?'lock':'unlock',(S.locks[i]?'Unlock ':'Lock ')+roleNames[i],i,S.locks[i]?'held':'')}</div>`)}
  ${palette(Object.values(tokens(S.mix)).slice(0,4))}

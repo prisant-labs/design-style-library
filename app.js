@@ -248,6 +248,7 @@ function draw(){
  header()
  if(page==='library')return library.draw()
  content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails})[page]()
+ if(page==='mixer'||page==='compare')$$('[data-proof],#working').forEach(p=>revealRecord(p))
  if(page==='explore')results()
  if(page==='index')showTerms()
 }
@@ -365,9 +366,22 @@ const actions={
  entry:(i,b)=>{
   S.selected=+i;persist()
   let par=b.closest('[data-proof],#working,.enlarging .stage')
-  let next=b.classList.contains('pNext')
-  $$('[data-proof],#working,.enlarging .stage').forEach(p=>p.innerHTML=proof(p.id==='working'?S.mix:getRecipe(p.dataset.proof||expanded)))
-  $(next?'.pNext':'.selected',par)?.focus({preventScroll:true})
+  const target=b.classList.contains('pNext')?'.pNext':b.closest('.steps')?'.steps .lit':'.entry.selected'
+  const data=project()
+  $$('[data-proof],#working,.enlarging .stage').forEach(p=>{
+   const mix=p.id==='working'?S.mix:getRecipe(p.dataset.proof||expanded)
+   if($('.registerIndex',p)&&S.medium!=='p'){
+    $('.lead',p).outerHTML=proofLead(mix,S.medium,+i,data.records)
+    $('.pHead b',p).textContent=pad(+i)+' / '+data.records.length
+    $$('.entry',p).forEach((row,j)=>{
+     row.classList.toggle('selected',j===+i)
+     row.setAttribute('aria-pressed',String(j===+i))
+    })
+    if($('.pNext',p))$('.pNext',p).dataset.id=String((+i+1)%data.records.length)
+   }else p.innerHTML=proof(mix,S.medium,S.selected,data)
+   revealRecord(p,p===par)
+  })
+  $(target,par)?.focus({preventScroll:true})
  },
  edit,brief:showBrief,expand:enlarge,
  prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
@@ -425,6 +439,7 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='ArrowRight')step(1)
   if(ev.key.toLowerCase()==='s')actions.save(current)
  }
+ if(navigateRecord(ev))return
  if(ev.target.matches('.entry')&&['ArrowDown','ArrowUp'].includes(ev.key)){
   ev.preventDefault()
   const rows=$$('.entry',ev.target.closest('.rows'))

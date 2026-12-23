@@ -39,6 +39,16 @@ Filter by **Guide features** to see [the six editable SVGs](https://projects.pri
 
 Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The study sliders affect only the drawing.
 
+## Test a design with 200 records
+
+In [Mixer](https://projects.prisantlabs.com/design-style-library/#mixer), choose **Field survey · 200** from the content menu. Select **Last** to visit West spit. Step back with the up arrow and watch the shoreline move. The maps show a fictional survey. Switch between phone, desktop and website to see whether the same caption is still easy to find.
+
+With a record focused, use Home or End to jump to either end of the list. Page Up and Page Down move ten records at a time. For the survey that takes you to the same visit at another station.
+
+Choose **Edit content** to try your own records. Use one line per record in the form `Title | Caption | Details`. If two titles match, give them distinct captions. The downloaded HTML contains your text.
+
+The PDF preview shows a sample spread. For projects with more than twelve records, open the downloaded HTML and choose **Print register**. The A5 table repeats the headings and gives each entry a number, title, caption and notes. Illustrations stay in the interactive file.
+
 ## Run it offline
 
 Extract the ZIP and open `browse.html` in a modern browser. It runs locally with no server, account, key or package installation. Keep the files together when moving it. Open `index.html` for the design tools or see [the catalog and authoring guide](catalog/README.md).

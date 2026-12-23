@@ -1,22 +1,23 @@
 /* Assemble an independent offline proof with live selection, no library data outside this project. */
-function prototypeRuntime(){
+function prototypeRuntime(revealRecord,navigateRecord){
  const root=document.getElementById('view')
  const $=s=>root.querySelector(s)
  const preview=document.getElementById('edition')
  const data=JSON.parse(document.getElementById('project').textContent)
- let selected=data.selected
+ let selected=data.selected,edition
  function paint(i){
   selected=i
   const model=data.states[preview.value]
-  root.innerHTML=model.frame
+  if(edition!==preview.value||!data.register||preview.value==='p')root.innerHTML=model.frame
+  edition=preview.value
   if(model.leads[i])$('.lead').outerHTML=model.leads[i]
-  $('.pHead b').textContent=String(i+1).padStart(2,'0')+' / '+model.leads.length
+  $('.pHead b').textContent=(data.count?String(i+1).padStart(2,'0'):'0')+' / '+data.count
   root.querySelectorAll('.entry').forEach((entry,j)=>{
    entry.classList.toggle('selected',i===j)
    entry.setAttribute('aria-pressed',String(i===j))
   })
   if($('.pNext'))$('.pNext').dataset.id=String((i+1)%model.leads.length)
-  if(preview.value==='p'){
+  if(preview.value==='p'&&!data.register){
    const page=$('.page:last-child')
    root.querySelectorAll('.page .pHead')[1].textContent='Selected entry / '+String(i+1).padStart(2,'0')
    const first=$('.page')
@@ -42,14 +43,17 @@ function prototypeRuntime(){
    })
   }
   root.querySelectorAll('[data-photo]').forEach(n=>n.src=data.images[n.dataset.photo])
+  revealRecord(root)
  }
  root.onclick=ev=>{
   const b=ev.target.closest('[data-act=entry]')
   if(b&&data.count){
    const kind=b.matches('.pNext')?'.pNext':b.closest('.steps')?'.steps button.lit':'.selected'
    paint(Number(b.dataset.id));$(kind)?.focus({preventScroll:true})
+   revealRecord(root,true)
   }
  }
+ root.addEventListener('keydown',navigateRecord)
  preview.onchange=()=>paint(selected)
  document.querySelector('#print').onclick=()=>{preview.value='p';paint(selected);window.print()}
  paint(selected)
@@ -60,7 +64,7 @@ function fetchKit(){
   let script=document.createElement('script')
   script.onload=()=>resolve(window.FORMA_KIT)
   script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
-  script.src='kit.js?v=5'
+  script.src='kit.js?v=6'
   document.head.append(script)
  })
  return pendingKit
@@ -72,7 +76,7 @@ async function exportPrototype(mix,m){
   let frame,leads=[]
   for(let i=0;i<Math.max(1,p.records.length);i++){
    const fragment=document.createElement('template')
-   fragment.innerHTML=proof(mix,medium,i)
+   fragment.innerHTML=i?proofLead(mix,medium,i,p.records):proof(mix,medium,i,p)
    let root=fragment.content
    let lead=$('.lead',root)
    for(let node of $$('img',root)){
@@ -89,7 +93,15 @@ async function exportPrototype(mix,m){
   }
   states[medium]={frame,leads}
  }
- const title=e(p.title),payload=JSON.stringify({states,images,selected,field:S.case==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
+ // Long indexes have no fixed page count. Print each record once under repeating headings.
+ const register=p.records.length>12
+ const ink=tokens(mix)
+ const printed=register?`<table class="printRegister" style="--display:${ink.display};--reading:${ink.reading};--accent:${ink.accent}">
+ <colgroup><col style="width:12%"><col style="width:46%"><col style="width:42%"></colgroup><thead><tr><th colspan="3">${e(p.title)}<small>${e(p.subtitle)} · ${p.records.length} records</small></th></tr>
+ <tr><th scope="col">No.</th><th scope="col">Record</th><th scope="col">Notes</th></tr></thead>
+ <tbody>${html(p.records,([name,meta,note],i)=>'<tr><th scope="row">'+pad(i)+'</th><td><strong>'+e(name)+'</strong><small>'+e(meta||'Details pending')+'</small></td><td>'+e(note||'')+'</td></tr>')}</tbody>
+ </table>`:''
+ const title=e(p.title),payload=JSON.stringify({states,images,selected,register,field:S.case==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
  const file=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} · Design proof</title>
  <style>${kit.css}
@@ -123,8 +135,23 @@ async function exportPrototype(mix,m){
  .fieldpad small{font-size:8pt;color:#6d5344}
  .fieldpad div{height:12vh;background:repeating-linear-gradient(180deg,transparent 0 calc(4vh - 1px),#6a625c50 calc(4vh - 1px) 4vh)}
  }
- </style><body><div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">Print full guide</button></div>
+ .printRegister{display:none}
+ @page ledger{size:A5;margin:12mm 10mm 14mm}
+ @media print{
+ body:has(.printRegister) #view{display:none}
+ .printRegister{display:table;page:ledger;table-layout:fixed;width:100%;border-collapse:collapse;color:#191916;font:10pt/1.3 var(--reading),sans-serif;text-align:left;overflow-wrap:anywhere}
+ .printRegister thead{display:table-header-group;break-inside:avoid}
+ .printRegister thead tr:first-child th{font:700 16pt/1.1 var(--display),sans-serif;border-top:5pt solid var(--accent);padding:7pt 0}
+ .printRegister thead tr:last-child th{border-block:1pt solid;font:9pt DMMono,monospace}
+ .printRegister tr{break-inside:avoid;page-break-inside:avoid}
+ .printRegister td,.printRegister th{padding:6pt 5pt 6pt 0;vertical-align:top;border-bottom:.5pt solid #918c83}
+ .printRegister tbody th{font:9pt DMMono,monospace}
+ .printRegister small{display:block;color:#373735;font:8.5pt/1.4 DMMono,monospace;margin-top:3pt}
+ .printRegister thead tr:last-child th:first-child{width:12%}
+ .printRegister td:last-child{padding-right:0}
+ }
+ </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
  <div id="view"></div><div class="controls">${e(mixName(mix))} · Forma study · ${S.case==='Museum register'?'Cleveland Museum of Art · CC0':S.case==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
- <script id="project" type="application/json">${payload}</script><script>(${prototypeRuntime.toString()})();</script></body></html>`
+ <script id="project" type="application/json">${payload}</script><script>(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()});</script></body></html>`
  download('forma-prototype.html',file,'text/html')
 }

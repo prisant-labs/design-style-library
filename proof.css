@@ -233,7 +233,26 @@
 .m-d .k-drawer .mini,.m-d .k-blocks .mini{width:30%}
 .m-d .caption strong{font-size:1.4em}
 }
+/* A bounded index keeps the current record close on small screens. */
+.registerIndex{min-width:0}
+.proof .registerNav{display:flex;align-items:center;justify-content:space-between;gap:.25em;color:var(--ink);border-block:1px solid var(--rule);margin:.65em 0;padding:.32em 0}
+.registerNav span{font:normal .86em DMMono,monospace}
+.registerNav button{color:inherit;min-height:36px;padding:.4em .7em;background:var(--tint);border-radius:.4em;font-size:.95em}
+.registerNav button:hover,.registerNav button:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+@media screen{
+ .proof .registerIndex .rows{overflow:auto;max-height:min(44svh,36em);scrollbar-gutter:stable;column-count:auto;padding:.3em}
+ .k-blocks .registerIndex .entry.selected{grid-area:auto;outline:2px solid var(--ink);outline-offset:-2px}
+ .k-strips .registerIndex .entry{display:block;background:var(--paper)}
+ .k-strips .registerIndex .entry.selected{background:var(--accent)}
+ .k-strips .registerIndex .mini{width:100%}
+ .k-strips .registerIndex .rMeta{max-width:none}
+ .proof .registerIndex .entry{overflow-wrap:anywhere}
+ .proof .registerIndex .entry:focus-visible{outline-offset:-2px}
+ .m-d .proof .registerIndex .rows{max-height:min(60svh,43em)}
+ .m-m .proof .registerIndex .rows{max-height:min(38svh,21em)}
+}
 @media print{
+.registerNav{display:none!important}
 body:has(.enlarging[open]){overflow:visible}
 body:has(.enlarging[open])>:not(dialog),.enlarging .dialogbar,.enlarging .actions{display:none}
 .enlarging[open]{max-height:none;position:static;overflow:visible;width:100%;max-width:none;border-radius:0;box-shadow:none}

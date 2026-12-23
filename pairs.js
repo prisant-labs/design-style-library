@@ -67,6 +67,7 @@ const pairs=(()=>{
    </div>
    <div class="pairEnd"><h2>Look again</h2>${rail()}</div>
   </section>`
+  revealRecord($('[data-proof="pair"]'))
   content.focus({preventScroll:true})
   window.scrollTo(0,0)
   return true
@@ -87,7 +88,9 @@ const pairs=(()=>{
  })
 
  function preview(){
-  $('[data-proof="pair"]').innerHTML=proof(recipe())
+  const stage=$('[data-proof="pair"]')
+  stage.innerHTML=proof(recipe())
+  revealRecord(stage)
  }
  document.addEventListener('change',event=>{
   if(event.target.id!=='pairMedium'||page!=='pair')return

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Large projects
+
+- Try **Field survey · 200** in Mixer. Follow a fictional shoreline across ten visits to each of twenty stations.
+- Long lists keep the selected record in view. Jump to the first or last record, or move ten at a time with Page Up and Page Down. These controls also work in downloaded HTML.
+- Projects with more than twelve records print as a numbered A5 register with repeated headings and notes. Export builds each index once per medium.
+
 ### Collection and comparison
 
 - Added Airline Luggage Label, Filete porteño, Googie, Geological Cross Section, Oscilloscope Display and Katagami. All six have original editable SVGs with source observations and an exercise. The collection now has 126 guides and 691 distinct pictures.

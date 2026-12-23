@@ -2,12 +2,36 @@
 
 function dialPanel(idx,count,m){
  const z=count-1||1
- return `<div class="analog"><span class="knob" style="--turn:${-135+270*idx/z}deg"></span><div class="steps">${times(count,i=>{
+ const start=count<=12?0:Math.floor(idx/6)*6
+ return `<div class="analog"><span class="knob" style="--turn:${-135+270*idx/z}deg"></span><div class="steps">${times(count<=12?count:Math.min(6,count-start),offset=>{
+  const i=start+offset
   let v='<span>'+pad(i)+'</span>',active=i===idx?'lit':''
   return m==='p'?'<div class="'+active+'">'+v+'</div>':btn('entry',v,active,i,'Select entry '+(i+1))
  })}</div></div>`
 }
-function specimenArt(i,mix,object,cls=''){
+// These are imaginary shorelines. Each station keeps its shape across ten visits.
+function shoreStudy(i,mix,cls,label){
+ const {paper,ink,accent,secondary}=tokens(mix)
+ const site=Math.floor(i/10),visit=i%10
+ const turn=site%2?1:-1
+ const x=128+(site*53)%106,y=74+Math.round(36*Math.sin((site+2)*1.75))
+ const mini=cls==='mini'
+ const shore=n=>{
+  const rise=visit*3+14*n
+  return 'M-12 '+(115+rise+turn*23)+' C65 '+(85+rise+turn*65)+' '+(x-84)+' '+(y+rise)+' '+x+' '+(y+rise)+' S290 '+(156+rise-turn*85)+' 372 '+(100+rise-turn*42)
+ }
+ const water=box(0,0,360,210,paper)+box(0,0,360,210,secondary,0,'none',1,.28)
+ const soundings=times(mini?5:9,n=>path(shore(-n-1),'none',ink,n%3===0?1.7:.8,.47))
+ const ground=path(shore(0)+' V224H-12Z',accent,ink,2)+
+  times(mini?3:6,n=>path(shore(n+1),'none',paper,n%2?1:2,.66))+
+  path(shore(4)+' V224H-12Z',secondary,ink,1.5)
+ const mark=group(circ(0,0,12,paper,ink,2)+circ(0,0,5,ink)+line(0,-23,0,-12,ink,2)+line(0,12,0,23,ink,2)+line(-23,0,-12,0,ink,2)+line(12,0,23,0,ink,2),'translate('+x+' '+(y+visit*3)+')')
+ const key=mini?'':box(10,10,105,25,paper)+word('S'+pad(site)+' / V'+pad(visit),20,27,13,ink,'DMMono',400)+
+  box(332,10,19,42,paper)+path('M341 14L347 31L341 28L336 31Z',ink)+word('N',341,45,11,ink,'DMMono',600,'middle')
+ return '<span class="art botanical '+cls+'"><svg role="img" aria-label="'+e(label)+' · fictional shoreline" viewBox="0 0 360 210">'+water+soundings+ground+mark+key+'</svg></span>'
+}
+function specimenArt(i,mix,object,cls='',title=''){
+ if(S.case==='Field survey · 200')return shoreStudy(i,mix,cls,title)
  if(object)return artView(object,cls)
  const g=item(mix[2]),surface=item(mix[1]),k=g.layout
 
@@ -31,11 +55,11 @@ function specimenArt(i,mix,object,cls=''){
  let figure=''
  if(S.case==='Your content'){
   // A repeatable visual identity for each record without inserting sample copy.
-  const seed=Array.from(project().records[i][0]).reduce((n,c)=>(n*31+c.codePointAt(0))%997,13)
+  const seed=Array.from(title).reduce((n,c)=>(n*31+c.codePointAt(0))%997,13)
   const n=seed%6+5
   if(k==='blocks'||k==='drawer')figure=times(12,j=>{
-   const x=40+j%4*72,y=7+Math.floor(j/4)*66,col=[F,D,A][(seed+j*j+j)%3]
-   return (j+seed)%3?box(x,y,69,63,col,3):circ(x+34,y+32,30,col)
+   const x=54+j%4*64,y=31+Math.floor(j/4)*53,v=(seed*(j+5)+j*j*73)%997,col=[F,D,A][v%3]
+   return v%4===0?box(x,y,60,48,col,3):v%4===1?path('M'+x+' '+(y+48)+'l30 -48 30 48Z',col):circ(x+30,y+24,22,col)
   })
   else if(k==='plate'||k==='shell'||k==='console')figure=times(n,j=>circ(180,105,8+j*84/n,'none',j%3?F:A,1.3))+times(n,j=>spin(line(180,105,180,18,F,1)+circ(180,38,5,A),j*360/n,180,105))
   else if(k==='route')figure=times(3,j=>{let y=30+j*61;return path(`M70 ${y}h${40+seed%95}l48 48h120`,'none',[F,A,D][j],9)+circ(70,y,6,B,F,3)+circ(158+seed%95,y+48,7,B,F,3)})
@@ -60,5 +84,5 @@ function specimenArt(i,mix,object,cls=''){
  if(k==='frame')field+=box(8,8,344,194,'none',3,A,2)+box(13,13,334,184,'none',1,F,.7)
  if(k==='route')field+=path('M21 169v-49l28-28V51','none',A,3)+circ(21,169,5,F)+circ(49,51,6,B,F,2)
  if(loud)figure=group(figure,'translate(-12 5) rotate(-12 180 105)')
- return `<span class="art botanical ${cls}"><svg role="img" aria-label="${e(project().records[i][0])} · illustrative study" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice">${field}${figure}</svg></span>`
+ return `<span class="art botanical ${cls}"><svg role="img" aria-label="${e(title)} · illustrative study" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice">${field}${figure}</svg></span>`
 }
