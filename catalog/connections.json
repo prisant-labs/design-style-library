@@ -1,0 +1,938 @@
+{
+ "aat-300021006": {
+  "work": "cma-148289",
+  "field": "culture"
+ },
+ "aat-300020173": {
+  "work": "cma-155057",
+  "field": "culture"
+ },
+ "aat-300018593": {
+  "work": "cma-140097",
+  "field": "title"
+ },
+ "aat-300020500": {
+  "work": "cma-96302",
+  "field": "title"
+ },
+ "aat-300021430": {
+  "work": "cma-124961",
+  "field": "title"
+ },
+ "aat-300019138": {
+  "work": "cma-145922",
+  "field": "culture"
+ },
+ "aat-300019135": {
+  "work": "cma-149430",
+  "field": "culture"
+ },
+ "aat-300021147": {
+  "work": "cma-147019",
+  "field": "culture"
+ },
+ "aat-300107605": {
+  "work": "cma-96289",
+  "field": "technique"
+ },
+ "aat-300019136": {
+  "work": "cma-151301",
+  "field": "culture"
+ },
+ "aat-300018608": {
+  "work": "cma-154025",
+  "field": "title"
+ },
+ "aat-300020195": {
+  "work": "cma-156952",
+  "field": "title"
+ },
+ "aat-300245050": {
+  "work": "cma-164667",
+  "field": "culture"
+ },
+ "aat-300019031": {
+  "work": "cma-154765",
+  "field": "culture"
+ },
+ "aat-300020176": {
+  "work": "cma-153274",
+  "field": "culture"
+ },
+ "aat-300107328": {
+  "work": "cma-101707",
+  "field": "culture"
+ },
+ "aat-300107189": {
+  "work": "cma-145208",
+  "field": "culture"
+ },
+ "aat-300120350": {
+  "work": "cma-171251",
+  "field": "culture"
+ },
+ "aat-300021167": {
+  "work": "cma-168275",
+  "field": "title"
+ },
+ "aat-300021214": {
+  "work": "cma-141223",
+  "field": "culture"
+ },
+ "aat-300020133": {
+  "work": "cma-106862",
+  "field": "title"
+ },
+ "aat-300020060": {
+  "work": "cma-155863",
+  "field": "culture"
+ },
+ "aat-300020208": {
+  "work": "cma-161879",
+  "field": "title"
+ },
+ "aat-300244676": {
+  "work": "cma-101868",
+  "field": "culture"
+ },
+ "aat-300018515": {
+  "work": "cma-154714",
+  "field": "title"
+ },
+ "aat-300107346": {
+  "work": "cma-153721",
+  "field": "culture"
+ },
+ "aat-300107359": {
+  "work": "cma-155056",
+  "field": "culture"
+ },
+ "aat-300019005": {
+  "work": "cma-169253",
+  "field": "culture"
+ },
+ "aat-300020174": {
+  "work": "cma-129267",
+  "field": "title"
+ },
+ "aat-300020775": {
+  "work": "cma-161075",
+  "field": "title"
+ },
+ "aat-300021452": {
+  "work": "cma-152989",
+  "field": "title"
+ },
+ "aat-300019007": {
+  "work": "cma-163581",
+  "field": "culture"
+ },
+ "aat-300113530": {
+  "work": "cma-148810",
+  "field": "title"
+ },
+ "aat-300018610": {
+  "work": "cma-137274",
+  "field": "title"
+ },
+ "aat-300018550": {
+  "work": "cma-401009",
+  "field": "culture"
+ },
+ "aat-300020167": {
+  "work": "cma-97195",
+  "field": "culture"
+ },
+ "aat-300018594": {
+  "work": "cma-99208",
+  "field": "technique"
+ },
+ "aat-300021014": {
+  "work": "cma-124981",
+  "field": "culture"
+ },
+ "aat-300018595": {
+  "work": "cma-153015",
+  "field": "title"
+ },
+ "aat-300020545": {
+  "work": "cma-155850",
+  "field": "title"
+ },
+ "aat-300018597": {
+  "work": "cma-140433",
+  "field": "title"
+ },
+ "aat-300018988": {
+  "work": "cma-162473",
+  "field": "culture"
+ },
+ "aat-300018614": {
+  "work": "cma-151518",
+  "field": "technique"
+ },
+ "aat-300019046": {
+  "work": "cma-169340",
+  "field": "culture"
+ },
+ "aat-300019036": {
+  "work": "cma-539460",
+  "field": "culture"
+ },
+ "aat-300109926": {
+  "work": "cma-154655",
+  "field": "technique"
+ },
+ "aat-300019143": {
+  "work": "cma-159879",
+  "field": "culture"
+ },
+ "aat-300019013": {
+  "work": "cma-167581",
+  "field": "culture"
+ },
+ "aat-300018598": {
+  "work": "cma-153197",
+  "field": "title"
+ },
+ "aat-300021151": {
+  "work": "cma-130190",
+  "field": "culture"
+ },
+ "aat-300020676": {
+  "work": "cma-136408",
+  "field": "culture"
+ },
+ "aat-300016986": {
+  "work": "cma-170104",
+  "field": "culture"
+ },
+ "aat-300020142": {
+  "work": "cma-106266",
+  "field": "culture"
+ },
+ "aat-300020083": {
+  "work": "cma-105537",
+  "field": "culture"
+ },
+ "aat-300020171": {
+  "work": "cma-149407",
+  "field": "culture"
+ },
+ "aat-300106998": {
+  "work": "cma-153278",
+  "field": "culture"
+ },
+ "aat-300020540": {
+  "work": "cma-540821",
+  "field": "culture"
+ },
+ "aat-300106333": {
+  "work": "cma-169877",
+  "field": "culture"
+ },
+ "aat-300021271": {
+  "work": "cma-122400",
+  "field": "title"
+ },
+ "aat-300020177": {
+  "work": "cma-155665",
+  "field": "culture"
+ },
+ "aat-300018739": {
+  "work": "cma-149924",
+  "field": "culture"
+ },
+ "aat-300019021": {
+  "work": "cma-314434",
+  "field": "culture"
+ },
+ "aat-300019015": {
+  "work": "cma-394757",
+  "field": "title"
+ },
+ "aat-300020674": {
+  "work": "cma-171075",
+  "field": "culture"
+ },
+ "aat-300018563": {
+  "work": "cma-142490",
+  "field": "culture"
+ },
+ "aat-300264268": {
+  "work": "cma-155578",
+  "field": "culture"
+ },
+ "aat-300018561": {
+  "work": "cma-145373",
+  "field": "culture"
+ },
+ "aat-300018602": {
+  "work": "cma-540493",
+  "field": "technique"
+ },
+ "aat-300019017": {
+  "work": "cma-314367",
+  "field": "title"
+ },
+ "aat-300018624": {
+  "work": "cma-388784",
+  "field": "technique"
+ },
+ "aat-300113552": {
+  "work": "cma-155094",
+  "field": "title"
+ },
+ "aat-300020178": {
+  "work": "cma-152699",
+  "field": "culture"
+ },
+ "aat-300018997": {
+  "work": "cma-314125",
+  "field": "culture"
+ },
+ "aat-300106900": {
+  "work": "cma-314491",
+  "field": "culture"
+ },
+ "aat-300107796": {
+  "work": "cma-149039",
+  "field": "title"
+ },
+ "aat-300020201": {
+  "work": "cma-538229",
+  "field": "title"
+ },
+ "aat-300021155": {
+  "work": "cma-162672",
+  "field": "title"
+ },
+ "aat-300020768": {
+  "work": "cma-299107",
+  "field": "culture"
+ },
+ "aat-300018626": {
+  "work": "cma-101692",
+  "field": "title"
+ },
+ "aat-300019237": {
+  "work": "cma-154789",
+  "field": "title"
+ },
+ "aat-300018627": {
+  "work": "cma-151023",
+  "field": "title"
+ },
+ "aat-300021220": {
+  "work": "cma-125097",
+  "field": "culture"
+ },
+ "aat-300018630": {
+  "work": "cma-147441",
+  "field": "technique"
+ },
+ "aat-300018631": {
+  "work": "cma-143464",
+  "field": "title"
+ },
+ "aat-300244698": {
+  "work": "cma-136914",
+  "field": "culture"
+ },
+ "aat-300021574": {
+  "work": "cma-106697",
+  "field": "technique"
+ },
+ "aat-300018636": {
+  "work": "cma-162337",
+  "field": "title"
+ },
+ "aat-300018637": {
+  "work": "cma-156304",
+  "field": "title"
+ },
+ "aat-300019189": {
+  "work": "cma-150549",
+  "field": "culture"
+ },
+ "aat-300164986": {
+  "work": "cma-144435",
+  "field": "title"
+ },
+ "aat-300244125": {
+  "work": "cma-172571",
+  "field": "culture"
+ },
+ "aat-300107620": {
+  "work": "cma-96296",
+  "field": "technique"
+ },
+ "aat-300020204": {
+  "work": "cma-457392",
+  "field": "title"
+ },
+ "aat-300053509": {
+  "work": "cma-522648",
+  "field": "technique"
+ },
+ "aat-300164902": {
+  "work": "cma-378674",
+  "field": "title"
+ },
+ "aat-300053646": {
+  "work": "cma-153567",
+  "field": "technique"
+ },
+ "aat-300053242": {
+  "work": "cma-313396",
+  "field": "technique"
+ },
+ "aat-300010206": {
+  "work": "cma-169932",
+  "field": "title"
+ },
+ "aat-300375571": {
+  "work": "cma-540489",
+  "field": "title"
+ },
+ "aat-300107286": {
+  "work": "cma-101394",
+  "field": "title"
+ },
+ "aat-300310112": {
+  "work": "cma-441010",
+  "field": "technique"
+ },
+ "aat-300053289": {
+  "work": "cma-171386",
+  "field": "technique"
+ },
+ "aat-300010252": {
+  "work": "cma-150900",
+  "field": "title"
+ },
+ "aat-300249869": {
+  "work": "cma-129346",
+  "field": "title"
+ },
+ "aat-300053648": {
+  "work": "cma-169189",
+  "field": "technique"
+ },
+ "aat-300010254": {
+  "work": "cma-149363",
+  "field": "technique"
+ },
+ "aat-300053162": {
+  "work": "cma-170809",
+  "field": "technique"
+ },
+ "aat-300053599": {
+  "work": "cma-140348",
+  "field": "technique"
+ },
+ "aat-300312111": {
+  "work": "cma-154580",
+  "field": "title"
+ },
+ "aat-300010256": {
+  "work": "cma-113392",
+  "field": "title"
+ },
+ "aat-300009766": {
+  "work": "cma-399505",
+  "field": "title"
+ },
+ "aat-300053414": {
+  "work": "cma-162394",
+  "field": "technique"
+ },
+ "aat-300237962": {
+  "work": "cma-123061",
+  "field": "title"
+ },
+ "aat-300138699": {
+  "work": "cma-715339",
+  "field": "technique"
+ },
+ "aat-300053204": {
+  "work": "cma-156505",
+  "field": "technique"
+ },
+ "aat-300053331": {
+  "work": "cma-160673",
+  "field": "technique"
+ },
+ "aat-300419280": {
+  "work": "cma-293239",
+  "field": "technique"
+ },
+ "aat-300254657": {
+  "work": "cma-166413",
+  "field": "title"
+ },
+ "aat-300053654": {
+  "work": "cma-160690",
+  "field": "technique"
+ },
+ "aat-300178621": {
+  "work": "cma-140278",
+  "field": "technique"
+ },
+ "aat-300165510": {
+  "work": "cma-154734",
+  "field": "title"
+ },
+ "aat-300002226": {
+  "work": "cma-96316",
+  "field": "title"
+ },
+ "aat-300101925": {
+  "work": "cma-134106",
+  "field": "technique"
+ },
+ "aat-300053916": {
+  "work": "cma-95128",
+  "field": "technique"
+ },
+ "aat-300054019": {
+  "work": "cma-97061",
+  "field": "technique"
+ },
+ "aat-300404392": {
+  "work": "cma-159723",
+  "field": "title"
+ },
+ "aat-300010145": {
+  "work": "cma-519603",
+  "field": "title"
+ },
+ "aat-300404899": {
+  "work": "cma-118471",
+  "field": "title"
+ },
+ "aat-300228510": {
+  "work": "cma-147015",
+  "field": "technique"
+ },
+ "aat-300054196": {
+  "work": "cma-170554",
+  "field": "technique"
+ },
+ "aat-300053228": {
+  "work": "cma-287313",
+  "field": "technique"
+ },
+ "aat-300053225": {
+  "work": "cma-159286",
+  "field": "technique"
+ },
+ "aat-300053241": {
+  "work": "cma-536425",
+  "field": "technique"
+ },
+ "aat-300265835": {
+  "work": "cma-94384",
+  "field": "title"
+ },
+ "aat-300265757": {
+  "work": "cma-154726",
+  "field": "technique"
+ },
+ "aat-300254689": {
+  "work": "cma-441664",
+  "field": "technique"
+ },
+ "aat-300193636": {
+  "work": "cma-129826",
+  "field": "title"
+ },
+ "aat-300220293": {
+  "work": "cma-167666",
+  "field": "technique"
+ },
+ "aat-300375563": {
+  "work": "cma-163995",
+  "field": "title"
+ },
+ "aat-300400481": {
+  "work": "cma-112058",
+  "field": "title"
+ },
+ "aat-300257245": {
+  "work": "cma-132494",
+  "field": "title"
+ },
+ "aat-300010155": {
+  "work": "cma-540490",
+  "field": "title"
+ },
+ "aat-300123582": {
+  "work": "cma-168494",
+  "field": "title"
+ },
+ "aat-300257537": {
+  "work": "cma-680891",
+  "field": "technique"
+ },
+ "aat-300263757": {
+  "work": "cma-140270",
+  "field": "technique"
+ },
+ "aat-300404385": {
+  "work": "cma-380063",
+  "field": "technique"
+ },
+ "aat-300400718": {
+  "work": "cma-95659",
+  "field": "technique"
+ },
+ "aat-300404215": {
+  "work": "cma-129869",
+  "field": "technique"
+ },
+ "aat-300262667": {
+  "work": "cma-130197",
+  "field": "title"
+ },
+ "aat-300054021": {
+  "work": "cma-147554",
+  "field": "technique"
+ },
+ "aat-300053386": {
+  "work": "cma-131365",
+  "field": "technique"
+ },
+ "aat-300010211": {
+  "work": "cma-169785",
+  "field": "title"
+ },
+ "aat-300032286": {
+  "work": "cma-151282",
+  "field": "title"
+ },
+ "aat-300375684": {
+  "work": "cma-439545",
+  "field": "title"
+ },
+ "aat-300053418": {
+  "work": "cma-129432",
+  "field": "technique"
+ },
+ "aat-300010138": {
+  "work": "cma-98674",
+  "field": "technique"
+ },
+ "aat-300389864": {
+  "work": "cma-154436",
+  "field": "technique"
+ },
+ "aat-300265832": {
+  "work": "cma-154582",
+  "field": "title"
+ },
+ "aat-300249861": {
+  "work": "cma-164666",
+  "field": "technique"
+ },
+ "aat-300220539": {
+  "work": "cma-680890",
+  "field": "title"
+ },
+ "aat-300404638": {
+  "work": "cma-693424",
+  "field": "technique"
+ },
+ "aat-300080898": {
+  "work": "cma-163676",
+  "field": "title"
+ },
+ "aat-300228526": {
+  "work": "cma-128454",
+  "field": "technique"
+ },
+ "aat-300053634": {
+  "work": "cma-124663",
+  "field": "technique"
+ },
+ "aat-300053635": {
+  "work": "cma-157337",
+  "field": "technique"
+ },
+ "aat-300010167": {
+  "work": "cma-118652",
+  "field": "title"
+ },
+ "aat-300400596": {
+  "work": "cma-131735",
+  "field": "technique"
+ },
+ "aat-300417481": {
+  "work": "cma-160765",
+  "field": "technique"
+ },
+ "aat-300053231": {
+  "work": "cma-118188",
+  "field": "technique"
+ },
+ "aat-300343407": {
+  "work": "cma-161676",
+  "field": "title"
+ },
+ "aat-300165258": {
+  "work": "cma-156882",
+  "field": "title"
+ },
+ "aat-300009791": {
+  "work": "cma-159085",
+  "field": "title"
+ },
+ "aat-300053636": {
+  "work": "cma-114053",
+  "field": "technique"
+ },
+ "aat-300249866": {
+  "work": "cma-161027",
+  "field": "title"
+ },
+ "aat-300375683": {
+  "work": "cma-142475",
+  "field": "title"
+ },
+ "aat-300165279": {
+  "work": "cma-159079",
+  "field": "title"
+ },
+ "aat-300077354": {
+  "work": "cma-128065",
+  "field": "title"
+ },
+ "aat-300404633": {
+  "work": "cma-166679",
+  "field": "technique"
+ },
+ "aat-300053233": {
+  "work": "cma-148143",
+  "field": "technique"
+ },
+ "aat-300235749": {
+  "work": "cma-98210",
+  "field": "technique"
+ },
+ "aat-300237960": {
+  "work": "cma-122570",
+  "field": "title"
+ },
+ "aat-300010241": {
+  "work": "cma-131734",
+  "field": "technique"
+ },
+ "aat-300053277": {
+  "work": "cma-167677",
+  "field": "technique"
+ },
+ "aat-300178672": {
+  "work": "cma-325414",
+  "field": "technique"
+ },
+ "aat-300009700": {
+  "work": "cma-166766",
+  "field": "title"
+ },
+ "aat-300061924": {
+  "work": "cma-157153",
+  "field": "technique"
+ },
+ "aat-300061985": {
+  "work": "cma-162702",
+  "field": "technique"
+ },
+ "aat-300053637": {
+  "work": "cma-124741",
+  "field": "technique"
+ },
+ "aat-300256630": {
+  "work": "cma-129202",
+  "field": "title"
+ },
+ "aat-300054216": {
+  "work": "cma-680384",
+  "field": "technique"
+ },
+ "aat-300009995": {
+  "work": "cma-151412",
+  "field": "title"
+ },
+ "aat-300010261": {
+  "work": "cma-130782",
+  "field": "title"
+ },
+ "aat-300056340": {
+  "work": "cma-166699",
+  "field": "title"
+ },
+ "aat-300053207": {
+  "work": "cma-687266",
+  "field": "technique"
+ },
+ "aat-300411863": {
+  "work": "cma-116938",
+  "field": "title"
+ },
+ "aat-300053319": {
+  "work": "cma-111339",
+  "field": "technique"
+ },
+ "aat-300250465": {
+  "work": "cma-151393",
+  "field": "title"
+ },
+ "aat-300053656": {
+  "work": "cma-119265",
+  "field": "technique"
+ },
+ "aat-300178614": {
+  "work": "cma-161744",
+  "field": "technique"
+ },
+ "aat-300054023": {
+  "work": "cma-153628",
+  "field": "technique"
+ },
+ "aat-300411336": {
+  "work": "cma-120091",
+  "field": "technique"
+ },
+ "aat-300404674": {
+  "work": "cma-387502",
+  "field": "technique"
+ },
+ "aat-300400687": {
+  "work": "cma-116180",
+  "field": "technique"
+ },
+ "aat-300009972": {
+  "work": "cma-100230",
+  "field": "title"
+ },
+ "aat-300263381": {
+  "work": "cma-522605",
+  "field": "technique"
+ },
+ "aat-300010142": {
+  "work": "cma-156390",
+  "field": "title"
+ },
+ "aat-300010205": {
+  "work": "cma-170895",
+  "field": "title"
+ },
+ "aat-300266416": {
+  "work": "cma-155409",
+  "field": "technique"
+ },
+ "aat-300404634": {
+  "work": "cma-144938",
+  "field": "technique"
+ },
+ "aat-300228522": {
+  "work": "cma-292530",
+  "field": "technique"
+ },
+ "aat-300053251": {
+  "work": "cma-291837",
+  "field": "technique"
+ },
+ "aat-300310146": {
+  "work": "cma-133000",
+  "field": "title"
+ },
+ "aat-300009811": {
+  "work": "cma-120469",
+  "field": "title"
+ },
+ "aat-300190536": {
+  "work": "cma-112826",
+  "field": "technique"
+ },
+ "aat-300053239": {
+  "work": "cma-141708",
+  "field": "technique"
+ },
+ "aat-300010200": {
+  "work": "cma-95312",
+  "field": "technique"
+ },
+ "aat-300053412": {
+  "work": "cma-147444",
+  "field": "technique"
+ },
+ "aat-300190346": {
+  "work": "cma-164776",
+  "field": "technique"
+ },
+ "aat-300009933": {
+  "work": "cma-170848",
+  "field": "title"
+ },
+ "aat-300312167": {
+  "work": "cma-155640",
+  "field": "technique"
+ },
+ "aat-300061981": {
+  "work": "cma-151442",
+  "field": "technique"
+ },
+ "aat-300400595": {
+  "work": "cma-150738",
+  "field": "technique"
+ },
+ "aat-300053531": {
+  "work": "cma-448866",
+  "field": "technique"
+ },
+ "aat-300157950": {
+  "work": "cma-164811",
+  "field": "title"
+ },
+ "aat-300312112": {
+  "work": "cma-150875",
+  "field": "title"
+ },
+ "aat-300228538": {
+  "work": "cma-150514",
+  "field": "technique"
+ },
+ "aat-300459813": {
+  "work": "cma-447804",
+  "field": "technique"
+ },
+ "aat-300010105": {
+  "work": "cma-100781",
+  "field": "title"
+ },
+ "aat-300379419": {
+  "work": "cma-161928",
+  "field": "technique"
+ },
+ "aat-300228486": {
+  "work": "cma-165310",
+  "field": "technique"
+ },
+ "aat-300107302": {
+  "work": "cma-101396",
+  "field": "title"
+ },
+ "aat-300053303": {
+  "work": "cma-102759",
+  "field": "technique"
+ },
+ "aat-300053296": {
+  "work": "cma-710191",
+  "field": "technique"
+ },
+ "aat-300054698": {
+  "work": "cma-114214",
+  "field": "title"
+ }
+}

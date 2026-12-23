@@ -1,0 +1,130 @@
+/* Assemble an independent offline proof with live selection, no library data outside this project. */
+function prototypeRuntime(){
+ const root=document.getElementById('view')
+ const $=s=>root.querySelector(s)
+ const preview=document.getElementById('edition')
+ const data=JSON.parse(document.getElementById('project').textContent)
+ let selected=data.selected
+ function paint(i){
+  selected=i
+  const model=data.states[preview.value]
+  root.innerHTML=model.frame
+  if(model.leads[i])$('.lead').outerHTML=model.leads[i]
+  $('.pHead b').textContent=String(i+1).padStart(2,'0')+' / '+model.leads.length
+  root.querySelectorAll('.entry').forEach((entry,j)=>{
+   entry.classList.toggle('selected',i===j)
+   entry.setAttribute('aria-pressed',String(i===j))
+  })
+  if($('.pNext'))$('.pNext').dataset.id=String((i+1)%model.leads.length)
+  if(preview.value==='p'){
+   const page=$('.page:last-child')
+   root.querySelectorAll('.page .pHead')[1].textContent='Selected entry / '+String(i+1).padStart(2,'0')
+   const first=$('.page')
+   first.querySelector('.pHead b').textContent=data.count+' entries'
+   first.querySelectorAll('.entry').forEach((row,j)=>{
+    const ref=document.createElement('span')
+    ref.className='paper-ref';ref.textContent='p. '+String(j+2).padStart(2,'0');row.append(ref)
+   })
+   page.classList.add('screen-detail')
+   for(let j=0;j<data.count;j++){
+    let p=page.cloneNode(true)
+    p.classList.remove('screen-detail');p.classList.add('printonly')
+    p.querySelector('.lead').outerHTML=model.leads[j]
+    p.querySelector('.pHead').textContent='Entry / '+String(j+1).padStart(2,'0')
+    p.querySelector('.folio').textContent=data.title+' · '+String(j+2).padStart(2,'0')
+    page.parentNode.append(p)
+   }
+   if(data.field)root.querySelectorAll('.page:not(.screen-detail)').forEach((pg,n)=>{
+     const block=document.createElement('div')
+     block.className='fieldpad'
+     block.innerHTML=n?'<b>Field notes</b><div></div>':'<b>On the river path</b><p>Six stops from the garden to the marsh. Follow the numbered line. At each stop, sketch one detail you could recognize on the way back.</p><small>Fictional trail · Illustrations are interpretive</small>'
+     pg.insertBefore(block,pg.querySelector('.folio'))
+   })
+  }
+  root.querySelectorAll('[data-photo]').forEach(n=>n.src=data.images[n.dataset.photo])
+ }
+ root.onclick=ev=>{
+  const b=ev.target.closest('[data-act=entry]')
+  if(b&&data.count){
+   const kind=b.matches('.pNext')?'.pNext':b.closest('.steps')?'.steps button.lit':'.selected'
+   paint(Number(b.dataset.id));$(kind)?.focus({preventScroll:true})
+  }
+ }
+ preview.onchange=()=>paint(selected)
+ document.querySelector('#print').onclick=()=>{preview.value='p';paint(selected);window.print()}
+ paint(selected)
+}
+let pendingKit
+function fetchKit(){
+ if(!pendingKit)pendingKit=new Promise((resolve,reject)=>{
+  let script=document.createElement('script')
+  script.onload=()=>resolve(window.FORMA_KIT)
+  script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
+  script.src='kit.js'
+  document.head.append(script)
+ })
+ return pendingKit
+}
+async function exportPrototype(mix,m){
+ const kit=await fetchKit(),p=project(),selected=S.selected<p.records.length?S.selected:0
+ const states={},images={}
+ for(let medium of Object.keys(media)){
+  let frame,leads=[]
+  for(let i=0;i<Math.max(1,p.records.length);i++){
+   const fragment=document.createElement('template')
+   fragment.innerHTML=proof(mix,medium,i)
+   let root=fragment.content
+   let lead=$('.lead',root)
+   for(let node of $$('img',root)){
+    const path=node.getAttribute('src')
+    if(kit.images[path]){images[path]=kit.images[path];node.removeAttribute('src');node.dataset.photo=path;node.loading='eager'}
+    else{
+     const a=item(mix[1])
+     const colors=a.colors||a.palette
+     node.parentElement.outerHTML='<span class="art tokenTile" style="background:linear-gradient(130deg,'+colors.join(',')+')"></span>'
+    }
+   }
+   leads.push(lead.outerHTML)
+   if(!i){lead.innerHTML='';frame=fragment.innerHTML}
+  }
+  states[medium]={frame,leads}
+ }
+ const title=e(p.title),payload=JSON.stringify({states,images,selected,field:S.case==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
+ const file=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>${title} · Design proof</title>
+ <style>${kit.css}
+ body{padding:2vw;background:#eeede8}#view,.controls{max-width:1040px;margin:20px auto}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls strong{margin-right:auto}.printonly{display:none!important}
+ @media print{body{padding:0;margin:0}.controls{display:none}#view{margin:0}.m-p .proof{display:block;font-size:12pt}.m-p .page,.printonly{display:flex!important;break-after:page;padding:6%;box-shadow:none;min-height:0}.m-p .page:last-child{break-after:auto}.page .visual{max-width:84%;margin:auto}.m-p .page .pHead{break-after:avoid}.m-p .entry{break-inside:avoid}.m-p .folio{margin-top:1em}}
+ .paper-ref,.fieldpad{display:none}
+ @page{size:A5;margin:0}
+ @media print{
+ html{scrollbar-gutter:auto}
+ .m-p .proof{font-size:10.5pt;border:none;outline:0;box-shadow:none}
+ .m-p .page,.printonly{min-height:calc(100vh - 1px);padding:7.2% 7.5% 6%;background:#f6efdd;color:#2c2721;border-inline:2.5mm solid #824c2e;border-block:none!important}
+ .m-p .page.screen-detail{display:none!important}
+ .m-p .proofTitle{font-size:30pt}
+ .m-p .proofDeck{font-size:10pt;margin:1.1em 0 2.3em}
+ .m-p .page .pHead{color:#2c2721;font-size:9.5pt;margin:0 0 1.55em}
+ .m-p .page .visual{width:83%;max-width:83%;color:var(--ink);margin-inline:auto}
+ .m-p .page .proofTitle,.m-p .page .folio{border-color:#824c2e}
+ .m-p .page .caption{margin:1.1em 0 .3em;padding:.3em 1em}
+ .m-p .page .caption strong{font-size:21pt}
+ .m-p .page .caption p{font-size:11pt;line-height:1.5}
+ .m-p .page .lead{margin-bottom:0}
+ .m-p .page .folio{margin-top:auto;font-size:9pt}
+ .m-p .page .entry{color:#2c2721!important;background:transparent!important;box-shadow:none!important;padding:1.05em 0 1.05em .3em;gap:1em;border-top:1px solid #824c2e55}
+ .m-p .page .rMeta{font-size:8.5pt}
+ .m-p .page .selected .rName{text-decoration:none}
+ .m-p .page .entry:after{display:none}
+ .m-p .page .num{background:#28251e!important;color:#f6efdd!important;outline:1px solid #824c2e}
+ .paper-ref{display:inline;white-space:nowrap;font:8pt DMMono;color:#814326}
+ .fieldpad{display:block;margin:.8em 0 .4em;padding-top:.65em;border-top:2px solid #83441e}
+ .fieldpad b{font:9pt DMMono;text-transform:uppercase;letter-spacing:.1em}
+ .fieldpad small{font-size:8pt;color:#6d5344}
+ .fieldpad div{height:12vh;background:repeating-linear-gradient(180deg,transparent 0 calc(4vh - 1px),#6a625c50 calc(4vh - 1px) 4vh)}
+ }
+ </style><body><div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">Print full guide</button></div>
+ <div id="view"></div><div class="controls">${e(mixName(mix))} · Forma study · ${S.case==='Museum register'?'Cleveland Museum of Art · CC0':S.case==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
+ <script id="project" type="application/json">${payload}</script><script>(${prototypeRuntime.toString()})();</script></body></html>`
+ download('forma-prototype.html',file,'text/html')
+}

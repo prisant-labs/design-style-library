@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An illustrated walk through Forma</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="forma.css">
+<style>
+body{background:#f6f4ee}
+.wrap{max-width:1200px;width:90%}
+header .wrap,section,.hero{display:flex;align-items:center;justify-content:space-between;gap:6%}
+header .wrap{height:78px}
+.hero{padding:54px 0}
+.hero>div{width:56%}
+.hero h1{font-size:clamp(52px,6.6vw,92px);letter-spacing:-.073em;line-height:.97}
+.hero h1 em{color:#ec4b1e;font:italic 1em Georgia;letter-spacing:-.08em}
+.hero p{font-size:18px;max-width:43ch;margin:22px 0 26px}
+.hero>img{width:40%;aspect-ratio:1.15;object-fit:cover;border-radius:14px}
+section{padding:58px 0;border-top:1px solid #d2d0ca}
+section>div{flex:1}
+section h2{font-size:clamp(32px,3.4vw,52px);line-height:1.03;letter-spacing:-.06em}
+section p{font-size:17px;line-height:1.56;margin:20px 0}
+section>a{width:57%;max-height:530px;overflow:hidden;border-radius:12px;box-shadow:0 4px 22px #211a0b12;outline:1px solid #19160015;transition:transform .3s}
+section>a:hover{transform:translateY(-5px)}
+section:nth-child(odd)>a{order:-1}
+section>a img{display:block;width:100%;height:auto}
+section small,.hero small{font:12px DMMono;display:block;letter-spacing:.025em;text-transform:uppercase;margin-bottom:21px}
+section div a{margin:6px 14px 6px 0;border-bottom:1px solid;font-size:15px}
+footer{margin-top:20px}
+@media(max-width:760px){.hero,section{display:grid;gap:28px;padding:30px 0}.hero>div,section>a,.hero>img{width:100%}.hero>img{aspect-ratio:1.5}section:nth-child(odd)>a{order:0}.logo{font-size:24px}section p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="32">Forma</a><a class="outline" href="index.html">Open the library ↗</a></div></header>
+<main class="wrap">
+<div class="hero"><div><small>An illustrated tour · 7 stops</small><h1>Start with<br>a <em>feeling.</em></h1><p>A drawer of beetles, a synth dial, the way a newspaper folds. Pick one detail and see where it leads.</p><a class="black" href="index.html#trail/0">Walk the night trail →</a></div><img alt="Four original design studies of a synthesizer, a newspaper, a map and an insect drawer" src="assets/plates/4.webp"></div>
+<section><div><small>01 &nbsp; / &nbsp; Explore</small><h2>Search without a style name.</h2><p>Try “quiet, uncanny, dense, no neon.” The bold line shows why the first match surfaced. In Filters, choose a medium, material or era. Keep an exclusion when you want to rule something out.</p><p>Have a picture instead? Drop it onto the library to find related palettes. Color, composition and texture are analyzed in your browser.</p><a href="index.html#search/cabinet">Run the museum brief ↗</a></div><a href="index.html#search/cabinet"><img src="tour/after-hours.png" alt="The museum query returns an insect drawer, a lithograph, a contour map and an empty hallway."></a></section>
+<section><div><small>02 &nbsp; / &nbsp; Drift</small><h2>From swan to chrome.</h2><p>What belongs halfway between a turn-of-the-century bird illustration and the glossy curves of Y2K? Switch from color to composition. You’ll walk through different pictures each time you change what matters.</p><p>Try the mix to take the first picture’s type, the middle palette and the final structure into your project. Copy the link to share the route.</p><a href="index.html#drift/swan/y2k/balance/all">Build a bridge ↗</a><a href="index.html#drift/ikat//grain/all">Follow a woven texture ↗</a></div><a href="index.html#drift/swan/y2k/balance/all"><img src="tour/bridge.png" alt="Five actual pictures bridge a dark swan and a polished silver form."></a></section>
+<section><div><small>03 &nbsp; / &nbsp; Object studies</small><h2>Look through the rain.</h2><p>In Hiroshige’s woodblock print, pale streaks hold the night sky and shore together. Magnify the detail, then read the exercise and try a modern interpretation of the same idea.</p><p>Each of the 36 studies opens onto a museum record with its original title, materials and credit.</p><a href="index.html#style/night-rain">Inspect the rain ↗</a><a href="index.html#studies">All object studies ↗</a></div><a href="index.html#style/night-rain"><img src="tour/study.png" alt="A woodblock print and a design exercise on layering over two planes."></a></section>
+<section><div><small>04 &nbsp; / &nbsp; Trails</small><h2>Trade one detail at a time.</h2><p>Follow the light from a specimen plate to a cyanotype, through a museum at closing time and into a radar room. Choose <b>Branch here</b> under any image. Keep “quiet” and see how much else can change.</p><a href="index.html#trail/0">When the lights go out ↗</a><a href="index.html#trails">See all trails ↗</a></div><a href="index.html#trail/0"><img src="tour/trail.png" alt="A five-stop trail connecting historical illustration to Mission Control"></a></section>
+<section><div><small>05 &nbsp; / &nbsp; Compare</small><h2>Make the pictures do a job.</h2><p>Choose two or three directions. Select Painted fern and watch it move through all of them. Now choose <b>Museum register</b> and try tracking a long title across desktop and mobile. A bookmark saves a discovery in this browser.</p><a href="index.html#compare">Try the comparison ↗</a></div><a href="index.html#compare"><img src="tour/compare.png" alt="One field guide shown as a Swiss poster, museum drawers and transit stops"></a></section>
+<section><div><small>06 &nbsp; / &nbsp; Mixer</small><h2>Put a newspaper on a synthesizer.</h2><p>The masthead comes from a newspaper. The dial and keys borrow from an analog synth. The route comes from a transit diagram. Press any key on the instrument, then switch to PDF.</p><p>Lock an ingredient and shuffle the others. Use <b>Edit content</b> to enter your project. <b>Export</b> gives you an editable brief, project JSON and a standalone HTML prototype.</p><a href="index.html#mix/instrument">Make this mix ↗</a><a href="examples/field-guide.html">Open the working example ↗</a><a href="output/pdf/hidden-flora.pdf">Read the pocket guide ↗</a></div><a href="index.html#mix/instrument"><img src="tour/instrument.png" alt="Hidden Flora, an instrument with a blackletter masthead and six numbered keys"></a></section>
+<section><div><small>07 &nbsp; / &nbsp; Index</small><h2>Find the object behind a word.</h2><p>Check <b>With artwork</b> and look up “aquatint.” Read the Getty note, inspect the related museum object, then take its colors into the mixer. Each link shows which record field suggested the connection.</p><p>Use <b>Add to project brief</b> to carry the reference and its source into an export.</p><a href="index.html#index">Look up a term ↗</a><a href="catalog/README.md">Read the catalog notes ↗</a></div><a href="index.html#index"><img src="tour/index.png" alt="Terms from the design index and linked objects"></a></section>
+</main><footer class="wrap"><span>Forma · Local edition</span><a href="index.html">Return to the library ↗</a><a href="examples/night-archive.html">Open the night register ↗</a></footer></body></html>

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.png binary
+*.pdf binary
+data.js linguist-generated
+kit.js linguist-generated
+catalog/vision.json linguist-generated
+catalog/guides.json linguist-generated
+examples/*.html linguist-generated

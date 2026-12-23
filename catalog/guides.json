@@ -1,0 +1,6546 @@
+[
+ {
+  "name": "Swiss Modernism",
+  "key": "swiss-style",
+  "family": "Modern movements",
+  "palette": [
+   "#f5f2ea",
+   "#141416",
+   "#f23823",
+   "#204ac9"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "m",
+   "d",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "International Typographic Style",
+   "editorial grid"
+  ],
+  "rule": "Lock the date to a narrow column and let a single oversized form cut across a strict baseline grid.",
+  "caution": "Keep the left edges steady even when the picture bleeds.",
+  "variants": "Swiss poster / text-only timetable",
+  "refs": [
+   {
+    "name": "Swiss Style · When Design",
+    "url": "https://whendesign.art/swiss-style",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1950s",
+  "density": 2,
+  "moods": [
+   "precise",
+   "bold",
+   "rational"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Set the smallest unit to the width of a date. Every column should accommodate a whole multiple of it. Cover the red block and check that scale alone still identifies the next event.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/1.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Ukiyo-e",
+  "key": "wood",
+  "family": "Ornament & print",
+  "palette": [
+   "#132d45",
+   "#f5eacb",
+   "#ffb171",
+   "#537490"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "woodblock",
+   "landscape"
+  ],
+  "rule": "Crop the near plane, use flat distant color and a warm circle of light. Carry one ink contour across the gap between them.",
+  "caution": "Study specific prints and credit the context. Avoid imitation script.",
+  "variants": "Harbor landscape / night print",
+  "refs": [
+   {
+    "name": "The Met · woodblock prints",
+    "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style",
+    "note": "Study a printing process and actual objects before trying a landscape composition."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "gallery",
+  "era": "1800s",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "poetic",
+   "organic"
+  ],
+  "materials": [
+   "wood",
+   "ink",
+   "paper"
+  ],
+  "exercise": "Let one object disappear beyond the near edge. Fade the farthest plane by reducing its ink coverage. Move the reading direction through those three planes before you add a caption.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/1.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Y2K",
+  "key": "y2k",
+  "family": "Past & future",
+  "palette": [
+   "#c4dafe",
+   "#101937",
+   "#5266b1",
+   "#f9fbff"
+  ],
+  "font": "geo",
+  "type": "Stretch an italic geometric sans for the display line. Return to regular width for the controls.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "chrome",
+   "millennium",
+   "orbital"
+  ],
+  "rule": "Orbit a reflective sphere with elliptical tracks and use wide italic lettering.",
+  "caution": "Keep chrome to a single hero element.",
+  "variants": "Liquid metal / bubble tech",
+  "refs": [
+   {
+    "name": "Y2K Aesthetic · When Design",
+    "url": "https://whendesign.art/y2k",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "stage",
+  "era": "2000s",
+  "density": 1,
+  "moods": [
+   "playful",
+   "futuristic",
+   "glossy"
+  ],
+  "materials": [
+   "chrome",
+   "glass"
+  ],
+  "exercise": "Stretch the display line sideways and echo that arc in the highlight. A selection can travel along the orbit once. The list below needs a completely level baseline.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/1.webp",
+   "panel": 3
+  }
+ },
+ {
+  "key": "natural",
+  "name": "Natural History Illustration",
+  "family": "Ornament & print",
+  "palette": [
+   "#f8ebcb",
+   "#232918",
+   "#9e461b",
+   "#696638"
+  ],
+  "font": "book",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "aliases": [
+   "entomology",
+   "botanical plate",
+   "scientific illustration",
+   "naturalist",
+   "museum"
+  ],
+  "rule": "Float one precisely drawn specimen on paper with scale cues and a ring of much smaller comparative details.",
+  "caution": "Keep conjecture out of the figure labels and flag any changes of scale.",
+  "variants": "Life-size insect plate / comparative silhouette index",
+  "refs": [
+   {
+    "name": "Natural History Museum · Lepidoptera collections",
+    "url": "https://www.nhm.ac.uk/our-science/services/collections/entomology/lepidoptera.html"
+   }
+  ],
+  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "layout": "plate",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "organic",
+   "archival",
+   "uncanny"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Use the same scale reference across a series. Show the specimen and its number first, then let a reader flip between silhouettes and annotated details without losing the selection.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/1.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Risograph",
+  "key": "riso",
+  "family": "Ornament & print",
+  "palette": [
+   "#fff1df",
+   "#141e5b",
+   "#fd3282",
+   "#294bef"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "riso",
+   "overprint",
+   "halftone"
+  ],
+  "rule": "Overlap two spot-ink silhouettes and expose a slight registration offset at their edges.",
+  "caution": "Do not offset body text. Check what happens where the inks overlap.",
+  "variants": "Blue and pink / fluorescent duotone",
+  "refs": [
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "playful",
+   "tactile",
+   "bold"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Make two separations. Turn one off. If the subject vanishes, redraw its contour in the darker ink. Turn both on and use their third color to mark the intersection.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/2.webp",
+   "panel": 4
+  }
+ },
+ {
+  "key": "concrete",
+  "name": "Brutalism",
+  "family": "Architecture",
+  "palette": [
+   "#dbdcd8",
+   "#141515",
+   "#e9471a",
+   "#888980"
+  ],
+  "font": "block",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "aliases": [
+   "béton brut",
+   "monumental architecture",
+   "brutalist"
+  ],
+  "rule": "Give the main task the weight of a cantilever. Cut a dark rectangular void into an oversized mass and expose the module that holds it up.",
+  "caution": "Preserve a generous human-scale entrance and keep shadows away from labels.",
+  "variants": "Monolithic stair / stacked galleries",
+  "refs": [
+   {
+    "name": "Art Institute of Chicago · Marina City, a concrete comparison",
+    "url": "https://archive.artic.edu/ryerson/goldberg/4"
+   }
+  ],
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "layout": "blocks",
+  "era": "1960s",
+  "density": 2,
+  "moods": [
+   "bold",
+   "severe",
+   "industrial"
+  ],
+  "materials": [
+   "concrete",
+   "stone"
+  ],
+  "exercise": "Cut one deep recess into a broad elevation. Put the only reversible action inside it. Turn off shadows and check that the recess still reads as a destination.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/2.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Psychedelia",
+  "key": "psychedelic-posters",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#ff95ac",
+   "#47102a",
+   "#e72a22",
+   "#fbba30"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "1960s",
+   "liquid lettering"
+  ],
+  "rule": "Fit a bulbous title between nested bands of undulating color. Repeat curves at increasing scales.",
+  "caution": "Keep a second, plain line for practical information.",
+  "variants": "Acid curves / concert bill",
+  "refs": [
+   {
+    "name": "Psychedelic Posters · When Design",
+    "url": "https://whendesign.art/psychedelic-posters",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "stage",
+  "era": "1960s",
+  "density": 3,
+  "moods": [
+   "playful",
+   "loud",
+   "dreamy"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Sketch the perimeter of a word before drawing its letters inward. If the date competes with the lettering, pin it to a plain strip beyond the waves.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/2.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Cassette Futurism",
+  "key": "tape",
+  "family": "Past & future",
+  "palette": [
+   "#ece1be",
+   "#202425",
+   "#e85724",
+   "#636f6f"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "analog sci-fi",
+   "retrofuturism",
+   "tape deck"
+  ],
+  "rule": "Group hard switches, mechanical labels and parallel stripes on an ivory equipment panel.",
+  "caution": "Keep secondary labels legible and distinguish indicators from controls.",
+  "variants": "Tape deck / space console",
+  "refs": [
+   {
+    "name": "CARI · Cassette Futurism",
+    "url": "https://cari.institute/aesthetics/cassette-futurism"
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "console",
+  "era": "1970s",
+  "density": 3,
+  "moods": [
+   "tactile",
+   "retro",
+   "industrial"
+  ],
+  "materials": [
+   "plastic",
+   "metal"
+  ],
+  "exercise": "Make each bank one function wide. A mechanical key should latch visibly while its value stays next to it. Reduce the panel to grayscale and find the active bank again.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/2.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Phosphor Terminal",
+  "key": "term",
+  "family": "Instruments & maps",
+  "palette": [
+   "#071b15",
+   "#a1ffb4",
+   "#45ed89",
+   "#327357"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "d"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "CLI",
+   "command line",
+   "green CRT",
+   "console"
+  ],
+  "rule": "Use a fixed-pitch prompt, indented response and a single solid cursor to pace the content.",
+  "caution": "Provide a visible list of commands and an equivalent clickable path.",
+  "variants": "Phosphor green / amber terminal",
+  "refs": [
+   {
+    "name": "Terminal CSS",
+    "url": "https://terminalcss.xyz/",
+    "note": "Compare a monospace display with actual command behavior."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "shell",
+  "era": "1980s",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "dark",
+   "neon"
+  ],
+  "materials": [
+   "phosphor",
+   "screen"
+  ],
+  "exercise": "Keep a short command history so decisions leave a readable trace. Repeat the command verb on its clickable equivalent and show the exact input that failed.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/3.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Streamline Moderne",
+  "key": "streamline",
+  "family": "Modern movements",
+  "palette": [
+   "#f5eacf",
+   "#112d45",
+   "#cf4228",
+   "#48969a"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "speed lines",
+   "ocean liner"
+  ],
+  "rule": "Pull horizontal bands around a rounded prow and repeat their spacing in the heading.",
+  "caution": "Reserve speed lines for the outside of the reading area.",
+  "variants": "Travel ticket / chrome fascia",
+  "refs": [
+   {
+    "name": "Streamline Moderne · When Design",
+    "url": "https://whendesign.art/streamline",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "stage",
+  "era": "1930s",
+  "density": 1,
+  "moods": [
+   "sleek",
+   "bold",
+   "optimistic"
+  ],
+  "materials": [
+   "enamel",
+   "metal",
+   "ink"
+  ],
+  "exercise": "Draw the eye from a blunt leading edge to a tapered tail. Echo the long axis in a progress marker with a fixed, labeled destination.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/3.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Punk Zine",
+  "key": "zine",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#1833c6",
+   "#fbf9e9",
+   "#111111",
+   "#98b3ff"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "printed zine",
+   "xerox",
+   "DIY"
+  ],
+  "rule": "Tear a diagonal through a photocopied black field. Tape a high-impact word strip across the seam.",
+  "caution": "Do not distress the date or contact line.",
+  "variants": "Xerox / fluorescent gig flyer",
+  "refs": [
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "poster",
+  "era": "1970s",
+  "density": 3,
+  "moods": [
+   "raw",
+   "rebellious",
+   "loud"
+  ],
+  "materials": [
+   "paper",
+   "toner",
+   "ink"
+  ],
+  "exercise": "Photocopy a silhouette twice and tear the second pass across its weakest edge. Add the actual event details after the copy pass. Read those details from arm’s length.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/3.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Art Nouveau",
+  "key": "art-nouveau",
+  "family": "Ornament & print",
+  "palette": [
+   "#fcf0cf",
+   "#253f37",
+   "#b04e35",
+   "#6c9871"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Elegant",
+  "aliases": [
+   "botanical",
+   "whiplash"
+  ],
+  "rule": "Grow two bending stems from the frame and tuck the title into the negative space they leave.",
+  "caution": "Keep ornamental strokes clear of letterforms.",
+  "variants": "Botanical border / flowing silhouette",
+  "refs": [
+   {
+    "name": "Art Nouveau · When Design",
+    "url": "https://whendesign.art/art-nouveau",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "frame",
+  "era": "1900s",
+  "density": 3,
+  "moods": [
+   "organic",
+   "ornate",
+   "poetic"
+  ],
+  "materials": [
+   "ink",
+   "gold",
+   "glass"
+  ],
+  "exercise": "Trace an unbroken curve from a stem into a letter terminal. Open the loop at the next reading point. Test the longest translated title before drawing the second side.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/3.webp",
+   "panel": 1
+  }
+ },
+ {
+  "key": "cabinet",
+  "name": "Museum After Hours",
+  "family": "Imagined worlds",
+  "palette": [
+   "#191e1a",
+   "#f4ebd4",
+   "#d4ae67",
+   "#819780"
+  ],
+  "font": "book",
+  "best": [
+   "d",
+   "w",
+   "p"
+  ],
+  "aliases": [
+   "natural history museum",
+   "after hours",
+   "curiosity cabinet",
+   "nocturnal",
+   "specimens"
+  ],
+  "rule": "Lay out dark velvet drawers in a strict grid. Brass numbers locate a specimen, while warm pools of light isolate the smallest differences.",
+  "caution": "Low light belongs in the frame. Keep the identification slips bright, and never invent provenance.",
+  "variants": "Pinned collection / locked conservation ledger",
+  "refs": [
+   {
+    "name": "Natural History Museum · Coleoptera drawers",
+    "url": "https://www.nhm.ac.uk/our-science/services/collections/entomology/coleoptera.html"
+   }
+  ],
+  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "layout": "drawer",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "uncanny",
+   "dark",
+   "archival"
+  ],
+  "materials": [
+   "wood",
+   "brass",
+   "velvet"
+  ],
+  "exercise": "Group the specimens by silhouette. Open one drawer in place and leave the surrounding numbers visible. A missing mount gets a labeled gap so the next drawer keeps its address.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/4.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Transit Atlas",
+  "key": "map",
+  "family": "Instruments & maps",
+  "palette": [
+   "#fbf5e6",
+   "#1e2533",
+   "#d4482b",
+   "#287ec2"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "wayfinding",
+   "schematic map",
+   "metro"
+  ],
+  "rule": "Snap two routes to a small set of angles. Emphasize transfers with concentric rings and label endpoints.",
+  "caution": "Differentiate routes with labels and patterns alongside color.",
+  "variants": "Subway diagram / venue map",
+  "refs": [
+   {
+    "name": "London Transport Museum · Beck’s diagram",
+    "url": "https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/106"
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "route",
+  "era": "1930s",
+  "density": 3,
+  "moods": [
+   "precise",
+   "civic",
+   "technical"
+  ],
+  "materials": [
+   "paper",
+   "enamel",
+   "ink"
+  ],
+  "exercise": "Map one decision to each stop. Repeat the transfer label at both ends of a branch. Ask a reader to find their way back using just the line names and stop numbers.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/4.webp",
+   "panel": 3
+  }
+ },
+ {
+  "key": "synth",
+  "name": "Analog Synthesizer",
+  "family": "Instruments & maps",
+  "palette": [
+   "#242421",
+   "#f6ebd1",
+   "#e08444",
+   "#99603b"
+  ],
+  "font": "mono",
+  "best": [
+   "d",
+   "m",
+   "p"
+  ],
+  "aliases": [
+   "analogue synth",
+   "old synthesizer",
+   "walnut",
+   "knobs",
+   "modular audio"
+  ],
+  "rule": "Enclose matte black banks in walnut rails. Put ivory ticks beside brushed metal dials and separate one signal path with amber.",
+  "caution": "Never hide a value under a moving control or depend on rotary touch gestures.",
+  "variants": "Portable keyboard / modular patch bay",
+  "refs": [
+   {
+    "name": "Moog · Minimoog Model D manual",
+    "url": "https://api.moogmusic.com/sites/default/files/2022-11/Minimoog_Model_D_Manual.pdf"
+   }
+  ],
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "layout": "console",
+  "era": "1970s",
+  "density": 3,
+  "moods": [
+   "tactile",
+   "dark",
+   "warm",
+   "retro"
+  ],
+  "materials": [
+   "wood",
+   "metal",
+   "plastic"
+  ],
+  "exercise": "Read the panel like signal flow. Put input at the left, output at the right, and show the live value above each knob. Provide direct entry for a precise setting.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/4.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Newspaper",
+  "key": "news",
+  "family": "Editorial",
+  "palette": [
+   "#eee7d5",
+   "#221f1a",
+   "#9f301d",
+   "#746e60"
+  ],
+  "font": "book",
+  "type": "Use a blackletter nameplate once. Set stories in a stout serif, with a heavy lead and closely spaced deck above tabular dates.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "broadsheet",
+   "periodical",
+   "masthead"
+  ],
+  "rule": "Use a heavy masthead, parallel rules, a lead headline and a captioned engraving. Arrange related stories in unequal columns.",
+  "caution": "Collapse to one reading order on narrow screens.",
+  "variants": "Broadsheet / tabloid",
+  "refs": [
+   {
+    "name": "Library of Congress · Chronicling America",
+    "url": "https://www.loc.gov/collections/chronicling-america/about-this-collection/"
+   },
+   {
+    "name": "Niccolò Miranda",
+    "url": "https://www.niccolomiranda.com/",
+    "note": "Study the paper portfolio’s masthead, image treatment and rhythm."
+   },
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "columns",
+  "era": "1900s",
+  "density": 3,
+  "moods": [
+   "archival",
+   "serious",
+   "dense"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Write the headline again at half its length. Use that second version as the running head. Test that the lead, date and byline remain a unit when the page collapses to one column.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/4.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Surrealism",
+  "key": "surrealism",
+  "family": "Imagined worlds",
+  "palette": [
+   "#c2e3ec",
+   "#1e2742",
+   "#e85235",
+   "#6e8ed0"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "dreamscape",
+   "impossible scale"
+  ],
+  "rule": "Hang a disproportionate moon in an ordinary doorway and leave the rest of the scene matter-of-fact.",
+  "caution": "Give the viewer a stable horizon and a literal navigation label.",
+  "variants": "Impossible room / floating object",
+  "refs": [
+   {
+    "name": "Surrealism · When Design",
+    "url": "https://whendesign.art/surrealism",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "gallery",
+  "era": "1920s",
+  "density": 1,
+  "moods": [
+   "uncanny",
+   "dreamy",
+   "poetic"
+  ],
+  "materials": [
+   "paint",
+   "paper"
+  ],
+  "exercise": "Pick one impossible relation of size, light or weight. Make the shadows elsewhere scrupulously credible. Let the visitor step from the strange image into a plainly named record.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/5.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Art Deco",
+  "key": "art-deco",
+  "family": "Ornament & print",
+  "palette": [
+   "#131312",
+   "#f3e2b7",
+   "#d5a85b",
+   "#895d30"
+  ],
+  "font": "caps",
+  "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Elegant",
+  "aliases": [
+   "jazz age",
+   "gold",
+   "stepped"
+  ],
+  "rule": "Center a narrow display title inside stepped borders with a fan of fine metallic rays.",
+  "caution": "Let the ornament end before the small print begins.",
+  "variants": "Cinema marquee / restrained invitation",
+  "refs": [
+   {
+    "name": "Art Deco · When Design",
+    "url": "https://whendesign.art/art-deco",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "frame",
+  "era": "1920s",
+  "density": 2,
+  "moods": [
+   "ornate",
+   "elegant",
+   "dark"
+  ],
+  "materials": [
+   "gold",
+   "stone",
+   "metal"
+  ],
+  "exercise": "Set the width of the central axis from the longest numeral. Step the frame away from it twice. If a hairline drops out on a cheap print, the title should still hold the center.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/5.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Frutiger Aero",
+  "key": "aero",
+  "family": "Past & future",
+  "palette": [
+   "#e7fcff",
+   "#0b385c",
+   "#1399ed",
+   "#7fc338"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "glossy",
+   "nature",
+   "bubbles",
+   "2000s"
+  ],
+  "rule": "Float wet highlights and clear bubbles above an intensely green horizon and a blue sky.",
+  "caution": "Keep copy off specular reflections and use solid button labels.",
+  "variants": "Sky and grass / aquatic glass",
+  "refs": [
+   {
+    "name": "7.css",
+    "url": "https://khang-nd.github.io/7.css/",
+    "note": "Study glass window framing and contrast behind the title."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "stage",
+  "era": "2000s",
+  "density": 1,
+  "moods": [
+   "optimistic",
+   "glossy",
+   "playful"
+  ],
+  "materials": [
+   "glass",
+   "water",
+   "screen"
+  ],
+  "exercise": "Reflect an entire landscape in one small button. Give the same action an opaque fallback. Put the text at the horizon only when the background can be controlled.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/5.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Op Art",
+  "key": "op-art",
+  "family": "Modern movements",
+  "palette": [
+   "#fffef7",
+   "#111111",
+   "#414141",
+   "#bbbbbb"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "optical",
+   "high contrast"
+  ],
+  "rule": "Repeat black and white lines with a slow change in phase to make a still surface appear dimensional.",
+  "caution": "Isolate optical vibration from all text and disable movement.",
+  "variants": "Concentric rings / curved stripes",
+  "refs": [
+   {
+    "name": "Op Art · When Design",
+    "url": "https://whendesign.art/op-art",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1960s",
+  "density": 2,
+  "moods": [
+   "precise",
+   "bold",
+   "uncanny"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Change the period of the stripe gradually across one axis. Stop the pattern at a hard edge. Provide a still, quiet version with the same reading order.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/5.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Isometric World",
+  "key": "iso",
+  "family": "Imagined worlds",
+  "palette": [
+   "#d6effa",
+   "#172a43",
+   "#3860cd",
+   "#69b881"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "open world",
+   "3D",
+   "spatial portfolio"
+  ],
+  "rule": "Represent places as stacked axonometric blocks with a marker for the current location.",
+  "caution": "Provide a flat directory and text names for all destinations.",
+  "variants": "Island / maker workshop",
+  "refs": [
+   {
+    "name": "Bruno Simon",
+    "url": "https://bruno-simon.com/",
+    "note": "Explore a world as navigation, then ask what a direct index would preserve."
+   },
+   {
+    "name": "Jesse Zhou",
+    "url": "https://www.jesse-zhou.com/",
+    "note": "Compare the 3D ramen shop premise with a conventional portfolio menu."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "blocks",
+  "era": "1990s",
+  "density": 2,
+  "moods": [
+   "playful",
+   "spatial",
+   "retro"
+  ],
+  "materials": [
+   "pixels",
+   "screen"
+  ],
+  "exercise": "Make equal floor heights mean equal navigation depth. Keep a flat directory in sync with every highlighted building. Test the back path with the scene hidden.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/6.webp",
+   "panel": 1
+  }
+ },
+ {
+  "key": "cyano",
+  "name": "Cyanotype",
+  "family": "Ornament & print",
+  "palette": [
+   "#0a3268",
+   "#e9f4fc",
+   "#98c6f9",
+   "#4676ac"
+  ],
+  "font": "serif",
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "aliases": [
+   "sun print",
+   "photogram",
+   "botanical",
+   "fern"
+  ],
+  "rule": "Expose a finely divided silhouette in a single blue field. Alternate deep contact shadows with hazy outlines where the subject lifts away.",
+  "caution": "Set live labels outside the range of tonal variation.",
+  "variants": "Contact sheet / full-bleed herbarium",
+  "refs": [
+   {
+    "name": "The Met · Anna Atkins, Spiraea aruncus (Tyrol)",
+    "url": "https://www.metmuseum.org/art/collection/search/285421"
+   }
+  ],
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "layout": "plate",
+  "era": "1800s",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "organic",
+   "dreamy"
+  ],
+  "materials": [
+   "paper",
+   "light"
+  ],
+  "exercise": "Preserve a hairline of unexposed paper inside the broadest shape. Place specimen numbers in that same white. Proof the thinnest branching detail at the final scale.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/6.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Bauhaus",
+  "key": "bauhaus",
+  "family": "Modern movements",
+  "palette": [
+   "#f3e5c7",
+   "#161718",
+   "#d9361a",
+   "#2155aa"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "geometric modernism",
+   "primary shapes"
+  ],
+  "rule": "Build an asymmetric balance from a circle, triangle and square. Let each shape carry a different role.",
+  "caution": "Do not scatter unrelated shapes around the copy.",
+  "variants": "Workshop program / exhibition print",
+  "refs": [
+   {
+    "name": "Bauhaus · When Design",
+    "url": "https://whendesign.art/bauhaus",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "blocks",
+  "era": "1920s",
+  "density": 2,
+  "moods": [
+   "playful",
+   "geometric",
+   "bold"
+  ],
+  "materials": [
+   "paper",
+   "paint",
+   "metal"
+  ],
+  "exercise": "Build a miniature kit of parts with one circle for time, a square for place and a wedge for movement. Try a second page using only the kit and a new arrangement.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/6.webp",
+   "panel": 3
+  }
+ },
+ {
+  "key": "liminal",
+  "name": "Liminal Spaces",
+  "family": "Architecture",
+  "palette": [
+   "#302e25",
+   "#fdf2ce",
+   "#efb74c",
+   "#8d925d"
+  ],
+  "font": "grotesk",
+  "best": [
+   "w",
+   "m"
+  ],
+  "aliases": [
+   "empty hallway",
+   "uncanny architecture",
+   "after hours"
+  ],
+  "rule": "Repeat a fluorescent ceiling grid to a vanishing point. A strip of warm light at one threshold should be the only clue to occupancy.",
+  "caution": "Do not let atmosphere hide where the user is or how to leave.",
+  "variants": "Unoccupied office / endless concourse",
+  "refs": [
+   {
+    "name": "Consumer Aesthetics Research Institute · context",
+    "url": "https://cari.institute/"
+   }
+  ],
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "layout": "gallery",
+  "era": "2000s",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "uncanny",
+   "cinematic"
+  ],
+  "materials": [
+   "concrete",
+   "carpet",
+   "light"
+  ],
+  "exercise": "Repeat an ordinary architectural interval until a single missing door becomes an event. Keep exits visible in the interface even when the picture withholds one.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/6.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Mission Control",
+  "key": "radar",
+  "family": "Instruments & maps",
+  "palette": [
+   "#071625",
+   "#defbff",
+   "#46d9c8",
+   "#f7a84b"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "d",
+   "m"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "telemetry",
+   "HUD",
+   "launch",
+   "data dashboard"
+  ],
+  "rule": "Align a radar sweep, timestamp and compact readouts on a dark instrument panel.",
+  "caution": "Use words with status colors and a quiet stale-data state.",
+  "variants": "Orbital telemetry / operations center",
+  "refs": [
+   {
+    "name": "Arwes",
+    "url": "https://arwes.dev/",
+    "note": "Inspect science-fiction framing, motion and sound choices."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "console",
+  "era": "1960s",
+  "density": 3,
+  "moods": [
+   "technical",
+   "dark",
+   "precise"
+  ],
+  "materials": [
+   "screen",
+   "metal"
+  ],
+  "exercise": "Let the fastest-changing value take the most stable position. Freeze updates while inspecting a reading. Put its measurement time alongside the age of the feed.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/7.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Arts and Crafts",
+  "key": "craft",
+  "family": "Ornament & print",
+  "palette": [
+   "#19332c",
+   "#fff3ca",
+   "#d76136",
+   "#8da868"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "block print",
+   "vines",
+   "textile"
+  ],
+  "rule": "Repeat paired leaves in a hand-printed border and set a strong book serif inside a plain panel.",
+  "caution": "Keep a clear unprinted margin on both sides of each rule.",
+  "variants": "Bookplate / textile repeat",
+  "refs": [
+   {
+    "name": "V&A · Arts and Crafts",
+    "url": "https://www.vam.ac.uk/articles/arts-and-crafts-an-introduction",
+    "note": "Follow the link between production, material and ornament."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "frame",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "warm",
+   "organic",
+   "ornate"
+  ],
+  "materials": [
+   "wood",
+   "ink",
+   "textile"
+  ],
+  "exercise": "Draw a quarter repeat and fold it into a full tile. Offset the next row by half a tile. Check the seam where a short last column ends against the border.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/7.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Japanese Minimalism Study",
+  "key": "ma",
+  "family": "Editorial",
+  "palette": [
+   "#f6f4eb",
+   "#302f2a",
+   "#a1412b",
+   "#9d9981"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "negative space",
+   "natural balance"
+  ],
+  "rule": "Place one small seal-like accent off center and leave a long pause between the title and a landscape fragment.",
+  "caution": "Treat this as one composition study. Avoid generic cultural symbols or unreadable vertical type.",
+  "variants": "Quiet folio / landscape detail",
+  "refs": [
+   {
+    "name": "Stylogeny · playground",
+    "url": "https://stylogeny.com/playground/",
+    "note": "Try your own copy in up to three designs and switch between print formats and screens."
+   },
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "warm",
+   "minimal"
+  ],
+  "materials": [
+   "wood",
+   "paper",
+   "light"
+  ],
+  "exercise": "Give the interval after the lead object more room than the object itself. Put the next label on the same sightline. Remove one element and see if the rhythm becomes clearer.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/7.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Vaporwave",
+  "key": "vaporwave",
+  "family": "Past & future",
+  "palette": [
+   "#f2bce4",
+   "#32135e",
+   "#9954cd",
+   "#3fced7"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "pastel",
+   "nostalgia",
+   "sunset"
+  ],
+  "rule": "Juxtapose a striped sun, a classical fragment and a pastel perspective grid.",
+  "caution": "Limit glitch effects to ornaments. Keep letterforms intact.",
+  "variants": "Mall pastel / lavender horizon",
+  "refs": [
+   {
+    "name": "Vaporwave · When Design",
+    "url": "https://whendesign.art/vaporwave",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "stage",
+  "era": "2010s",
+  "density": 2,
+  "moods": [
+   "dreamy",
+   "neon",
+   "retro"
+  ],
+  "materials": [
+   "pixels",
+   "chrome"
+  ],
+  "exercise": "Choose one obsolete window as the sole container for the current action. Let the horizon cross behind it. Keep the working controls distinct from decorative window furniture.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/7.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Illuminated manuscript",
+  "key": "illuminate",
+  "family": "Ornament & print",
+  "palette": [
+   "#faedc9",
+   "#482b20",
+   "#922f2b",
+   "#234e88"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "medieval",
+   "marginalia",
+   "initials"
+  ],
+  "rule": "Make an enlarged initial the entrance into a measured text block, with blue and vermilion foliage in the margin.",
+  "caution": "Use readable letterforms for continuous text.",
+  "variants": "Rubricated chapter / painted folio",
+  "refs": [
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "frame",
+  "era": "Medieval",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "archival",
+   "precious"
+  ],
+  "materials": [
+   "gold",
+   "parchment",
+   "ink"
+  ],
+  "exercise": "Scale the opening letter to exactly three lines. Bend the vine away from the next paragraph. Test text extraction to catch a dropped initial or duplicated first letter.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/8.webp",
+   "panel": 1
+  }
+ },
+ {
+  "key": "truck",
+  "name": "Pakistani Truck Art Study",
+  "family": "Everyday graphics",
+  "palette": [
+   "#05615b",
+   "#fff8d9",
+   "#f7bc28",
+   "#f25034"
+  ],
+  "font": "block",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "aliases": [
+   "painted truck",
+   "Taxila",
+   "commercial lettering",
+   "transport"
+  ],
+  "rule": "Frame one painted landscape in successive bands of floral detail and reflective trim. Place the largest readable word on its own panel.",
+  "caution": "Credit a specific vehicle and its artists where known. Avoid transplanting a religious or personal inscription.",
+  "variants": "Landscape panel / reflective border study",
+  "refs": [
+   {
+    "name": "Smithsonian Magazine photo contest · decorated trucks in Taxila",
+    "url": "https://photocontest.smithsonianmag.com/photocontest/detail/decorated-trucks-in-taxila-pakistan/"
+   }
+  ],
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "layout": "frame",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "playful",
+   "bold"
+  ],
+  "materials": [
+   "enamel",
+   "metal",
+   "paint"
+  ],
+  "exercise": "Study the particular painted panel, its maker and its journey before borrowing any detail. Transfer the hierarchy of center, frame and moving edge. Commission local lettering when words carry regional meaning.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/8.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Mid-Century Modern",
+  "key": "atomic",
+  "family": "Modern movements",
+  "palette": [
+   "#f5e4bf",
+   "#223233",
+   "#e65534",
+   "#258777"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "atomic",
+   "boomerang",
+   "1950s"
+  ],
+  "rule": "Offset a starburst and rounded cut shapes against a warm field. Use a compact geometric title.",
+  "caution": "Limit the motifs to one family of radii and strokes.",
+  "variants": "Atomic age / cut-paper travel",
+  "refs": [
+   {
+    "name": "When Design",
+    "url": "https://whendesign.art/",
+    "note": "Explore relationships between movements. Its visual credits identify generated imagery."
+   }
+  ],
+  "layout": "stage",
+  "era": "1950s",
+  "density": 2,
+  "moods": [
+   "playful",
+   "warm",
+   "optimistic"
+  ],
+  "materials": [
+   "paper",
+   "wood",
+   "ink"
+  ],
+  "exercise": "Balance a dense black silhouette against two smaller floating shapes. Use the distance between them to pace a reveal. Keep enough irregularity that it feels cut by hand.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/8.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Glassmorphism",
+  "key": "glass",
+  "family": "Digital surfaces",
+  "palette": [
+   "#181738",
+   "#f8faff",
+   "#a59bff",
+   "#4cd5ef"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "frosted glass",
+   "translucent",
+   "blur"
+  ],
+  "rule": "Place one translucent plane with a bright rim over broad luminous shapes. Keep body copy on a stable backing.",
+  "caution": "Supply an opaque fallback for low contrast or reduced transparency.",
+  "variants": "Dark frost / light acrylic",
+  "refs": [
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2020s",
+  "density": 1,
+  "moods": [
+   "glossy",
+   "dreamy",
+   "futuristic"
+  ],
+  "materials": [
+   "glass",
+   "light"
+  ],
+  "exercise": "Establish what remains stationary behind the pane. Move the pane a few pixels to reveal its edge, then test a completely opaque version with the brightest possible backdrop.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/8.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "De Stijl",
+  "key": "de-stijl",
+  "family": "Modern movements",
+  "palette": [
+   "#fcf8e9",
+   "#151512",
+   "#e53321",
+   "#1d55a5"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "neoplasticism",
+   "orthogonal"
+  ],
+  "rule": "Divide unequal white fields with heavy vertical and horizontal rules. Reserve one primary block for emphasis.",
+  "caution": "Never let a rule run through a word.",
+  "variants": "Open grid / dense modular edition",
+  "refs": [
+   {
+    "name": "De Stijl · When Design",
+    "url": "https://whendesign.art/de-stijl",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "blocks",
+  "era": "1920s",
+  "density": 2,
+  "moods": [
+   "geometric",
+   "precise",
+   "bold"
+  ],
+  "materials": [
+   "paint",
+   "paper"
+  ],
+  "exercise": "Begin with one continuous vertical seam and two unequal crossbars. Leave one field empty under stress. Let the smallest colored plane signal the active location.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/9.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Constructivism",
+  "key": "constructivism",
+  "family": "Modern movements",
+  "palette": [
+   "#f9dfb5",
+   "#211c19",
+   "#ce3625",
+   "#756858"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "photomontage",
+   "diagonal"
+  ],
+  "rule": "Send a red wedge across a neutral plane and counter it with heavy, compressed lettering.",
+  "caution": "Keep logistics level and separate from the diagonal display.",
+  "variants": "Cut-paper broadside / diagonal photomontage",
+  "refs": [
+   {
+    "name": "Constructivism · When Design",
+    "url": "https://whendesign.art/constructivism",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1920s",
+  "density": 2,
+  "moods": [
+   "bold",
+   "urgent",
+   "geometric"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Project a line from the point of the wedge. The action belongs where that line ends. Set a long translation beside the line before allowing it to cross.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/9.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "New Wave typography",
+  "key": "new-wave-typo",
+  "family": "Modern movements",
+  "palette": [
+   "#fbf084",
+   "#161634",
+   "#4525b9",
+   "#f4487a"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "Swiss punk",
+   "experimental type"
+  ],
+  "rule": "Break one typographic axis with tilted words, registration marks and a cropped band of color.",
+  "caution": "Leave small text on the original baseline.",
+  "variants": "Offset type / tilted specimen",
+  "refs": [
+   {
+    "name": "New Wave / Swiss Punk · When Design",
+    "url": "https://whendesign.art/new-wave-typo",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1970s",
+  "density": 2,
+  "moods": [
+   "experimental",
+   "loud",
+   "playful"
+  ],
+  "materials": [
+   "ink",
+   "film"
+  ],
+  "exercise": "Print two proofs, one on the grid and one with the chorus displaced. If both feel equally loud, limit the disruption to the syllable that carries the stress.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/9.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Geometric tile study",
+  "key": "tile",
+  "family": "Ornament & print",
+  "palette": [
+   "#f7efda",
+   "#18334f",
+   "#107d79",
+   "#e89239"
+  ],
+  "font": "caps",
+  "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "Islamic geometry",
+   "tessellation"
+  ],
+  "rule": "Rotate squares into an interlocking star repeat, then crop the repeat at the page edge.",
+  "caution": "Keep the geometry proportional. Document the object studied and avoid invented symbolism.",
+  "variants": "Two-color tile / border repeat",
+  "refs": [
+   {
+    "name": "The Met · geometric patterns",
+    "url": "https://www.metmuseum.org/essays/geometric-patterns-in-islamic-art",
+    "note": "Review repeat units, interlocking shapes and the context of the objects."
+   },
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "frame",
+  "era": "Historic",
+  "density": 3,
+  "moods": [
+   "geometric",
+   "precise",
+   "ornate"
+  ],
+  "materials": [
+   "ceramic",
+   "glaze"
+  ],
+  "exercise": "Construct the repeat from one polygon whose edges meet exactly. Rotate the whole unit at section breaks. Check the cropped corner at every breakpoint.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/9.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Letterpress",
+  "key": "press",
+  "family": "Ornament & print",
+  "palette": [
+   "#fbefd4",
+   "#28201c",
+   "#b13a23",
+   "#888369"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "wood type",
+   "broadside"
+  ],
+  "rule": "Stack large condensed words into a rectangular impression. Interrupt with one band of a second ink.",
+  "caution": "Keep the roughness on large solids and off the small counters.",
+  "variants": "Two-ink ticket / wood-type bill",
+  "refs": [
+   {
+    "name": "Letterform Archive",
+    "url": "https://letterformarchive.org/",
+    "note": "Study lettering, type specimens and historical graphic material."
+   }
+  ],
+  "layout": "poster",
+  "era": "1800s",
+  "density": 2,
+  "moods": [
+   "tactile",
+   "bold",
+   "archival"
+  ],
+  "materials": [
+   "ink",
+   "paper",
+   "wood"
+  ],
+  "exercise": "Fit the measure with blocks of different widths. A short word can take the tallest block. Check that the faintest impression still shows the counter inside each letter.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/10.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "The Source",
+  "key": "raw",
+  "family": "Editorial",
+  "palette": [
+   "#ffffff",
+   "#111111",
+   "#0000ee",
+   "#646464"
+  ],
+  "font": "book",
+  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "plain HTML",
+   "semantic",
+   "baseline",
+   "unstyled"
+  ],
+  "rule": "Use document order, default serif headings, ordinary lists and underlined links as a control.",
+  "caution": "Stay fully readable without images, custom fonts or scripts.",
+  "variants": "Browser defaults / linear transcript",
+  "refs": [
+   {
+    "name": "CSS Zen Garden",
+    "url": "https://csszengarden.com/",
+    "note": "Compare designs on shared HTML and note which details are possible with CSS alone."
+   },
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "columns",
+  "era": "1990s",
+  "density": 3,
+  "moods": [
+   "direct",
+   "civic",
+   "minimal"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Read the document aloud in source order. Turn the first three headings into a working table of contents. The visited state should tell a returning reader where they have been.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/17.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Executive",
+  "key": "executive",
+  "family": "Editorial",
+  "palette": [
+   "#f4f3ed",
+   "#162d33",
+   "#276554",
+   "#d2a35e"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "professional portfolio",
+   "restrained"
+  ],
+  "rule": "Lead with a concise outcome in a generous serif. Align a compact fact strip and one understated action.",
+  "caution": "Do not fabricate metrics or endorsements to fill white space.",
+  "variants": "Professional profile / client brief",
+  "refs": [
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "columns",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "serious",
+   "quiet",
+   "elegant"
+  ],
+  "materials": [
+   "paper"
+  ],
+  "exercise": "Pair one defensible outcome with its source. Add the reporting period directly below. Test whether a skeptical reader can trace that claim without opening a menu.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/17.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Contemporary editorial",
+  "key": "mag",
+  "family": "Editorial",
+  "palette": [
+   "#f7f0ea",
+   "#282021",
+   "#a33736",
+   "#f2ac9f"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Elegant",
+  "aliases": [
+   "magazine",
+   "longform",
+   "art direction"
+  ],
+  "rule": "Crop the feature image across a full spread and anchor a high-contrast headline to its edge. Number the feature discreetly.",
+  "caution": "Make the caption readable independently of the picture.",
+  "variants": "Culture magazine / long essay",
+  "refs": [
+   {
+    "name": "Coverjunkie",
+    "url": "https://coverjunkie.com/",
+    "note": "See how art direction and headlines compete for one rectangle."
+   },
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "columns",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "bold",
+   "editorial",
+   "elegant"
+  ],
+  "materials": [
+   "paper",
+   "film"
+  ],
+  "exercise": "Let the picture cross the gutter once. Make a pull quote the alternate entrance. Read the caption and quote together to check for pointless repetition.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/10.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Luxury editorial",
+  "key": "lux",
+  "family": "Editorial",
+  "palette": [
+   "#1c1817",
+   "#f7ead8",
+   "#d8aa64",
+   "#6e4c34"
+  ],
+  "font": "caps",
+  "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Elegant",
+  "aliases": [
+   "luxury brand",
+   "couture",
+   "premium"
+  ],
+  "rule": "Pace a single dramatic image with extended capitals, a delicate rule and large expanses of darkness.",
+  "caution": "Reserve delicate letter spacing for large sizes and avoid ornamental buttons.",
+  "variants": "Fashion house / gallery invitation",
+  "refs": [
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "dark",
+   "elegant",
+   "quiet"
+  ],
+  "materials": [
+   "gold",
+   "velvet",
+   "film"
+  ],
+  "exercise": "Delay the secondary image until after a whole line of explanation. Keep the smallest caption at normal tracking. Judge the spacing on an ordinary laptop in daylight.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/10.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Field Notes",
+  "key": "field",
+  "family": "Editorial",
+  "palette": [
+   "#f2edda",
+   "#203429",
+   "#aa552a",
+   "#79945f"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "field journal",
+   "naturalist",
+   "archive"
+  ],
+  "rule": "Pair a botanical line drawing with observation numbers, short captions and roomy book typography.",
+  "caution": "Preserve a clear edge between observation and commentary.",
+  "variants": "Specimen plate / expedition notebook",
+  "refs": [
+   {
+    "name": "Book Cover Archive",
+    "url": "https://bookcoverarchive.com/",
+    "note": "Compare typographic covers, illustration and image cropping at thumbnail size."
+   },
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "plate",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "archival",
+   "organic"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Pair each observation with its collection site. Leave a ruled slot for a second visit. Mark any interpretation separately so a correction cannot overwrite the observation.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/10.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Monochrome minimalism",
+  "key": "min",
+  "family": "Editorial",
+  "palette": [
+   "#fbfbfb",
+   "#191919",
+   "#555555",
+   "#cecfcf"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "m",
+   "d",
+   "p"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "minimalist",
+   "black and white"
+  ],
+  "rule": "Reduce the system to two type sizes, hard alignment and a single black shape on white.",
+  "caution": "Do not use faint gray to indicate importance or focus.",
+  "variants": "Gallery label / black index",
+  "refs": [
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "precise",
+   "minimal"
+  ],
+  "materials": [
+   "paper"
+  ],
+  "exercise": "Take the composition down to nouns and one verb. Put the verb on a separate baseline. Add information back only where the next step is ambiguous.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/17.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Encyclopedia",
+  "key": "ency",
+  "family": "Editorial",
+  "palette": [
+   "#faf7ed",
+   "#212c40",
+   "#24539c",
+   "#967147"
+  ],
+  "font": "book",
+  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "best": [
+   "w",
+   "p",
+   "d"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "reference",
+   "library catalog",
+   "index"
+  ],
+  "rule": "Make a descriptive entry title, concise definition, numbered figure and cross-reference rail work together.",
+  "caution": "Keep the primary definition above secondary links.",
+  "variants": "Dictionary / museum catalog",
+  "refs": [
+   {
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "note": "Find type specimens in real work and identify the typefaces used."
+   }
+  ],
+  "layout": "columns",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "precise",
+   "archival"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Write one self-contained first sentence. Place exceptions in a smaller parallel measure and include a route back from every cross-reference. Try reading the entry in isolation.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/11.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Neo-Brutalism",
+  "key": "neo",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#ffdf39",
+   "#171319",
+   "#f771af",
+   "#6751ec"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "neobrutalism",
+   "hard shadow",
+   "thick borders"
+  ],
+  "rule": "Put flat saturated blocks inside chunky black outlines. Offset a hard shadow by one fixed step.",
+  "caution": "Let only actionable objects appear pressable.",
+  "variants": "Sticker UI / two-tone outline",
+  "refs": [
+   {
+    "name": "Neobrutalism Components",
+    "url": "https://www.neobrutalism.dev/",
+    "note": "Inspect borders, hard shadows, controls and focus treatment."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2020s",
+  "density": 2,
+  "moods": [
+   "bold",
+   "playful",
+   "loud"
+  ],
+  "materials": [
+   "ink",
+   "screen"
+  ],
+  "exercise": "Set the offset to the same size as the internal gap. Pressing an action should consume the whole offset. A selected item must remain recognizable after release.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/17.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Web Brutalism",
+  "key": "web-brutalism",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#f6f6f4",
+   "#090909",
+   "#2015e9",
+   "#dbff00"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "raw",
+   "anti-design",
+   "oversized type"
+  ],
+  "rule": "Expose the structure with blunt type, full-width rules and explicit blue links.",
+  "caution": "Allow headings to wrap and keep focus visible.",
+  "variants": "Link index / raw type wall",
+  "refs": [
+   {
+    "name": "Web Brutalism · When Design",
+    "url": "https://whendesign.art/web-brutalism",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Brutalist Websites",
+    "url": "https://brutalistwebsites.com/",
+    "note": "Contrast raw hyperlinks with deliberate maximalism."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "poster",
+  "era": "2010s",
+  "density": 2,
+  "moods": [
+   "raw",
+   "direct",
+   "rebellious"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Expose the index as a single column of explicit destinations. Give the longest one a second line. Test the reading order with every style rule disabled.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/18.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Memphis",
+  "key": "memphis",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#fff0d8",
+   "#191531",
+   "#ff5887",
+   "#39c7b1"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "1980s",
+   "squiggles",
+   "terrazzo"
+  ],
+  "rule": "Stage a few striped circles and wobbling strokes against contrasting pastel cutouts.",
+  "caution": "Keep the decoration out of the navigation path.",
+  "variants": "Terrazzo / large cutouts",
+  "refs": [
+   {
+    "name": "Memphis Group · When Design",
+    "url": "https://whendesign.art/memphis",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "blocks",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "playful",
+   "geometric",
+   "loud"
+  ],
+  "materials": [
+   "plastic",
+   "laminate"
+  ],
+  "exercise": "Set the pattern pitch to one quarter of a module. Keep the active module completely solid. Repeat one squiggle at two sizes to tie the edge to the center.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/11.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Postmodernism",
+  "key": "postmodernism",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#fce7ca",
+   "#28234b",
+   "#d94a6f",
+   "#4394af"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "eclectic",
+   "quotation"
+  ],
+  "rule": "Interrupt a formal serif setting with a striped column and a floating diagonal plane.",
+  "caution": "Resolve conflicting styles with one shared alignment.",
+  "variants": "Architectural quotation / mixed type",
+  "refs": [
+   {
+    "name": "Postmodernism · When Design",
+    "url": "https://whendesign.art/postmodernism",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "stage",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "experimental",
+   "playful",
+   "ornate"
+  ],
+  "materials": [
+   "stone",
+   "paint"
+  ],
+  "exercise": "Build a credible classical order first. Replace one supporting column with an oversized graphic interruption. Leave a small trace of its previous position.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/18.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Maximalist collage",
+  "key": "max",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#fce1ee",
+   "#181437",
+   "#e03627",
+   "#314de2"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "maximalism",
+   "layering",
+   "eclectic"
+  ],
+  "rule": "Stack cropped type, torn planes and an emphatic badge around one dominant silhouette.",
+  "caution": "Keep one calm reading zone and only one primary action.",
+  "variants": "Scrap wall / dense digital collage",
+  "refs": [
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "poster",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "loud",
+   "playful",
+   "tactile"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Make a grayscale thumbnail. One silhouette must win before a single word can be read. Move everything else toward its edge and keep one area clear for a decision.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/11.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Dada",
+  "key": "dada",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#ecdcbc",
+   "#211c16",
+   "#bd392c",
+   "#928775"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "p",
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "photomontage",
+   "cut type"
+  ],
+  "rule": "Build one title from mismatched printed strips and dislocate a familiar object with a sharp crop.",
+  "caution": "Reserve the type collision for the title.",
+  "variants": "Cut headline / object montage",
+  "refs": [
+   {
+    "name": "Dada · When Design",
+    "url": "https://whendesign.art/dada",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "poster",
+  "era": "1920s",
+  "density": 2,
+  "moods": [
+   "raw",
+   "experimental",
+   "uncanny"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Cut a title along stresses and shuffle the fragments. Keep one repeated edge as the hinge. Put a plain transcription adjacent to the assembled word.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/11.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Grunge",
+  "key": "grunge",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#ded2b9",
+   "#251e1a",
+   "#97251c",
+   "#776e54"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "distressed",
+   "texture",
+   "garage"
+  ],
+  "rule": "Abrade the edges of a large stamped mark and set rough condensed type over a paper field.",
+  "caution": "Place texture behind solid type and controls.",
+  "variants": "Stamped / overprinted",
+  "refs": [
+   {
+    "name": "Grunge · When Design",
+    "url": "https://whendesign.art/grunge",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "poster",
+  "era": "1990s",
+  "density": 3,
+  "moods": [
+   "raw",
+   "dark",
+   "tactile"
+  ],
+  "materials": [
+   "paper",
+   "toner"
+  ],
+  "exercise": "Build damage from a specific process such as a folded photocopy. Repeat the fold on the next surface. Zoom out until texture disappears and check the action survives.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/12.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Pop Art",
+  "key": "pop-art",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#ffea50",
+   "#171326",
+   "#f32556",
+   "#216eea"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "comic book",
+   "dots",
+   "speech bubble"
+  ],
+  "rule": "Crop one inked motif against a halftone screen, then punctuate it with a sharp comic burst.",
+  "caution": "Keep captions off the dot pattern.",
+  "variants": "Comic panel / repeated object",
+  "refs": [
+   {
+    "name": "Pop Art · When Design",
+    "url": "https://whendesign.art/pop-art",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "stage",
+  "era": "1960s",
+  "density": 2,
+  "moods": [
+   "bold",
+   "playful",
+   "loud"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Isolate a mundane object in a heavy keyline. Enlarge it until the halftone dots become shapes. Let only one short word break the outline.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/12.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Sketchbook",
+  "key": "sketch",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#fff9e5",
+   "#34302e",
+   "#ab3819",
+   "#517596"
+  ],
+  "font": "hand",
+  "type": "Use loose hand lettering for a short title only. Set every functional label in a legible sans.",
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "hand drawn",
+   "pencil",
+   "doodle"
+  ],
+  "rule": "Double-draw loose contour lines and leave one handwritten annotation beside a careful heading.",
+  "caution": "Avoid handwriting for small or extended text.",
+  "variants": "Graph notebook / ink doodle",
+  "refs": [
+   {
+    "name": "PaperCSS",
+    "url": "https://www.getpapercss.com/",
+    "note": "Study how slight line irregularity signals hand drawing."
+   },
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "plate",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "playful",
+   "tactile",
+   "organic"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Use a second, lighter pass to show how a conclusion was reached. Give uncertain marks a written qualifier. Make a clean version for readers who need the result alone.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/12.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Scrapbook",
+  "key": "scrap",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#eee2c7",
+   "#453127",
+   "#af4935",
+   "#528376"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "paper collage",
+   "tape",
+   "journal"
+  ],
+  "rule": "Overlap two paper fragments and a framed keepsake. Use shadows only at the lifted edges.",
+  "caution": "Keep objects in a deliberate reading sequence.",
+  "variants": "Taped photograph / travel diary",
+  "refs": [
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "drawer",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "warm",
+   "tactile",
+   "archival"
+  ],
+  "materials": [
+   "paper",
+   "film"
+  ],
+  "exercise": "Date the backing sheet and caption each fragment independently. Let one overlap establish sequence. Leave ownership and source information visible when stacking.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/12.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Whiteboard",
+  "key": "sticky",
+  "family": "Cut, drawn & loud",
+  "palette": [
+   "#f6f7f7",
+   "#1b2b32",
+   "#ffdb39",
+   "#ff9189"
+  ],
+  "font": "hand",
+  "type": "Use loose hand lettering for a short title only. Set every functional label in a legible sans.",
+  "best": [
+   "w",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "sticky notes",
+   "canvas",
+   "workshop"
+  ],
+  "rule": "Group pastel notes on a faint dot grid and hand-draw arrows between related ideas.",
+  "caution": "Give each cluster a text heading and preserve a linear outline.",
+  "variants": "Sticky notes / marker diagram",
+  "refs": [
+   {
+    "name": "People’s Graphic Design Archive",
+    "url": "https://peoplesgdarchive.org/",
+    "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+   }
+  ],
+  "layout": "blocks",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "playful",
+   "collaborative",
+   "warm"
+  ],
+  "materials": [
+   "paper",
+   "marker"
+  ],
+  "exercise": "Give each note a single verb and group by who can act. Turn moving a note into a named command. Make the same action available in a list.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/18.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Flat design",
+  "key": "flat-design",
+  "family": "Digital surfaces",
+  "palette": [
+   "#f2f5ff",
+   "#112649",
+   "#215ff9",
+   "#69ceb1"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "2D",
+   "vector",
+   "flat UI"
+  ],
+  "rule": "Separate tasks with solid color planes and simple silhouettes, with no depth effects.",
+  "caution": "Give interactive regions a label and a visible selected state.",
+  "variants": "Pictogram / flat navigation",
+  "refs": [
+   {
+    "name": "Flat Design · When Design",
+    "url": "https://whendesign.art/flat-design",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2010s",
+  "density": 2,
+  "moods": [
+   "direct",
+   "minimal",
+   "playful"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Define one silhouette per category. Pair every color with text. At small sizes, remove the illustration before shrinking the target.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/18.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Material study",
+  "key": "material-design",
+  "family": "Digital surfaces",
+  "palette": [
+   "#f8f2ff",
+   "#241938",
+   "#6b40aa",
+   "#edbafa"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "material 3",
+   "tonal"
+  ],
+  "rule": "Assign tonal surfaces by elevation, one pill action and a single active indicator.",
+  "caution": "Do not rely on color alone to distinguish selected items.",
+  "variants": "Tonal surface / expressive shapes",
+  "refs": [
+   {
+    "name": "Material Design · When Design",
+    "url": "https://whendesign.art/material-design",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "Material 3",
+    "url": "https://m3.material.io/",
+    "note": "Study roles for color, typography, state and component emphasis."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2010s",
+  "density": 2,
+  "moods": [
+   "precise",
+   "calm",
+   "tactile"
+  ],
+  "materials": [
+   "screen",
+   "paper"
+  ],
+  "exercise": "Use a raised layer only while a decision is pending. Return focus to the initiating control on dismissal. Check that elevation is also clear without shadows.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/19.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Neumorphism",
+  "key": "soft",
+  "family": "Digital surfaces",
+  "palette": [
+   "#e1e7ef",
+   "#24334f",
+   "#4966a5",
+   "#ffffff"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "m",
+   "d",
+   "w"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "soft UI",
+   "extruded"
+  ],
+  "rule": "Suggest molded relief with paired opposing shadows on one monochrome surface.",
+  "caution": "Add visible outlines, text labels and independent focus states.",
+  "variants": "Raised control / recessed dial",
+  "refs": [
+   {
+    "name": "StyleKit",
+    "url": "https://www.stylekit.top/",
+    "note": "Compare UI styles, animation ideas and scenario recipes before committing to a specific component library."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "console",
+  "era": "2020s",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "tactile",
+   "minimal"
+  ],
+  "materials": [
+   "plastic"
+  ],
+  "exercise": "Align every highlight with the same light source. Add a hard outline where the surface meets a control. Turn the shadows off and find the current value.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/19.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Claymorphism",
+  "key": "clay",
+  "family": "Digital surfaces",
+  "palette": [
+   "#ffeaf6",
+   "#3d2153",
+   "#e774b7",
+   "#8263ec"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "puffy",
+   "inflated",
+   "3D"
+  ],
+  "rule": "Use inflated volumes with broad highlights and rounded silhouettes behind a compact title.",
+  "caution": "Keep decorative objects distinguishable from buttons.",
+  "variants": "Pastel toy / soft model",
+  "refs": [
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "stage",
+  "era": "2020s",
+  "density": 1,
+  "moods": [
+   "playful",
+   "warm",
+   "tactile"
+  ],
+  "materials": [
+   "clay",
+   "plastic"
+  ],
+  "exercise": "Exaggerate one soft silhouette and reduce its neighboring shapes to small echoes. Keep a visible seam around anything that can actually be pressed.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/19.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Skeuomorphism",
+  "key": "skeuomorphism",
+  "family": "Digital surfaces",
+  "palette": [
+   "#352719",
+   "#fff2d0",
+   "#d49749",
+   "#98744c"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "m",
+   "d",
+   "w"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "leather",
+   "texture",
+   "physical controls"
+  ],
+  "rule": "Borrow the seam, material and mechanical cues of one physical notebook or dial.",
+  "caution": "Use conventional controls wherever the physical metaphor breaks down.",
+  "variants": "Leather organizer / metal dial",
+  "refs": [
+   {
+    "name": "Skeuomorphism · When Design",
+    "url": "https://whendesign.art/skeuomorphism",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "console",
+  "era": "2000s",
+  "density": 2,
+  "moods": [
+   "warm",
+   "retro",
+   "tactile"
+  ],
+  "materials": [
+   "leather",
+   "wood",
+   "metal"
+  ],
+  "exercise": "Choose a familiar physical action with a reversible result. Show the control halfway through its travel. Provide a precise alternative to dragging it.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/19.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Bento grid",
+  "key": "bento",
+  "family": "Digital surfaces",
+  "palette": [
+   "#f2f2f2",
+   "#181818",
+   "#5c47ec",
+   "#b4eb6b"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "modular dashboard",
+   "tiles"
+  ],
+  "rule": "Give the key fact two grid units and group secondary facts into smaller tiles with a common gutter.",
+  "caution": "Read the tiles in a meaningful order at one column.",
+  "variants": "Portfolio mosaic / metrics grid",
+  "refs": [
+   {
+    "name": "StyleKit",
+    "url": "https://www.stylekit.top/",
+    "note": "Compare UI styles, animation ideas and scenario recipes before committing to a specific component library."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2020s",
+  "density": 2,
+  "moods": [
+   "precise",
+   "calm",
+   "geometric"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Size each module according to the decision it supports. Read the smallest module first to detect orphan numbers. Stack by dependency when room runs out.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/20.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Corporate SaaS",
+  "key": "saas",
+  "family": "Digital surfaces",
+  "palette": [
+   "#f8f9ff",
+   "#13224a",
+   "#5d42e6",
+   "#63bddc"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "startup",
+   "professional",
+   "gradient"
+  ],
+  "rule": "Lead with a plain benefit, a product view and one strong action. Carry one brand hue through the states.",
+  "caution": "Avoid invented social proof and decorative metrics.",
+  "variants": "Product launch / restrained B2B",
+  "refs": [
+   {
+    "name": "DesignPrompts",
+    "url": "https://designprompts.dev/",
+    "note": "Keep a template and change its look. Inspect the resulting handoff text."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "blocks",
+  "era": "2020s",
+  "density": 2,
+  "moods": [
+   "direct",
+   "calm",
+   "technical"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Demonstrate the task with a credible populated state. Pair it with an empty state that teaches the first action. Replace promotional metrics with evidence.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/20.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Corporate Memphis",
+  "key": "people",
+  "family": "Digital surfaces",
+  "palette": [
+   "#fff2d9",
+   "#212044",
+   "#5150cd",
+   "#ed7953"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "vector people",
+   "editorial illustration"
+  ],
+  "rule": "Use an abstract figure with exaggerated limbs to demonstrate a task in two flat colors.",
+  "caution": "Use specific purposeful actions and avoid stereotypes.",
+  "variants": "Team illustration / solo character",
+  "refs": [
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "stage",
+  "era": "2010s",
+  "density": 1,
+  "moods": [
+   "playful",
+   "optimistic",
+   "warm"
+  ],
+  "materials": [
+   "screen",
+   "paint"
+  ],
+  "exercise": "Sketch the verb before sketching the figure. Let a gesture point to its result. Validate the story without decorative background shapes or a caption.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/20.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Civic utility",
+  "key": "civic",
+  "family": "Digital surfaces",
+  "palette": [
+   "#ffffff",
+   "#101820",
+   "#164ba3",
+   "#ffc73d"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "government",
+   "forms",
+   "public service"
+  ],
+  "rule": "Set a strong service header, short questions and persistent progress in a narrow reading column.",
+  "caution": "Use explicit error text next to its field. Avoid ornamental status cues.",
+  "variants": "Service form / plain-language notice",
+  "refs": [
+   {
+    "name": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/",
+    "note": "Trace the shortest usable path through a form with errors."
+   },
+   {
+    "name": "UI Style Guide",
+    "url": "https://www.uistyleguide.com/",
+    "note": "Inspect a live treatment, palette, build notes and prompt."
+   }
+  ],
+  "layout": "columns",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "direct",
+   "civic",
+   "serious"
+  ],
+  "materials": [
+   "paper",
+   "screen"
+  ],
+  "exercise": "Ask one question per decision and explain why it matters. Keep previous answers reachable. A validation error should name the field and how to recover.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/20.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Synthwave",
+  "key": "synthwave",
+  "family": "Past & future",
+  "palette": [
+   "#180e35",
+   "#ffeecb",
+   "#ff458d",
+   "#26efff"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "outrun",
+   "neon",
+   "night drive"
+  ],
+  "rule": "Pull neon perspective lines toward a banded sunset on deep indigo. Tilt the display line forward.",
+  "caution": "Do not glow the small type or animate the horizon continuously.",
+  "variants": "Outrun / nocturne",
+  "refs": [
+   {
+    "name": "Synthwave · When Design",
+    "url": "https://whendesign.art/synthwave",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "stage",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "neon",
+   "dreamy",
+   "retro"
+  ],
+  "materials": [
+   "light",
+   "pixels"
+  ],
+  "exercise": "Pick a vanishing point directly behind the destination. Use the grid to show depth. Keep the foreground copy solid and test with all glow effects removed.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/13.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Web 1.0",
+  "key": "web1",
+  "family": "Past & future",
+  "palette": [
+   "#121259",
+   "#fff777",
+   "#44ffff",
+   "#ff4cba"
+  ],
+  "font": "book",
+  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "best": [
+   "w"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "1997 homepage",
+   "GeoCities",
+   "webcore",
+   "guestbook"
+  ],
+  "rule": "Put a star field behind a framed masthead, an explicit link list and pixel badges.",
+  "caution": "Use static icons, predictable links and no autoplay.",
+  "variants": "Personal homepage / fan directory",
+  "refs": [
+   {
+    "name": "Cameron’s World",
+    "url": "https://www.cameronsworld.net/",
+    "note": "Explore a collage of the personal web and watch how density changes discovery."
+   },
+   {
+    "name": "Neocities",
+    "url": "https://neocities.org/browse",
+    "note": "Explore creator-built pages outside standard commercial layouts."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "drawer",
+  "era": "1990s",
+  "density": 3,
+  "moods": [
+   "retro",
+   "playful",
+   "experimental"
+  ],
+  "materials": [
+   "pixels",
+   "screen"
+  ],
+  "exercise": "Treat the page as a small neighborhood of links. Mark visited destinations and add a reliable home link to each. Write down what a badge leads to.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/21.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Pixel art",
+  "key": "pixel-art",
+  "family": "Past & future",
+  "palette": [
+   "#1a1832",
+   "#fff0ba",
+   "#54dfc0",
+   "#ff8569"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "8-bit",
+   "16-bit",
+   "game"
+  ],
+  "rule": "Construct a scene on an integer grid with a small indexed palette and visibly stepped edges.",
+  "caution": "Keep body text at a readable native resolution.",
+  "variants": "8-bit menu / 16-bit landscape",
+  "refs": [
+   {
+    "name": "Pixel Art · When Design",
+    "url": "https://whendesign.art/pixel-art",
+    "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+   },
+   {
+    "name": "NES.css",
+    "url": "https://nostalgic-css.github.io/NES.css/",
+    "note": "Inspect integer edges, borders and pixel text."
+   },
+   {
+    "name": "PSone.css",
+    "url": "https://micah5.github.io/PSone.css/",
+    "note": "Compare early console menus with desktop conventions."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "blocks",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "retro",
+   "playful",
+   "geometric"
+  ],
+  "materials": [
+   "pixels"
+  ],
+  "exercise": "Pick a minimum pixel unit and draw the silhouette at that scale. Enlarge by integer steps. Read the smallest state at native size before adding shading.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/13.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Cyberpunk",
+  "key": "cyber",
+  "family": "Past & future",
+  "palette": [
+   "#121327",
+   "#f1fd83",
+   "#15fae2",
+   "#f83283"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "m",
+   "d"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "neon",
+   "dystopian",
+   "glitch"
+  ],
+  "rule": "Cut a single corner from black panels and mark state changes with electric accents and precise codes.",
+  "caution": "Skip flashing and reserve the brightest hue for one event.",
+  "variants": "Neon city / industrial HUD",
+  "refs": [
+   {
+    "name": "Arwes",
+    "url": "https://arwes.dev/",
+    "note": "Inspect science-fiction framing, motion and sound choices."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "console",
+  "era": "Speculative",
+  "density": 3,
+  "moods": [
+   "dark",
+   "neon",
+   "technical"
+  ],
+  "materials": [
+   "chrome",
+   "light",
+   "screen"
+  ],
+  "exercise": "Clip only the corners that point toward a changing value. Name that value beside its normal range. Reserve the most intense light for one actionable exception.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/13.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Solarpunk",
+  "key": "solar",
+  "family": "Past & future",
+  "palette": [
+   "#f4f6d8",
+   "#193e36",
+   "#32926d",
+   "#f6b92c"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "ecological",
+   "optimistic future"
+  ],
+  "rule": "Interweave botanical forms and sunlit infrastructure in a light upward composition.",
+  "caution": "Connect each environmental claim to evidence.",
+  "variants": "Garden city / community energy",
+  "refs": [
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Speculative",
+  "density": 2,
+  "moods": [
+   "optimistic",
+   "organic",
+   "warm"
+  ],
+  "materials": [
+   "glass",
+   "wood",
+   "light"
+  ],
+  "exercise": "Show the infrastructure that supports the greenery. Pair the attractive future scene with a measurable present condition. Mark hypothetical values in words.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/13.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Space Age",
+  "key": "space",
+  "family": "Past & future",
+  "palette": [
+   "#f1ede2",
+   "#222738",
+   "#f36425",
+   "#9489d4"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "retro futurism",
+   "1960s",
+   "space pop"
+  ],
+  "rule": "Balance a sweeping elliptical orbit with a capsule silhouette and a broad round heading.",
+  "caution": "Use one scale of rounded geometry and keep controls grounded.",
+  "variants": "Orbital poster / lunar lounge",
+  "refs": [
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "stage",
+  "era": "1960s",
+  "density": 1,
+  "moods": [
+   "futuristic",
+   "optimistic",
+   "glossy"
+  ],
+  "materials": [
+   "plastic",
+   "chrome"
+  ],
+  "exercise": "Draw one large ellipse through the picture. Align the entry and exit points of a sequence with its major axis. Repeat the radius on a single primary control.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/14.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Analog horror",
+  "key": "horror",
+  "family": "Past & future",
+  "palette": [
+   "#1c1c1b",
+   "#e9e7d0",
+   "#d34b3c",
+   "#87876c"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "haunted",
+   "VHS",
+   "anomaly archive"
+  ],
+  "rule": "Frame a degraded still with a timecode and one anomalous line of red type.",
+  "caution": "Keep fiction explicit. Avoid simulated system alerts, strobes and trapped navigation.",
+  "variants": "VHS log / classified record",
+  "refs": [
+   {
+    "name": "Hearthly",
+    "url": "https://jikol1906.github.io/Hearthly/",
+    "note": "Follow the shift from ordinary product marketing into unsettling fiction."
+   },
+   {
+    "name": "CARI · categories",
+    "url": "https://cari.institute/aesthetics",
+    "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+   }
+  ],
+  "layout": "shell",
+  "era": "1990s",
+  "density": 2,
+  "moods": [
+   "uncanny",
+   "dark",
+   "retro"
+  ],
+  "materials": [
+   "film",
+   "pixels"
+  ],
+  "exercise": "Hold an ordinary frame long enough for a continuity error to register. Put the fictional timecode inside the picture. Give a calm route back to the catalog at all times.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/14.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Blueprint",
+  "key": "blue",
+  "family": "Instruments & maps",
+  "palette": [
+   "#103d8a",
+   "#e4f7ff",
+   "#86dafa",
+   "#f6ca54"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "technical schematic",
+   "engineering",
+   "cyanotype"
+  ],
+  "rule": "Float fine orthographic contours, dimension lines and section marks on a cobalt grid.",
+  "caution": "Keep grid lines fainter than measured geometry. Distinguish illustration from measured data.",
+  "variants": "Architectural plan / living schematic",
+  "refs": [
+   {
+    "name": "Mechanical Watch",
+    "url": "https://ciechanow.ski/mechanical-watch/",
+    "note": "Study annotated moving parts and step-by-step interaction."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "plate",
+  "era": "1900s",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "industrial"
+  ],
+  "materials": [
+   "paper",
+   "light"
+  ],
+  "exercise": "Choose a single projection and a consistent arrowhead. Dimension only the relationship under discussion. Make the full explanation available as live text.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/14.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Retro desktop",
+  "key": "os",
+  "family": "Instruments & maps",
+  "palette": [
+   "#158380",
+   "#081841",
+   "#132ca0",
+   "#c6c6c6"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "d"
+  ],
+  "mood": "Playful",
+  "aliases": [
+   "operating system",
+   "Windows 95",
+   "Windows 98",
+   "file explorer",
+   "desktop metaphor"
+  ],
+  "rule": "Build a window with a strong title bar, bevelled controls, a menu and a file pane.",
+  "caution": "Offer keyboard alternatives to dragging, minimize and recoverable close.",
+  "variants": "Classic gray / XP color / Aero glass",
+  "refs": [
+   {
+    "name": "98.css",
+    "url": "https://jdan.github.io/98.css/",
+    "note": "Study a late-1990s window, menu and button bevel."
+   },
+   {
+    "name": "XP.css",
+    "url": "https://botoxparty.github.io/XP.css/",
+    "note": "Contrast rounded colored chrome with the previous gray era."
+   },
+   {
+    "name": "7.css",
+    "url": "https://khang-nd.github.io/7.css/",
+    "note": "Study glass window framing and contrast behind the title."
+   },
+   {
+    "name": "Henry Heffernan · OS",
+    "url": "https://os.henryheffernan.com/",
+    "note": "Inspect the desktop separately from its scene."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "drawer",
+  "era": "1990s",
+  "density": 3,
+  "moods": [
+   "retro",
+   "tactile",
+   "technical"
+  ],
+  "materials": [
+   "pixels",
+   "screen"
+  ],
+  "exercise": "Give the active window the strongest title bar. Show the selected file in its parent even after opening it. Reopen a closed window with the last selection intact.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/14.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Industrial panel",
+  "key": "panel",
+  "family": "Instruments & maps",
+  "palette": [
+   "#efefe9",
+   "#22272a",
+   "#f4b719",
+   "#cc4e26"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "industrial control panel",
+   "meters"
+  ],
+  "rule": "Frame a calibrated gauge with screws, engraved labels and one hazard stripe.",
+  "caution": "Do not issue false warnings or fake live readings.",
+  "variants": "Machine console / bench instrument",
+  "refs": [
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "console",
+  "era": "1970s",
+  "density": 3,
+  "moods": [
+   "industrial",
+   "tactile",
+   "precise"
+  ],
+  "materials": [
+   "metal",
+   "enamel"
+  ],
+  "exercise": "Arrange the controls in the order a hand would use them. Put the unit at the scale endpoint. Identify inactive states with words as well as lower contrast.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/15.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Technical manual",
+  "key": "manual",
+  "family": "Instruments & maps",
+  "palette": [
+   "#fff9e9",
+   "#172535",
+   "#ee5129",
+   "#47698c"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "p",
+   "d"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "assembly guide",
+   "diagram",
+   "instructions"
+  ],
+  "rule": "Explode the object into numbered parts and put a clear imperative next to each step.",
+  "caution": "Use matching numbers in both picture and prose.",
+  "variants": "Assembly sheet / field service",
+  "refs": [
+   {
+    "name": "Mechanical Watch",
+    "url": "https://ciechanow.ski/mechanical-watch/",
+    "note": "Study annotated moving parts and step-by-step interaction."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "plate",
+  "era": "1960s",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "archival"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "exercise": "Keep the same part number across overview and detail. Pair each operation with an expected outcome. Hide the picture and follow the steps using their names.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/15.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Topographic",
+  "key": "topo",
+  "family": "Instruments & maps",
+  "palette": [
+   "#f3eedb",
+   "#203a32",
+   "#b55b2c",
+   "#6a8e76"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "contours",
+   "spatial atlas",
+   "cartography"
+  ],
+  "rule": "Build an irregular terrain from nesting contour lines and mark one waypoint with a contrasting cross.",
+  "caution": "Keep labels in small clearings. Do not imply survey accuracy.",
+  "variants": "Hiking map / contour abstraction",
+  "refs": [
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "route",
+  "era": "1900s",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "technical",
+   "organic"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "exercise": "Remove a small section of contour behind each label. Increase line weight at regular intervals. Add a plain ordered list for any route that matters.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/15.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Knowledge graph",
+  "key": "graph",
+  "family": "Instruments & maps",
+  "palette": [
+   "#181d30",
+   "#f2f6ff",
+   "#9c8eff",
+   "#6bdfce"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "network",
+   "relational view",
+   "second brain"
+  ],
+  "rule": "Use node scale for importance and lines for documented relationships. Label the selected node in full.",
+  "caution": "Give every connection a text equivalent and prevent label collisions.",
+  "variants": "Hub and spoke / clustered network",
+  "refs": [
+   {
+    "name": "Andrew Trousdale",
+    "url": "https://andrewtrousdale.com/",
+    "note": "Inspect how a graph and a textual view can support one another."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "route",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "technical",
+   "spatial",
+   "dark"
+  ],
+  "materials": [
+   "screen"
+  ],
+  "exercise": "Write the verb for every relationship. Show only immediate neighbors until asked for more. A reader should be able to traverse the graph without dragging the canvas.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/21.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Data editorial",
+  "key": "data",
+  "family": "Instruments & maps",
+  "palette": [
+   "#f8f5ed",
+   "#17243a",
+   "#2544be",
+   "#e34f37"
+  ],
+  "font": "grotesk",
+  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "best": [
+   "w",
+   "p",
+   "d",
+   "m"
+  ],
+  "mood": "Precise",
+  "aliases": [
+   "infographics",
+   "analytics",
+   "visualization"
+  ],
+  "rule": "Pair one explanatory sentence with a directly labeled graphic and a source line.",
+  "caution": "Preserve units, baselines and uncertainty. Never invent data for decoration.",
+  "variants": "Annotated chart / small multiples",
+  "refs": [
+   {
+    "name": "Data Viz Project",
+    "url": "https://datavizproject.com/",
+    "note": "Choose a chart by relationship and purpose before styling it."
+   },
+   {
+    "name": "The Pudding",
+    "url": "https://pudding.cool/",
+    "note": "See how a visual essay uses scroll to explain an argument."
+   },
+   {
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase",
+    "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+   }
+  ],
+  "layout": "columns",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "precise",
+   "editorial",
+   "serious"
+  ],
+  "materials": [
+   "ink",
+   "screen"
+  ],
+  "exercise": "Write the insight as a sentence, then pick a scale that can disprove it. Show missing values explicitly. Repeat units in the narrowest view.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/21.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "RPG folio",
+  "key": "rpg",
+  "family": "Imagined worlds",
+  "palette": [
+   "#efe0b6",
+   "#43291b",
+   "#9d3024",
+   "#776239"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "m",
+   "d",
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "medieval fantasy",
+   "character sheet",
+   "quests",
+   "tabletop"
+  ],
+  "rule": "Arrange an engraved compass, boxed attributes and a short quest log on parchment.",
+  "caution": "Translate ranks into factual categories and keep decorative script out of values.",
+  "variants": "Adventurer sheet / inventory",
+  "refs": [
+   {
+    "name": "Game UI Database · compare inventory patterns",
+    "url": "https://www.gameuidatabase.com/"
+   },
+   {
+    "name": "RPGUI",
+    "url": "https://ronenness.github.io/RPGUI/",
+    "note": "Check parchment, inventory frames and controls."
+   },
+   {
+    "name": "Interface In Game",
+    "url": "https://interfaceingame.com/",
+    "note": "Compare inventory, maps and heads-up displays with conventional navigation."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "drawer",
+  "era": "Historic",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "playful",
+   "archival"
+  ],
+  "materials": [
+   "parchment",
+   "leather"
+  ],
+  "exercise": "Group possessions by use and show one active slot. Explain the consequences of changing it. Make the log recover the sequence of earlier choices.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/15.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Museum gallery",
+  "key": "museum",
+  "family": "Imagined worlds",
+  "palette": [
+   "#f3f0e9",
+   "#272620",
+   "#a84925",
+   "#cfc5b8"
+  ],
+  "font": "serif",
+  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Quiet",
+  "aliases": [
+   "exhibition",
+   "plinth",
+   "curation"
+  ],
+  "rule": "Place one artifact in a generous room, with a small numbered label and an invitation to the next piece.",
+  "caution": "Keep creator, date and object description together.",
+  "variants": "White cube / dark gallery",
+  "refs": [
+   {
+    "name": "MoMA · collection",
+    "url": "https://www.moma.org/collection/",
+    "note": "Check a specific object record and designer before asserting an influence."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "elegant",
+   "archival"
+  ],
+  "materials": [
+   "stone",
+   "light"
+  ],
+  "exercise": "Establish a sightline between the object and its caption. Leave enough space for the full credit. An uncaptioned object should keep its place with an explicit missing label.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/16.webp",
+   "panel": 1
+  }
+ },
+ {
+  "name": "Generative ribbons",
+  "key": "gen",
+  "family": "Imagined worlds",
+  "palette": [
+   "#181533",
+   "#fcecf8",
+   "#e872bf",
+   "#55c9ed"
+  ],
+  "font": "geo",
+  "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+  "best": [
+   "w",
+   "d"
+  ],
+  "mood": "Dreamy",
+  "aliases": [
+   "creative coding",
+   "procedural",
+   "dynamic"
+  ],
+  "rule": "Sweep a family of curves through a fixed field and let one documented input alter their phase.",
+  "caution": "Offer a reproducible still and explain what, if anything, the curve encodes.",
+  "variants": "Flow field / line sculpture",
+  "refs": [
+   {
+    "name": "p5.js",
+    "url": "https://p5js.org/",
+    "note": "Sketch a deterministic drawing driven by a record."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "stage",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "dreamy",
+   "experimental",
+   "organic"
+  ],
+  "materials": [
+   "screen",
+   "light"
+  ],
+  "exercise": "Bind one property to an input and record the seed. Let readers freeze and reproduce a favorite state. Explain which marks are purely ornamental.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/16.webp",
+   "panel": 2
+  }
+ },
+ {
+  "name": "Organic modern",
+  "key": "organic",
+  "family": "Imagined worlds",
+  "palette": [
+   "#f3f0e0",
+   "#24372a",
+   "#a84523",
+   "#669764"
+  ],
+  "font": "round",
+  "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "mood": "Warm",
+  "aliases": [
+   "biomorphic",
+   "natural",
+   "earthy"
+  ],
+  "rule": "Nest irregular leaflike shapes against a calm field and let the typography follow a simple underlying column.",
+  "caution": "Reserve the soft shapes for grouping, with clear control edges.",
+  "variants": "Terracotta / forest canopy",
+  "refs": [
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "gallery",
+  "era": "Contemporary",
+  "density": 1,
+  "moods": [
+   "warm",
+   "quiet",
+   "organic"
+  ],
+  "materials": [
+   "wood",
+   "clay"
+  ],
+  "exercise": "Set the type on a straight spine. Let one irregular shape cradle the image and leave the opposite side open. Try a rectangular image and check the hierarchy again.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/16.webp",
+   "panel": 3
+  }
+ },
+ {
+  "name": "Noir dossier",
+  "key": "noir",
+  "family": "Imagined worlds",
+  "palette": [
+   "#202022",
+   "#f7f1df",
+   "#d74d3a",
+   "#777477"
+  ],
+  "font": "mono",
+  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "best": [
+   "w",
+   "p"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "classified archive",
+   "investigation",
+   "detective"
+  ],
+  "rule": "Place a clipped monochrome image under a diagonal shaft of light beside a stamped file label.",
+  "caution": "Use redaction as decoration only. Never obscure required information.",
+  "variants": "Case file / film still",
+  "refs": [
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "columns",
+  "era": "1940s",
+  "density": 3,
+  "moods": [
+   "uncanny",
+   "dark",
+   "archival"
+  ],
+  "materials": [
+   "film",
+   "paper"
+  ],
+  "exercise": "Let light expose one decisive detail and put the evidence beside it. Distinguish a guess from a dated observation. Remove every shadow and locate the source again.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/16.webp",
+   "panel": 4
+  }
+ },
+ {
+  "name": "Kinetic type study",
+  "key": "type",
+  "family": "Imagined worlds",
+  "palette": [
+   "#2537da",
+   "#fffbec",
+   "#d1ff50",
+   "#7780ee"
+  ],
+  "font": "block",
+  "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+  "best": [
+   "w"
+  ],
+  "mood": "Bold",
+  "aliases": [
+   "motion",
+   "repetition",
+   "typographic"
+  ],
+  "rule": "Repeat a word at offset positions and hold one solid copy in sharp focus.",
+  "caution": "Make the resting frame complete and give motion a stop control.",
+  "variants": "Echo title / staggered reveal",
+  "refs": [
+   {
+    "name": "Codrops",
+    "url": "https://tympanus.net/codrops/",
+    "note": "Pair an expressive motion example with a technical breakdown."
+   },
+   {
+    "name": "Stylogeny",
+    "url": "https://stylogeny.com/",
+    "note": "Branch by era, region and visual decision. Try comparing two styles."
+   }
+  ],
+  "layout": "poster",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "experimental",
+   "bold",
+   "loud"
+  ],
+  "materials": [
+   "screen",
+   "ink"
+  ],
+  "exercise": "Time the interruption to a pause in the sentence. Keep a static copy at the point of maximum clarity. Make replay deliberate and offer the same emphasis at rest.",
+  "art": {
+   "kind": "AI illustration",
+   "sheet": "assets/plates/21.webp",
+   "panel": 4
+  }
+ },
+ {
+  "key": "night-rain",
+  "name": "Rain Screen",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-152490",
+   "x": 58,
+   "y": 35
+  },
+  "look": "The pale streaks continue across the dark mass. Sky and shore share the same rain.",
+  "turn": "noir",
+  "palette": [
+   "#f2e9dc",
+   "#393b46",
+   "#d0c2b0",
+   "#6a6560"
+  ],
+  "layout": "panorama",
+  "font": "book",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "uncanny",
+   "cinematic"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "rainfall",
+   "night rain",
+   "mist"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Night Rain at Karasaki, from Eight Views of Ōmi",
+    "url": "https://clevelandart.org/art/1985.312"
+   }
+  ],
+  "rule": "Hang a fine vertical veil over two deep planes. Leave one dry strip for the route home.",
+  "type": "Set a single narrow line of upright type just outside the weather.",
+  "exercise": "Drop the contrast of the scene until the rain nearly vanishes. Can you still locate the shore?",
+  "caution": "An all-over filter can bury the fine strokes of a label.",
+  "variants": "Dusk harbor / silver downpour",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "moon-window",
+  "name": "Circular Landscape",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-97313",
+   "x": 17,
+   "y": 35
+  },
+  "look": "The scenery stops at a circle. A second world of marks occupies the black corners.",
+  "turn": "space",
+  "palette": [
+   "#e3ded5",
+   "#22231c",
+   "#84704e",
+   "#56462d"
+  ],
+  "layout": "seal",
+  "font": "serif",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "poetic",
+   "dreamy"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "moon gate",
+   "roundel",
+   "aperture"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Night Rain on the Karasaki Pine from the series Eight Views of Ōmi",
+    "url": "https://clevelandart.org/art/1916.942"
+   }
+  ],
+  "rule": "Reveal a wide landscape through a round opening and let a few labels orbit outside.",
+  "type": "Keep the caption horizontal. Set one compact title above the rim.",
+  "exercise": "Slide a landscape behind a fixed aperture. Keep the same reference point visible at both ends.",
+  "caution": "Circular text becomes a puzzle when it carries instructions.",
+  "variants": "Atlas window / night watch",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "trestle",
+  "name": "Trestle Perspective",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-97307",
+   "x": 61,
+   "y": 52
+  },
+  "look": "The supports tighten as the bridge recedes. Their rhythm survives the change of scale.",
+  "turn": "map",
+  "palette": [
+   "#d7d1c2",
+   "#453b33",
+   "#274665",
+   "#68605a"
+  ],
+  "layout": "panorama",
+  "font": "grotesk",
+  "density": 2,
+  "moods": [
+   "spatial",
+   "precise",
+   "civic"
+  ],
+  "materials": [
+   "wood",
+   "ink"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "pier",
+   "bridge",
+   "perspective"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Yahagi Bridge at Okazaki (Station 39),  From the series Fifty-Three Stations of the Tokaido",
+    "url": "https://clevelandart.org/art/1916.939"
+   }
+  ],
+  "rule": "Draw a rising diagonal through the main view. Mark each chapter at a crossing.",
+  "type": "Align the numbers in a level band beneath the incline.",
+  "exercise": "Compress the far half of a journey into three smaller intervals. Give each stop an equal hit area.",
+  "caution": "Drawn distances may imply a false travel time.",
+  "variants": "Timetable span / pier directory",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "crow",
+  "name": "Brush Silhouette",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-111673",
+   "x": 58,
+   "y": 48
+  },
+  "look": "A dark bird interrupts the edge of a pale moon. Smaller gestures trail away underneath.",
+  "turn": "ma",
+  "palette": [
+   "#dccdbb",
+   "#28261e",
+   "#a99078",
+   "#5e4d3e"
+  ],
+  "layout": "seal",
+  "font": "hand",
+  "density": 1,
+  "moods": [
+   "organic",
+   "quiet",
+   "bold"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "crow",
+   "sumi",
+   "brushwork"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Full Moon with Crow on Plum Branch",
+    "url": "https://clevelandart.org/art/1930.203"
+   }
+  ],
+  "rule": "Set a solid silhouette against a reserve of paper. Spend the finest line on its footing.",
+  "type": "Use a broken stroke for one large initial. Keep the rest as small roman text.",
+  "exercise": "Fill the subject with black and cover the interior. Adjust the contour until the pose reads.",
+  "caution": "Hairlines need a visible landing point.",
+  "variants": "Night emblem / ink vignette",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "wet-pavement",
+  "name": "Reflected City",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-290127",
+   "x": 51,
+   "y": 76
+  },
+  "look": "The lit shopfronts break into short vertical glints below the street.",
+  "turn": "cyber",
+  "palette": [
+   "#453b35",
+   "#e7d9c2",
+   "#d2a578",
+   "#5b5453"
+  ],
+  "layout": "panorama",
+  "font": "grotesk",
+  "density": 2,
+  "moods": [
+   "dark",
+   "cinematic",
+   "warm"
+  ],
+  "materials": [
+   "ink",
+   "light"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "shin hanga",
+   "reflection",
+   "evening street"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Twelve Scenes of Tokyo: Kagurazaka Street after a Night Rain",
+    "url": "https://clevelandart.org/art/2016.78"
+   }
+  ],
+  "rule": "Put a continuous row of signals across a dark field and repeat only the active signal beneath it.",
+  "type": "Use wide counters and cap individual labels at two short lines.",
+  "exercise": "Flip one accent vertically and erase most of its reflection. Try it at phone size.",
+  "caution": "A reflected label looks like a second action.",
+  "variants": "Theatre queue / harbor indicators",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "acanthus-cut",
+  "name": "Foliate Engraving",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-129202",
+   "x": 56,
+   "y": 29
+  },
+  "look": "A stem forks and curls back. Hatching darkens the turn while the face stays light.",
+  "turn": "art-nouveau",
+  "palette": [
+   "#eeefe6",
+   "#605e55",
+   "#b5b2a5",
+   "#7d7b70"
+  ],
+  "layout": "folio",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "organic",
+   "archival"
+  ],
+  "materials": [
+   "ink",
+   "metal"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "oak leaf",
+   "scrollwork",
+   "foliage"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · An Oak Leaf Ornament",
+    "url": "https://clevelandart.org/art/1952.100"
+   }
+  ],
+  "rule": "Grow a branching margin from the spine. Use denser lines at each junction.",
+  "type": "Place small old-style figures where branches divide.",
+  "exercise": "Build one border that follows a three-level outline. Check that the forks still match after a section is moved.",
+  "caution": "A mirrored ornament can invent a hierarchy the content lacks.",
+  "variants": "Branch index / title corner",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "bookplate",
+  "name": "Ex Libris",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-101036",
+   "x": 44,
+   "y": 52
+  },
+  "look": "A dense central mark sits between two short bands of lettering.",
+  "turn": "press",
+  "palette": [
+   "#d9c9aa",
+   "#292724",
+   "#bdaf93",
+   "#423e39"
+  ],
+  "layout": "seal",
+  "font": "caps",
+  "density": 2,
+  "moods": [
+   "archival",
+   "bold",
+   "tactile"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "bookplate",
+   "ownership mark",
+   "emblem"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Bookplate: Elmi P. Mills",
+    "url": "https://clevelandart.org/art/1920.1377"
+   }
+  ],
+  "rule": "Bind the mark, owner and edition into a compact black rectangle with two white cuts.",
+  "type": "Use blunt capitals, broad spacing and a single upright numeral style.",
+  "exercise": "Stamp the composition in one color at the width of a thumb. Reopen every counter that filled in.",
+  "caution": "A decorative seal can suggest official approval. Identify who issued it.",
+  "variants": "Reader’s stamp / library shelf",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "menu",
+  "name": "Lithographic Menu",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-79095",
+   "x": 19,
+   "y": 34
+  },
+  "look": "The red ornament hooks over the top edge of a broad writing field and hangs down the left.",
+  "turn": "mag",
+  "palette": [
+   "#eedfcf",
+   "#5e402e",
+   "#f43c2c",
+   "#a65a3b"
+  ],
+  "layout": "folio",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "playful",
+   "warm",
+   "editorial"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "menu design",
+   "lithography",
+   "restaurant"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Menu Page (Angelus: Liqeur des Salésiens de Dom Bosco)",
+    "url": "https://clevelandart.org/art/2016.149"
+   }
+  ],
+  "rule": "Build an asymmetric corner around an open field. Let the prices define a second straight edge.",
+  "type": "Use a sloping display face once and align the prices on their decimal points.",
+  "exercise": "Fit a three-line dish name and a short one side by side. Preserve the right-hand price rail.",
+  "caution": "A stray flourish can turn into a false currency symbol.",
+  "variants": "Matinée program / café card",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "ink-pool",
+  "name": "Lithographic Nocturne",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-120740",
+   "x": 53,
+   "y": 69
+  },
+  "look": "The figure rises out of a solid wedge of dark ink. A rim of paper catches the light.",
+  "turn": "liminal",
+  "palette": [
+   "#3a3935",
+   "#e4dfce",
+   "#d3cfc1",
+   "#56554e"
+  ],
+  "layout": "panorama",
+  "font": "block",
+  "density": 1,
+  "moods": [
+   "dark",
+   "uncanny",
+   "bold"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "spotlight",
+   "program seller",
+   "lithograph"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · The Programme Seller",
+    "url": "https://clevelandart.org/art/1941.474"
+   }
+  ],
+  "rule": "Carve a single figure out of shadow and let its bright edge point toward the action.",
+  "type": "Set one short heavy title flush with the darkest edge.",
+  "exercise": "Print a two-tone thumbnail. Cut one small white slit between adjacent dark shapes.",
+  "caution": "A shaded outline can close when a small print gains ink.",
+  "variants": "Stage door / midnight bulletin",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "stipple",
+  "name": "Hand-Colored Stipple",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-118188",
+   "x": 57,
+   "y": 54
+  },
+  "look": "Rich petals sit on the ends of very light stems. Cream paper shows between every leaf.",
+  "turn": "natural",
+  "palette": [
+   "#dbd2c3",
+   "#4f4c47",
+   "#a09f88",
+   "#66675d"
+  ],
+  "layout": "folio",
+  "font": "book",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "organic",
+   "precise"
+  ],
+  "materials": [
+   "ink",
+   "pigment",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "morning glory",
+   "stippling",
+   "hand coloring"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Star-glory Morning-glory",
+    "url": "https://clevelandart.org/art/1939.292"
+   }
+  ],
+  "rule": "Build volume from dots. Float the plant beside a ruled strip of measurements.",
+  "type": "Use a book serif with a distinct italic for names and separate upright units.",
+  "exercise": "Draw three dotted values with one dot size. Halve the reproduction and compare their separation.",
+  "caution": "A regular screen can produce moiré against a second pattern.",
+  "variants": "Nursery record / seed packet",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "symbolist",
+  "name": "Symbolist Charcoal",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-109192",
+   "x": 45,
+   "y": 42
+  },
+  "look": "The bright head appears inside a haze of grain, balanced on a stem too slight for its weight.",
+  "turn": "surrealism",
+  "palette": [
+   "#434240",
+   "#e2dedb",
+   "#dbd7d4",
+   "#585755"
+  ],
+  "layout": "seal",
+  "font": "serif",
+  "density": 1,
+  "moods": [
+   "uncanny",
+   "dreamy",
+   "dark"
+  ],
+  "materials": [
+   "paper",
+   "charcoal"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "symbolism",
+   "apparition",
+   "marsh flower"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · The Marsh Flower, a Sad Human Head",
+    "url": "https://clevelandart.org/art/1927.344.2"
+   }
+  ],
+  "rule": "Anchor one impossible luminous form to the ground with a thin credible line.",
+  "type": "Let a small literary title sit far below the image. Keep its edges crisp.",
+  "exercise": "Blur the image until the face disappears. Check whether the stem and halo still imply the subject.",
+  "caution": "Gray-on-gray captions disappear long before the dark image does.",
+  "variants": "Dream journal / spectral portrait",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "gantry",
+  "name": "Industrial Crossbeams",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-168886",
+   "x": 46,
+   "y": 21
+  },
+  "look": "Dark braces cut the foreground into steep windows with a bright passage between them.",
+  "turn": "constructivism",
+  "palette": [
+   "#eee8e2",
+   "#3d3a36",
+   "#d0c9c3",
+   "#5c5752"
+  ],
+  "layout": "strips",
+  "font": "block",
+  "density": 3,
+  "moods": [
+   "industrial",
+   "bold",
+   "spatial"
+  ],
+  "materials": [
+   "metal",
+   "ink"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "scaffolding",
+   "ironwork",
+   "gantry"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · The Great War:  Britain's Efforts and Ideals; Building Ships:  A Shipyard Seen from a Big Crane",
+    "url": "https://clevelandart.org/art/2010.568"
+   }
+  ],
+  "rule": "Split a long process into bays. Strengthen the first diagonal in each new section.",
+  "type": "Fit tall condensed numbers to the uprights and leave the instructions horizontal.",
+  "exercise": "Cut an inspection sequence into four frames. Draw one load-bearing line across the joins.",
+  "caution": "Angled dividers must clear descending letters and focus rings.",
+  "variants": "Shipyard ledger / construction sequence",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "brocade",
+  "name": "Kimkhwab Brocade",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-108099",
+   "x": 36,
+   "y": 40
+  },
+  "look": "Small bright blossoms repeat against blue. The dark gaps make a second pattern.",
+  "turn": "lux",
+  "palette": [
+   "#ead0ad",
+   "#060606",
+   "#c2957e",
+   "#20405a"
+  ],
+  "layout": "seal",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "warm",
+   "precious"
+  ],
+  "materials": [
+   "silk",
+   "gold",
+   "textile"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "banaras",
+   "floral brocade",
+   "woven gold"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Brocade",
+    "url": "https://clevelandart.org/art/1925.716"
+   }
+  ],
+  "rule": "Reserve metallic color for a repeated motif and place the key fact in an unbroken patch of ground.",
+  "type": "Pair fine serif headings with broad plain figures on solid silk.",
+  "exercise": "Draw two staggered rows of plain diamonds. Turn the page upside down to judge the spaces between them.",
+  "caution": "Keep the museum’s uncertainty about place. Avoid inventing a meaning for the flowers.",
+  "variants": "Night banquet / jewel repeat",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "mola",
+  "name": "Reverse Appliqué",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-153567",
+   "x": 48,
+   "y": 54
+  },
+  "look": "Narrow nested contours connect the large red shapes across the panel.",
+  "turn": "neo",
+  "palette": [
+   "#c8c5c0",
+   "#30221c",
+   "#8c2e30",
+   "#2f4250"
+  ],
+  "layout": "folio",
+  "font": "block",
+  "density": 3,
+  "moods": [
+   "bold",
+   "tactile",
+   "playful"
+  ],
+  "materials": [
+   "cotton",
+   "textile"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "mola panel",
+   "layered cloth",
+   "cutwork"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Mola Panel",
+    "url": "https://clevelandart.org/art/1987.1133"
+   }
+  ],
+  "rule": "Build a path from cut layers. Let the second color appear at a turn in the path.",
+  "type": "Set sturdy, plainly shaped words inside the widest channel.",
+  "exercise": "Cut three contours around an original shape. Use the middle contour to show progress.",
+  "caution": "Credit the Guna context. Copying the panel’s imagery would discard its maker’s choices.",
+  "variants": "Layer map / cut-paper route",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "barkcloth",
+  "name": "Barkcloth Grid",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-149458",
+   "x": 51,
+   "y": 50
+  },
+  "look": "A grid survives the irregular edges of each diagonal patch. Neighboring cells reverse direction.",
+  "turn": "bauhaus",
+  "palette": [
+   "#fcf8f7",
+   "#2d201c",
+   "#b68767",
+   "#4a362e"
+  ],
+  "layout": "strips",
+  "font": "grotesk",
+  "density": 3,
+  "moods": [
+   "tactile",
+   "warm",
+   "geometric"
+  ],
+  "materials": [
+   "fiber",
+   "pigment"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "tapa",
+   "barkcloth",
+   "grid"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Tapa Cloth",
+    "url": "https://clevelandart.org/art/1978.93"
+   }
+  ],
+  "rule": "Vary the inside of a repeat while holding the seams completely straight.",
+  "type": "Use sturdy numerals on a solid inset with margins as wide as a seam.",
+  "exercise": "Alternate two original diagonals over an odd number of columns. Decide where the rhythm should reset.",
+  "caution": "Check the place and material attribution before describing a particular tradition.",
+  "variants": "Alternating ledger / tiled schedule",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "lace",
+  "name": "Filet Lace",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-100254",
+   "x": 55,
+   "y": 51
+  },
+  "look": "The flower appears wherever the open mesh fills in. The dark spaces draw its edges.",
+  "turn": "pixel-art",
+  "palette": [
+   "#dad0c1",
+   "#0c0a0a",
+   "#bcb3a4",
+   "#413b31"
+  ],
+  "layout": "folio",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "precise",
+   "ornate"
+  ],
+  "materials": [
+   "linen",
+   "textile"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "netting",
+   "needle lace",
+   "filet"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Fragment of a Band with Floral Motif",
+    "url": "https://clevelandart.org/art/1919.750"
+   }
+  ],
+  "rule": "Let a single grid carry both the transparent field and the solid subject.",
+  "type": "Match the x-height to two openings in the mesh. Give body text opaque backing.",
+  "exercise": "Fill cells from the silhouette inward, then invert the field to catch a broken outline.",
+  "caution": "A fine mesh shimmering under text can make a page hard to read.",
+  "variants": "Light curtain / negative-space border",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "velvet",
+  "name": "Cut Velvet",
+  "family": "Ornament & print",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-98663",
+   "x": 38,
+   "y": 45
+  },
+  "look": "Long curling forms cross a dark field. Their edges change value before the interiors do.",
+  "turn": "cabinet",
+  "palette": [
+   "#392a2b",
+   "#c4c5c0",
+   "#877a6c",
+   "#4b3b3a"
+  ],
+  "layout": "frame",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "dark",
+   "ornate",
+   "tactile"
+  ],
+  "materials": [
+   "velvet",
+   "silk",
+   "metal"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "velvet fragment",
+   "pile",
+   "cut silk"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Velvet Fragment",
+    "url": "https://clevelandart.org/art/1918.36"
+   }
+  ],
+  "rule": "Separate two near-dark layers with a short glint at each curved edge.",
+  "type": "Widen the finest serif strokes at the lightest point of the glint.",
+  "exercise": "Make an unlit version with a single contour around the selected piece. Keep it legible at low brightness.",
+  "caution": "A texture sample reflects the photograph’s lighting as well as the pile.",
+  "variants": "Evening program / lined case",
+  "best": [
+   "w",
+   "p"
+  ]
+ },
+ {
+  "key": "ikat",
+  "name": "Warp Ikat",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-164667",
+   "x": 49,
+   "y": 35
+  },
+  "look": "The long lozenges stay aligned even where their colored edges feather along the warp.",
+  "turn": "riso",
+  "palette": [
+   "#c1b6ac",
+   "#320e1b",
+   "#816544",
+   "#5b2a36"
+  ],
+  "layout": "strips",
+  "font": "geo",
+  "density": 2,
+  "moods": [
+   "geometric",
+   "bold",
+   "tactile"
+  ],
+  "materials": [
+   "silk",
+   "textile",
+   "dye"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "bukhara",
+   "dyed warp",
+   "silk velvet"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Length of silk velvet ikat",
+    "url": "https://clevelandart.org/art/2006.153"
+   }
+  ],
+  "rule": "Build a vertical repeat. Let a small amount of color slip along one axis.",
+  "type": "Use a geometric face with a firm baseline across the softer verticals.",
+  "exercise": "Make five narrow columns. Shift the dyed edge a little in each while keeping all labels fixed.",
+  "caution": "Blur in every direction loses the warp. Keep the actual writing sharp.",
+  "variants": "Warp stripe / feathered panels",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "pith",
+  "name": "Pith Paper Florals",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-680376",
+   "x": 54,
+   "y": 29
+  },
+  "look": "The green leaves almost touch a vermilion edge. A narrow pale channel keeps them apart.",
+  "turn": "craft",
+  "palette": [
+   "#ede1cb",
+   "#2b4b37",
+   "#c82531",
+   "#5a784e"
+  ],
+  "layout": "folio",
+  "font": "book",
+  "density": 2,
+  "moods": [
+   "organic",
+   "playful",
+   "bold"
+  ],
+  "materials": [
+   "pigment",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "pith painting",
+   "flower album",
+   "bouquet"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Painting Six from Illustrated Book of Flowers and Butterflies",
+    "url": "https://clevelandart.org/art/1921.915.f"
+   }
+  ],
+  "rule": "Fit a rich irregular mass into a very plain rectangular rule. Save a sliver of air at the tightest point.",
+  "type": "Hang a modest caption below the red line using an upright book face.",
+  "exercise": "Pack one more flower into the bouquet, then recover the channel around the outside.",
+  "caution": "A uniform crop can sever the last pale gap.",
+  "variants": "Album plate / botanical invitation",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "bamboo",
+  "name": "Ink Hanging Scroll",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-151006",
+   "x": 34,
+   "y": 39
+  },
+  "look": "The diagonal scatter of leaves is held in place by a column of small marks at the right.",
+  "turn": "sketch",
+  "palette": [
+   "#e1dac1",
+   "#52514b",
+   "#d6cdb5",
+   "#706e65"
+  ],
+  "layout": "folio",
+  "font": "hand",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "organic",
+   "precise"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "bamboo",
+   "hanging scroll",
+   "brush"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Bamboo and Rock",
+    "url": "https://clevelandart.org/art/1982.54"
+   }
+  ],
+  "rule": "Let a spare diagonal gesture cross a tall sheet. Balance it with a narrow information rail.",
+  "type": "Set the rail in the natural reading direction of the language, with short line lengths.",
+  "exercise": "Remove the main image. Adjust the rail until the remaining white still feels intentionally divided.",
+  "caution": "Keep inscriptions in their original context. Avoid decorative pseudo-writing.",
+  "variants": "Brush calendar / vertical observation",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "album",
+  "name": "Album Leaf",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-143244",
+   "x": 50,
+   "y": 46
+  },
+  "look": "A branch continues across the middle seam. One large bloom and a lighter cluster share the space.",
+  "turn": "field",
+  "palette": [
+   "#cab18d",
+   "#332715",
+   "#af9777",
+   "#405133"
+  ],
+  "layout": "panorama",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "poetic",
+   "warm"
+  ],
+  "materials": [
+   "ink",
+   "pigment",
+   "paper"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "paired pages",
+   "peonies",
+   "flower and bird"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Desk Album: Flower and Bird Paintings (Rose)",
+    "url": "https://clevelandart.org/art/1967.193.f"
+   }
+  ],
+  "rule": "Join two related views with a branch or line that lands at the same height on both pages.",
+  "type": "Repeat a short title in a light serif on the outer edges.",
+  "exercise": "Fold the pair in half. Each side should still tell a complete small story.",
+  "caution": "Bindery loss can swallow the only connecting mark.",
+  "variants": "Facing seasons / paired specimens",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "procession",
+  "name": "Processional Frieze",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-314457",
+   "x": 51,
+   "y": 56
+  },
+  "look": "Mounted figures cross the page at a similar height. Their repeated profiles make a beat.",
+  "turn": "map",
+  "palette": [
+   "#e6dbcf",
+   "#2b2325",
+   "#b9423e",
+   "#6e4b33"
+  ],
+  "layout": "strips",
+  "font": "caps",
+  "density": 2,
+  "moods": [
+   "bold",
+   "rhythmic",
+   "warm"
+  ],
+  "materials": [
+   "gold",
+   "pigment",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "procession",
+   "frieze",
+   "horsemen"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Maharaja Balwant Singh of Ratlam (r. 1825–57) in Procession with His Relatives and Courtiers",
+    "url": "https://clevelandart.org/art/2018.152"
+   }
+  ],
+  "rule": "Move successive scenes along one ground line. Give the lead position a little extra space.",
+  "type": "Use small capitals below each scene and repeat the identifying number above.",
+  "exercise": "Swap two figures for text panels. Preserve the cadence with a repeated foot rule.",
+  "caution": "Changing figure size can suggest rank. Make the reason for any hierarchy explicit.",
+  "variants": "Parade program / stage sequence",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "colorfield",
+  "name": "Vermilion Ground",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-314125",
+   "x": 66,
+   "y": 39
+  },
+  "look": "A large field of red holds small figures below a much narrower band of sky.",
+  "turn": "swiss-style",
+  "palette": [
+   "#ddd1bd",
+   "#52443d",
+   "#c28f1b",
+   "#666b77"
+  ],
+  "layout": "panorama",
+  "font": "serif",
+  "density": 1,
+  "moods": [
+   "warm",
+   "poetic",
+   "bold"
+  ],
+  "materials": [
+   "gold",
+   "pigment",
+   "paper"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "pahari",
+   "vermilion",
+   "flat color"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Women worshiping a Shiva linga: Devagandhari Ragini of Hindol Raga, from a Ragamala",
+    "url": "https://clevelandart.org/art/2018.87"
+   }
+  ],
+  "rule": "Let a single saturated plane carry the pause between a thin horizon and a small group.",
+  "type": "Set one calm, short line in the quietest strip of the horizon.",
+  "exercise": "Keep the subject below one quarter of the picture. Test three different horizon heights.",
+  "caution": "The sacred subject belongs to its context. Study proportions and leave the iconography intact.",
+  "variants": "Single-scene playbill / suspended title",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "lighthouse",
+  "name": "Architectural Watercolor",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-173965",
+   "x": 58,
+   "y": 53
+  },
+  "look": "The sunlit façades join into a pale strip. Hard blue roof edges break the sky into steps.",
+  "turn": "concrete",
+  "palette": [
+   "#f3e9df",
+   "#333e3c",
+   "#b49e66",
+   "#576357"
+  ],
+  "layout": "panorama",
+  "font": "geo",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "spatial",
+   "precise"
+  ],
+  "materials": [
+   "paper",
+   "pigment"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "lighthouse",
+   "coastal",
+   "watercolor"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Lighthouse Village (also known as Cape Elizabeth)",
+    "url": "https://clevelandart.org/art/1930.851"
+   }
+  ],
+  "rule": "Stack pale rectangles on a long horizontal base. Cut one sharply angled shadow per block.",
+  "type": "Align clear geometric labels to the eaves. Hold all small type at a common size.",
+  "exercise": "Reduce the view to three flat values. Check that neighboring buildings can still be counted.",
+  "caution": "Overstating the shadows makes the horizon recede into a black stripe.",
+  "variants": "Coast directory / waterfront masthead",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "shamsa",
+  "name": "Illuminated Roundel",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-124166",
+   "x": 50,
+   "y": 47
+  },
+  "look": "The small circular center is held in place by long, fine extensions into the margins.",
+  "turn": "illuminate",
+  "palette": [
+   "#f8efdf",
+   "#425364",
+   "#bca077",
+   "#86775e"
+  ],
+  "layout": "seal",
+  "font": "caps",
+  "density": 2,
+  "moods": [
+   "precious",
+   "archival",
+   "ornate"
+  ],
+  "materials": [
+   "gold",
+   "paper",
+   "pigment"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "shamsa",
+   "radiating medallion",
+   "illumination"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Shamsa (recto) from right folio from a double-page frontispiece of a Shahnama (Book of Kings) of Firdausi (940–1019 or 1025)",
+    "url": "https://clevelandart.org/art/1945.169.a"
+   }
+  ],
+  "rule": "Use a central disc with a small number of precise radial marks. Leave the corners almost empty.",
+  "type": "Set the title on a straight central line with two shorter lines of metadata.",
+  "exercise": "Start with four registration points. Reduce the medallion until only the alignment points remain.",
+  "caution": "Look up the manuscript context before borrowing script, sacred forms or ownership marks.",
+  "variants": "Radiant colophon / opening disc",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "rubric",
+  "name": "Calendar Rubrication",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-304397",
+   "x": 32,
+   "y": 36
+  },
+  "look": "Red repeats inside a field of small dark lines, giving the eye several ways into the month.",
+  "turn": "news",
+  "palette": [
+   "#d2c6bb",
+   "#27211b",
+   "#1f4075",
+   "#5e5245"
+  ],
+  "layout": "folio",
+  "font": "book",
+  "density": 3,
+  "moods": [
+   "precise",
+   "archival",
+   "warm"
+  ],
+  "materials": [
+   "ink",
+   "vellum",
+   "gold"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "rubric",
+   "manuscript calendar",
+   "red ink"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Missale: Fol. 8v: December Calendar Page",
+    "url": "https://clevelandart.org/art/2006.154.8.b"
+   }
+  ],
+  "rule": "Reserve a second ink for one class of event. Align it to a narrow date column.",
+  "type": "Use tabular dates with a book serif. Repeat the red event as a short word.",
+  "exercise": "Set a week with three exceptions. Cover the month heading and check whether the sequence is still clear.",
+  "caution": "Color alone leaves the exception invisible on some prints.",
+  "variants": "Liturgical calendar study / rehearsal log",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "iznik",
+  "name": "İznik Tilework",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-95130",
+   "x": 55,
+   "y": 31
+  },
+  "look": "Dark cobalt curves return toward the center between small turquoise patches.",
+  "turn": "tile",
+  "palette": [
+   "#c6cfc4",
+   "#161a1a",
+   "#649b97",
+   "#363a38"
+  ],
+  "layout": "seal",
+  "font": "serif",
+  "density": 3,
+  "moods": [
+   "ornate",
+   "precise",
+   "organic"
+  ],
+  "materials": [
+   "ceramic",
+   "glaze"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "iznik",
+   "fritware",
+   "underglaze"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Wall Tile",
+    "url": "https://clevelandart.org/art/1915.651.a"
+   }
+  ],
+  "rule": "Use a continuous deep line to organize a tile. Introduce a second color only inside the turns.",
+  "type": "Open the counters of the title and repeat the dark outline value in small type.",
+  "exercise": "Mirror a single curve along both edges. Check the join between four corners at once.",
+  "caution": "The enamel colors on screen are approximate. Keep the source link with the palette.",
+  "variants": "Courtyard sign / tiled heading",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "coral",
+  "name": "Monochrome Porcelain",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-447756",
+   "x": 43,
+   "y": 55
+  },
+  "look": "A thin pale lip separates the red curve from its surroundings. The foot almost disappears.",
+  "turn": "soft",
+  "palette": [
+   "#d0cfc8",
+   "#762d26",
+   "#a43d31",
+   "#484746"
+  ],
+  "layout": "seal",
+  "font": "geo",
+  "density": 1,
+  "moods": [
+   "quiet",
+   "warm",
+   "minimal"
+  ],
+  "materials": [
+   "glaze",
+   "ceramic"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "red glaze",
+   "porcelain",
+   "sweets bowl"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Sweets Bowl",
+    "url": "https://clevelandart.org/art/2022.215"
+   }
+  ],
+  "rule": "Make the silhouette do the work. Give one uninterrupted surface a single contrasting rim.",
+  "type": "Use round open letters at medium weight. Keep the caption narrower than the rim.",
+  "exercise": "Remove the shadow and the second highlight. Check whether the opening is still visible.",
+  "caution": "A fine white rim against pale paper vanishes at small sizes.",
+  "variants": "Vessel picker / rounded tab",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "lacquer",
+  "name": "Gilt Lacquer",
+  "family": "Ornament & print",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-154519",
+   "x": 43,
+   "y": 53
+  },
+  "look": "Fine gilded lines continue over the seams of the black drawers.",
+  "turn": "art-deco",
+  "palette": [
+   "#262018",
+   "#e7e6e3",
+   "#d6b68e",
+   "#51473b"
+  ],
+  "layout": "frame",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "dark",
+   "elegant",
+   "precious"
+  ],
+  "materials": [
+   "wood",
+   "lacquer",
+   "gold"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "gilt",
+   "lacquerwork",
+   "commode"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Chest of Drawers (Commode)",
+    "url": "https://clevelandart.org/art/1989.159"
+   }
+  ],
+  "rule": "Place a continuous thin drawing across closed panels. Interrupt it where an open panel reveals content.",
+  "type": "Use a high-contrast serif only at display size. Keep handles clearly labeled.",
+  "exercise": "Open one panel and check that the neighboring lines still explain where it belongs.",
+  "caution": "Distinguish the French object and its chinoiserie decoration from a Chinese source.",
+  "variants": "Cabinet front / evening prospectus",
+  "best": [
+   "w",
+   "p"
+  ]
+ },
+ {
+  "key": "arcade",
+  "name": "Receding Arcade",
+  "family": "Landscape & depth",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-668290",
+   "x": 45,
+   "y": 44
+  },
+  "look": "Each arch contains another until the dark ceiling opens into a pale center.",
+  "turn": "museum",
+  "palette": [
+   "#c6bdae",
+   "#231919",
+   "#a1938b",
+   "#3e3232"
+  ],
+  "layout": "panorama",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "spatial",
+   "archival",
+   "quiet"
+  ],
+  "materials": [
+   "paper",
+   "light",
+   "stone"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "colonnade",
+   "arcade",
+   "albumen"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Agra. The Motee Hasjid in Pearl Mosque. View of the Entire Aisle",
+    "url": "https://clevelandart.org/art/2024.5.42"
+   }
+  ],
+  "rule": "Repeat an opening at decreasing scales. Use the smallest visible opening as a destination.",
+  "type": "Keep the main title close to the observer and all supporting lines on a stable baseline.",
+  "exercise": "Replace every second opening with a blank bay. Check whether the destination still reads.",
+  "caution": "A religious building deserves a specific credit. Adapt the optical interval with care.",
+  "variants": "Hall directory / portal sequence",
+  "best": [
+   "w",
+   "m"
+  ]
+ },
+ {
+  "key": "street",
+  "name": "Albumen Street View",
+  "family": "Margins & lettering",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-522624",
+   "x": 42,
+   "y": 44
+  },
+  "look": "Dense dark signs crowd the sides of a bright vertical channel.",
+  "turn": "web-brutalism",
+  "palette": [
+   "#2c140b",
+   "#ccb6a1",
+   "#b8a08d",
+   "#4d3226"
+  ],
+  "layout": "folio",
+  "font": "grotesk",
+  "density": 3,
+  "moods": [
+   "dark",
+   "spatial",
+   "archival"
+  ],
+  "materials": [
+   "paper",
+   "light"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "canton",
+   "street photography",
+   "albumen print"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Commercial Street, Canton (recto)",
+    "url": "https://clevelandart.org/art/2022.425.a"
+   }
+  ],
+  "rule": "Use side rails of unequal depth around a single bright route. Pull the next action into that route.",
+  "type": "Set short bold labels in the rails and one larger line at the end of the view.",
+  "exercise": "Collapse the left rail to its initials. Keep the current destination identifiable in full.",
+  "caution": "Avoid treating real shop signs as anonymous decorative marks.",
+  "variants": "Market index / alley directory",
+  "best": [
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "collage",
+  "name": "Faceted Still Life",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-715339",
+   "x": 37,
+   "y": 65
+  },
+  "look": "A curved fragment meets a hard black diagonal. Two edges describe the same object differently.",
+  "turn": "dada",
+  "palette": [
+   "#c2bab0",
+   "#181312",
+   "#0d298b",
+   "#43382f"
+  ],
+  "layout": "strips",
+  "font": "block",
+  "density": 3,
+  "moods": [
+   "geometric",
+   "experimental",
+   "tactile"
+  ],
+  "materials": [
+   "paint",
+   "sand",
+   "paper"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "collage",
+   "cubist",
+   "still life"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Still Life",
+    "url": "https://clevelandart.org/art/2026.37"
+   }
+  ],
+  "rule": "Build the view from overlapping planes that each reveal a different part of one object.",
+  "type": "Crop the display word once. Set an uncropped name in a dedicated caption strip.",
+  "exercise": "Show the object from above and from the side. Carry one contour through both cuts.",
+  "caution": "Too many fragments eliminate the common subject.",
+  "variants": "Broken plane / multiple viewpoints",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "motion-study",
+  "name": "Chronophotography",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-156505",
+   "x": 64,
+   "y": 42
+  },
+  "look": "Repeated frames hold the camera still as the gesture changes from one exposure to the next.",
+  "turn": "manual",
+  "palette": [
+   "#d2ccc1",
+   "#4b4540",
+   "#968e84",
+   "#605850"
+  ],
+  "layout": "strips",
+  "font": "mono",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "archival"
+  ],
+  "materials": [
+   "paper",
+   "light"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "motion plate",
+   "sequence",
+   "collotype"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Emptying a Bucket of Water",
+    "url": "https://clevelandart.org/art/1992.220"
+   }
+  ],
+  "rule": "Keep a stable registration point across the whole sequence. Make the difference between frames carry the story.",
+  "type": "Use fixed-width timestamps and short action verbs at the foot of each frame.",
+  "exercise": "Remove alternate frames, then restore only the frame needed to explain the turn.",
+  "caution": "A row of frames implies equal timing. Tell the reader when intervals change.",
+  "variants": "Movement sheet / step recorder",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "chevron",
+  "name": "Chevron Weave",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-131735",
+   "x": 49,
+   "y": 47
+  },
+  "look": "Runs of fine oblique strokes reverse into a continuous zigzag.",
+  "turn": "op-art",
+  "palette": [
+   "#eae5dc",
+   "#372f2f",
+   "#827a6f",
+   "#5b5450"
+  ],
+  "layout": "strips",
+  "font": "geo",
+  "density": 2,
+  "moods": [
+   "geometric",
+   "tactile",
+   "precise"
+  ],
+  "materials": [
+   "textile",
+   "fiber"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "zigzag",
+   "woven chevron",
+   "repeat"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Length of Textile",
+    "url": "https://clevelandart.org/art/1954.315"
+   }
+  ],
+  "rule": "Change the direction of a repeat to mark a section boundary. Keep the repeat length constant.",
+  "type": "Use open geometric numerals with diagonals stronger than the weave.",
+  "exercise": "Turn the pattern into a progress strip. Remove the color and check the reversal at each stage.",
+  "caution": "An arrow-like edge can look clickable. Keep the active control distinct.",
+  "variants": "Woven ticker / reverse twill",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ },
+ {
+  "key": "swan",
+  "name": "Cut-Paper Silhouette",
+  "family": "Emblems & silhouettes",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-120091",
+   "x": 55,
+   "y": 14
+  },
+  "look": "The swan and its reflection share an edge, but the lower shape breaks into bands.",
+  "turn": "atomic",
+  "palette": [
+   "#d1ccc0",
+   "#2e2e2e",
+   "#a5967a",
+   "#514b40"
+  ],
+  "layout": "seal",
+  "font": "block",
+  "density": 1,
+  "moods": [
+   "bold",
+   "organic",
+   "poetic"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "swan",
+   "animal silhouette",
+   "woodcut"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · The Square Book of Animals: The Beautiful Swan",
+    "url": "https://clevelandart.org/art/1940.873"
+   }
+  ],
+  "rule": "Cut one bold silhouette from a dark square. Let the lower edge dissolve into two flat ribbons.",
+  "type": "Carve a short, wide title into the margin. Preserve generous openings in letters.",
+  "exercise": "Draw an animal from memory with one continuous outer contour. Add just one eye.",
+  "caution": "A tiny beak can close against the throat in a small reproduction.",
+  "variants": "Animal alphabet / lakeside emblem",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ]
+ },
+ {
+  "key": "tone-scale",
+  "name": "Lithographic Tone Scale",
+  "family": "Rhythm & sequence",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-164811",
+   "x": 49,
+   "y": 48
+  },
+  "look": "Several steps of tone sit in rows on the same plain page, making a small difference measurable.",
+  "turn": "data",
+  "palette": [
+   "#dad6cc",
+   "#53504b",
+   "#cec4b6",
+   "#68635d"
+  ],
+  "layout": "strips",
+  "font": "mono",
+  "density": 3,
+  "moods": [
+   "quiet",
+   "technical",
+   "precise"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "toning",
+   "density chart",
+   "lithography"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Art of the Lithograph: Toning Samples, Plate XVI ",
+    "url": "https://clevelandart.org/art/2006.194.12"
+   }
+  ],
+  "rule": "Separate each change of value with a constant paper gutter. Number the bands before labeling the extremes.",
+  "type": "Use tabular figures aligned by decimal and add a unit to the heading.",
+  "exercise": "Print five equal strips and cover their numbers. Can a reader recover the order?",
+  "caution": "Perceived lightness is uneven. Label measured values separately from visual estimates.",
+  "variants": "Calibration card / grayscale key",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ]
+ }
+]

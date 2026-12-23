@@ -1,0 +1,418 @@
+"use strict"
+const content=$('#content'),modal=$('#modal')
+let page='explore',q='',filters={},limit=32,section='guides',mixPick=0,trail=null,queue=[],current=null,expanded='',mixForExport,filterOpen=false,restoring=null,refGroup='',previousMix=null
+const filterItems={
+ Mood:opt(uniq(guides.flatMap(g=>g.moods)).sort()),
+ Material:opt(uniq(guides.flatMap(g=>g.materials)).sort()),
+ Era:opt(uniq(guides.map(g=>g.era))),
+ Density:opt(den.slice(1)),
+ Medium:Object.entries(mediumNames),
+ Family:opt(uniq(guides.map(g=>g.family)))
+}
+const saved=k=>S.saved.includes(k)
+const saveButton=k=>ib('save','book',(saved(k)?'Unsave ':'Save ')+allName(k),k,'bookmark'+(saved(k)?' saved':''),saved(k))
+const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compare.includes(k)?'Remove from comparison · ':'Compare ')+allName(k),k,'cmp')
+const holdIcon=()=>icon('trail')
+function header(){
+ $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
+ '<nav>'+html([['explore','Explore'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'</nav>'+
+ `<div class="actions line">${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
+}
+function card(g,why=''){
+ const w=g.image,k=g.key
+ return `<article class="card">
+ <button data-act="detail" data-id="${k}" class="cover" aria-label="Open ${e(g.name)}">${artView(g)}</button>
+ ${!w?cmpButton(k):''}
+ <div class="meta"><div>${btn('detail',e(g.name),'name',k)}
+ <div class="desc">${e(why||(w?g.family+' · '+g.date:g.family))}</div></div>${saveButton(k)}</div>
+ </article>`
+}
+const grid=(list,why=()=>'',cls='')=>`<div class="grid ${S.small?'compact':''} ${cls}">${html(list,g=>card(g,why(g)))}</div>`
+const search=(placeholder)=>`<div class="search">${icon('search')}<input type="search" id="query" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${page==='explore'&&!modal.open?ib('picture','picture','Find by image'):''}</div>`
+const sizeButtons=()=>`<div class="seg sizes">${ib('size','grid','Large thumbnails','large',!S.small?'on':'')}${ib('size','compact','Small thumbnails','small',S.small?'on':'')}</div>`
+const pickFilter=k=>`<label class="drop ${filters[k]?'chosen':''}">${e(filters[k]?(k==='Medium'?mediumNames[filters[k]]:cap(filters[k])):k)}${icon('down')}<select data-filter="${k}" aria-label="${k}">${options([['','Any '+k.toLowerCase()],...filterItems[k]],filters[k])}</select></label>`
+function explore(){
+ return `<div class="title"><h1>Explore styles</h1><div class="line">
+ ${btn('tryBridge','<span class="bridgeTaste">'+artView(item('swan'))+artView(item('y2k'))+'</span> Bridge two images','outline enterBridge')}
+ ${btn('surprise',icon('dice')+'Surprise me','black')}</div></div>
+ <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…'):search(matchMedia('(max-width:600px)').matches?'Search styles or moods…':'Search styles, moods, or describe a feeling…')}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
+ ${section==='works'?btn('randomWork',icon('dice')+' Random work','outline'):btn('filters',icon('filters')+'Filters'+(Object.values(filters).filter(Boolean).length?' ('+Object.values(filters).filter(Boolean).length+')':''),'outline '+(filterOpen?'chosen':''))}${sizeButtons()}</div>
+ ${filterOpen?`<div class="filterwell"><div class="line">${Object.keys(filterItems).map(pickFilter).join('')}<input id="neg" aria-label="Exclude" value="${e(filters.Exclude||'')}" placeholder="Exclude e.g. neon, glass">${btn('reset','Clear all','text')}</div>
+ <div class="line"><span>Try a brief</span>${btn('preset','Museum after hours','soft','cabinet')}${btn('preset','Newspaper × synth × transit','soft','fusion')}</div></div>`:''}
+ <div id="results"></div>`
+}
+function resultBar(n,isSearch){
+ return `<div class="resultline"><div class="switch">${html([['guides','Style guides'],['studies','Object studies'],['works','Museum works']],([k,title])=>btn('section',title+' <span>'+number(k===section?n:k==='works'?queryCollection(works,q).length:rank(q,filters).filter(r=>k==='guides'||r.g.look).length)+'</span>',section===k?'active':'',k))}</div>
+ ${isSearch?btn('reset','Clear all '+icon('close'),'text'):btn('shuffle',icon('shuffle')+'Shuffle','text')}</div>`
+}
+const highlights=[1,207,347,150,308,370,255,269,95,355,208,146,384,191,137,101,16,314,373,8,216,396,242,278,156,124,246,71,337,147,171,111,39,67].map(i=>works[i]).filter(Boolean)
+const orderedWorks=uniq([...highlights,...works])
+let illustrated=false,shuffled=null
+function results(){
+ const searchOn=!!q||Object.values(filters).some(Boolean)
+ const g=rank(q,filters), hits=new Map(g.map(({g,hits})=>[g.key,hits]))
+ let arr=section==='works'?queryCollection(orderedWorks,q):g.filter(x=>section==='guides'||x.g.look).map(x=>x.g)
+ if(shuffled)arr.sort((a,b)=>shuffled.get(a.key)-shuffled.get(b.key))
+ const parsed=parse(q)
+ let banner=''
+ const recipe=/synth/i.test(q)&&/newspaper|newsprint/i.test(q)&&/transit|metro/i.test(q)
+ if(recipe&&section==='guides')banner=`<div class="match"><b>Newspaper × Analog Synthesizer × Transit Atlas</b>${btn('recipe','Try this mix '+icon('arrow'),'black','0')}</div>`
+ else if(arr.length&&section!=='works'&&searchOn)banner=`<div class="match"><span><b>${e(arr[0].name)}</b> · ${e([...hits.get(arr[0].key),...Object.values(filters).filter(Boolean).map(v=>mediumNames[v]||v)].slice(0,6).join(' · ')||'Closest match')}${parsed.neg.length?' · excluding '+e(parsed.neg.join(', ')):''}</span>${btn('branch','Go further '+icon('trail'),'outline',arr[0].key)}</div>`
+ let none=`<div class="empty"><h2>No matches here</h2><p>${Object.values(filters).some(Boolean)?'Relax the filters or try just one quality.':'Try a material, such as brass, or explore the historical index.'}</p><div class="line">${btn('reset','Reset search','black')}${btn('preset','Try quiet + uncanny','outline','quiet')}${btn('lookup','Search the index','outline')}</div></div>`
+ let note=section==='works'?'<p class="intro">Cleveland Museum of Art · Pick a work to inspect it, borrow a palette or follow its visual relatives in Drift.</p>':''
+ if(section==='studies')note='<p class="intro">A selection from the guides. Open a study to magnify a detail in the original work and see what you could borrow.</p>'
+ const currentList=arr.slice(0,limit)
+ queue=currentList
+ $('#results').innerHTML=resultBar(arr.length,searchOn)+note+banner+(arr.length?grid(currentList,a=>{
+ let h=hits.get(a.key)
+ return h?.length&&q?'Matched '+h.slice(0,3).join(' · '):''
+ })+more(arr):none)
+}
+const more=arr=>arr.length>limit?`<div class="load">${btn('more',icon('plus')+' Show more','outline')} ${limit} of ${number(arr.length)}</div>`:''
+function termRow(t){
+ return `<article class="term"><div>${t.example?btn("detail",artView(item(t.example.work)),"study",t.key,"Explore "+t.name):""}${btn('detail',e(t.name),'name',t.key)}<small>${e(t.group)} · ${e(t.path.at(-1)||'Getty AAT')}</small></div><p>${e(t.description)}</p>${saveButton(t.key)}</article>`
+}
+function indexPage(){
+ return `<div class="title"><h1>Design index</h1>${btn('about','Sources & credits '+icon('out'),'outline')}</div>
+ <p class="intro">A research shelf of movements, motifs and techniques from the Getty Art &amp; Architecture Thesaurus. Open a term for the full note and related entries.</p>
+ <div class="tools">${search('Try herringbone, tenebrism or woodcut…')}<label class="only"><input type="checkbox" id="illustrated" ${illustrated?'checked':''}> With artwork</label><select id="refGroup" aria-label="Index group">${options([['','All categories'],...opt(uniq(dictionary.map(v=>v.group)))],refGroup)}</select>${btn('randomTerm',icon('dice')+' Random term','outline')}</div><div id="indexRows"></div>`
+}
+const indexMatches=()=>queryCollection(dictionary,q).filter(t=>(!refGroup||t.group===refGroup)&&(!illustrated||t.example))
+function showTerms(){
+ let arr=indexMatches()
+ queue=arr.slice(0,limit)
+ $('#indexRows').innerHTML=`<div class="between"><p>${number(arr.length)} entries</p>${q||refGroup||illustrated?btn('reset','Reset','text'):''}</div>`+(arr.length?html(queue,termRow)+more(arr):'<div class="empty">No matching terms. '+btn('reset','Browse all terms','outline')+'</div>')
+}
+function savedPage(){
+ let list=S.saved.map(item).filter(Boolean)
+ queue=list
+ return `<div class="title"><h1>Saved</h1>${list.length||S.mixes.length?btn('backup',icon('download')+'Export collection','outline'):''}</div>
+ ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,(mx,i)=>'<div class="between savedMix">'+btn('savedMix',e(mixName(mx))+' '+icon('arrow'),'text',i)+ib('removeMix','close','Remove saved mix',i)+'</div>'):''}
+ ${list.some(g=>!g.group)?'<h2>Visuals</h2>'+grid(list.filter(g=>!g.group)):''}
+ ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}
+ ${!list.length&&!S.mixes.length?'<div class="empty">'+icon('book')+'<h2>Start a collection</h2><p>Bookmark a style, a museum work or an index entry. Your picks stay in this browser.</p>'+route('explore','Explore styles','black')+'</div>':''}
+ ${S.history.length?'<h2>Recently viewed</h2>'+grid(S.history.map(item).filter(g=>g&&!g.group).slice(0,8)):''}`
+}
+
+const editorial=[
+ ['When the lights go out','What happens when a specimen label becomes the only source of light?','natural cyano cabinet liminal radar',['Number each subject.','Trade outlines for the trace of light.','Keep the number. Turn the ground almost black.','Take the specimen away and leave the room.','Replace the vanished object with a signal.']],
+ ['Machines you can almost touch','Follow the click of a switch from an ocean liner to a pixel.','streamline tape synth panel os',['Pull the eye forward with a continuous line.','Break the line into plastic keys.','Make every signal visible at the surface.','Scale the most urgent control up to a fist.','Recreate that sense of depth in two pixels.']],
+ ['When ink misbehaves','Find the exact point where a print defect becomes the composition.','press riso new-wave-typo zine grunge',['Pressure gives each letter a different edge.','The gap between inks becomes a new color.','Let one word slip off its baseline.','Cut through the photograph and move it by hand.','Take away enough ink to make the paper speak.']],
+ ['Room for a curve','A path from the natural world into a purely optical one.','wood craft art-nouveau psychedelic-posters op-art',['Look at the contour of a wing.','Repeat the contour until it forms the background.','Let one stem grow beyond the repeat.','Fill the spaces it leaves with letters.','Take away the letters. Can the stripes alone imply depth?']],
+ ['Reading a city','Five ways to orient someone without a north arrow.','concrete blue map iso board'.replace('board','graph'),['Let a shadow reveal the entrance.','Take the roof off and label each part.','Sacrifice true distance for readable connections.','Give the stops height and a point of view.','Ignore geography and map only relationships.']],
+ ['Yesterday’s tomorrow','Four futures and a doorway back to the present.','space y2k aero solar ma',['Reduce the room to a capsule.','Polish its skin into an orbit.','Let the sky into the screen.','Ask what would make that landscape habitable.','Come home to a single branch.']]
+,['From thread to screen','Watch a line of thread turn into a pixel.','ikat brocade lace chevron pixel-art',['Start at the soft edge of a dyed stripe.','Pull a small figure away from its neighbors.','Replace that figure with the holes around it.','Let each cell change the direction of a line.','Choose the smallest unit that will hold the gesture.']],
+ ['The shape of a pause','How empty space changes the speed of reading.','shamsa moon-window swan coral min',['Stretch the interval around a radiating center.','Cut a window into the silence.','Let the white paper draw the curve of the neck.','Leave only a sliver of light on the rim.','Set the words where that sliver was.']],
+ ['A page keeps time','Read a motion study as an interface.','rubric trestle procession motion-study manual',['Let the second ink keep the beat.','Shorten each interval with distance.','Keep one ground line for all the figures.','Hold the view still and let a movement change.','Turn one instant into an instruction.']],
+ ['A city in the rain','Begin with a weather effect and end at a switch.','night-rain wet-pavement street gantry panel',['Let rain pass over two planes.','Translate light into a broken reflection.','Keep a bright lane between dark signs.','Cut that lane into a series of windows.','Put each window under its own control.']]
+]
+function trails(){
+ if(!trail)return `<div class="title"><h1>Visual trails</h1>${btn('surprise',icon('dice')+' Surprise me','black')}</div><div class="paths">${html(editorial,([title,sub,keys],i)=>btn('curated',`<span class="stack">${html(keys.split(' ').slice(0,3),k=>artView(item(k)))}</span><span class="between"><strong>${title}</strong>${icon('arrow')}</span><span>${sub}</span>`,'path',i))}</div>`
+ const {steps,hold,title,notes}=trail
+ const origin=steps[0]
+ queue=steps
+ const candidates=trail.pool||trailPool()
+ const holds=tags(origin).filter(t=>candidates.filter(g=>tags(g).includes(t)).length>=5)
+ return `<div class="title"><h1>${e(title)}</h1>${btn('trailsHome','All trails','outline')}</div>
+ <div class="trailhead line">${notes?'':'<b>Keep</b>'+`<select id="hold" aria-label="Keep one quality">${options([['','Nothing fixed'],...opt(holds)],hold)}</select>`}
+ ${btn('newTrail',icon('shuffle')+' Take another path','outline')}${btn('saveTrail',icon('book')+' Save all five','black')}</div>
+ <div class="journey">${html(steps,(g,i)=>`<div><div class="stop">${pad(i)} ${i<4?icon('arrow'):''}</div>${card(g)}<p>${e(notes?notes[i]:i?(hold?'Keep '+hold+'. ':'')+(g.layout===origin.layout?'Change the surface to '+g.materials.join(' and ')+'.':arrangements[g.layout][0]):g.rule)}</p>${btn('branch','Branch here '+icon('trail'),'text',g.key)}</div>`)}</div>
+ <div class="line">${btn('trailCompare',icon('compare')+' Compare first, middle & last','outline')}${btn('trailRecipe',icon('mix')+' Mix the three','outline')}</div>`
+}
+function trailPool(){
+ let pool=rank('',{Exclude:[...parse(q).neg,filters.Exclude].filter(Boolean).join(' ')}).map(r=>r.g)
+ return pool.length>=5?pool:guides
+}
+function journey(g,hold=''){
+ let pool=page==='trails'&&trail?.pool||trailPool()
+ if(!pool.includes(g))pool=[g,...pool]
+ trail={steps:five(g,hold,pool),pool,hold,title:hold?'Five directions · '+cap(hold):'Five degrees from '+g.name}
+ go('trails')
+}
+function show(title,body,cls='',extra=''){
+ if($('#status',modal))document.body.append($('#status'))
+ modal.className=cls
+ modal.innerHTML=`<div class="dialogbar"><h2 id="dialog-title">${e(title)}</h2><div class="line">${extra}${ib('close','close','Close')}</div></div><div class="inside">${body}</div>`
+ if(!modal.open){restoring=document.activeElement;modal.showModal()}
+ modal.scrollTop=0
+ $('[data-act="close"]',modal).focus({preventScroll:true})
+}
+function hide(){if(modal.open)modal.close();current=null;expanded=''}
+modal.addEventListener('close',()=>{
+ if(modal.open)return
+ current=null;expanded=''
+ document.body.append($('#status'))
+ if(restoring?.isConnected)restoring.focus({preventScroll:true})
+})
+modal.addEventListener('click',ev=>{if(ev.target===modal){let b=modal.getBoundingClientRect();if(ev.clientX<b.x||ev.clientX>b.right||ev.clientY<b.y||ev.clientY>b.bottom)hide()}})
+function workExample(g){
+ const w=item(g.example.work),f=g.example.field
+ return `<h3>Object to study</h3>${btn('detail',artView(w)+'<strong>'+e(w.name)+'</strong>','studyFull',w.key)}<p>${e(w.date)} · Cleveland Museum of Art · CC0</p><small>Shared language in the ${{culture:'place or period',title:'title',technique:'technique'}[f]} · ${e(f==='culture'?w.place:w[f])}. This is a research lead. The museum and Getty catalog their records separately.</small><div class="line actions">${btn('detail','Inspect work','outline',w.key)}${btn('borrow','Use palette','black',w.key)}</div>`
+}
+function showDetail(k){
+ const g=item(k)
+ if(!g)return
+ current=k;expanded=''
+ S.history=uniq([k,...S.history]).slice(0,20);persist()
+ let pos=queue.indexOf(g),extra=ib("share","copy","Copy public link",k)+(pos>=0&&queue.length>1?ib('prev','back','Previous')+ib('next','arrow','Next'):'')+saveButton(k)
+ if(g.group){
+  const related=dictionary.filter(t=>t!==g&&t.path.at(-1)===g.path.at(-1)).sort((a,b)=>Math.abs(dictionary.indexOf(g)-dictionary.indexOf(a))-Math.abs(dictionary.indexOf(g)-dictionary.indexOf(b))).slice(0,5)
+  const keyword=g.name.split(' (')[0].toLowerCase()
+  let r=works.filter(w=>blobs.get(w.key).includes(fmt(keyword))).slice(0,3)
+  show(g.name,`<div class="reading"><small>${e([g.group,...g.path].join(' / '))}</small><p>${e(g.description)}</p>${external(g.url,'Getty AAT · full record (CC0)')}
+  ${g.example?workExample(g):""}
+  ${r.length&&!g.example?'<h3>Matching museum records</h3>'+grid(r):''}
+  <h3>Nearby terms</h3><div class="line">${html(related,t=>btn('detail',e(t.name),'soft',t.key))}</div>
+  <h3>Take a note</h3>${btn('copyTerm',icon('copy')+' Copy with citation','outline',k)} ${btn('useTerm','Add to project brief','black',k)}</div>`,'',extra);return
+ }
+ if(g.image){
+  const peak=g.edge.indexOf(Math.max(...g.edge))
+  show('Museum work',`<div class="detail"><div><button data-act="inspect" data-id="${g.key}" class="zoomTarget"><img class="museum" src="${g.image}" alt="${e(g.name)}"><span>${icon('focus')} Inspect</span></button></div><div>
+  <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
+  ${palette(g.colors)}
+  ${studyFor(g)}
+  <h3>Borrow the balance</h3><p>The ${['left','middle','right'][peak]} third has the most variation between neighboring rows of pixels. Try anchoring the main image there and leave the quieter area for type.</p><small>Local image analysis · estimated colors, including the background</small>
+  <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+' Use in mixer','black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
+  <p>${external(g.url,'Cleveland Museum of Art · '+g.accession)}<br>${e(g.credit)} · CC0</p></div></div>`,'wide',extra);return
+ }
+ let neighbors=guides.filter(x=>x!==g).sort((a,b)=>distance(g,a)-distance(g,b))
+ const close=g.turn||({cabinet:'natural',natural:'field',synth:'tape',map:'topo',news:'ency'})[g.key]
+ show(g.family,`<div class="detail"><div>
+ ${btn('inspect',artView(g,'feature')+'<span>'+icon('focus')+' Inspect</span>','zoomTarget',k,'Inspect '+g.name)}<div class="between"><small>${g.look?'Cleveland Museum of Art · CC0':g.art.kind+' · original interpretation'}</small>${ib('affinity','search','Find related museum colors',k)}</div>
+ ${palette(g.palette)}
+ <h3>Follow a connection</h3><div class="pairs">${html([item(close)||neighbors[0],neighbors.at(-1)],(n,i)=>btn('detail',artView(n)+'<span><small>'+(i?'A sharp turn':'Next door')+'</small>'+e(n.name)+'</span>','neighbor',n.key))}</div>
+ <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('branch',holdIcon()+' Start a trail','outline',k)}${btn('affinity','See museum echoes '+icon('arrow'),'text',k)}</div>
+ </div><div class="guide">
+ <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
+ ${g.look?'<div class="observation"><small>LOOK CLOSELY</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
+ <p class="leadText">${e(g.rule)}</p>
+ <div class="line actions">${btn('remix',icon('mix')+' Use in mixer','black',k)}${btn('compare',icon('compare')+(S.compare.includes(k)?' Added':' Compare'),'outline',k)}${btn('brief','Get brief','text',k)}</div>
+ <h3>Typography</h3><p>${e(g.type)}</p><h3>Composition · ${layoutNames[g.layout]}</h3><p>${e(arrangements[g.layout][0])}</p>
+ <div class="exercise"><h3>Try this</h3>${e(g.exercise)}</div>
+ <h3>Watch for</h3><p>${e(g.caution)}</p>
+ <h3>Variations</h3><p>${e(g.variants)}</p>
+ <h3>Start with</h3><div class="line">${html(g.best,m=>btn('launch',icon(mediumIcons[m])+mediumNames[m],'soft',k+'|'+m))}</div>
+ <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+'</div>')}
+ <small>Era and qualities describe this interpretation. Reference links lead to further reading.</small></div></div>`,'wide',extra)
+}
+function affinity(k){
+ const g=item(k),other=g.image?guides:works
+ const src=g.colors||g.palette
+ queue=nearestColors(src,other).slice(0,9)
+ current=null
+ show('Color relatives',`<div class="seed">${artView(g)}<div><h2>${e(g.name)}</h2>${colorBands(src)}</div></div><p>Closest palettes by perceptual color distance. A visual resemblance doesn’t imply a historical link.</p>${grid(queue)}`,'wide echoes')
+}
+function getRecipe(id){
+ return id==='mix'?S.mix:getMix(id)
+}
+function chooseIngredient(i){
+ mixPick=+i;current=null
+ show('Choose '+roleNames[i].toLowerCase(),search('Search ingredients…')+'<div id="choices"></div>','wide')
+ $('#query',modal).value='';$('#query',modal).focus();choices('')
+}
+function choices(s){
+ const arr=rank(s).map(r=>r.g)
+ if(mixPick===1)arr.push(...queryCollection(works,s).filter(w=>s||saved(w.key)).slice(0,24))
+ $('#choices').innerHTML='<p>'+(mixPick===1?'Includes saved museum works. Search to find others.':'Choose a visual guide.')+'</p><div class="picks">'+html(arr,g=>btn('ingredient',artView(g)+'<span>'+e(g.name)+'</span>','pick',g.key))+'</div>'+(!arr.length?'No ingredients found. Try a simpler term.':'')
+}
+function edit(){
+ let c=S.custom,p=project(),mine=S.case==='Your content'
+ show('Edit content',`<form id="edit"><label>Project title<input name="title" value="${e(p.title)}" required></label>
+ <label>Subtitle<input name="subtitle" value="${e(p.subtitle)}"></label>
+ <label>Records · one per line<small>Separate title, caption and details with a vertical bar |</small><textarea name="list" rows="7">${e(mine?c.list:p.records.map(r=>r.slice(0,3).join(' | ')).join('\n'))}</textarea></label>
+ <label>Project brief · included with every export<textarea name="brief" rows="3" placeholder="Audience, task, constraints…">${e(c.brief)}</textarea></label>
+ <button class="black" type="submit">Use this content ${icon('arrow')}</button></form>`)
+}
+function showBrief(id){
+ current=null
+ mixForExport=getRecipe(id)
+ show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),S.medium)}</select>${btn('edit','Edit content','outline')}</div>
+ <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport))}</textarea>
+ <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
+}
+function editCompare(){
+ show('Choose up to three styles',`<div class="between"><span id="count">${S.compare.length} selected</span>${btn('viewCompare','View comparison','black')}</div><div class="picks">${html(guides,g=>btn('compare',artView(g)+'<span>'+e(g.name)+'</span>','pick '+(S.compare.includes(g.key)?'picked':''),g.key))}</div>`,'wide')
+}
+function enlarge(k){
+ expanded=k
+ show(mixName(getRecipe(k)),`<div class="stage">${proof(getRecipe(k))}</div><div class="line actions">${btn('print','Print preview','outline')}${btn('brief','Get brief','black',k)}</div>`,'wide enlarging')
+}
+
+function draw(){
+ header()
+ content.innerHTML=({explore,drift,compare:comparison,mixer,index:indexPage,saved:savedPage,trails})[page]()
+ if(page==='explore')results()
+ if(page==='index')showTerms()
+}
+function go(dest){
+ if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
+ hide()
+ if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
+ page=dest
+ if(location.hash!=='#'+dest)history[location.hash.includes('/')?'replaceState':'pushState']({},'','#'+dest)
+ draw();window.scrollTo(0,0)
+}
+function urlChange(){
+ const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
+ if(r==='studies'){go('explore');actions.section('studies');return}
+ if(r==='style'&&item(id)){go('explore');showDetail(id);return}
+ if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
+ if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}
+ if(r==='trail'&&editorial[+id]){actions.curated(id);return}
+ if(r==='trails')trail=null
+ go(['mixer','compare','index','trails','saved'].includes(r)?r:'explore')
+}
+window.addEventListener('popstate',urlChange)
+function reset(v=''){q=v;filters={};limit=32;section='guides';shuffled=null;refGroup='';illustrated=false;draw()}
+function setMix(mx){
+ S.mix=mx.slice();S.locks=[false,false,false];previousMix=null;persist();go('mixer')
+}
+function refreshMarks(k){
+ persist();header()
+ if(page==='saved'||page==='compare')draw()
+ $$('button[data-id="'+k+'"].bookmark').forEach(b=>b.outerHTML=saveButton(k))
+ $$('button[data-id="'+k+'"].cmp').forEach(b=>b.outerHTML=cmpButton(k))
+}
+function step(delta){
+ let pos=queue.indexOf(item(current))
+ if(pos>=0&&queue.length>1)showDetail(queue[(pos+delta+queue.length)%queue.length].key)
+}
+const actions={
+ ...driftActions,
+ picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
+ save:k=>{
+  S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
+  refreshMarks(k);toast(saved(k)?'Saved to your collection':'Removed from saved')
+ },
+ color:copy,
+ compare:k=>{
+  if(S.compare.includes(k))S.compare=S.compare.filter(v=>v!==k)
+  else if(S.compare.length<3)S.compare.push(k)
+  else{toast('Three styles selected. Remove one in Compare first.');return}
+  refreshMarks(k)
+  if(modal.open&&$('#count',modal)){
+   $('#count',modal).textContent=S.compare.length+' selected'
+   $$('[data-act=compare]',modal).forEach(b=>b.classList.toggle('picked',S.compare.includes(b.dataset.id)))
+  }else if(modal.open&&current===k){
+   const b=$('[data-act=compare]',modal)
+   if(b)b.innerHTML=icon('compare')+(S.compare.includes(k)?' Added':' Compare')
+  }
+  toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
+ },
+ saveMix:()=>{
+  if(!S.mixes.some(m=>m.join()===S.mix.join()))S.mixes.unshift(S.mix.slice())
+  persist();header();toast('Mix saved')
+ },
+ removeMix:i=>{S.mixes.splice(+i,1);persist();draw()},
+ savedMix:i=>setMix(S.mixes[+i]),
+ backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(item))},null,2),'application/json'),
+ reset:()=>reset(),
+ preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
+ section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
+ size:id=>{S.small=id==='small';persist();draw()},
+ filters:()=>{filterOpen=!filterOpen;draw()},
+ more:()=>{const n=queue.length;limit+=40;if(page==='index')showTerms();else results()
+  if(queue[n])$('[data-act=detail][data-id="'+queue[n].key+'"]',content)?.focus({preventScroll:true})},
+ shuffle:()=>{shuffled=new Map(shuffle([...guides,...works]).map((g,i)=>[g.key,i]));results()},
+ lookup:()=>{let prev=q;go('index');reset(prev)},
+ randomWork:()=>showDetail(sample(queryCollection(works,q))?.key||sample(works).key),
+ randomTerm:()=>showDetail(sample(indexMatches())?.key||sample(dictionary).key),
+ copyTerm:k=>copy(item(k).name+'\n'+item(k).description+'\nGetty AAT (CC0) · '+item(k).url),
+ useTerm:k=>{const g=item(k);S.custom.brief+='\nResearch reference · '+g.name+' (Getty AAT, CC0) '+g.url+'\n'+g.description;persist();go('mixer');toast('Reference added to the design brief')},
+ tag:t=>{go('explore');reset(t)},
+ surprise:()=>{const picks=rank(q,filters).map(x=>x.g);journey(sample(picks.length?picks:guides))},
+ branch:k=>journey(item(k)),
+ curated:i=>{let [title,sub,keys,notes]=editorial[+i];trail={title,notes,steps:keys.split(' ').map(item)};go('trails')},
+ trailsHome:()=>{trail=null;go('trails')},
+ newTrail:()=>journey(trail.steps[0],trail.hold),
+ saveTrail:()=>{S.saved=uniq([...trail.steps.map(x=>x.key),...S.saved]);persist();draw();toast('Trail saved as five styles')},
+ trailCompare:()=>{S.compare=[0,2,4].map(i=>trail.steps[i].key);persist();go('compare')},
+ trailRecipe:()=>setMix([0,2,4].map(i=>trail.steps[i].key)),
+ affinity,remix:k=>{
+  const {med}=parse(q)
+  if(med.length)S.medium=med[0]
+  if(k==='cabinet'&&S.case!=='Your content'){S.case='Museum register';S.medium='d';S.selected=0}
+  setMix(getMix(k))
+ },
+ launch:s=>{let [k,m]=s.split('|');S.medium=m;setMix(getMix(k))},
+ borrow:k=>setMix([S.mix[0],k,S.mix[2]]),
+ choose:editCompare,viewCompare:()=>go('compare'),
+ load:()=>show('Start with a recipe','<div class="recipes">'+html(starter,(m,i)=>btn('recipe','<span class="stack">'+html(m,k=>artView(item(k)))+'</span>'+e(['The instrument guide','Museum after hours','Ink in a quiet room','Botanical telemetry'][i])+' '+icon('arrow'),'path',i))+'</div>'),
+ recipe:i=>{S.medium=+i===1?'d':'m';if(S.case!=='Your content')S.case=+i===1?'Museum register':'Field guide';S.selected=0;setMix(starter[+i])},
+ pick:chooseIngredient,
+ ingredient:k=>{S.mix[mixPick]=k;persist();hide();draw()},
+ lock:i=>{S.locks[i]=!S.locks[i];persist();draw();$$('[data-act=lock]')[i].focus({preventScroll:true})},
+ roll:()=>{previousMix=S.mix.slice();S.mix=S.mix.map((k,i)=>S.locks[i]?k:sample(guides.filter(g=>g.key!==k)).key);persist();draw();$('[data-act=roll]').focus({preventScroll:true})},
+ undo:()=>{if(previousMix){S.mix=previousMix;previousMix=null;persist();draw()}},
+ medium:m=>{S.medium=m;persist();draw();$('[data-act=medium][data-id="'+m+'"]').focus({preventScroll:true})},
+ entry:(i,b)=>{
+  S.selected=+i;persist()
+  let par=b.closest('[data-proof],#working,.enlarging .stage')
+  let next=b.classList.contains('pNext')
+  $$('[data-proof],#working,.enlarging .stage').forEach(p=>p.innerHTML=proof(p.id==='working'?S.mix:getRecipe(p.dataset.proof||expanded)))
+  $(next?'.pNext':'.selected',par)?.focus({preventScroll:true})
+ },
+ edit,brief:showBrief,expand:enlarge,
+ prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
+ export:showBrief,copyBrief:()=>copy($('#brief').value),
+ md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
+ json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(item),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
+ print:()=>window.print(),
+ keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo the last shuffle in Mixer'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
+ about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(dictionary.length)} historical index terms. No generated combinations count toward those totals.</p>
+ <h3>Design guides</h3><p>Original interpretations developed from the local Style Atlas. Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The 36 object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
+ <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
+ <h3>Historical index</h3><p>Contains information from the ${external('https://data.getty.edu/vocabularies/docs/','Getty Art & Architecture Thesaurus')} (CC0). Consulted December 2026. Selected English scope notes may reflect older cataloging language. Study the original context before adapting a motif.</p>
+ <p>Fonts distributed with their licenses in assets/type. Saved lists and custom text live in this browser. Dropped pictures are analyzed in this tab and never uploaded. A Drift link contains only catalog keys and controls. Outside reference links require internet access. GitHub Pages logs visitor IP addresses for security.</p><a href="tour.html">Illustrated tour ${icon('out')}</a></div>`)
+}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a[href^="#"]')
+ if(a&&a.hash!=='#content'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();if(a.hash==='#trails')trail=null;go(a.hash.slice(1));return}
+ const b=ev.target.closest('[data-act]')
+ if(b&&!b.disabled)actions[b.dataset.act]?.(b.dataset.id,b)
+})
+document.addEventListener('input',ev=>{
+ let t=ev.target
+ if(t.id==='query'){
+  if(modal.open){choices(t.value);return}
+  q=t.value;limit=32;shuffled=null
+  if(page==='index')showTerms();else results()
+ }
+ if(t.id==='neg'){filters.Exclude=t.value;results()}
+})
+document.addEventListener('change',ev=>{
+ const t=ev.target
+ if(t.dataset.filter){
+  filters[t.dataset.filter]=t.value;limit=32;draw()
+  $$(`[data-filter="${t.dataset.filter}"]`).find(x=>x.getClientRects().length)?.focus({preventScroll:true})
+ }
+ if(t.id==='hold')journey(trail.steps[0],t.value)
+ if(t.id==='illustrated'){illustrated=t.checked;limit=32;showTerms()}
+ if(t.id==='refGroup'){refGroup=t.value;showTerms()}
+ if(t.id==='scenario'){S.case=t.value;S.selected=0;persist();draw();if(S.case==='Your content'&&!S.custom.title)edit()}
+ if(t.id==='briefMedium')$('#brief').value=brief(mixForExport,t.value)
+ if(t.classList.contains('swap')){if(!S.compare.length)S.compare=['swiss-style','cabinet','map'];S.compare[S.compare.indexOf(t.dataset.old)]=t.value;persist();draw()}
+})
+document.addEventListener('submit',ev=>{
+ if(ev.target.id!=='edit')return
+ ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
+ hide();if(!['compare','mixer'].includes(page))go('mixer');else draw()
+})
+document.addEventListener('keydown',ev=>{
+ if(ev.target.matches('input,select,textarea,[contenteditable]'))return
+ if(ev.ctrlKey||ev.metaKey){if(ev.key==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();actions.undo()}return}
+ if(ev.key==='?'&&!modal.open)actions.keys()
+ if(ev.key==='/'&&!modal.open){ev.preventDefault();if(!$('#query'))go('explore');$('#query').focus()}
+ if(modal.open&&current){
+  if(ev.key==='ArrowLeft')step(-1)
+  if(ev.key==='ArrowRight')step(1)
+  if(ev.key.toLowerCase()==='s')actions.save(current)
+ }
+ if(ev.target.matches('.entry')&&['ArrowDown','ArrowUp'].includes(ev.key)){
+  ev.preventDefault()
+  const rows=$$('.entry',ev.target.closest('.rows'))
+  rows[(rows.indexOf(ev.target)+(ev.key==='ArrowUp'?-1:1)+rows.length)%rows.length].click()
+ }
+})
+urlChange()

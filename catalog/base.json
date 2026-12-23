@@ -1,0 +1,2369 @@
+{
+ "styles": [
+  {
+   "name": "Swiss Modernism",
+   "key": "swiss-style",
+   "family": "Modern movements",
+   "palette": [
+    "#f5f2ea",
+    "#141416",
+    "#f23823",
+    "#204ac9"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wmdpso",
+   "mood": "Precise",
+   "aliases": "International Typographic Style, editorial grid",
+   "rule": "Lock the date to a narrow column and let a single oversized form cut across a strict baseline grid.",
+   "caution": "Keep the left edges steady even when the picture bleeds.",
+   "variants": "Swiss poster / text-only timetable",
+   "refs": [
+    {
+     "name": "Swiss Style · When Design",
+     "url": "https://whendesign.art/swiss-style",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Bauhaus",
+   "key": "bauhaus",
+   "family": "Modern movements",
+   "palette": [
+    "#f3e5c7",
+    "#161718",
+    "#d9361a",
+    "#2155aa"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wpos",
+   "mood": "Playful",
+   "aliases": "geometric modernism, primary shapes",
+   "rule": "Build an asymmetric balance from a circle, triangle and square. Let each shape carry a different role.",
+   "caution": "Do not scatter unrelated shapes around the copy.",
+   "variants": "Workshop program / exhibition print",
+   "refs": [
+    {
+     "name": "Bauhaus · When Design",
+     "url": "https://whendesign.art/bauhaus",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "De Stijl",
+   "key": "de-stijl",
+   "family": "Modern movements",
+   "palette": [
+    "#fcf8e9",
+    "#151512",
+    "#e53321",
+    "#1d55a5"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wos",
+   "mood": "Precise",
+   "aliases": "neoplasticism, orthogonal",
+   "rule": "Divide unequal white fields with heavy vertical and horizontal rules. Reserve one primary block for emphasis.",
+   "caution": "Never let a rule run through a word.",
+   "variants": "Open grid / dense modular edition",
+   "refs": [
+    {
+     "name": "De Stijl · When Design",
+     "url": "https://whendesign.art/de-stijl",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Constructivism",
+   "key": "constructivism",
+   "family": "Modern movements",
+   "palette": [
+    "#f9dfb5",
+    "#211c19",
+    "#ce3625",
+    "#756858"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "osw",
+   "mood": "Bold",
+   "aliases": "photomontage, diagonal",
+   "rule": "Send a red wedge across a neutral plane and counter it with heavy, compressed lettering.",
+   "caution": "Keep logistics level and separate from the diagonal display.",
+   "variants": "Cut-paper broadside / diagonal photomontage",
+   "refs": [
+    {
+     "name": "Constructivism · When Design",
+     "url": "https://whendesign.art/constructivism",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "New Wave typography",
+   "key": "new-wave-typo",
+   "family": "Modern movements",
+   "palette": [
+    "#fbf084",
+    "#161634",
+    "#4525b9",
+    "#f4487a"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wos",
+   "mood": "Bold",
+   "aliases": "Swiss punk, experimental type",
+   "rule": "Break one typographic axis with tilted words, registration marks and a cropped band of color.",
+   "caution": "Leave small text on the original baseline.",
+   "variants": "Offset type / tilted specimen",
+   "refs": [
+    {
+     "name": "New Wave / Swiss Punk · When Design",
+     "url": "https://whendesign.art/new-wave-typo",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Op Art",
+   "key": "op-art",
+   "family": "Modern movements",
+   "palette": [
+    "#fffef7",
+    "#111111",
+    "#414141",
+    "#bbbbbb"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "osw",
+   "mood": "Precise",
+   "aliases": "optical, high contrast",
+   "rule": "Repeat black and white lines with a slow change in phase to make a still surface appear dimensional.",
+   "caution": "Isolate optical vibration from all text and disable movement.",
+   "variants": "Concentric rings / curved stripes",
+   "refs": [
+    {
+     "name": "Op Art · When Design",
+     "url": "https://whendesign.art/op-art",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Mid-century modern",
+   "key": "atomic",
+   "family": "Modern movements",
+   "palette": [
+    "#f5e4bf",
+    "#223233",
+    "#e65534",
+    "#258777"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "opsew",
+   "mood": "Warm",
+   "aliases": "atomic, boomerang, 1950s",
+   "rule": "Offset a starburst and rounded cut shapes against a warm field. Use a compact geometric title.",
+   "caution": "Limit the motifs to one family of radii and strokes.",
+   "variants": "Atomic age / cut-paper travel",
+   "refs": [
+    {
+     "name": "When Design",
+     "url": "https://whendesign.art/",
+     "note": "Explore relationships between movements. Its visual credits identify generated imagery."
+    }
+   ]
+  },
+  {
+   "name": "Streamline Moderne",
+   "key": "streamline",
+   "family": "Modern movements",
+   "palette": [
+    "#f5eacf",
+    "#112d45",
+    "#cf4228",
+    "#48969a"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wops",
+   "mood": "Precise",
+   "aliases": "speed lines, ocean liner",
+   "rule": "Pull horizontal bands around a rounded prow and repeat their spacing in the heading.",
+   "caution": "Reserve speed lines for the outside of the reading area.",
+   "variants": "Travel ticket / chrome fascia",
+   "refs": [
+    {
+     "name": "Streamline Moderne · When Design",
+     "url": "https://whendesign.art/streamline",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Art Deco",
+   "key": "art-deco",
+   "family": "Ornament & print",
+   "palette": [
+    "#152522",
+    "#f8e6b5",
+    "#e9b956",
+    "#437369"
+   ],
+   "font": "caps",
+   "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+   "best": "wpose",
+   "mood": "Elegant",
+   "aliases": "jazz age, gold, stepped",
+   "rule": "Center a narrow display title inside stepped borders with a fan of fine metallic rays.",
+   "caution": "Let the ornament end before the small print begins.",
+   "variants": "Cinema marquee / restrained invitation",
+   "refs": [
+    {
+     "name": "Art Deco · When Design",
+     "url": "https://whendesign.art/art-deco",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Art Nouveau",
+   "key": "art-nouveau",
+   "family": "Ornament & print",
+   "palette": [
+    "#fcf0cf",
+    "#253f37",
+    "#b04e35",
+    "#6c9871"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "opwe",
+   "mood": "Elegant",
+   "aliases": "botanical, whiplash",
+   "rule": "Grow two bending stems from the frame and tuck the title into the negative space they leave.",
+   "caution": "Keep ornamental strokes clear of letterforms.",
+   "variants": "Botanical border / flowing silhouette",
+   "refs": [
+    {
+     "name": "Art Nouveau · When Design",
+     "url": "https://whendesign.art/art-nouveau",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Arts and Crafts",
+   "key": "craft",
+   "family": "Ornament & print",
+   "palette": [
+    "#f3e6c5",
+    "#203d32",
+    "#a54232",
+    "#70894a"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "ope",
+   "mood": "Warm",
+   "aliases": "block print, vines, textile",
+   "rule": "Repeat paired leaves in a hand-printed border and set a strong book serif inside a plain panel.",
+   "caution": "Keep a clear unprinted margin on both sides of each rule.",
+   "variants": "Bookplate / textile repeat",
+   "refs": [
+    {
+     "name": "V&A · Arts and Crafts",
+     "url": "https://www.vam.ac.uk/articles/arts-and-crafts-an-introduction",
+     "note": "Follow the link between production, material and ornament."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Ukiyo-e print study",
+   "key": "wood",
+   "family": "Ornament & print",
+   "palette": [
+    "#f6e6c8",
+    "#163755",
+    "#c53a28",
+    "#518699"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "opw",
+   "mood": "Quiet",
+   "aliases": "woodblock, landscape",
+   "rule": "Stage a cropped foreground wave against flat distant land and a warm circular sun. Stack planes with ink contours.",
+   "caution": "Study specific prints and credit the context. Avoid imitation script.",
+   "variants": "Harbor landscape / night print",
+   "refs": [
+    {
+     "name": "The Met · woodblock prints",
+     "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style",
+     "note": "Study a printing process and actual objects before trying a landscape composition."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Geometric tile study",
+   "key": "tile",
+   "family": "Ornament & print",
+   "palette": [
+    "#f7efda",
+    "#18334f",
+    "#107d79",
+    "#e89239"
+   ],
+   "font": "caps",
+   "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+   "best": "opw",
+   "mood": "Precise",
+   "aliases": "Islamic geometry, tessellation",
+   "rule": "Rotate squares into an interlocking star repeat, then crop the repeat at the page edge.",
+   "caution": "Keep the geometry proportional. Document the object studied and avoid invented symbolism.",
+   "variants": "Two-color tile / border repeat",
+   "refs": [
+    {
+     "name": "The Met · geometric patterns",
+     "url": "https://www.metmuseum.org/essays/geometric-patterns-in-islamic-art",
+     "note": "Review repeat units, interlocking shapes and the context of the objects."
+    },
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Illuminated manuscript",
+   "key": "illuminate",
+   "family": "Ornament & print",
+   "palette": [
+    "#faedc9",
+    "#482b20",
+    "#922f2b",
+    "#234e88"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "op",
+   "mood": "Warm",
+   "aliases": "medieval, marginalia, initials",
+   "rule": "Make an enlarged initial the entrance into a measured text block, with blue and vermilion foliage in the margin.",
+   "caution": "Use readable letterforms for continuous text.",
+   "variants": "Rubricated chapter / painted folio",
+   "refs": [
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Letterpress",
+   "key": "press",
+   "family": "Ornament & print",
+   "palette": [
+    "#fbefd4",
+    "#28201c",
+    "#b13a23",
+    "#888369"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "ope",
+   "mood": "Warm",
+   "aliases": "wood type, broadside",
+   "rule": "Stack large condensed words into a rectangular impression. Interrupt with one band of a second ink.",
+   "caution": "Keep the roughness on large solids and off the small counters.",
+   "variants": "Two-ink ticket / wood-type bill",
+   "refs": [
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "Risograph",
+   "key": "riso",
+   "family": "Ornament & print",
+   "palette": [
+    "#fff1d5",
+    "#1f278b",
+    "#ff4774",
+    "#4160ed"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "opsw",
+   "mood": "Playful",
+   "aliases": "riso, overprint, halftone",
+   "rule": "Overlap two spot-ink silhouettes and expose a slight registration offset at their edges.",
+   "caution": "Do not offset body text. Check what happens where the inks overlap.",
+   "variants": "Blue and pink / fluorescent duotone",
+   "refs": [
+    {
+     "name": "Letterform Archive",
+     "url": "https://letterformarchive.org/",
+     "note": "Study lettering, type specimens and historical graphic material."
+    }
+   ]
+  },
+  {
+   "name": "The Source",
+   "key": "raw",
+   "family": "Editorial",
+   "palette": [
+    "#ffffff",
+    "#111111",
+    "#0000ee",
+    "#646464"
+   ],
+   "font": "book",
+   "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+   "best": "wpe",
+   "mood": "Quiet",
+   "aliases": "plain HTML, semantic, baseline, unstyled",
+   "rule": "Use document order, default serif headings, ordinary lists and underlined links as a control.",
+   "caution": "Stay fully readable without images, custom fonts or scripts.",
+   "variants": "Browser defaults / linear transcript",
+   "refs": [
+    {
+     "name": "CSS Zen Garden",
+     "url": "https://csszengarden.com/",
+     "note": "Compare designs on shared HTML and note which details are possible with CSS alone."
+    },
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Executive",
+   "key": "executive",
+   "family": "Editorial",
+   "palette": [
+    "#f4f3ed",
+    "#162d33",
+    "#276554",
+    "#d2a35e"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wpmse",
+   "mood": "Quiet",
+   "aliases": "professional portfolio, restrained",
+   "rule": "Lead with a concise outcome in a generous serif. Align a compact fact strip and one understated action.",
+   "caution": "Do not fabricate metrics or endorsements to fill white space.",
+   "variants": "Professional profile / client brief",
+   "refs": [
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Newspaper",
+   "key": "news",
+   "family": "Editorial",
+   "palette": [
+    "#eee7d5",
+    "#221f1a",
+    "#9f301d",
+    "#746e60"
+   ],
+   "font": "book",
+   "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+   "best": "wpoe",
+   "mood": "Precise",
+   "aliases": "broadsheet, periodical, masthead",
+   "rule": "Use a heavy masthead, parallel rules, a lead headline and a captioned engraving. Arrange related stories in unequal columns.",
+   "caution": "Collapse to one reading order on narrow screens.",
+   "variants": "Broadsheet / tabloid",
+   "refs": [
+    {
+     "name": "Niccolò Miranda",
+     "url": "https://www.niccolomiranda.com/",
+     "note": "Study the paper portfolio’s masthead, image treatment and rhythm."
+    },
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Contemporary editorial",
+   "key": "mag",
+   "family": "Editorial",
+   "palette": [
+    "#f7f0ea",
+    "#282021",
+    "#a33736",
+    "#f2ac9f"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wmpose",
+   "mood": "Elegant",
+   "aliases": "magazine, longform, art direction",
+   "rule": "Crop the feature image across a full spread and anchor a high-contrast headline to its edge. Number the feature discreetly.",
+   "caution": "Make the caption readable independently of the picture.",
+   "variants": "Culture magazine / long essay",
+   "refs": [
+    {
+     "name": "Coverjunkie",
+     "url": "https://coverjunkie.com/",
+     "note": "See how art direction and headlines compete for one rectangle."
+    },
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Luxury editorial",
+   "key": "lux",
+   "family": "Editorial",
+   "palette": [
+    "#1c1817",
+    "#f7ead8",
+    "#d8aa64",
+    "#6e4c34"
+   ],
+   "font": "caps",
+   "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+   "best": "woems",
+   "mood": "Elegant",
+   "aliases": "luxury brand, couture, premium",
+   "rule": "Pace a single dramatic image with extended capitals, a delicate rule and large expanses of darkness.",
+   "caution": "Reserve delicate letter spacing for large sizes and avoid ornamental buttons.",
+   "variants": "Fashion house / gallery invitation",
+   "refs": [
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Japanese minimalism study",
+   "key": "ma",
+   "family": "Editorial",
+   "palette": [
+    "#f6f4eb",
+    "#302f2a",
+    "#a1412b",
+    "#9d9981"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wopm",
+   "mood": "Quiet",
+   "aliases": "negative space, natural balance",
+   "rule": "Place one small seal-like accent off center and leave a long pause between the title and a landscape fragment.",
+   "caution": "Treat this as one composition study. Avoid generic cultural symbols or unreadable vertical type.",
+   "variants": "Quiet folio / landscape detail",
+   "refs": [
+    {
+     "name": "Stylogeny · playground",
+     "url": "https://stylogeny.com/playground/",
+     "note": "Try your own copy in up to three designs and switch between print formats and screens."
+    },
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Field Notes",
+   "key": "field",
+   "family": "Editorial",
+   "palette": [
+    "#f2edda",
+    "#203429",
+    "#aa552a",
+    "#79945f"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wmpoe",
+   "mood": "Warm",
+   "aliases": "field journal, naturalist, archive",
+   "rule": "Pair a botanical line drawing with observation numbers, short captions and roomy book typography.",
+   "caution": "Preserve a clear edge between observation and commentary.",
+   "variants": "Specimen plate / expedition notebook",
+   "refs": [
+    {
+     "name": "Book Cover Archive",
+     "url": "https://bookcoverarchive.com/",
+     "note": "Compare typographic covers, illustration and image cropping at thumbnail size."
+    },
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Monochrome minimalism",
+   "key": "min",
+   "family": "Editorial",
+   "palette": [
+    "#fbfbfb",
+    "#191919",
+    "#555555",
+    "#cecfcf"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wmdpse",
+   "mood": "Quiet",
+   "aliases": "minimalist, black and white",
+   "rule": "Reduce the system to two type sizes, hard alignment and a single black shape on white.",
+   "caution": "Do not use faint gray to indicate importance or focus.",
+   "variants": "Gallery label / black index",
+   "refs": [
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Encyclopedia",
+   "key": "ency",
+   "family": "Editorial",
+   "palette": [
+    "#faf7ed",
+    "#212c40",
+    "#24539c",
+    "#967147"
+   ],
+   "font": "book",
+   "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+   "best": "wpd",
+   "mood": "Precise",
+   "aliases": "reference, library catalog, index",
+   "rule": "Make a descriptive entry title, concise definition, numbered figure and cross-reference rail work together.",
+   "caution": "Keep the primary definition above secondary links.",
+   "variants": "Dictionary / museum catalog",
+   "refs": [
+    {
+     "name": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "note": "Find type specimens in real work and identify the typefaces used."
+    }
+   ]
+  },
+  {
+   "name": "Neo-Brutalism",
+   "key": "neo",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#ffdf39",
+    "#171319",
+    "#f771af",
+    "#6751ec"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wmos",
+   "mood": "Bold",
+   "aliases": "neobrutalism, hard shadow, thick borders",
+   "rule": "Put flat saturated blocks inside chunky black outlines. Offset a hard shadow by one fixed step.",
+   "caution": "Let only actionable objects appear pressable.",
+   "variants": "Sticker UI / two-tone outline",
+   "refs": [
+    {
+     "name": "Neobrutalism Components",
+     "url": "https://www.neobrutalism.dev/",
+     "note": "Inspect borders, hard shadows, controls and focus treatment."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Web Brutalism",
+   "key": "web-brutalism",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#f6f6f4",
+    "#090909",
+    "#2015e9",
+    "#dbff00"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wo",
+   "mood": "Bold",
+   "aliases": "raw, anti-design, oversized type",
+   "rule": "Expose the structure with blunt type, full-width rules and explicit blue links.",
+   "caution": "Allow headings to wrap and keep focus visible.",
+   "variants": "Link index / raw type wall",
+   "refs": [
+    {
+     "name": "Web Brutalism · When Design",
+     "url": "https://whendesign.art/web-brutalism",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Brutalist Websites",
+     "url": "https://brutalistwebsites.com/",
+     "note": "Contrast raw hyperlinks with deliberate maximalism."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Memphis",
+   "key": "memphis",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#fff0d8",
+    "#191531",
+    "#ff5887",
+    "#39c7b1"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "womse",
+   "mood": "Playful",
+   "aliases": "1980s, squiggles, terrazzo",
+   "rule": "Stage a few striped circles and wobbling strokes against contrasting pastel cutouts.",
+   "caution": "Keep the decoration out of the navigation path.",
+   "variants": "Terrazzo / large cutouts",
+   "refs": [
+    {
+     "name": "Memphis Group · When Design",
+     "url": "https://whendesign.art/memphis",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Postmodernism",
+   "key": "postmodernism",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#fce7ca",
+    "#28234b",
+    "#d94a6f",
+    "#4394af"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wops",
+   "mood": "Playful",
+   "aliases": "eclectic, quotation",
+   "rule": "Interrupt a formal serif setting with a striped column and a floating diagonal plane.",
+   "caution": "Resolve conflicting styles with one shared alignment.",
+   "variants": "Architectural quotation / mixed type",
+   "refs": [
+    {
+     "name": "Postmodernism · When Design",
+     "url": "https://whendesign.art/postmodernism",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Maximalist collage",
+   "key": "max",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#fce1ee",
+    "#181437",
+    "#e03627",
+    "#314de2"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wos",
+   "mood": "Bold",
+   "aliases": "maximalism, layering, eclectic",
+   "rule": "Stack cropped type, torn planes and an emphatic badge around one dominant silhouette.",
+   "caution": "Keep one calm reading zone and only one primary action.",
+   "variants": "Scrap wall / dense digital collage",
+   "refs": [
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Dada",
+   "key": "dada",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#ecdcbc",
+    "#211c16",
+    "#bd392c",
+    "#928775"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "opw",
+   "mood": "Bold",
+   "aliases": "photomontage, cut type",
+   "rule": "Build one title from mismatched printed strips and dislocate a familiar object with a sharp crop.",
+   "caution": "Reserve the type collision for the title.",
+   "variants": "Cut headline / object montage",
+   "refs": [
+    {
+     "name": "Dada · When Design",
+     "url": "https://whendesign.art/dada",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Punk zine",
+   "key": "zine",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#f5f3e8",
+    "#141414",
+    "#eb2665",
+    "#878787"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "opw",
+   "mood": "Bold",
+   "aliases": "printed zine, xerox, DIY",
+   "rule": "Tear a diagonal through a photocopied black field. Tape a high-impact word strip across the seam.",
+   "caution": "Do not distress the date or contact line.",
+   "variants": "Xerox / fluorescent gig flyer",
+   "refs": [
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Grunge",
+   "key": "grunge",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#ded2b9",
+    "#251e1a",
+    "#97251c",
+    "#776e54"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wo",
+   "mood": "Bold",
+   "aliases": "distressed, texture, garage",
+   "rule": "Abrade the edges of a large stamped mark and set rough condensed type over a paper field.",
+   "caution": "Place texture behind solid type and controls.",
+   "variants": "Stamped / overprinted",
+   "refs": [
+    {
+     "name": "Grunge · When Design",
+     "url": "https://whendesign.art/grunge",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Pop Art",
+   "key": "pop-art",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#ffea50",
+    "#171326",
+    "#f32556",
+    "#216eea"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wosm",
+   "mood": "Playful",
+   "aliases": "comic book, dots, speech bubble",
+   "rule": "Crop one inked motif against a halftone screen, then punctuate it with a sharp comic burst.",
+   "caution": "Keep captions off the dot pattern.",
+   "variants": "Comic panel / repeated object",
+   "refs": [
+    {
+     "name": "Pop Art · When Design",
+     "url": "https://whendesign.art/pop-art",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Psychedelic poster",
+   "key": "psychedelic-posters",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#381656",
+    "#ffe59e",
+    "#f76541",
+    "#de70cf"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "osw",
+   "mood": "Dreamy",
+   "aliases": "1960s, liquid lettering",
+   "rule": "Fit a bulbous title between nested bands of undulating color. Repeat curves at increasing scales.",
+   "caution": "Keep a second, plain line for practical information.",
+   "variants": "Acid curves / concert bill",
+   "refs": [
+    {
+     "name": "Psychedelic Posters · When Design",
+     "url": "https://whendesign.art/psychedelic-posters",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Sketchbook",
+   "key": "sketch",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#fff9e5",
+    "#34302e",
+    "#ab3819",
+    "#517596"
+   ],
+   "font": "hand",
+   "type": "Use loose hand lettering for a short title only. Set every functional label in a legible sans.",
+   "best": "wopm",
+   "mood": "Warm",
+   "aliases": "hand drawn, pencil, doodle",
+   "rule": "Double-draw loose contour lines and leave one handwritten annotation beside a careful heading.",
+   "caution": "Avoid handwriting for small or extended text.",
+   "variants": "Graph notebook / ink doodle",
+   "refs": [
+    {
+     "name": "PaperCSS",
+     "url": "https://www.getpapercss.com/",
+     "note": "Study how slight line irregularity signals hand drawing."
+    },
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Scrapbook",
+   "key": "scrap",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#eee2c7",
+    "#453127",
+    "#af4935",
+    "#528376"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wpoe",
+   "mood": "Warm",
+   "aliases": "paper collage, tape, journal",
+   "rule": "Overlap two paper fragments and a framed keepsake. Use shadows only at the lifted edges.",
+   "caution": "Keep objects in a deliberate reading sequence.",
+   "variants": "Taped photograph / travel diary",
+   "refs": [
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Whiteboard",
+   "key": "sticky",
+   "family": "Cut, drawn & loud",
+   "palette": [
+    "#f6f7f7",
+    "#1b2b32",
+    "#ffdb39",
+    "#ff9189"
+   ],
+   "font": "hand",
+   "type": "Use loose hand lettering for a short title only. Set every functional label in a legible sans.",
+   "best": "wds",
+   "mood": "Playful",
+   "aliases": "sticky notes, canvas, workshop",
+   "rule": "Group pastel notes on a faint dot grid and hand-draw arrows between related ideas.",
+   "caution": "Give each cluster a text heading and preserve a linear outline.",
+   "variants": "Sticky notes / marker diagram",
+   "refs": [
+    {
+     "name": "People’s Graphic Design Archive",
+     "url": "https://peoplesgdarchive.org/",
+     "note": "Look for overlooked local and everyday artifacts. Keep creator, place, purpose and date attached."
+    }
+   ]
+  },
+  {
+   "name": "Flat design",
+   "key": "flat-design",
+   "family": "Digital surfaces",
+   "palette": [
+    "#f2f5ff",
+    "#112649",
+    "#215ff9",
+    "#69ceb1"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wmde",
+   "mood": "Precise",
+   "aliases": "2D, vector, flat UI",
+   "rule": "Separate tasks with solid color planes and simple silhouettes, with no depth effects.",
+   "caution": "Give interactive regions a label and a visible selected state.",
+   "variants": "Pictogram / flat navigation",
+   "refs": [
+    {
+     "name": "Flat Design · When Design",
+     "url": "https://whendesign.art/flat-design",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Material study",
+   "key": "material-design",
+   "family": "Digital surfaces",
+   "palette": [
+    "#f8f2ff",
+    "#241938",
+    "#6b40aa",
+    "#edbafa"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "wmd",
+   "mood": "Playful",
+   "aliases": "material 3, tonal",
+   "rule": "Assign tonal surfaces by elevation, one pill action and a single active indicator.",
+   "caution": "Do not rely on color alone to distinguish selected items.",
+   "variants": "Tonal surface / expressive shapes",
+   "refs": [
+    {
+     "name": "Material Design · When Design",
+     "url": "https://whendesign.art/material-design",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Material 3",
+     "url": "https://m3.material.io/",
+     "note": "Study roles for color, typography, state and component emphasis."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Glassmorphism",
+   "key": "glass",
+   "family": "Digital surfaces",
+   "palette": [
+    "#181738",
+    "#f8faff",
+    "#a59bff",
+    "#4cd5ef"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wmds",
+   "mood": "Dreamy",
+   "aliases": "frosted glass, translucent, blur",
+   "rule": "Place one translucent plane with a bright rim over broad luminous shapes. Keep body copy on a stable backing.",
+   "caution": "Supply an opaque fallback for low contrast or reduced transparency.",
+   "variants": "Dark frost / light acrylic",
+   "refs": [
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Neumorphism",
+   "key": "soft",
+   "family": "Digital surfaces",
+   "palette": [
+    "#e1e7ef",
+    "#24334f",
+    "#4966a5",
+    "#ffffff"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "mdw",
+   "mood": "Quiet",
+   "aliases": "soft UI, extruded",
+   "rule": "Suggest molded relief with paired opposing shadows on one monochrome surface.",
+   "caution": "Add visible outlines, text labels and independent focus states.",
+   "variants": "Raised control / recessed dial",
+   "refs": [
+    {
+     "name": "StyleKit",
+     "url": "https://www.stylekit.top/",
+     "note": "Compare UI styles, animation ideas and scenario recipes before committing to a specific component library."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Claymorphism",
+   "key": "clay",
+   "family": "Digital surfaces",
+   "palette": [
+    "#ffeaf6",
+    "#3d2153",
+    "#e774b7",
+    "#8263ec"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "wmso",
+   "mood": "Playful",
+   "aliases": "puffy, inflated, 3D",
+   "rule": "Use inflated volumes with broad highlights and rounded silhouettes behind a compact title.",
+   "caution": "Keep decorative objects distinguishable from buttons.",
+   "variants": "Pastel toy / soft model",
+   "refs": [
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Skeuomorphism",
+   "key": "skeuomorphism",
+   "family": "Digital surfaces",
+   "palette": [
+    "#352719",
+    "#fff2d0",
+    "#d49749",
+    "#98744c"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "mdw",
+   "mood": "Warm",
+   "aliases": "leather, texture, physical controls",
+   "rule": "Borrow the seam, material and mechanical cues of one physical notebook or dial.",
+   "caution": "Use conventional controls wherever the physical metaphor breaks down.",
+   "variants": "Leather organizer / metal dial",
+   "refs": [
+    {
+     "name": "Skeuomorphism · When Design",
+     "url": "https://whendesign.art/skeuomorphism",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Bento grid",
+   "key": "bento",
+   "family": "Digital surfaces",
+   "palette": [
+    "#f2f2f2",
+    "#181818",
+    "#5c47ec",
+    "#b4eb6b"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wmds",
+   "mood": "Precise",
+   "aliases": "modular dashboard, tiles",
+   "rule": "Give the key fact two grid units and group secondary facts into smaller tiles with a common gutter.",
+   "caution": "Read the tiles in a meaningful order at one column.",
+   "variants": "Portfolio mosaic / metrics grid",
+   "refs": [
+    {
+     "name": "StyleKit",
+     "url": "https://www.stylekit.top/",
+     "note": "Compare UI styles, animation ideas and scenario recipes before committing to a specific component library."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Corporate SaaS",
+   "key": "saas",
+   "family": "Digital surfaces",
+   "palette": [
+    "#f8f9ff",
+    "#13224a",
+    "#5d42e6",
+    "#63bddc"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wme",
+   "mood": "Precise",
+   "aliases": "startup, professional, gradient",
+   "rule": "Lead with a plain benefit, a product view and one strong action. Carry one brand hue through the states.",
+   "caution": "Avoid invented social proof and decorative metrics.",
+   "variants": "Product launch / restrained B2B",
+   "refs": [
+    {
+     "name": "DesignPrompts",
+     "url": "https://designprompts.dev/",
+     "note": "Keep a template and change its look. Inspect the resulting handoff text."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Corporate Memphis",
+   "key": "people",
+   "family": "Digital surfaces",
+   "palette": [
+    "#fff2d9",
+    "#212044",
+    "#5150cd",
+    "#ed7953"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wmes",
+   "mood": "Playful",
+   "aliases": "vector people, editorial illustration",
+   "rule": "Use an abstract figure with exaggerated limbs to demonstrate a task in two flat colors.",
+   "caution": "Use specific purposeful actions and avoid stereotypes.",
+   "variants": "Team illustration / solo character",
+   "refs": [
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Civic utility",
+   "key": "civic",
+   "family": "Digital surfaces",
+   "palette": [
+    "#ffffff",
+    "#101820",
+    "#164ba3",
+    "#ffc73d"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wmpe",
+   "mood": "Precise",
+   "aliases": "government, forms, public service",
+   "rule": "Set a strong service header, short questions and persistent progress in a narrow reading column.",
+   "caution": "Use explicit error text next to its field. Avoid ornamental status cues.",
+   "variants": "Service form / plain-language notice",
+   "refs": [
+    {
+     "name": "GOV.UK Design System",
+     "url": "https://design-system.service.gov.uk/",
+     "note": "Trace the shortest usable path through a form with errors."
+    },
+    {
+     "name": "UI Style Guide",
+     "url": "https://www.uistyleguide.com/",
+     "note": "Inspect a live treatment, palette, build notes and prompt."
+    }
+   ]
+  },
+  {
+   "name": "Cassette Futurism",
+   "key": "tape",
+   "family": "Past & future",
+   "palette": [
+    "#ece1be",
+    "#202425",
+    "#e85724",
+    "#636f6f"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wmdos",
+   "mood": "Warm",
+   "aliases": "analog sci-fi, retrofuturism, tape deck",
+   "rule": "Group hard switches, mechanical labels and parallel stripes on an ivory equipment panel.",
+   "caution": "Keep secondary labels legible and distinguish indicators from controls.",
+   "variants": "Tape deck / space console",
+   "refs": [
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Frutiger Aero",
+   "key": "aero",
+   "family": "Past & future",
+   "palette": [
+    "#e7fcff",
+    "#0b385c",
+    "#1399ed",
+    "#7fc338"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "wmd",
+   "mood": "Playful",
+   "aliases": "glossy, nature, bubbles, 2000s",
+   "rule": "Float wet highlights and clear bubbles above an intensely green horizon and a blue sky.",
+   "caution": "Keep copy off specular reflections and use solid button labels.",
+   "variants": "Sky and grass / aquatic glass",
+   "refs": [
+    {
+     "name": "7.css",
+     "url": "https://khang-nd.github.io/7.css/",
+     "note": "Study glass window framing and contrast behind the title."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Vaporwave",
+   "key": "vaporwave",
+   "family": "Past & future",
+   "palette": [
+    "#f2bce4",
+    "#32135e",
+    "#9954cd",
+    "#3fced7"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wos",
+   "mood": "Dreamy",
+   "aliases": "pastel, nostalgia, sunset",
+   "rule": "Juxtapose a striped sun, a classical fragment and a pastel perspective grid.",
+   "caution": "Limit glitch effects to ornaments. Keep letterforms intact.",
+   "variants": "Mall pastel / lavender horizon",
+   "refs": [
+    {
+     "name": "Vaporwave · When Design",
+     "url": "https://whendesign.art/vaporwave",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Synthwave",
+   "key": "synthwave",
+   "family": "Past & future",
+   "palette": [
+    "#180e35",
+    "#ffeecb",
+    "#ff458d",
+    "#26efff"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wos",
+   "mood": "Bold",
+   "aliases": "outrun, neon, night drive",
+   "rule": "Pull neon perspective lines toward a banded sunset on deep indigo. Tilt the display line forward.",
+   "caution": "Do not glow the small type or animate the horizon continuously.",
+   "variants": "Outrun / nocturne",
+   "refs": [
+    {
+     "name": "Synthwave · When Design",
+     "url": "https://whendesign.art/synthwave",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Y2K",
+   "key": "y2k",
+   "family": "Past & future",
+   "palette": [
+    "#d6e4ff",
+    "#172055",
+    "#5d67d0",
+    "#ff60bb"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wom",
+   "mood": "Playful",
+   "aliases": "chrome, millennium, orbital",
+   "rule": "Orbit a reflective sphere with elliptical tracks and use wide italic lettering.",
+   "caution": "Keep chrome to a single hero element.",
+   "variants": "Liquid metal / bubble tech",
+   "refs": [
+    {
+     "name": "Y2K Aesthetic · When Design",
+     "url": "https://whendesign.art/y2k",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Web 1.0",
+   "key": "web1",
+   "family": "Past & future",
+   "palette": [
+    "#121259",
+    "#fff777",
+    "#44ffff",
+    "#ff4cba"
+   ],
+   "font": "book",
+   "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+   "best": "w",
+   "mood": "Playful",
+   "aliases": "1997 homepage, GeoCities, webcore, guestbook",
+   "rule": "Put a star field behind a framed masthead, an explicit link list and pixel badges.",
+   "caution": "Use static icons, predictable links and no autoplay.",
+   "variants": "Personal homepage / fan directory",
+   "refs": [
+    {
+     "name": "Cameron’s World",
+     "url": "https://www.cameronsworld.net/",
+     "note": "Explore a collage of the personal web and watch how density changes discovery."
+    },
+    {
+     "name": "Neocities",
+     "url": "https://neocities.org/browse",
+     "note": "Explore creator-built pages outside standard commercial layouts."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Pixel art",
+   "key": "pixel-art",
+   "family": "Past & future",
+   "palette": [
+    "#1a1832",
+    "#fff0ba",
+    "#54dfc0",
+    "#ff8569"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wmdos",
+   "mood": "Playful",
+   "aliases": "8-bit, 16-bit, game",
+   "rule": "Construct a scene on an integer grid with a small indexed palette and visibly stepped edges.",
+   "caution": "Keep body text at a readable native resolution.",
+   "variants": "8-bit menu / 16-bit landscape",
+   "refs": [
+    {
+     "name": "Pixel Art · When Design",
+     "url": "https://whendesign.art/pixel-art",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "NES.css",
+     "url": "https://nostalgic-css.github.io/NES.css/",
+     "note": "Inspect integer edges, borders and pixel text."
+    },
+    {
+     "name": "PSone.css",
+     "url": "https://micah5.github.io/PSone.css/",
+     "note": "Compare early console menus with desktop conventions."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Cyberpunk",
+   "key": "cyber",
+   "family": "Past & future",
+   "palette": [
+    "#121327",
+    "#f1fd83",
+    "#15fae2",
+    "#f83283"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wmdos",
+   "mood": "Bold",
+   "aliases": "neon, dystopian, glitch",
+   "rule": "Cut a single corner from black panels and mark state changes with electric accents and precise codes.",
+   "caution": "Skip flashing and reserve the brightest hue for one event.",
+   "variants": "Neon city / industrial HUD",
+   "refs": [
+    {
+     "name": "Arwes",
+     "url": "https://arwes.dev/",
+     "note": "Inspect science-fiction framing, motion and sound choices."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Solarpunk",
+   "key": "solar",
+   "family": "Past & future",
+   "palette": [
+    "#f4f6d8",
+    "#193e36",
+    "#32926d",
+    "#f6b92c"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wmpso",
+   "mood": "Warm",
+   "aliases": "ecological, optimistic future",
+   "rule": "Interweave botanical forms and sunlit infrastructure in a light upward composition.",
+   "caution": "Connect each environmental claim to evidence.",
+   "variants": "Garden city / community energy",
+   "refs": [
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Space Age",
+   "key": "space",
+   "family": "Past & future",
+   "palette": [
+    "#f1ede2",
+    "#222738",
+    "#f36425",
+    "#9489d4"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "wos",
+   "mood": "Dreamy",
+   "aliases": "retro futurism, 1960s, space pop",
+   "rule": "Balance a sweeping elliptical orbit with a capsule silhouette and a broad round heading.",
+   "caution": "Use one scale of rounded geometry and keep controls grounded.",
+   "variants": "Orbital poster / lunar lounge",
+   "refs": [
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Analog horror",
+   "key": "horror",
+   "family": "Past & future",
+   "palette": [
+    "#1c1c1b",
+    "#e9e7d0",
+    "#d34b3c",
+    "#87876c"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wo",
+   "mood": "Bold",
+   "aliases": "haunted, VHS, anomaly archive",
+   "rule": "Frame a degraded still with a timecode and one anomalous line of red type.",
+   "caution": "Keep fiction explicit. Avoid simulated system alerts, strobes and trapped navigation.",
+   "variants": "VHS log / classified record",
+   "refs": [
+    {
+     "name": "Hearthly",
+     "url": "https://jikol1906.github.io/Hearthly/",
+     "note": "Follow the shift from ordinary product marketing into unsettling fiction."
+    },
+    {
+     "name": "CARI · categories",
+     "url": "https://cari.institute/aesthetics",
+     "note": "Trace adjacent commercial aesthetics. Keep the institute’s attribution and reuse guidance in view."
+    }
+   ]
+  },
+  {
+   "name": "Blueprint",
+   "key": "blue",
+   "family": "Instruments & maps",
+   "palette": [
+    "#103d8a",
+    "#e4f7ff",
+    "#86dafa",
+    "#f6ca54"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wdpso",
+   "mood": "Precise",
+   "aliases": "technical schematic, engineering, cyanotype",
+   "rule": "Float fine orthographic contours, dimension lines and section marks on a cobalt grid.",
+   "caution": "Keep grid lines fainter than measured geometry. Distinguish illustration from measured data.",
+   "variants": "Architectural plan / living schematic",
+   "refs": [
+    {
+     "name": "Mechanical Watch",
+     "url": "https://ciechanow.ski/mechanical-watch/",
+     "note": "Study annotated moving parts and step-by-step interaction."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Terminal",
+   "key": "term",
+   "family": "Instruments & maps",
+   "palette": [
+    "#071b15",
+    "#a1ffb4",
+    "#45ed89",
+    "#327357"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wd",
+   "mood": "Precise",
+   "aliases": "CLI, command line, green CRT, console",
+   "rule": "Use a fixed-pitch prompt, indented response and a single solid cursor to pace the content.",
+   "caution": "Provide a visible list of commands and an equivalent clickable path.",
+   "variants": "Phosphor green / amber terminal",
+   "refs": [
+    {
+     "name": "Terminal CSS",
+     "url": "https://terminalcss.xyz/",
+     "note": "Compare a monospace display with actual command behavior."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Retro desktop",
+   "key": "os",
+   "family": "Instruments & maps",
+   "palette": [
+    "#158380",
+    "#081841",
+    "#132ca0",
+    "#c6c6c6"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wd",
+   "mood": "Playful",
+   "aliases": "operating system, Windows 95, Windows 98, file explorer, desktop metaphor",
+   "rule": "Build a window with a strong title bar, bevelled controls, a menu and a file pane.",
+   "caution": "Offer keyboard alternatives to dragging, minimize and recoverable close.",
+   "variants": "Classic gray / XP color / Aero glass",
+   "refs": [
+    {
+     "name": "98.css",
+     "url": "https://jdan.github.io/98.css/",
+     "note": "Study a late-1990s window, menu and button bevel."
+    },
+    {
+     "name": "XP.css",
+     "url": "https://botoxparty.github.io/XP.css/",
+     "note": "Contrast rounded colored chrome with the previous gray era."
+    },
+    {
+     "name": "7.css",
+     "url": "https://khang-nd.github.io/7.css/",
+     "note": "Study glass window framing and contrast behind the title."
+    },
+    {
+     "name": "Henry Heffernan · OS",
+     "url": "https://os.henryheffernan.com/",
+     "note": "Inspect the desktop separately from its scene."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Mission Control",
+   "key": "radar",
+   "family": "Instruments & maps",
+   "palette": [
+    "#071625",
+    "#defbff",
+    "#46d9c8",
+    "#f7a84b"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wdms",
+   "mood": "Precise",
+   "aliases": "telemetry, HUD, launch, data dashboard",
+   "rule": "Align a radar sweep, timestamp and compact readouts on a dark instrument panel.",
+   "caution": "Use words with status colors and a quiet stale-data state.",
+   "variants": "Orbital telemetry / operations center",
+   "refs": [
+    {
+     "name": "Arwes",
+     "url": "https://arwes.dev/",
+     "note": "Inspect science-fiction framing, motion and sound choices."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Industrial panel",
+   "key": "panel",
+   "family": "Instruments & maps",
+   "palette": [
+    "#efefe9",
+    "#22272a",
+    "#f4b719",
+    "#cc4e26"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wdp",
+   "mood": "Precise",
+   "aliases": "industrial control panel, meters",
+   "rule": "Frame a calibrated gauge with screws, engraved labels and one hazard stripe.",
+   "caution": "Do not issue false warnings or fake live readings.",
+   "variants": "Machine console / bench instrument",
+   "refs": [
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Technical manual",
+   "key": "manual",
+   "family": "Instruments & maps",
+   "palette": [
+    "#fff9e9",
+    "#172535",
+    "#ee5129",
+    "#47698c"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wpds",
+   "mood": "Precise",
+   "aliases": "assembly guide, diagram, instructions",
+   "rule": "Explode the object into numbered parts and put a clear imperative next to each step.",
+   "caution": "Use matching numbers in both picture and prose.",
+   "variants": "Assembly sheet / field service",
+   "refs": [
+    {
+     "name": "Mechanical Watch",
+     "url": "https://ciechanow.ski/mechanical-watch/",
+     "note": "Study annotated moving parts and step-by-step interaction."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Transit atlas",
+   "key": "map",
+   "family": "Instruments & maps",
+   "palette": [
+    "#fbf5e6",
+    "#1e2533",
+    "#d4482b",
+    "#287ec2"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wmpso",
+   "mood": "Precise",
+   "aliases": "wayfinding, schematic map, metro",
+   "rule": "Snap two routes to a small set of angles. Emphasize transfers with concentric rings and label endpoints.",
+   "caution": "Differentiate routes with labels and patterns alongside color.",
+   "variants": "Subway diagram / venue map",
+   "refs": [
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Topographic",
+   "key": "topo",
+   "family": "Instruments & maps",
+   "palette": [
+    "#f3eedb",
+    "#203a32",
+    "#b55b2c",
+    "#6a8e76"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wpom",
+   "mood": "Quiet",
+   "aliases": "contours, spatial atlas, cartography",
+   "rule": "Build an irregular terrain from nesting contour lines and mark one waypoint with a contrasting cross.",
+   "caution": "Keep labels in small clearings. Do not imply survey accuracy.",
+   "variants": "Hiking map / contour abstraction",
+   "refs": [
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Knowledge graph",
+   "key": "graph",
+   "family": "Instruments & maps",
+   "palette": [
+    "#181d30",
+    "#f2f6ff",
+    "#9c8eff",
+    "#6bdfce"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wdps",
+   "mood": "Precise",
+   "aliases": "network, relational view, second brain",
+   "rule": "Use node scale for importance and lines for documented relationships. Label the selected node in full.",
+   "caution": "Give every connection a text equivalent and prevent label collisions.",
+   "variants": "Hub and spoke / clustered network",
+   "refs": [
+    {
+     "name": "Andrew Trousdale",
+     "url": "https://andrewtrousdale.com/",
+     "note": "Inspect how a graph and a textual view can support one another."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "Data editorial",
+   "key": "data",
+   "family": "Instruments & maps",
+   "palette": [
+    "#f8f5ed",
+    "#17243a",
+    "#2544be",
+    "#e34f37"
+   ],
+   "font": "grotesk",
+   "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+   "best": "wpdms",
+   "mood": "Precise",
+   "aliases": "infographics, analytics, visualization",
+   "rule": "Pair one explanatory sentence with a directly labeled graphic and a source line.",
+   "caution": "Preserve units, baselines and uncertainty. Never invent data for decoration.",
+   "variants": "Annotated chart / small multiples",
+   "refs": [
+    {
+     "name": "Data Viz Project",
+     "url": "https://datavizproject.com/",
+     "note": "Choose a chart by relationship and purpose before styling it."
+    },
+    {
+     "name": "The Pudding",
+     "url": "https://pudding.cool/",
+     "note": "See how a visual essay uses scroll to explain an argument."
+    },
+    {
+     "name": "Information is Beautiful Awards",
+     "url": "https://www.informationisbeautifulawards.com/showcase",
+     "note": "Explore narrative visualization. Verify that a graphic still exposes values and uncertainty."
+    }
+   ]
+  },
+  {
+   "name": "RPG folio",
+   "key": "rpg",
+   "family": "Imagined worlds",
+   "palette": [
+    "#efe0b6",
+    "#43291b",
+    "#9d3024",
+    "#776239"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wmdpo",
+   "mood": "Warm",
+   "aliases": "medieval fantasy, character sheet, quests, tabletop",
+   "rule": "Arrange an engraved compass, boxed attributes and a short quest log on parchment.",
+   "caution": "Translate ranks into factual categories and keep decorative script out of values.",
+   "variants": "Adventurer sheet / inventory",
+   "refs": [
+    {
+     "name": "RPGUI",
+     "url": "https://ronenness.github.io/RPGUI/",
+     "note": "Check parchment, inventory frames and controls."
+    },
+    {
+     "name": "Interface In Game",
+     "url": "https://interfaceingame.com/",
+     "note": "Compare inventory, maps and heads-up displays with conventional navigation."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Museum gallery",
+   "key": "museum",
+   "family": "Imagined worlds",
+   "palette": [
+    "#f3f0e9",
+    "#272620",
+    "#a84925",
+    "#cfc5b8"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wmpso",
+   "mood": "Quiet",
+   "aliases": "exhibition, plinth, curation",
+   "rule": "Place one artifact in a generous room, with a small numbered label and an invitation to the next piece.",
+   "caution": "Keep creator, date and object description together.",
+   "variants": "White cube / dark gallery",
+   "refs": [
+    {
+     "name": "MoMA · collection",
+     "url": "https://www.moma.org/collection/",
+     "note": "Check a specific object record and designer before asserting an influence."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Isometric world",
+   "key": "iso",
+   "family": "Imagined worlds",
+   "palette": [
+    "#d6effa",
+    "#172a43",
+    "#3860cd",
+    "#69b881"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wmdos",
+   "mood": "Playful",
+   "aliases": "open world, 3D, spatial portfolio",
+   "rule": "Represent places as stacked axonometric blocks with a marker for the current location.",
+   "caution": "Provide a flat directory and text names for all destinations.",
+   "variants": "Island / maker workshop",
+   "refs": [
+    {
+     "name": "Bruno Simon",
+     "url": "https://bruno-simon.com/",
+     "note": "Explore a world as navigation, then ask what a direct index would preserve."
+    },
+    {
+     "name": "Jesse Zhou",
+     "url": "https://www.jesse-zhou.com/",
+     "note": "Compare the 3D ramen shop premise with a conventional portfolio menu."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Generative ribbons",
+   "key": "gen",
+   "family": "Imagined worlds",
+   "palette": [
+    "#181533",
+    "#fcecf8",
+    "#e872bf",
+    "#55c9ed"
+   ],
+   "font": "geo",
+   "type": "Use a geometric sans for headings, paired with an open humanist sans for details.",
+   "best": "wosd",
+   "mood": "Dreamy",
+   "aliases": "creative coding, procedural, dynamic",
+   "rule": "Sweep a family of curves through a fixed field and let one documented input alter their phase.",
+   "caution": "Offer a reproducible still and explain what, if anything, the curve encodes.",
+   "variants": "Flow field / line sculpture",
+   "refs": [
+    {
+     "name": "p5.js",
+     "url": "https://p5js.org/",
+     "note": "Sketch a deterministic drawing driven by a record."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Surrealism",
+   "key": "surrealism",
+   "family": "Imagined worlds",
+   "palette": [
+    "#c2e3ec",
+    "#1e2742",
+    "#e85235",
+    "#6e8ed0"
+   ],
+   "font": "serif",
+   "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+   "best": "wops",
+   "mood": "Dreamy",
+   "aliases": "dreamscape, impossible scale",
+   "rule": "Hang a disproportionate moon in an ordinary doorway and leave the rest of the scene matter-of-fact.",
+   "caution": "Give the viewer a stable horizon and a literal navigation label.",
+   "variants": "Impossible room / floating object",
+   "refs": [
+    {
+     "name": "Surrealism · When Design",
+     "url": "https://whendesign.art/surrealism",
+     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Organic modern",
+   "key": "organic",
+   "family": "Imagined worlds",
+   "palette": [
+    "#f3f0e0",
+    "#24372a",
+    "#a84523",
+    "#669764"
+   ],
+   "font": "round",
+   "type": "Use a rounded sans for display and an open, neutral face for labels and long copy.",
+   "best": "wmpoe",
+   "mood": "Warm",
+   "aliases": "biomorphic, natural, earthy",
+   "rule": "Nest irregular leaflike shapes against a calm field and let the typography follow a simple underlying column.",
+   "caution": "Reserve the soft shapes for grouping, with clear control edges.",
+   "variants": "Terracotta / forest canopy",
+   "refs": [
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Noir dossier",
+   "key": "noir",
+   "family": "Imagined worlds",
+   "palette": [
+    "#202022",
+    "#f7f1df",
+    "#d74d3a",
+    "#777477"
+   ],
+   "font": "mono",
+   "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+   "best": "wpo",
+   "mood": "Bold",
+   "aliases": "classified archive, investigation, detective",
+   "rule": "Place a clipped monochrome image under a diagonal shaft of light beside a stamped file label.",
+   "caution": "Use redaction as decoration only. Never obscure required information.",
+   "variants": "Case file / film still",
+   "refs": [
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  },
+  {
+   "name": "Kinetic type study",
+   "key": "type",
+   "family": "Imagined worlds",
+   "palette": [
+    "#2537da",
+    "#fffbec",
+    "#d1ff50",
+    "#7780ee"
+   ],
+   "font": "block",
+   "type": "Use a compressed heavy display face with a neutral sans for the smaller reading sizes.",
+   "best": "wso",
+   "mood": "Bold",
+   "aliases": "motion, repetition, typographic",
+   "rule": "Repeat a word at offset positions and hold one solid copy in sharp focus.",
+   "caution": "Make the resting frame complete and give motion a stop control.",
+   "variants": "Echo title / staggered reveal",
+   "refs": [
+    {
+     "name": "Codrops",
+     "url": "https://tympanus.net/codrops/",
+     "note": "Pair an expressive motion example with a technical breakdown."
+    },
+    {
+     "name": "Stylogeny",
+     "url": "https://stylogeny.com/",
+     "note": "Branch by era, region and visual decision. Try comparing two styles."
+    }
+   ]
+  }
+ ],
+ "media": {
+  "w": {
+   "name": "Website",
+   "rule": "Give the visitor a headline, one direct action and a clear path to details. Reflow the lead into a single column at 360 px. Keep focus visible, preserve deep links and offer reduced motion.",
+   "test": "What survives when the hero is hidden and the visitor uses only a keyboard?",
+   "refs": [
+    "Style Stage",
+    "Component Gallery"
+   ]
+  },
+  "m": {
+   "name": "Mobile app",
+   "rule": "Split overview and detail. Put one thumb-reachable action on each screen, respect system insets, support larger type and provide a labeled alternative to gestures.",
+   "test": "Can someone read the time and go back after enlarging the text?",
+   "refs": [
+    "ScreensDesign",
+    "Apple · Human Interface Guidelines"
+   ]
+  },
+  "d": {
+   "name": "Desktop app",
+   "rule": "Keep navigation, selection and detail visible together when space allows. Define keyboard commands, tab order, resizing, selection persistence and an empty state.",
+   "test": "Does a narrow window still expose the selected record and its actions?",
+   "refs": [
+    "Crossframe · Mac",
+    "GNOME · interface guidelines"
+   ]
+  },
+  "p": {
+   "name": "PDF",
+   "rule": "Design a cover and an interior page with running heads, repeatable margins, page references and readable notes. Supply selectable text, tagged headings, correct reading order and descriptive alternatives. Flatten interactive ideas to numbered steps or cross-references.",
+   "test": "Can a reader find the item in grayscale, in extracted text and after a page break?",
+   "refs": [
+    "Designway · reports",
+    "PDF Association · tagging"
+   ]
+  }
+ }
+}

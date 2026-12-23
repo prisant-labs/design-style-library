@@ -1,0 +1,152 @@
+"use strict"
+const {guides,works,dictionary,media}=LIBRARY
+const byKey=new Map([...guides,...works,...dictionary].map(v=>[v.key,v]))
+const item=id=>byKey.get(id)
+const $=(s,scope=document)=>scope.querySelector(s)
+const $$=(s,scope=document)=>Array.from(scope.querySelectorAll(s))
+const e=esc, cap=s=>s.slice(0,1).toUpperCase()+s.slice(1)
+const html=(a,f)=>a.map(f).join('')
+const uniq=a=>[...new Set(a)]
+const number=n=>n.toLocaleString('en-US')
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[j],b[i]]=[b[i],b[j]]}return b}
+const sample=a=>a[Math.floor(Math.random()*a.length)]
+const icons={
+ search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+ book:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.4Z"/>',
+ compare:'<rect x="2" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="8" height="16" rx="1.5"/>',
+ shuffle:'<path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-4-4 4 4-4 4"/>',
+ arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>', back:'<path d="M20 12H4m7-7-7 7 7 7"/>', out:'<path d="M5 19 19 5M6 5h13v13"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>', check:'<path d="m4 12 5 5L20 6"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ compact:Array.from({length:9},(_,i)=>'<rect x="'+(3+i%3*7)+'" y="'+(3+Math.floor(i/3)*7)+'" width="4" height="4" rx=".6"/>').join(''),
+ down:'<path d="m6 9 6 6 6-6"/>',filters:'<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/>',
+ dice:'<g transform="rotate(-14,12,12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 16h.01M8 16h.01M16 8h.01M12 12h.01"/></g>',
+ plus:'<path d="M5 12h14M12 5v14"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5q0-2 2-2h9q2 0 2 2"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/>',
+ edit:'<path d="m4 16-1 5 5-1L21 7l-4-4Z M14 6l4 4"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ expand:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>',
+ mix:'<circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/>',
+ website:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>',
+ mobile:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+ desktop:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4 0v-4"/>',
+ pdf:'<path d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5"/>',
+ trail:'<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/>'
+}
+const icon=(key,fill=false)=>'<svg class="ic" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg>'
+const btn=(act,txt,cls='',id='',label='',extra='')=>`<button data-act="${act}" data-id="${e(id)}" class="${cls}" ${label?'title="'+e(label)+'" aria-label="'+e(label)+'"':''} ${extra}>${txt}</button>`
+const ib=(act,key,label,id='',cls='',fill=false)=>btn(act,icon(key,fill),'ib '+cls,id,label)
+const route=(r,label,cls='')=>`<a class="${cls}" href="#${r}">${label}</a>`
+const external=(url,name)=>`<a href="${e(url)}" target="_blank" rel="noreferrer">${e(name)} ${icon('out')}</a>`
+const options=(arr,selected)=>html(arr,([value,label])=>`<option value="${e(value)}" ${value===selected?'selected':''}>${e(label)}</option>`)
+const opt=a=>a.map(i=>[i,cap(i)])
+const fmt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const chips=s=>`<span class="tag">${e(s)}</span>`
+const tags=g=>[...g.moods,...g.materials,g.era,['','airy','balanced','dense'][g.density]]
+const presets={
+ cabinet:'I want a desktop app that feels like a natural history museum after hours. Quiet, a little uncanny, extremely information-dense. No neon.',
+ fusion:'I love the typography of this newspaper, the materials of an old synthesizer and the organization of a transit map. What would that become as a mobile app and a printed field guide?'
+}
+const groupNames={guides:'Style guides',works:'Museum works',index:'Design index'}
+const aliases={calm:'quiet',peaceful:'quiet',soft:'quiet',silence:'quiet',spooky:'uncanny',strange:'uncanny',eerie:'uncanny',weird:'uncanny',moody:'dark',night:'dark',nocturnal:'dark',black:'dark',nature:'organic',botanical:'organic',natural:'organic',futurism:'futuristic',sci:'futuristic',nostalgic:'retro',vintage:'retro',nostalgia:'retro',analogue:'analog',loud:'bold',bright:'bold',colorful:'playful',colourful:'playful',whimsical:'playful',fun:'playful',joyful:'playful',joy:'playful',dream:'dreamy',ethereal:'dreamy',complex:'dense',detailed:'dense',packed:'dense',busy:'dense',maximal:'dense',sparse:'airy',minimalist:'minimal',machine:'industrial',mechanical:'industrial',brushed:'metal',metallic:'metal',newspapers:'newspaper',synthesizers:'synthesizer',wooden:'wood',classy:'elegant',stark:'severe',fancy:'ornate',historic:'archival',historical:'archival',handmade:'tactile',scifi:'futuristic',glowing:'neon',glow:'neon',japanese:'japanese'}
+const den=['','airy','balanced','dense']
+const mediumNames={w:'Website',m:'Mobile app',d:'Desktop app',p:'PDF'}
+const mediumIcons={w:'website',m:'mobile',d:'desktop',p:'pdf'}
+const vocab=Object.fromEntries(guides.map(g=>[g.key,fmt([g.name,g.family,...g.aliases,...tags(g),...(g.look?[item(g.art.work).place,item(g.art.work).technique]:[]),g.layout,g.font].join(' '))]))
+const workText=w=>fmt([w.name,w.place,w.artist,w.technique,w.family,w.date,w.accession].join(' '))
+const lexText=v=>fmt([v.name,v.group,v.path.join(' '),v.description].join(' '))
+const blobs=new Map(works.map(w=>[w.key,workText(w)]))
+const words=s=>fmt(s).split(' ').filter(Boolean)
+function parse(s){
+ const neg=[]
+ const q=fmt(s.replace(/(?:\b(?:without|avoid|exclude|no|minus|not)\s+|(?:^|\s)-)([\w-]+)/gi,(_,w)=>{neg.push(...words(w));return ' '}))
+ const med=Object.keys(mediumNames).filter((m,i)=>new RegExp('\\b'+['(web|website)','(mobile|phone)','desktop','(pdf|printed|printable)'][i]+'\\b').test(q))
+ const skip='a i it the and or of to as in me my on that this something like more is little love into for an extremely feels feel with app want after how at would become what old mobile phone desktop pdf printed website information design style web materials organization typography'.split(' ')
+ const terms=uniq(words(q).filter(t=>!skip.includes(t)))
+ return {q,neg,med,terms}
+}
+function rank(q,filters={}){
+ const {q:clean,neg,med,terms}=parse(q)
+ const excluded=neg.concat(filters.Exclude?words(filters.Exclude):[])
+ let found=[]
+ for(const g of guides){
+  let bank=vocab[g.key],list=tags(g),name=fmt(g.name),score=0,hits=[]
+  if(excluded.some(t=>bank.split(' ').includes(t)||bank.split(' ').includes(aliases[t])))continue
+  if(!Object.entries(filters).every(([k,v])=>!v||k==='Exclude'||(k==='Medium'?g.best.includes(v):k==='Family'?g.family===v:list.includes(v))))continue
+  for(let t of terms){
+   let key=bank.includes(t)?t:aliases[t]||t
+   if(bank.includes(key)){
+    hits.push(key)
+    score+=name.split(' ').includes(key)?7:list.includes(key)?5:bank.split(' ').includes(key)?4:2
+   }
+  }
+  if(clean&&name.includes(clean)){score+=40;hits.unshift(g.name)}
+  if(terms.length&&!score)continue
+  if(clean&&terms.length===0&&!med.length&&!score)continue
+  for(let m of med)if(g.best.includes(m)){score+=2;hits.push(mediumNames[m])}
+  found.push({g,score,hits:uniq(hits)})
+ }
+ return found.sort((a,b)=>b.score-a.score)
+}
+function queryCollection(arr,q){
+ const s=fmt(q)
+ if(!s)return arr
+ if(arr===dictionary&&!blobs.has(arr[0].key))for(const v of arr)blobs.set(v.key,lexText(v))
+ const wt=words(s).filter(t=>t.length>1)
+ return arr.filter(i=>wt.length?wt.every(t=>blobs.get(i.key).includes(t)):blobs.get(i.key).includes(s)).sort((a,b)=>Number(fmt(b.name).includes(s))-Number(fmt(a.name).includes(s)))
+}
+function distance(a,b){
+ return (a.layout!==b.layout)*4+(a.font!==b.font)*2+(bright(a.palette[0])!==bright(b.palette[0]))*1.5+Math.abs(a.density-b.density)+(a.family!==b.family)*2+(a.era!==b.era)-a.moods.filter(t=>b.moods.includes(t)).length-a.materials.filter(t=>b.materials.includes(t)).length
+}
+function five(origin,hold='',pool=guides){
+ const candidates=pool.filter(a=>a!==origin&&(!hold||tags(a).includes(hold)))
+ const seen=[origin]
+ while(seen.length<5&&candidates.length){
+  const objective=g=>Math.min(...seen.map(a=>distance(a,g)))+distance(origin,g)*(seen.length-2)*.29
+  const scores=new Map(candidates.map(g=>[g,objective(g)+Math.random()*2]))
+  candidates.sort((a,b)=>scores.get(b)-scores.get(a))
+  seen.push(candidates.shift())
+ }
+ return [origin,...seen.slice(1).sort((a,b)=>distance(a,origin)-distance(b,origin))]
+}
+function artView(g,cls=''){
+ if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`
+ const a=g.art
+ if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name)+' · museum detail"></span>'
+ if(a.sheet){
+  let i=a.panel-1
+  return `<span class="art ${cls}" style="background:${g.palette[0]}"><img loading="lazy" alt="${e(g.name)} illustration" class="sheet p${i} sheet-${a.sheet.split('/').at(-1).split('.')[0]}" src="${a.sheet}"></span>`
+ }
+ let [B,F,A,D]=g.palette,id=++serial
+ let body=art(g.key,B,F,A,D,id)
+ return `<span class="art ${cls}" style="background:${B}"><svg aria-label="${e(g.name)} study" role="img" viewBox="-60 0 360 240"><defs><linearGradient id="g${id}"><stop stop-color="${A}"/><stop offset="1" stop-color="${D}"/></linearGradient><linearGradient id="h${id}"><stop stop-color="${F}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs>${body||word('Aa',120,183,172,F,fonts[g.font],500,'middle')}</svg></span>`
+}
+const colorBands=pal=>'<span class="bands">'+html(pal,c=>'<i style="background:'+c+'"></i>')+'</span>'
+const palette=pal=>'<div class="palette">'+html(pal,c=>btn('color','<i style="background:'+c+'"></i>'+c.toUpperCase(),'color',c,'Copy '+c))+'</div>'
+function stateRead(){
+ try{return JSON.parse(localStorage.getItem('forma.v1'))||{}}catch{return {}}
+}
+const defaultMix=['news','synth','map']
+const S={saved:[],compare:[],mix:defaultMix.slice(),locks:[false,false,false],medium:'m',case:'Field guide',selected:0,custom:{title:'',subtitle:'',list:'',brief:''},mixes:[],small:false,history:[],...stateRead()}
+function persist(){try{localStorage.setItem('forma.v1',JSON.stringify(S))}catch{toast('Storage blocked. Changes last for this visit only.')}}
+function toast(txt){
+ let n=$('#status')
+ if(!n)return
+ if($('#modal').open)$('#modal').append(n)
+ else document.body.append(n)
+ n.textContent=txt
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>{n.textContent=''},2400)
+}
+function download(file,data,type='text/plain'){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));a.download=file;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}
+ catch{
+  let v=document.createElement('textarea');v.value=t;($('#modal').open?$('#modal'):document.body).append(v);v.select()
+  if(document.execCommand('copy')){v.remove();toast('Copied to clipboard')}else{toast('Use Ctrl + C to copy the selected text')}
+ }
+}

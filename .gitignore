@@ -1,0 +1,14 @@
+_local/
+_output/
+node_modules/
+__pycache__/
+*.pyc
+.env*
+.DS_Store
+Thumbs.db
+# Keep private source encodings and unused fonts local
+assets/objects/*.jpg
+assets/plates/*.png
+assets/type/Kalam.*
+assets/type/UnifrakturMaguntia.*
+assets/type/SpaceMono.*

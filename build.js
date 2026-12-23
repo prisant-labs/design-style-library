@@ -1,0 +1,65 @@
+/* Compiles portable records to a classic script so a double-click works offline. */
+const fs = require("node:fs")
+const read = file=>fs.readFileSync(file,"utf8")
+const load = file=>JSON.parse(read(file))
+const lines = file=>read('catalog/'+file+'.txt').trim().split(/\r?\n/).filter(s=>s&&!s.startsWith('#')).map(s=>s.split('|'))
+const save=(file,data)=>fs.writeFileSync('catalog/'+file+'.json',JSON.stringify(data,null,1)+'\n')
+const {styles,media}=load('catalog/base.json')
+for(const [key,name,family,hex,font,best,aliases,rule,caution,variants,ref,url] of lines('additions')){
+ styles.push({key,name,family,palette:hex.split(' ').map(c=>'#'+c),font,best,aliases,rule,caution,variants,refs:[{name:ref,url}],type:styles.find(s=>s.font===font).type})
+}
+const details='de-stijl constructivism new-wave-typo tile press mag lux field ency memphis max dada grunge pop-art sketch scrap synthwave pixel-art cyber solar space horror blue os panel manual topo rpg museum gen organic noir raw executive min neo web-brutalism postmodernism sticky flat-design material-design soft clay skeuomorphism bento saas people civic web1 graph data type'.split(' ')
+const panels=Object.fromEntries(details.map((k,i)=>[k,(9+Math.floor(i/4))+''+(i%4+1)]))
+const special={
+ map:['London Transport Museum · Beck’s diagram','https://library.ltmuseum.co.uk/portal/Default/en-GB/RecordView/Index/106'],
+ news:['Library of Congress · Chronicling America','https://www.loc.gov/collections/chronicling-america/about-this-collection/'],
+ tape:['CARI · Cassette Futurism','https://cari.institute/aesthetics/cassette-futurism'],
+ rpg:['Game UI Database · compare inventory patterns','https://www.gameuidatabase.com/']
+}
+const names={wood:'Ukiyo-e',iso:'Isometric World',term:'Phosphor Terminal',news:'Newspaper',map:'Transit Atlas',tape:'Cassette Futurism',zine:'Punk Zine','psychedelic-posters':'Psychedelia',ma:'Japanese Minimalism Study',cyano:'Cyanotype',riso:'Risograph',atomic:'Mid-Century Modern',field:'Field Notes',radar:'Mission Control'}
+const palettes={wood:'132d45 f5eacb ffb171 537490',riso:'fff1df 141e5b fd3282 294bef','psychedelic-posters':'ff95ac 47102a e72a22 fbba30',y2k:'c4dafe 101937 5266b1 f9fbff',zine:'1833c6 fbf9e9 111111 98b3ff','art-deco':'131312 f3e2b7 d5a85b 895d30',craft:'19332c fff3ca d76136 8da868'}
+const guides=lines('directions').map(([key,layout,era,density,moods,materials,panel,exercise])=>{
+ const s=styles.find(s=>s.key===key)
+ if(!s||!exercise||!s.refs.every(r=>r?.url.startsWith('http')))throw Error(key)
+ if(special[key])s.refs.unshift({name:special[key][0],url:special[key][1]})
+ if(key==='news')s.type='Use a blackletter nameplate once. Set stories in a stout serif, with a heavy lead and closely spaced deck above tabular dates.'
+ if(key==='y2k')s.type='Stretch an italic geometric sans for the display line. Return to regular width for the controls.'
+ if(key==='wood')s.rule='Crop the near plane, use flat distant color and a warm circle of light. Carry one ink contour across the gap between them.'
+ if(palettes[key])s.palette=palettes[key].split(' ').map(c=>'#'+c)
+ let art=panel||panels[key]
+ return {...s,name:names[key]||s.name,aliases:s.aliases.split(',').map(s=>s.trim()),best:[...s.best].filter(k=>media[k]),layout,era,density:+density,moods:moods.split(' '),materials:materials.split(' '),exercise,art:art?{kind:'AI illustration',sheet:'assets/plates/'+art.slice(0,-1)+'.webp',panel:+art.at(-1)}:{kind:'Original vector study',motif:key}}
+})
+if(guides.length!==styles.length||new Set(guides.map(s=>s.key)).size!==styles.length)throw Error('Mismatch in directions')
+const works=load('catalog/objects.json')
+const kind={panorama:'Landscape & depth',strips:'Rhythm & sequence',seal:'Emblems & silhouettes',folio:'Margins & lettering',frame:'Ornament & print'}
+for (const row of lines('studies')){
+ const [key,name,id,focus,layout,font,density,moods,materials,aliases,look,rule,type,exercise,caution,variants,turn]=row
+ const work=works.find(w=>w.key==='cma-'+id)
+ if(row.length!==17||!work||!guides.some(g=>g.key===turn)||!kind[layout])throw Error('Invalid study '+key)
+ const [x,y]=focus.split(' ').map(Number)
+ const sorted=work.colors.slice().sort((a,b)=>light(a)-light(b))
+ function light(c){return [1,3,5].reduce((l,k,i)=>l+[.299,.587,.114][i]*parseInt(c.slice(k,k+2),16),0)}
+ const dark=moods.includes('dark'), accent=sorted.slice(1,5).sort((a,b)=>chroma(b)-chroma(a))[0]
+ function chroma(c){let v=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16));return Math.max(...v)-Math.min(...v)}
+ const palette=[dark?sorted[0]:sorted.at(-1),dark?sorted.at(-1):sorted[0],accent,sorted.find((v,i)=>i>0&&i<5&&v!==accent)||sorted[2]]
+ const era=work.year<1500?'Medieval':work.year<1800?'Early modern':Math.floor(work.year/100)*100+'s'
+ const mediaByLayout={strips:'wdp',panorama:'wm',folio:'dp',seal:'mpw',frame:'wp'}
+ guides.push({key,name,family:kind[layout],art:{kind:'Museum study',work:work.key,x,y},look,turn,palette,
+  layout,font,density:+density,moods:moods.split(' '),materials:materials.split(' '),era,aliases:aliases.split(', '),
+  refs:[{name:'Cleveland Museum of Art · '+work.name,url:work.url}],rule,type,exercise,caution,variants,best:[...mediaByLayout[layout]]})
+}
+const dictionary=load('catalog/lexicon.json')
+const connections=load('catalog/connections.json')
+for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]
+const register=[0,9,47,95,121,168,198,241,285,327,357,395].map(i=>works[i].key)
+const data={guides,works,dictionary,media,register,vision:load('catalog/vision.json')}
+const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
+const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
+const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
+const notices=[...new Set([...read('forma.css').matchAll(/assets\/type\/(\w+)\.woff2/g)].map(m=>m[1]))].map(n=>read('assets/type/'+n+'.txt')).join('\n\n')
+const exportCSS=css+'\n/* Font notices\n'+notices.replaceAll('*/','* /')+'\n*/'
+fs.writeFileSync('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images})+';\n')
+save('guides',guides)
+save('media',media)
+fs.writeFileSync('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
+console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

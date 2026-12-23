@@ -1,0 +1,38 @@
+{
+ "w": {
+  "name": "Website",
+  "rule": "Give the visitor a headline, one direct action and a clear path to details. Reflow the lead into a single column at 360 px. Keep focus visible, preserve deep links and offer reduced motion.",
+  "test": "What survives when the hero is hidden and the visitor uses only a keyboard?",
+  "refs": [
+   "Style Stage",
+   "Component Gallery"
+  ]
+ },
+ "m": {
+  "name": "Mobile app",
+  "rule": "Split overview and detail. Put one thumb-reachable action on each screen, respect system insets, support larger type and provide a labeled alternative to gestures.",
+  "test": "Can someone read the time and go back after enlarging the text?",
+  "refs": [
+   "ScreensDesign",
+   "Apple · Human Interface Guidelines"
+  ]
+ },
+ "d": {
+  "name": "Desktop app",
+  "rule": "Keep navigation, selection and detail visible together when space allows. Define keyboard commands, tab order, resizing, selection persistence and an empty state.",
+  "test": "Does a narrow window still expose the selected record and its actions?",
+  "refs": [
+   "Crossframe · Mac",
+   "GNOME · interface guidelines"
+  ]
+ },
+ "p": {
+  "name": "PDF",
+  "rule": "Design a cover and an interior page with running heads, repeatable margins, page references and readable notes. Supply selectable text, tagged headings, correct reading order and descriptive alternatives. Flatten interactive ideas to numbered steps or cross-references.",
+  "test": "Can a reader find the item in grayscale, in extracted text and after a page break?",
+  "refs": [
+   "Designway · reports",
+   "PDF Association · tagging"
+  ]
+ }
+}
