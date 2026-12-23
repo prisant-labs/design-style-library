@@ -28,6 +28,20 @@ for g in guides:
   assert g['art']['work'] in {w['key'] for w in works}
   assert len(g['look'])>30 and g['turn'] in {d['key'] for d in guides}
   assert all(0<=g['art'][axis]<=100 for axis in ('x','y'))
+lessons=read('lessons')
+assert {g['key']:g['lesson'] for g in guides if 'lesson' in g}==lessons
+for key,l in lessons.items():
+ assert l['role'] in (1,2) and len(set(l['presets']))==3
+ assert set(l['apply'])==set(read('media')) and all(l['apply'].values())
+ assert all(l[k].strip() for k in ('description','title','kind','prompt','caption','fault','problem','repair','transfer','context'))
+ name,lo,hi,default=l['range']
+ assert name and lo<=default<=hi and hi>lo
+ assert len(l['points'])==3 and all(0<=x<=100 and 0<=y<=100 and label and note for label,x,y,note in l['points'])
+ assert len({url for _,url,_ in l['sources']})==len(l['sources'])>0
+ refs=next(g['refs'] for g in guides if g['key']==key)
+ for title,url,note in l['sources']:
+  assert urlparse(url).scheme=='https' and title and note
+  assert refs.count(dict(name=title,url=url,note=note))==1
 for w in works:
  assert w['license']=='CC0' and urlparse(w['source']).netloc=='openaccess-cdn.clevelandart.org'
  assert asset(w['image']).suffix=='.webp'

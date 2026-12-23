@@ -187,13 +187,14 @@ function showDetail(k){
  <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
  ${g.look?'<div class="observation"><small>LOOK CLOSELY</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
+ ${g.lesson&&page!=='lesson'?'<a class="studyInvite" href="#lesson/'+g.key+'"><span><small>Interactive study</small>'+e(g.lesson.title)+'</span>'+icon('arrow')+'</a>':''}
  <div class="line actions">${btn('remix',icon('mix')+' Use in mixer','black',k)}${btn('compare',icon('compare')+(S.compare.includes(k)?' Added':' Compare'),'outline',k)}${btn('brief','Get brief','text',k)}</div>
  <h3>Typography</h3><p>${e(g.type)}</p><h3>Composition · ${layoutNames[g.layout]}</h3><p>${e(arrangements[g.layout][0])}</p>
  <div class="exercise"><h3>Try this</h3>${e(g.exercise)}</div>
  <h3>Watch for</h3><p>${e(g.caution)}</p>
  <h3>Variations</h3><p>${e(g.variants)}</p>
  <h3>Start with</h3><div class="line">${html(g.best,m=>btn('launch',icon(mediumIcons[m])+mediumNames[m],'soft',k+'|'+m))}</div>
- <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+'</div>')}
+ <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
  <small>Era and qualities describe this interpretation. Reference links lead to further reading.</small></div></div>`,'wide',extra)
 }
 function affinity(k){
@@ -240,6 +241,7 @@ function enlarge(k){
 }
 
 function draw(){
+ if(page!=='library')document.title='Forma · Design Style Library'
  document.body.dataset.view=page==='library'?document.documentElement.dataset.library:''
  header()
  if(page==='library')return library.draw()
@@ -248,11 +250,12 @@ function draw(){
  if(page==='index')showTerms()
 }
 function go(dest){
+ if(dest.startsWith('lesson/')&&item(dest.slice(7))?.lesson){lessons.open(dest.slice(7),true);return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+dest)history[location.hash.includes('/')?'replaceState':'pushState']({},'','#'+dest)
+ if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!location.hash.startsWith('#lesson/')?'replaceState':'pushState']({},'','#'+dest)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -261,6 +264,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='lesson'&&item(id)?.lesson){lessons.open(id);return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='style'&&item(id)){go('explore');showDetail(id);return}

@@ -56,6 +56,13 @@ for (const row of lines('studies')){
   layout,font,density:+density,moods:moods.split(' '),materials:materials.split(' '),era,aliases:aliases.split(', '),
   refs:[{name:'Cleveland Museum of Art · '+work.name,url:work.url}],rule,type,exercise,caution,variants,best:[...mediaByLayout[layout]]})
 }
+for(const [key,lesson] of Object.entries(load('catalog/lessons.json'))){
+ const guide=guides.find(g=>g.key===key)
+ if(!guide||lesson.points.length!==3||!lesson.sources.length||![1,2].includes(lesson.role))throw Error('Invalid lesson '+key)
+ guide.lesson=lesson
+ const refs=lesson.sources.map(([name,url,note])=>({name,url,note}))
+ guide.refs=[...refs,...guide.refs.filter(r=>!refs.some(s=>r.url===s.url))]
+}
 const dictionary=load('catalog/lexicon.json')
 const connections=load('catalog/connections.json')
 for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]

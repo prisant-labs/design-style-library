@@ -248,6 +248,16 @@
   "variants": "Blue and pink / fluorescent duotone",
   "refs": [
    {
+    "name": "FIT · Risograph preparation guide, page 2",
+    "url": "https://www.fitnyc.edu/documents/printfx/pfx-guide-riso.pdf#page=2",
+    "note": "Look at the guidance on registration and trapping. Ask the printer about tolerances for a particular job."
+   },
+   {
+    "name": "University of Illinois · Riso print guide",
+    "url": "https://web.faa.illinois.edu/app/uploads/sites/6/2021/05/riso_print_guide.pdf#page=4",
+    "note": "See how individual grayscale files describe the coverage of each ink."
+   },
+   {
     "name": "Letterform Archive",
     "url": "https://letterformarchive.org/",
     "note": "Study lettering, type specimens and historical graphic material."
@@ -270,6 +280,68 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/2.webp",
    "panel": 4
+  },
+  "lesson": {
+   "kind": "Print process",
+   "title": "Two inks, a third color",
+   "prompt": "Take the print apart. Hide each ink in turn. Bring both back, slide the sun and watch the color at the horizon.",
+   "description": "The first ink forms a sun and a field of dots. The second carries the Low Tide title, birds and waves. Overlapping ink shapes form a dark band at the horizon.",
+   "caption": "Low Tide · digital overprint simulation",
+   "presets": [
+    "Lagoon",
+    "Dune",
+    "Reef"
+   ],
+   "range": [
+    "First plate offset",
+    -20,
+    20,
+    4
+   ],
+   "points": [
+    [
+     "Sun",
+     65,
+     34,
+     "One spot color prints the disc and the dotted field. Switch off the other ink to see the entire shape."
+    ],
+    [
+     "Overlap",
+     62,
+     57,
+     "Where the plates cross, their colors multiply in this screen simulation. Paper and real ink change the result on press."
+    ],
+    [
+     "Lettering",
+     21,
+     18,
+     "The title and the small type need only one plate. Try doubling them and look for colored fringes in the smallest letters."
+    ]
+   ],
+   "fault": "Double the type",
+   "problem": "Both plates now carry the small type. Move the first plate to see why registration errors can make a caption hard to read.",
+   "repair": "Keep type on one plate",
+   "context": "A two-ink job starts with two separate images. Each carries its own range of light and dark. Print shops can overlap adjacent shapes slightly to protect against a white seam. The synthetic dot screen here makes the layers easier to inspect.",
+   "sources": [
+    [
+     "FIT · Risograph preparation guide, page 2",
+     "https://www.fitnyc.edu/documents/printfx/pfx-guide-riso.pdf#page=2",
+     "Look at the guidance on registration and trapping. Ask the printer about tolerances for a particular job."
+    ],
+    [
+     "University of Illinois · Riso print guide",
+     "https://web.faa.illinois.edu/app/uploads/sites/6/2021/05/riso_print_guide.pdf#page=4",
+     "See how individual grayscale files describe the coverage of each ink."
+    ]
+   ],
+   "role": 1,
+   "transfer": "Give one ink the job of carrying information. Use the second for atmosphere, and let the overlap create depth.",
+   "apply": {
+    "w": "Layer color in the illustration. Keep headings and live links in a single high-contrast color.",
+    "m": "Keep list labels solid and add the second ink only to the selected thumbnail.",
+    "d": "Apply the two-color screen to the preview. Keep the working tools on an opaque surface.",
+    "p": "Proof each separation alone. Export final plates to the specifications of the print shop. This study SVG is a visual reference."
+   }
   }
  },
  {
@@ -682,8 +754,9 @@
   "variants": "Pinned collection / locked conservation ledger",
   "refs": [
    {
-    "name": "Natural History Museum · Coleoptera drawers",
-    "url": "https://www.nhm.ac.uk/our-science/services/collections/entomology/coleoptera.html"
+    "name": "Natural History Museum · Coleoptera collections",
+    "url": "https://www.nhm.ac.uk/our-science/services/collections/entomology/coleoptera.html",
+    "note": "Consider how many similar objects a curator must distinguish. The collection size is documented. The lighting scheme is imagined."
    }
   ],
   "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
@@ -706,6 +779,63 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/4.webp",
    "panel": 4
+  },
+  "lesson": {
+   "kind": "Original concept",
+   "title": "How little light is enough?",
+   "prompt": "Choose a specimen and lower the light. Keep its address readable even when the surrounding collection fades.",
+   "description": "A drawer has two rows of three mounts. Three beetles and two moths surround an empty mount at lower right. A frame marks the selected mount.",
+   "caption": "Drawer 07 · fictional specimens drawn for Forma",
+   "presets": [
+    "Velvet",
+    "Archive",
+    "Daylight"
+   ],
+   "range": [
+    "Light on nearby mounts",
+    12,
+    100,
+    43
+   ],
+   "points": [
+    [
+     "Address",
+     7,
+     45,
+     "A fixed row and column code gives every mount an address. Imagine trying to cite a record after the grid has been sorted."
+    ],
+    [
+     "Selection",
+     50,
+     25,
+     "The brightest pool follows the chosen object. A double border and a printed address carry the same information without color."
+    ],
+    [
+     "Empty mount",
+     82,
+     73,
+     "A reserved slot makes the absence legible. The rest of the drawer keeps its original numbering."
+    ]
+   ],
+   "fault": "Dim the labels",
+   "problem": "The light control now fades the address labels too. Turn the light down and try to locate the next mount.",
+   "repair": "Relight labels",
+   "context": "The Natural History Museum in London describes a beetle collection housed in 22,000 drawers. That scale inspired this fictional register. Its light, velvet, brass trim and invented insects are design choices. It is an exercise in locating a record in a dense collection.",
+   "sources": [
+    [
+     "Natural History Museum · Coleoptera collections",
+     "https://www.nhm.ac.uk/our-science/services/collections/entomology/coleoptera.html",
+     "Consider how many similar objects a curator must distinguish. The collection size is documented. The lighting scheme is imagined."
+    ]
+   ],
+   "role": 2,
+   "transfer": "Keep locations fixed as the selection changes. Put the focus marker on the mount and keep identification slips on an independent layer.",
+   "apply": {
+    "w": "Reserve space for every image. Use an explicit unavailable label when the picture is missing.",
+    "m": "Show the drawer number in a persistent header. Return to the selected mount after inspecting an object.",
+    "d": "Give each row in a 200-record register a stable identifier. Arrow to the next entry without shifting the column headings.",
+    "p": "Print the row and column on every plate. Test a grayscale copy for a visible selection outline."
+   }
   }
  },
  {
@@ -961,6 +1091,16 @@
   "variants": "Cinema marquee / restrained invitation",
   "refs": [
    {
+    "name": "The Met · Skyscraper bookcase",
+    "url": "https://www.metmuseum.org/exhibitions/listings/2000/american-modern/photo-gallery",
+    "note": "Find the bookcase from about 1927. Read its staggered heights from left to right."
+   },
+   {
+    "name": "V&A · An introduction to Art Deco",
+    "url": "https://www.vam.ac.uk/articles/an-introduction-to-art-deco/",
+    "note": "Compare the angular forms with the curves in the two-handled bowl. A stepped outline is one route into the movement."
+   },
+   {
     "name": "Art Deco · When Design",
     "url": "https://whendesign.art/art-deco",
     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
@@ -989,6 +1129,68 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/5.webp",
    "panel": 2
+  },
+  "lesson": {
+   "kind": "Design movement",
+   "title": "Does it still work without gold?",
+   "prompt": "Change the silhouette of a cinema program. Then take the color away and see what still commands the room.",
+   "description": "ORBIT spans a wide marquee. A fan of thin rays connects it to a symmetrical stepped roof. Two banks of columns flank the entrance below.",
+   "caption": "Orbit Cinema · original program study",
+   "presets": [
+    "Gala",
+    "Seaside",
+    "Matinee"
+   ],
+   "range": [
+    "Steps on each side",
+    0,
+    6,
+    4
+   ],
+   "points": [
+    [
+     "Crown",
+     50,
+     13,
+     "A series of shoulders narrows toward the center. Set the height of each rise from a single unit."
+    ],
+    [
+     "Axis",
+     50,
+     87,
+     "The middle of the name, the star and the doorway share a vertical line. A centered title feels anchored when the architecture agrees."
+    ],
+    [
+     "Rhythm",
+     15,
+     79,
+     "Narrow parallel bars echo the taller building edges. Group the thin lines in threes before leaving a wider pause."
+    ]
+   ],
+   "fault": "Shift the title",
+   "problem": "The letters slide off the building’s axis. Even a centered frame feels crooked when its largest word drifts.",
+   "repair": "Restore the axis",
+   "context": "The 1925 Paris exhibition helped bring together many approaches now called Art Deco. This exercise follows one architectural thread. Look at Paul T. Frankl’s Skyscraper bookcase, then try reading the edges of this fictional program like a skyline.",
+   "sources": [
+    [
+     "The Met · Skyscraper bookcase",
+     "https://www.metmuseum.org/exhibitions/listings/2000/american-modern/photo-gallery",
+     "Find the bookcase from about 1927. Read its staggered heights from left to right."
+    ],
+    [
+     "V&A · An introduction to Art Deco",
+     "https://www.vam.ac.uk/articles/an-introduction-to-art-deco/",
+     "Compare the angular forms with the curves in the two-handled bowl. A stepped outline is one route into the movement."
+    ]
+   ],
+   "role": 2,
+   "transfer": "Use a stepped frame around a single headline. Keep the rest of the page quiet enough for the edges to lead the eye.",
+   "apply": {
+    "w": "Let the marquee surround one event. Start the schedule below the frame and align the times in one column.",
+    "m": "Reduce the crown to two steps. Keep the event name and ticket action together in the middle.",
+    "d": "Frame the selected program only. Event rows need a common left edge for scanning.",
+    "p": "Print in one ink. Fold the program in half vertically and check which words still meet the spine."
+   }
   }
  },
  {

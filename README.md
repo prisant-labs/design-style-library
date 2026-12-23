@@ -23,6 +23,14 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Try an interactive study
+
+- [Art Deco](https://projects.prisantlabs.com/design-style-library/#lesson/art-deco) lets you rebuild a stepped cinema marquee and check its symmetry in one ink.
+- [Risograph](https://projects.prisantlabs.com/design-style-library/#lesson/riso) lets you separate a two-color coastline, move one ink and see where another color appears.
+- [Museum After Hours](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet) lets you light a specimen drawer and see what happens when the labels fade.
+
+Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The study sliders affect only the drawing.
+
 ## Run it offline
 
 Extract the ZIP and open `browse.html` in a modern browser. It runs locally with no server, account, key or package installation. Keep the files together when moving it. Open `index.html` for the design tools or see [the catalog and authoring guide](catalog/README.md).

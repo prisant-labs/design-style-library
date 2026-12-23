@@ -10,6 +10,7 @@ Open [Forma](../index.html) directly. The app and its browser storage work local
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
+| [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
 The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Nine exact names occur both in the index and among the guides. The 120 guides include 84 original visual interpretations and 36 close studies of objects. The 234 illustrated index links are research leads. There are 352 alias assignments covering 342 distinct case-insensitive strings. The fifteen composition models produce 480 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
@@ -23,6 +24,12 @@ The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a t
 3. Run `node build.js`. For a new photograph or illustration, regenerate the visual measurements as described below and build again at the project root. Inspect the new entry, its reference, the narrowest preview and the exported brief. Run `python tests/catalog.py` and `python tests/check.py` with Python Playwright and its Chromium installed. The browser check writes local receipts under the ignored verification folder.
 
 For a close study, add a single row to [studies.txt](studies.txt) using the header and an existing object. Choose a detail at x and y percentages, describe what is observable, and mark the creative application separately. The final field links to a contrasting or related guide. The generated palette comes from the object. Its era label is a broad search cue. The museum date takes precedence.
+
+### Interactive studies
+
+The three pilots use [lessons.json](lessons.json). Each key matches one guide. Include an accessible description of the illustration, three presets, a labeled slider with minimum, maximum and initial value, three details with percentage coordinates, a deliberate error and its repair, source links with specific observations and a transfer to each of the four media. Use role 1 for material and color or 2 for structure. Keep original artwork separate from documented examples. A citation links to the source and grants no permission to copy its artwork.
+
+Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../lessons.js). The saved SVG uses the same geometry as the study. It includes the active observation and source links in its description. Keep SVG downloads self-contained, with no scripts or remote assets. Run `node build.js`, then cover the controls, exported document, device widths, keyboard use and Mixer transfer in [the browser checks](../tests/lessons.py). A study extends its guide without increasing the collection count.
 
 ### Guide covers
 
