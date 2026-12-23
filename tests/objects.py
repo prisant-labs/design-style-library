@@ -52,7 +52,7 @@ with sync_playwright() as pw:
         page.wait_for_selector('#libSearch')
         assert page.evaluate('queue.map(g=>g.key)') == ids
         page.goto(base + 'directory.html#view?set=guides&Era=Ancient&sort=early')
-        assert page.evaluate('queue.map(g=>g.key)') == ['black-figure', 'red-figure', 'glass-trail']
+        assert page.evaluate('queue.map(g=>g.key)') == ['stem-cup', 'black-figure', 'red-figure', 'glass-trail', 'pedestal-form']
         page.goto(base + 'browse.html')
         page.locator('a[href$="#pair/lotto"]').first.click()
         ready()

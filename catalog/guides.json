@@ -7512,6 +7512,786 @@
   ]
  },
  {
+  "key": "bottle-form",
+  "name": "Bottle Silhouette",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-119885",
+   "x": 48,
+   "y": 44,
+   "palette": "interpretation"
+  },
+  "look": "The sides of the neck travel almost straight down. Just above the widest curve they turn out so sharply that the round body looks like a separate volume.",
+  "turn": "low-jar",
+  "palette": [
+   "#101224",
+   "#e9e5db",
+   "#808cb7",
+   "#bcb4a6"
+  ],
+  "layout": "seal",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "dark",
+   "calm",
+   "sculptural"
+  ],
+  "materials": [
+   "porcelain",
+   "ceramic",
+   "glaze"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "bottle vase",
+   "spherical body",
+   "long neck"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Blue Bottle Vase",
+    "url": "https://clevelandart.org/art/1940.694.1"
+   }
+  ],
+  "rule": "Give a generous round volume a narrow straight extension. Make one decisive turn between them and leave the extension plain.",
+  "type": "Use a narrow upright line of capitals above a round, open title. Repeat the contrast between the neck and the body.",
+  "exercise": "Draw the form as a solid ink stamp. Widen the neck by one letter at a time until the body loses its roundness.",
+  "caution": "A tight fillet can leave a dark knot where the straight sides meet the curve. Test the transition at icon size.",
+  "variants": "Ink bottle / single-stem vase",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ],
+  "vessel": {
+   "label": "Long neck",
+   "glaze": "ink",
+   "flutes": 0,
+   "height": 180,
+   "stations": [
+    0,
+    275,
+    425,
+    770,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     143
+    ],
+    [
+     12,
+     165
+    ],
+    [
+     53,
+     226
+    ],
+    [
+     133,
+     290
+    ],
+    [
+     235,
+     337
+    ],
+    [
+     335,
+     353
+    ],
+    [
+     434,
+     343
+    ],
+    [
+     510,
+     307
+    ],
+    [
+     571,
+     242
+    ],
+    [
+     618,
+     151
+    ],
+    [
+     672,
+     121
+    ],
+    [
+     750,
+     111
+    ],
+    [
+     975,
+     110
+    ],
+    [
+     993,
+     113
+    ],
+    [
+     1000,
+     110
+    ]
+   ],
+   "prompt": "Widen the upper curve without touching the lip. At what point does the bottle start to look like a jar?"
+  }
+ },
+ {
+  "key": "low-jar",
+  "name": "Low-Bellied Jar",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-154789",
+   "x": 46,
+   "y": 52,
+   "palette": "interpretation"
+  },
+  "look": "The widest arc sits just above the short foot. Thin horizontal bands disappear around the sides while the neck rises a little way above the shoulder.",
+  "turn": "bottle-form",
+  "palette": [
+   "#efe8d8",
+   "#2d3c38",
+   "#597a6f",
+   "#a59675"
+  ],
+  "layout": "strips",
+  "font": "round",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "earthy",
+   "soft"
+  ],
+  "materials": [
+   "porcelain",
+   "ceramic",
+   "celadon",
+   "glaze"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "squat vessel",
+   "Sawankhalok jar",
+   "low profile"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Small Jar: Sawankhalok Ware",
+    "url": "https://clevelandart.org/art/1989.365"
+   }
+  ],
+  "rule": "Let the main curve run sideways. Set one narrow ring above the widest point and give the top only a small share of the height.",
+  "type": "Set a generous line of rounded lowercase under a very small, widely spaced identifier.",
+  "exercise": "Try the same shape as a scent jar and as a seal on its lid. Find the line that still describes the widest part in both views.",
+  "caution": "An evenly spaced stack of rings makes the body look cylindrical. Leave an unbroken area across the fullest curve.",
+  "variants": "Low canister / lid seal",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "vessel": {
+   "label": "Low jar",
+   "glaze": "celadon",
+   "flutes": 0,
+   "height": 120,
+   "stations": [
+    0,
+    229,
+    423,
+    817,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     292
+    ],
+    [
+     48,
+     292
+    ],
+    [
+     107,
+     274
+    ],
+    [
+     174,
+     361
+    ],
+    [
+     252,
+     463
+    ],
+    [
+     340,
+     513
+    ],
+    [
+     430,
+     527
+    ],
+    [
+     535,
+     505
+    ],
+    [
+     641,
+     431
+    ],
+    [
+     724,
+     286
+    ],
+    [
+     781,
+     177
+    ],
+    [
+     826,
+     136
+    ],
+    [
+     976,
+     111
+    ],
+    [
+     1000,
+     99
+    ]
+   ],
+   "prompt": "Pull the widest part out. Keep the rim narrow enough to feel like a stopper."
+  }
+ },
+ {
+  "key": "trumpet-mouth",
+  "name": "Trumpet Rim",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-109536",
+   "x": 49,
+   "y": 22,
+   "palette": "interpretation"
+  },
+  "look": "A dark shelf separates the projecting rim from the narrow neck. Farther down, pale vertical grooves open across a much larger volume.",
+  "turn": "fluted-body",
+  "palette": [
+   "#ece8d7",
+   "#29392d",
+   "#617359",
+   "#a38d62"
+  ],
+  "layout": "frame",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "delicate",
+   "cool",
+   "formal"
+  ],
+  "materials": [
+   "ceramic",
+   "glaze",
+   "celadon"
+  ],
+  "era": "Medieval",
+  "aliases": [
+   "flared lip",
+   "trumpet neck",
+   "wide-mouthed vase"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Wide-Mouthed Vase",
+    "url": "https://clevelandart.org/art/1928.176"
+   }
+  ],
+  "rule": "Use a second, smaller flare above the main mass. Repeat the curve at a different scale, leaving a visible pause between the two.",
+  "type": "Give the heading a wide cap line and tuck a short italic subtitle beneath it. Keep the next paragraph well clear.",
+  "exercise": "Make two versions of a small lamp. Let one rim end at the neck and let the other spread out. Which one makes a distinct top even in shadow?",
+  "caution": "A mouth as wide as the body can compete with it. Check both curves as a flat outline before adding grooves.",
+  "variants": "Flared finial / tiered shade",
+  "best": [
+   "w",
+   "p"
+  ],
+  "vessel": {
+   "label": "Trumpet rim",
+   "glaze": "reed",
+   "flutes": 16,
+   "height": 240,
+   "stations": [
+    0,
+    341,
+    618,
+    820,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     152
+    ],
+    [
+     47,
+     167
+    ],
+    [
+     206,
+     212
+    ],
+    [
+     355,
+     247
+    ],
+    [
+     485,
+     261
+    ],
+    [
+     551,
+     254
+    ],
+    [
+     624,
+     225
+    ],
+    [
+     682,
+     166
+    ],
+    [
+     707,
+     95
+    ],
+    [
+     737,
+     78
+    ],
+    [
+     829,
+     72
+    ],
+    [
+     875,
+     87
+    ],
+    [
+     909,
+     141
+    ],
+    [
+     965,
+     144
+    ],
+    [
+     993,
+     159
+    ],
+    [
+     1000,
+     158
+    ]
+   ],
+   "prompt": "Pinch the neck, then widen the mouth. See when the lip becomes a second vessel."
+  }
+ },
+ {
+  "key": "pedestal-form",
+  "name": "Raised Foot",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-159723",
+   "x": 50,
+   "y": 78,
+   "palette": "interpretation"
+  },
+  "look": "The lower curve draws in to a short, narrow support and then turns out again. The upper lip spreads even farther. Light bands arc down the dark body.",
+  "turn": "stem-cup",
+  "palette": [
+   "#e7d5b8",
+   "#30291f",
+   "#95683b",
+   "#6b6759"
+  ],
+  "layout": "seal",
+  "font": "caps",
+  "density": 2,
+  "moods": [
+   "earthy",
+   "rhythmic",
+   "sculptural"
+  ],
+  "materials": [
+   "earthenware",
+   "ceramic",
+   "clay"
+  ],
+  "era": "Ancient",
+  "aliases": [
+   "pedestaled vessel",
+   "splayed foot",
+   "incised bands"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Pedestaled Vessel with Incised Band Design",
+    "url": "https://clevelandart.org/art/1997.10"
+   }
+  ],
+  "rule": "Lift the main volume off the ground with a pinched transition. Echo the flare at the opposite end with a different width.",
+  "type": "Give a compact heading a wide baseline. Set the supporting line in small capitals directly under its center.",
+  "exercise": "Cut the outline from folded paper. Trim away part of the support and compare the apparent weight with the original.",
+  "caution": "A visually light support says little about stability. Treat the outline as a composition study and test a physical model separately.",
+  "variants": "Footed box / raised planter",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ],
+  "vessel": {
+   "label": "Raised foot",
+   "glaze": "ash",
+   "flutes": 8,
+   "height": 210,
+   "stations": [
+    0,
+    98,
+    542,
+    803,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     251
+    ],
+    [
+     22,
+     246
+    ],
+    [
+     55,
+     167
+    ],
+    [
+     103,
+     128
+    ],
+    [
+     143,
+     133
+    ],
+    [
+     197,
+     196
+    ],
+    [
+     346,
+     317
+    ],
+    [
+     457,
+     374
+    ],
+    [
+     544,
+     395
+    ],
+    [
+     635,
+     382
+    ],
+    [
+     706,
+     317
+    ],
+    [
+     764,
+     205
+    ],
+    [
+     792,
+     151
+    ],
+    [
+     847,
+     167
+    ],
+    [
+     937,
+     214
+    ],
+    [
+     977,
+     275
+    ],
+    [
+     1000,
+     305
+    ]
+   ],
+   "prompt": "Narrow the foot until the whole body seems to hover. Compare it with the museum photograph."
+  }
+ },
+ {
+  "key": "fluted-body",
+  "name": "Fluted Baluster",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-154714",
+   "x": 59,
+   "y": 65,
+   "palette": "interpretation"
+  },
+  "look": "Close pale ridges fan across the lower swelling and draw together at the waist. A narrow horizontal interruption marks the change of direction.",
+  "turn": "trumpet-mouth",
+  "palette": [
+   "#f5f0e5",
+   "#353a3a",
+   "#827562",
+   "#b5aea2"
+  ],
+  "layout": "strips",
+  "font": "grotesk",
+  "density": 3,
+  "moods": [
+   "rhythmic",
+   "pale",
+   "precise"
+  ],
+  "materials": [
+   "ceramic",
+   "porcelain",
+   "glaze"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "ribbed vase",
+   "vertical fluting",
+   "Ding ware"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Basket Shaped Vase: Ding Ware",
+    "url": "https://clevelandart.org/art/1989.300"
+   }
+  ],
+  "rule": "Carry a set of lines around a changing volume. Let their spacing show where it expands. Interrupt them once where the direction turns.",
+  "type": "Use a compact sans with even stems. Reserve a smooth band for the label so the letters never compete with the ribs.",
+  "exercise": "Give a plain container six wide grooves and then twenty-four fine ones. Compare the edge in side light and in a flat drawing.",
+  "caution": "Very fine ribs can shimmer in a small preview. Check a plain version of the contour alongside the textured surface.",
+  "variants": "Fluted shade / ribbed dispenser",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "vessel": {
+   "label": "Fluted body",
+   "glaze": "chalk",
+   "flutes": 24,
+   "height": 200,
+   "stations": [
+    0,
+    211,
+    465,
+    799,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     184
+    ],
+    [
+     29,
+     263
+    ],
+    [
+     94,
+     324
+    ],
+    [
+     182,
+     348
+    ],
+    [
+     290,
+     345
+    ],
+    [
+     388,
+     322
+    ],
+    [
+     515,
+     267
+    ],
+    [
+     686,
+     208
+    ],
+    [
+     789,
+     193
+    ],
+    [
+     881,
+     219
+    ],
+    [
+     965,
+     260
+    ],
+    [
+     995,
+     270
+    ],
+    [
+     1000,
+     264
+    ]
+   ],
+   "prompt": "Try six broad ribs and then twenty-four fine ones. Which makes the shoulder look taller?"
+  }
+ },
+ {
+  "key": "stem-cup",
+  "name": "High-Stem Cup",
+  "family": "Vessel forms",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-156952",
+   "x": 48,
+   "y": 67,
+   "palette": "interpretation"
+  },
+  "look": "The wide bowl crosses a thin stem like a horizontal bar. A light band carries the animals between two handles. The dark stem spreads into a low disk.",
+  "turn": "pedestal-form",
+  "palette": [
+   "#ebc398",
+   "#251d19",
+   "#93451f",
+   "#745548"
+  ],
+  "layout": "panorama",
+  "font": "block",
+  "density": 2,
+  "moods": [
+   "graphic",
+   "warm",
+   "horizontal"
+  ],
+  "materials": [
+   "clay",
+   "ceramic"
+  ],
+  "era": "Ancient",
+  "aliases": [
+   "band cup",
+   "stemmed bowl",
+   "footed cup"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Black-Figure Band Cup: Stags and Panthers",
+    "url": "https://clevelandart.org/art/1993.111"
+   }
+  ],
+  "rule": "Balance a broad shallow shape on one long stem. Keep a narrow continuous band around the upper volume for the story.",
+  "type": "Set a single condensed line just inside the band. Give its start and end enough room to clear the handles.",
+  "exercise": "Draw the side profile without the handles. Add them back on tracing paper. How much wider does the bowl feel after that change?",
+  "caution": "A long band can hide its ending around the curve. Plan the two most important views before placing the subject.",
+  "variants": "Raised fruit bowl / narrative band",
+  "best": [
+   "w",
+   "m"
+  ],
+  "vessel": {
+   "label": "Stem cup",
+   "glaze": "iron",
+   "flutes": 0,
+   "height": 140,
+   "stations": [
+    0,
+    239,
+    530,
+    751,
+    1000
+   ],
+   "profile": [
+    [
+     0,
+     352
+    ],
+    [
+     23,
+     346
+    ],
+    [
+     48,
+     193
+    ],
+    [
+     99,
+     142
+    ],
+    [
+     221,
+     108
+    ],
+    [
+     355,
+     97
+    ],
+    [
+     415,
+     125
+    ],
+    [
+     467,
+     293
+    ],
+    [
+     574,
+     508
+    ],
+    [
+     675,
+     635
+    ],
+    [
+     784,
+     697
+    ],
+    [
+     965,
+     752
+    ],
+    [
+     995,
+     768
+    ],
+    [
+     1000,
+     768
+    ]
+   ],
+   "prompt": "Compare the sweep of the bowl with the stem below it. The turned study leaves off both handles and the painted scene."
+  }
+ },
+ {
   "key": "luggage-label",
   "materialNote": "Keep ink areas flat. Repeat a few pale bands against the darkest shape to suggest speed.",
   "name": "Airline Luggage Label",

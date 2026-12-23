@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Vessel studio
+
+- Find six ceramic forms in Directory. Compare each museum photograph with an original silhouette, then drag five points to change the form in 3D.
+- Try a smooth shoulder or a ribbed one, look through a section, or judge the height on a shelf beside a stack of books and a 200 mm ruler.
+- Copy the settings as a link. Take away a transparent PNG, a shelf view, a full-scale SVG section or a hollow OBJ concept model. Designs use proposed dimensions and need physical testing before fabrication.
+
 ### Optional infinite scroll
 
 - Turn on **Infinite scroll** in Directory, Moodboard, Explore, the design index or the Mixer ingredient picker. The setting stays in your browser. **Show more** remains the default.

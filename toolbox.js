@@ -2,7 +2,7 @@
    focus, filters and the starting list belong to this tab, even on Back. */
 const toolbox=(()=>{
  const goals=['All','Make','Discover','Study']
- const formats=['SVG','PNG','HTML','Print','CSV','CSS','JSON','Markdown']
+ const formats=['SVG','PNG','OBJ','HTML','Print','CSV','CSS','JSON','Markdown']
  const matchesGuide=k=>[item(k).name,...(item(k).aliases||[])].join(' ')
  const example=(href,title,pictures,terms='')=>({href,title,pictures,terms})
  function catalog(){
@@ -19,6 +19,8 @@ const toolbox=(()=>{
   return [
    tool('compose','Make','Poster Bench','Design a poster series','#compose','swiss-style art-nouveau wood','SVG PNG HTML Print',
     'posters type test station title distance typography layout platform wall series folio lettering',series('poster','compose')),
+   tool('vessel','Make','Vessel studio','Shape a ceramic in 3D','#vessel','bottle-form fluted-body stem-cup','SVG OBJ PNG',
+    'vase pottery potter wheel clay lathe profile silhouette section dimensions 3d model physical object design ceramics flutes mesh jar porcelain glaze',series('vessel')),
    tool('room','Make','Reading room','Color a room from a painting','#room','cma-680376 cma-715339 cma-132924','PNG',
     'interior design decoration art palette chair wall paint furniture ceramic vase fabric material swatches museum'),
    tool('bindery','Make','Bindery','Wrap a notebook','#bindery/shelf','dutch-gilt spot-marbling combed-paste','SVG Print',
@@ -100,7 +102,7 @@ const toolbox=(()=>{
  }
  const photo=(src)=>'<img alt="" loading="lazy" decoding="async" src="'+src+'">'
  const covers=keys=>html(keys,k=>photo('assets/covers/'+k+'.webp'))
- const plates={room:'room',bindery:'bindery',compose:'composition',inks:'ink-edition',program:'folded-program'}
+ const plates={vessel:'vessel',room:'room',bindery:'bindery',compose:'composition',inks:'ink-edition',program:'folded-program'}
  function art(tool,choice){
   const {id}=tool
   const keys=(choice||tool).pictures

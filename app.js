@@ -176,6 +176,7 @@ function showDetail(k){
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}${research.workLink(g)}
+  ${pottery.museumLink(k)}
   ${g.family==='Painting'&&page!=='room'?route('room/'+k,'Try this painting in the Reading room '+icon('arrow'),'drawerLink'):''}
   ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
   ${parts.tray(g)}
@@ -197,6 +198,7 @@ function showDetail(k){
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
  ${g.recipeStudy?cutaway.invite(g):''}
+ ${g.vessel&&page!=='vessel'?route('vessel/'+k,'<span><small>Vessel studio</small>Shape the profile in 3D</span>'+icon('arrow'),'studyInvite'):''}
  ${g.bindery&&page!=='bindery'?route('bindery/'+k,'<span><small>Bindery</small>Wrap a notebook in this paper</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?signals.invite(k):''}
  ${g.poster&&page!=='compose'?route('compose/'+k,'<span><small>Poster Bench</small>'+e(g.poster.title)+' with your own words</span>'+icon('arrow'),'studyInvite'):''}
@@ -271,6 +273,7 @@ function draw(){
 }
 function go(dest){
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
+ if(dest==='vessel'||dest.startsWith('vessel/'))return pottery.open(dest,true)
  if(dest==='room'||dest.startsWith('room/'))return readingRoom.open(dest,true)
  if(dest==='bindery'||dest.startsWith('bindery/'))return bindery.open(dest.split('/')[1],true)
  if(dest.startsWith('recipe/'))return parts.openCard(dest.slice(7),true)
@@ -293,7 +296,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -306,6 +309,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='vessel')return pottery.open(location.hash.slice(1))
  if(r==='room')return readingRoom.open(location.hash.slice(1))
  if(r==='bindery')return bindery.open(id)
  if(r==='recipe')return parts.openCard(location.hash.slice(8))
@@ -347,7 +351,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,
+ ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,
  picture:visualSearch,close:hide,detail:(key,button)=>{paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]

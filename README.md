@@ -1,8 +1,8 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 162 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 168 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 162 illustrated guides, including 48 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 168 illustrated guides, including 54 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The same setting works in Directory, Moodboard, Explore, the design index and Mi
 
 ## Atlas
 
-[Draw a path across all 162 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
+[Draw a path across all 168 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
 
 [![Five stops from a painted sign to a star chart on the color map](tour/atlas.png)](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere)
 
@@ -61,6 +61,14 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+
+## Vessel studio
+
+[![A blue fluted vessel in an ochre alcove with a stack of books and a brass rule](tour/vessel.png)](https://projects.prisantlabs.com/design-style-library/#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale)
+
+[Try the blue bottle on this shelf](https://projects.prisantlabs.com/design-style-library/#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale). Lower the height until the rim lines up with the top of the ruler. Switch to **Form** and pull the shoulder out. Use **Compare** to see the change beside the museum photograph. The dots work with arrow keys, too. Hold Shift for a larger step.
+
+[Choose from six starting shapes](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Vessel+studio). **Copy link** keeps the profile, height, finish, ribs and view. **Export** offers the shelf image, a transparent PNG, a full-size SVG section with a 20 mm check line and an OBJ model. Set your 3D importer to one millimeter per unit, Y up. The dimensions are proposals based on original drawings. Check scale, stability and wall thickness separately before making anything.
 
 ## Reading room
 

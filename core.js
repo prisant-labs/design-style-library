@@ -132,6 +132,7 @@ function thumb(g){
 function artView(g,cls=''){
  if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`
  const a=g.art
+ if(g.vessel)return '<span class="art '+cls+'" style="background:#302f2d"><img loading="lazy" src="'+item(a.work).image+'" style="object-fit:contain" alt="'+e(g.name+' · '+g.look)+'"></span>'
  if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name+' · '+g.look)+'"></span>'
  if(a.vector)return '<span class="art '+cls+'"><img loading="lazy" src="'+a.vector+'" alt="'+e(a.alt)+'"></span>'
  if(a.sheet){

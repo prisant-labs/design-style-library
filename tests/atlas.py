@@ -40,7 +40,7 @@ with sync_playwright() as pw:
         page.goto(base+'index.html#atlas')
         loc('.atTile').first.wait_for()
         gids=page.evaluate('guides.map(g=>g.key)')
-        assert sorted(keys())==sorted(gids) and len(gids)>=162
+        assert sorted(keys())==sorted(gids) and len(gids)>=168
         assert len([r for r in requests if '/assets/covers/' in r])<=2
         assert len([r for r in requests if '/assets/atlas.webp' in r])==1
         shot('desktop')
@@ -122,8 +122,12 @@ with sync_playwright() as pw:
         assert steps()==path
         button('atlasEnd').click()
         assert not steps()
+        # The plot moves as the collection grows. Bring both drag targets on screen.
+        tile('synth').evaluate("el=>el.scrollIntoView({block:'center'})")
+        tile('sachplakat').scroll_into_view_if_needed()
         a=tile('sachplakat').bounding_box()
         b=tile('synth').bounding_box()
+        assert all(0 < box['y']+10 < page.viewport_size['height'] for box in (a, b))
         page.mouse.move(a['x']+10,a['y']+10)
         page.mouse.down()
         page.mouse.move(b['x']+10,b['y']+10,steps=9)

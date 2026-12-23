@@ -112,6 +112,7 @@ body[data-view]:not([data-view=""]) header .allTools{color:var(--lmuted)}
 .lDots button:hover i{transform:scale(1.4);outline:1px solid #777}
 @media(min-width:1750px){.lGrid{column-gap:24px;row-gap:32px}.lGrid.smallTiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1480px){.lGrid.smallTiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lGrid:not(.smallTiles){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1181px) and (max-width:1610px){.libLaunch button{padding-inline:10px}.libLaunch{gap:6px}}
 @media(max-width:1180px){.libLaunch{gap:6px}.libLaunch button{font-size:12px;padding-inline:10px}.libSources{gap:14px}}
 @media(max-width:1050px){[data-view=directory] #libButtons{justify-content:flex-start;flex-wrap:nowrap;gap:20px}.libLaunch{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.libSources{flex:none}.lGrid{gap:24px 12px}.listing .lSub>span{font-size:12px}.lDots button{width:13px}.lDots i{width:10px;height:10px}}
 /* Dark image board */

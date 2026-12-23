@@ -60,6 +60,14 @@ for (const row of studies){
   layout,font,density:+density,moods:moods.split(' '),materials:materials.split(' '),era,aliases:aliases.split(', '),
   refs:[{name:'Cleveland Museum of Art · '+work.name,url:work.url}],rule,type,exercise,caution,variants,best:[...mediaByLayout[layout]]})
 }
+for(const [key,form] of Object.entries(load('catalog/vessels.json'))){
+ const guide=guides.find(g=>g.key===key)
+ if(!guide?.art.work||!form.prompt||form.stations.length!==5||
+    ![form.stations,form.profile.map(p=>p[0])].every(ys=>ys[0]===0&&ys.at(-1)===1000&&ys.every((y,i)=>!i||y>ys[i-1]))||
+    !form.profile.every(([y,r])=>Number.isInteger(y)&&Number.isInteger(r)&&r>=50&&r<=900))throw Error('Invalid vessel '+key)
+ guide.family='Vessel forms'
+ guide.vessel=form
+}
 const vectorAssets=load('catalog/vector-assets.json')
 const vision=load('catalog/vision.json')
 // Museum studies use their source pixels and do not require another image measurement.
@@ -126,8 +134,8 @@ output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
 for(const [view,label] of Object.entries({directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'})){
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
-  .replace('</head>','<link rel="stylesheet" href="directory.css?v=4">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=12"></script>\n<script src="app.js')
+  .replace('</head>','<link rel="stylesheet" href="directory.css?v=5">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=13"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})
