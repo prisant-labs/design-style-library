@@ -113,7 +113,7 @@ const library=(()=>{
  const fragment=()=>'#view?'+encode()
  function header(){
   $('#bar').innerHTML='<a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Forma</a>'+
-    '<nav aria-label="Library views">'+html(Object.entries(views),([key,name])=>'<a data-view-link="'+key+'" href="'+key+'.html'+(active()?e(fragment()):'')+'" '+(key===view?'class="active" aria-current="page"':'')+'>'+name+'</a>')+'</nav>'+
+    '<nav aria-label="Library views">'+html(Object.entries(views),([key,name])=>'<a data-view-link="'+key+'" href="'+key+'.html'+(active()?e(fragment()):'')+'" '+(key===view?'class="active" aria-current="page"':'')+'>'+name+'</a>')+'<a href="#atlas">Atlas</a></nav>'+
     '<div class="actions line">'+route('saved',icon('book')+'Saved'+(S.saved.length?' <span>'+S.saved.length+'</span>':''))+route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline')+'<a class="allTools" href="index.html">All tools '+icon('out')+'</a></div>'
  }
  function sync(){
@@ -355,6 +355,7 @@ const library=(()=>{
   const title=n===5?'Five directions':n===1?'One match':n+' matches'
   const line=n===5?families+' '+(families===1?'family':'families')+(matches.length>5?' · Keep a favorite and change the rest.':' · All matches shown.'):'All your filters are still in place.'
   return '<div class="fiveHead"><div role="status"><h2>'+title+'</h2><p>'+line+'</p></div><div class="fiveButtons">'+
+   (n===5&&list.every(g=>!g.image)?route('atlas/color/'+list[0].key+'/'+list.map(g=>g.key).join(','),icon('trail')+'Map five','outline'):'')+
    (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+'Save set','outline'):n?'<small>Set saved</small>':'')+
    (matches.length>5&&held.length<5?command('again',icon('shuffle')+(held.length?'Replace rest':'Another five'),'black'):'')+
    '</div></div>'+adjustment(alternatives)

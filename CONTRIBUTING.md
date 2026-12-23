@@ -24,6 +24,8 @@ For changes to project data or print layout, `python tests/registers.py` exercis
 
 Run `node build.js` after authoring changes. Review the generated diff before staging it. Content or artwork changes may also require the cover and measurement steps in the catalog guide. Avoid changing expected counts without reconciling the underlying records.
 
+For guide keys or cover images that change, regenerate the [Atlas](catalog/README.md#atlas) after the covers. Run `python tests/atlas.py` to check map coverage, filters, keyboard and pointer selection, links, paper output, saved guides and Mixer. Review the field sheet in print preview and compare phone and desktop widths.
+
 ## Send a change
 
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.

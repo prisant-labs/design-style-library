@@ -16,7 +16,7 @@ const holdIcon=()=>icon('trail')
 function header(){
  if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
- '<nav>'+html([['explore','Explore'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
+ '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
 function card(g,why=''){
@@ -185,7 +185,7 @@ function showDetail(k){
  ${diagrams.notes[k]?'<div class="guideBand"><div style="background:'+g.palette[0]+'">'+diagrams.band(getMix(k))+'</div><div class="line">'+btn('saveDiagram',icon('download')+'Diagram SVG','text',k)+btn('saveBand',icon('download')+'Border SVG','text',k)+'<small>Forma · MIT</small></div></div>':''}
  ${g.art.vector?'<a class="vectorDownload" data-vector="'+g.key+'" href="'+g.art.vector+'" download="forma-'+g.key+'.svg">'+icon('download')+' Download editable SVG <small>Forma · MIT</small></a>':''}
  <h3>Follow a connection</h3><div class="pairs">${html([item(close)||neighbors[0],neighbors.at(-1)],(n,i)=>btn('detail',artView(n)+'<span><small>'+(i?'A sharp turn':'Next door')+'</small>'+e(n.name)+'</span>','neighbor',n.key))}</div>
- <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('branch',holdIcon()+' Start a trail','outline',k)}${btn('affinity','See museum echoes '+icon('arrow'),'text',k)}</div>
+ <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('branch',holdIcon()+' Start a trail','outline',k)}${page!=='atlas'?route('atlas/color/'+k,'Find on Atlas '+icon('arrow'),'text'):''}${btn('affinity','See museum echoes '+icon('arrow'),'text',k)}</div>
  </div><div class="guide">
  <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
@@ -252,6 +252,7 @@ function draw(){
  if(page==='index')showTerms()
 }
 function go(dest){
+ if(dest==='atlas'||dest.startsWith('atlas/'))return atlas.open(dest,true)
  if(dest==='print-room'||dest.startsWith('print-room/'))return printRoom.open(dest.split('/')[1],true)
  if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
@@ -260,7 +261,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|recipe)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
+ if(location.hash!=='#'+dest)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|recipe|atlas)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+dest)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -270,6 +271,7 @@ function urlChange(){
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
  if(r==='recipe')return parts.openCard(location.hash.slice(8))
+ if(r==='atlas')return atlas.open(location.hash.slice(1))
  if(r==='print-room')return printRoom.open(id)
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to,false,mode))return
@@ -304,7 +306,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...layers.actions,...printRoom.actions,...parts.actions,
+ ...driftActions,...pairs.actions,...layers.actions,...printRoom.actions,...atlas.actions,...parts.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -433,7 +435,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
  if(ev.ctrlKey||ev.metaKey){if(ev.key.toLowerCase()==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();if(ev.shiftKey)actions.redo();else actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
- if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
+ if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='atlas'){$('#atlasFind').focus();return}if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
  if(modal.open&&modal.classList.contains('partWindow')){
   if(ev.key==='ArrowLeft')$('[data-act=prevPart]',modal)?.click()
   if(ev.key==='ArrowRight')$('[data-act=nextPart]',modal)?.click()

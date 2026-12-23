@@ -15,6 +15,19 @@ Switch views to carry your filters along. Values in one group are alternatives u
 
 ![Drift connects a swan illustration to Y2K through three images.](tour/bridge.png)
 
+## Atlas
+
+[Draw a path across all 150 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
+
+[![Five stops from a painted sign to a star chart on the color map](tour/atlas.png)](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere)
+
+- Drag from one picture to another with a mouse. On a phone, tap a picture, choose **Start a path** and tap the destination. With a keyboard, use the arrows to move, Enter to read and Tab to reach actions.
+- With at least five matches, Forma fills in three stops along the way. **Copy path** shares the exact five guides in order. Search text, filters and project content stay out of this link. Coordinates adapt to the screen.
+- Choose **Field sheet** for a printable page with the pictures, palette values, design advice, credits and a link back. **Mix path** takes type from the first stop, material and color from the middle, and structure from the last. This replaces the active recipe. Mixer supports Undo.
+- Already have a shortlist? Use **Map five** in [Directory](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&five=1) to see five selected guides on the map. The button appears when all five are guides.
+
+The Atlas groups covers by appearance. For historical context and references, open the guide.
+
 ## Search by eye with Three clues
 
 [Start with pictures](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&clues=1). Pick a palette, a pattern of light and shadow, and a close-up. Switch on **Colors only** or **Light maps only** to see what survives when the subject disappears. Skip a round or reshuffle the options. The results show up to five other pictures from your current filters.

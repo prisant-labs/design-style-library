@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Atlas
+
+- See the 150 illustrated guides arranged by warmth and brightness or by contrast and detail. Squint softens the pictures. Search and filters highlight matches without rearranging the map.
+- Draw a five-stop path with a mouse or pick two endpoints by touch or keyboard. Save the guides, share the route, take a recipe into Mixer or print a field sheet with colors, credits and links.
+- Map five guides from a Directory shortlist. Open Atlas from the main navigation, any of the library views or a guide.
+- Combined the tiny cover previews into a single WebP sheet. The large preview still uses the individual cover.
+
 ### Print Room
 
 - Set one title and caption across six original illustrations. Try four alternate ink sets, change the words in an enlarged view and copy in your current project title. Edits stay in the tab and in any files you download.

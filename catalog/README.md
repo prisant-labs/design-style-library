@@ -64,6 +64,14 @@ Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../less
 
 After rebuilding guide data, run `npm install --no-save --package-lock=false sharp` and `node tools/gallery.cjs` from the project root. Sharp is needed only for this authoring step. Use `node tools/gallery.cjs --missing` with Sharp to create covers for new records while preserving existing images. To rebuild only the illustrated directory, run `node tools/gallery.cjs --markdown` without Sharp. The full generator crops the original panels and museum images into [guide covers](../assets/covers) and writes the [illustrated directory](gallery.md). Each thumbnail inherits the rights of its source. For a code-drawn motif, supply a matching 560 × 374 WebP cover with the guide key as its filename. Review each crop and run `python tests/directories.py`.
 
+### Atlas
+
+Run `node tools/atlas.cjs` with Sharp after adding, removing, reordering or replacing guide covers. Run `node tools/atlas.cjs --check` to verify the inputs and the thumbnail sheet without Sharp. Refresh the version on the atlas-data.js script in index.html when publishing new readings, then run `node build.js`. Refresh the [example screenshot](../tour/atlas.png) when changing the illustrated path.
+
+[Atlas](../index.html#atlas) uses one [WebP sheet](../assets/atlas.webp) for its small tiles. Each tile inherits its cover's provenance. The [data file](../atlas-data.js) records four measurements for each guide in cover order, plus the input and sheet digests. A 96 × 64 sample supplies a warm-to-cool score with extra weight for strong colors, mean brightness, brightness variation and the percentage of strong local edges.
+
+The map repeatedly divides the longer side of a rectangle and sorts its covers along the corresponding axis. This gives every cover a place without stacking several at the same point. Coordinates are approximate. Search and filters dim pictures in place. A path chooses three distinct eligible guides closest to the quarter points between two positions. The public path stores the guide keys in order so the same five can be viewed on a different grid. This is separate from the image matching used by Drift.
+
 ### Visual measurements
 
 [vision.json](vision.json) stores a four-by-four map of light and edge density, a six-bin edge direction histogram and texture measurements from a 108-pixel square. Color follows the guide or work palette. All cues combines these distances. Contrast prioritizes similar color with a change of composition. A bridge selects existing works near three intermediate positions in distance from the endpoints. Visual proximity is an interpretation. Cropping, framing and the photographic background affect results.

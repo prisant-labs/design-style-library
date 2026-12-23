@@ -4,6 +4,7 @@
 *.png binary
 *.pdf binary
 data.js linguist-generated
+atlas-data.js linguist-generated
 kit.js linguist-generated
 catalog/vision.json linguist-generated
 catalog/vector-assets.json linguist-generated

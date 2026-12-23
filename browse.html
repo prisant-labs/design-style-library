@@ -25,8 +25,14 @@ article p{font-size:16px;line-height:1.46;letter-spacing:-.01em;margin:7px 0}
 article small{display:block;font:12px DMMono;text-transform:uppercase;color:#a63718;margin:16px 0 -7px}
 section+section{border-top:1px solid var(--line);padding-top:28px;margin-top:46px}
 .start{display:flex;justify-content:flex-start;margin-top:15px;gap:9px}
-.start a{background:white;border-color:#d1d1c8;min-height:38px;border-radius:7px}
+.start a:not(.black){background:white;border-color:#d1d1c8;min-height:38px;border-radius:7px}
 .examples .cards{margin-top:20px}
+.atlasIntro{display:grid;grid-template-columns:1fr 1.7fr;gap:4vw;align-items:center}
+.atlasIntro>div{display:block}
+.atlasIntro p{font-size:clamp(16px,1.35vw,20px);margin-block:16px 22px;letter-spacing:-.022em}
+.atlasIntro img{display:block;width:100%;border:1px solid var(--line);border-radius:10px}
+.atlasIntro .start{flex-wrap:wrap}
+@media(max-width:820px){.atlasIntro{grid-template-columns:1fr;gap:20px}}
 .examples img{aspect-ratio:2/1;object-position:center 35%}
 .examples strong{font-size:23px}
 footer{padding-block:23px 40px}
@@ -47,6 +53,11 @@ footer{padding-block:23px 40px}
 <article><a href="catalog.html"><img src="tour/catalog.png" alt="Alphabetical style list with a large reading pane"><strong>Catalog <span>↗</span></strong></a>
 <p>Browse alphabetically, by era, or by family. Select a row for the design rule and palette, then open the full guide.</p></article>
 </div></section>
+<section class="atlasIntro">
+<div><h2>Draw a path through 150 guides</h2>
+<p>Start at a bakery sign. End at a star chart. See which pictures connect them, then turn the five stops into a printable field sheet or a project in Mixer.</p>
+<div class="start"><a class="black" href="index.html#atlas">Open Atlas ↗</a><a href="index.html#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere" class="outline">Bakery to stars ↗</a></div></div>
+<a href="index.html#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere"><img width="1440" height="773" style="height:auto" loading="lazy" src="tour/atlas.png" alt="A dotted path connects five guides across a map of warm and cool colors"></a></section>
 <section class="examples"><h2>Print Room</h2>
 <p>See how your title fits a poster, a storefront, a star chart and three more illustrations. Change the inks, then download the set.</p>
 <div class="cards">
@@ -66,6 +77,7 @@ footer{padding-block:23px 40px}
 <section>
 <h2>Try a filtered view</h2>
 <div class="start">
+<a class="outline" href="index.html#atlas/detail/wood">Map by detail and contrast</a>
 <a class="outline" href="directory.html#view?set=guides&amp;clues=1">Search by eye with Three clues</a>
 <a class="outline" href="directory.html#view?set=guides&amp;five=1">Find five directions</a>
 <a class="outline" href="directory.html#view?set=guides&amp;Features=Editable+SVG">Editable SVGs</a>

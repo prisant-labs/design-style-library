@@ -1,7 +1,7 @@
 # Forma visual directory
 Browse all 150 guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.
 
-[Directory](https://projects.prisantlabs.com/design-style-library/directory.html) · [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) · [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Directory](https://projects.prisantlabs.com/design-style-library/directory.html) · [Atlas](https://projects.prisantlabs.com/design-style-library/#atlas) · [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) · [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
 84 concepts use AI illustrations. 18 original vector studies include editable SVGs. The 48 museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.
 
