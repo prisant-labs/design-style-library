@@ -64,7 +64,7 @@ function fetchKit(){
   let script=document.createElement('script')
   script.onload=()=>resolve(window.FORMA_KIT)
   script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
-  script.src='kit.js?v=9'
+  script.src='kit.js?v=10'
   document.head.append(script)
  })
  return pendingKit
@@ -83,7 +83,7 @@ async function exportPrototype(mix,m){
     const path=node.getAttribute('src')
     if(kit.images[path]){images[path]=kit.images[path];node.removeAttribute('src');node.dataset.photo=path;node.loading='eager'}
     else{
-     const a=item(parts.paletteKey(mix))
+     const a=mixItem(parts.paletteKey(mix))
      const colors=a.colors||a.palette
      node.parentElement.outerHTML='<span class="art tokenTile" style="background:linear-gradient(130deg,'+colors.join(',')+')"></span>'
     }

@@ -1,4 +1,4 @@
-/* The plate controls change only this study. Moving an ingredient is explicit. */
+/* Each lesson previews locally. Transfer to the working mix is explicit. */
 const lessons=(()=>{
  const collection=guides.filter(g=>g.lesson)
  let g,l,state
@@ -63,13 +63,16 @@ const lessons=(()=>{
   fault.disabled=!state.fault&&g.key==='riso'&&(!state.pink||!state.blue)
   if(g.key==='riso')for(const [i,b] of $$('.studyOptions button').entries())b.style.setProperty('--spot',lessonPlates.pairs[state.preset][i])
   if(g.key==='art-deco')$$('[data-study=preset]').forEach(b=>b.disabled=state.mono)
+  if(g.key==='riso')inkPress.refresh(state)
  }
- function open(key,navigate=false){
+ function open(key,navigate=false,edition=null){
   g=item(key)
   l=g.lesson
   state=defaults()
+  if(key==='riso'&&edition)Object.assign(state,edition)
   hide()
-  if(navigate&&location.hash!=='#lesson/'+key)history.pushState({},'','#lesson/'+key)
+  const target=edition?'#'+inkPress.address(edition):'#lesson/'+key
+  if(navigate&&location.hash!==target)history.pushState({},'',target)
   page='lesson'
   document.body.dataset.view=''
   document.title=g.name+' · Interactive studies · Forma'
@@ -96,37 +99,43 @@ const lessons=(()=>{
      <p id="plateStatus" role="status"></p>
      <div class="studyActions">${control('fault',l.fault,'aria-pressed="false"','outline')}${control('reset','Reset','', 'text')}</div>
      <p id="studyProblem" hidden>${e(l.problem)}</p>
+     ${key==='riso'?'<button class="black inkJump" data-ink="jump">Make your field card '+icon('arrow')+'</button>':''}
     </section>
    </div>
+   ${key==='riso'?inkPress.setup(S.medium)+inkPress.practice(l,control):''}
    <div class="studyFoot">
     <section class="lessonSources"><small>Context &amp; evidence</small><h2>Look at the source</h2><p>${e(l.context)}</p>
      ${html(l.sources,([name,url,note])=>'<div>'+external(url,name)+'<p>'+e(note)+'</p></div>')}
     </section>
-    <section><small>In practice</small><h2>Borrow the ${l.role===2?'structure':'material'}</h2><p>${e(l.transfer)}</p>
+    ${key==='riso'?'':`<section><small>In practice</small><h2>Borrow the ${l.role===2?'structure':'material'}</h2><p>${e(l.transfer)}</p>
      <div class="studyMedia">${html(medium,m=>control('apply',mediumNames[m],'data-medium="'+m+'" aria-pressed="'+(S.medium===m)+'"'))}</div>
      <p id="studyUse" aria-live="polite">${e(l.apply[S.medium])}</p>
      <p class="studyReplace">Replace ${e(parts.sourceName(S.mix[l.role],l.role))} in the Mixer’s ${e(parts.label(l.role).toLowerCase())} slot and lock it. Other ingredients stay in place. Download the SVG to keep your exact settings.</p>
      <div class="line">${control('ingredient','Use in Mixer '+icon('arrow'),'','black')}${btn('brief','Get full brief','outline',key)}</div>
-    </section>
+    </section>`}
    </div>
    <div class="nextStudy"><h2>Try another study</h2>${html(collection.filter(x=>x!==g),s=>'<a href="#lesson/'+s.key+'"><img src="assets/covers/'+s.key+'.webp" alt=""><div><strong>'+e(s.name)+'</strong><span>'+e(s.lesson.title)+'</span></div>'+icon('arrow')+'</a>')}</div>
   </article>`
   paint()
   content.focus({preventScroll:true})
   window.scrollTo(0,0)
+  if(edition)inkPress.jump()
  }
  document.addEventListener('input',event=>{
-  if(event.target.id!=='adjustStudy'||page!=='lesson')return
+  if(page!=='lesson'||!['adjustStudy','inkShift'].includes(event.target.id))return
   state.amount=event.target.valueAsNumber
   paint()
  })
  document.addEventListener('click',event=>{
+  const ink=event.target.closest('[data-ink]')
+  if(page==='lesson'&&ink)return inkPress.action(ink,paint)
   const b=event.target.closest('[data-study]')
   if(!b||page!=='lesson')return
   const key=b.dataset.study
   if(key==='apply'){
    for(const other of $$('.studyMedia button'))other.setAttribute('aria-pressed',String(other===b))
    $('#studyUse').textContent=l.apply[b.dataset.medium]
+   if(g.key==='riso')inkPress.apply(b.dataset.medium)
    return
   }
   if(key==='export'){
@@ -134,7 +143,7 @@ const lessons=(()=>{
    return
   }
   if(key==='ingredient'){
-   parts.assign(l.role,g.key,true)
+   parts.assign(l.role,g.key==='riso'?inkPress.tag(state):g.key,true)
    S.medium=$('.studyMedia [aria-pressed=true]').dataset.medium
    persist()
    go('mixer')
@@ -150,5 +159,5 @@ const lessons=(()=>{
   }
   paint()
  })
- return {open}
+ return {open,redraw:()=>inkPress.refresh(state,true)}
 })()

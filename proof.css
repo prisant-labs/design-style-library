@@ -206,6 +206,13 @@
 .s-cement{box-shadow:.8cqi .8cqi 0 var(--ink);border:.4cqi solid var(--ink)}
 .s-shiny{background-image:linear-gradient(125deg,#fff2,transparent 45%,#ffffff15);border-radius:2cqi}
 .s-dots .caption{border-block-end:.35em dotted var(--accent)}
+.inkEditionProof .inkImprint{display:block;aspect-ratio:4.4;margin:0 0 1em;overflow:hidden}
+.inkEditionProof .inkImprint svg{display:block;width:100%;height:100%}
+.m-m .inkEditionProof .inkImprint{aspect-ratio:3.2}
+.m-d .inkEditionProof .inkImprint{aspect-ratio:6.8}
+.inkEditionProof .entry.selected,.inkEditionProof .pNext{background:var(--ink);color:var(--paper);box-shadow:inset .35em 0 var(--accent)}
+.inkEditionProof .entry.selected .num{background:var(--ink);color:var(--paper)}
+.inkEditionProof .caption{background:var(--paper);color:var(--ink)}
 .proof .botanical,.proof .visual .botanical{aspect-ratio:12/7;background:var(--paper)}
 .proof .caption,.proof .rName,.proof .rMeta{min-width:0}
 .proof .visual img:not(.sheet){object-fit:contain;background:var(--tint)}

@@ -60,7 +60,7 @@ const lum=c=>rgb(c).reduce((sum,x,i)=>sum+[.2126,.7152,.0722][i]*(x<11?x/3294.6:
 const contrast=(c,d)=>(Math.max(lum(c),lum(d))+.05)/(Math.min(lum(c),lum(d))+.05)
 const safeInk=(b,c)=>contrast(b,c)>=4.5?c:lum(b)>.179?'#000000':'#ffffff'
 function tokens(mix){
- const [t,a,l]=mix.map(item)
+ const [t,a,l]=mix.map(mixItem)
  const colors=mix[3]?item(mix[3]):a
  let [bg,ink,accent,second]=colors.palette||colors.colors
  if(colors.image){
@@ -78,6 +78,16 @@ function skin(a){
 const pad=i=>String(i+1).padStart(2,'0')
 // The standalone proof reuses these DOM helpers without any library globals.
 function revealRecord(parent,showDetail=false){
+ // A long register swaps its lead while the title stays in place. The
+ // precomputed coordinates travel with each entry in the offline export too.
+ const art=parent.querySelector('.inkImprint')
+ const position=parent.querySelector('.lead[data-ink-position]')?.dataset.inkPosition
+ if(art&&position){
+  const [x,y]=position.split(',')
+  const disc=art.querySelector('[data-disc]')
+  disc.setAttribute('cx',x);disc.setAttribute('cy',y)
+  art.querySelector('[data-flight]').setAttribute('transform','translate('+(+x>520?0:583)+' 0)')
+ }
  const index=parent.querySelector('.registerIndex')
  if(!index)return
  const rows=index.querySelector('.rows'),active=rows.querySelector('.selected')
@@ -107,17 +117,18 @@ function navigateRecord(event){
 }
 
 function proofLead(mix,medium,idx,rs){
- const [,a,l]=mix.map(item),k=l.layout
+ const [,a,l]=mix.map(mixItem),k=l.layout
  const [name,meta,note,obj]=rs[idx]||['No entries','Add an item to your project','']
  const art=rs.length?specimenArt(idx,mix,obj,'',[name,meta].filter(Boolean).join(' · ')):''
- return `<div class="lead">${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${k==='route'?'Stop':k==='plate'?'Fig.':'№'} ${pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>':''}</div></div>`
+ const position=a.edition?' data-ink-position="'+inkPress.sunAt(idx).join(',')+'"':''
+ return `<div class="lead"${position}>${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${k==='route'?'Stop':k==='plate'?'Fig.':'№'} ${pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>':''}</div></div>`
 }
 
 function proof(mix,medium=S.medium,selected=S.selected,p=project()){
- const [t,a,l]=mix.map(item),k=l.layout
+ const [t,a,l]=mix.map(mixItem),k=l.layout
  const rs=p.records,idx=selected>=0&&selected<rs.length?selected:0
  const vars=Object.entries(tokens(mix)).map(([k,v])=>'--'+k+':'+v).join(';')
- const title=diagrams.band(mix)+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
+ const title=(a.edition?inkPress.imprint(a.edition,idx):diagrams.band(mix))+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`
  const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
  const lead=proofLead(mix,medium,idx,rs)
  let rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
@@ -131,10 +142,10 @@ function proof(mix,medium=S.medium,selected=S.selected,p=project()){
  }
  const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
  let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
- return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}" style="${vars}">${body}</div></div>`
+ return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}" style="${vars}">${body}</div></div>`
 }
 function mixDescription(mix){
- const [t,a,l,c]=mix.map(item)
+ const [t,a,l,c]=mix.map(mixItem)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
  const rules=[t.type,material,l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
@@ -147,7 +158,7 @@ function materialNote(g){
 }
 function brief(mix,m=S.medium){
  const l=item(mix[2])
- const p=project(),z=tokens(mix),all=uniq(mix.map(item)),rules=mixDescription(mix)
+ const p=project(),z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
  const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector?'\n  '+r.note:'')))
  return [
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
@@ -165,7 +176,7 @@ function brief(mix,m=S.medium){
  '## Reference paths',...uniq(source),'These are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.'
  ].filter(Boolean).join('\n\n')
 }
-const allName=key=>item(key).name
+const allName=key=>mixItem(key).name
 function controls(isCompare=false){
  return `<div class="toolbar"><div class="seg media">${html(Object.keys(mediumNames),m=>btn('medium',icon(mediumIcons[m])+mediumNames[m],S.medium===m?'on':'',m,'','aria-pressed="'+(S.medium===m)+'"'))}</div><div class="line"><select id="scenario" aria-label="Content">${options(opt(Object.keys(cases)),S.case)}</select>${btn('edit',icon('edit')+' Edit content','outline')}</div></div>`
 }

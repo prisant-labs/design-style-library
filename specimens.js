@@ -33,7 +33,7 @@ function shoreStudy(i,mix,cls,label){
 function specimenArt(i,mix,object,cls='',title=''){
  if(S.case==='Field survey · 200')return shoreStudy(i,mix,cls,title)
  if(object)return artView(object,cls)
- const g=item(mix[2]),surface=item(mix[1]),k=g.layout
+ const g=item(mix[2]),k=g.layout
 
  const {paper:B,ink:F,accent:A,secondary:D}=tokens(mix)
  const night=lum(B)<.18,technical=['shell','console','plate'].includes(k),loud=['poster','stage','blocks'].includes(k)

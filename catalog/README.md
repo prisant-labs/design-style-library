@@ -68,6 +68,14 @@ The three pilots use [lessons.json](lessons.json). Each key matches one guide. I
 
 Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../lessons.js). The saved SVG uses the same geometry as the study. It includes the active observation and source links in its description. Keep SVG downloads self-contained, with no scripts or remote assets. Run `node build.js`, then cover the controls, exported document, device widths, keyboard use and Mixer transfer in [the browser checks](../tests/lessons.py). A study extends its guide without increasing the collection count.
 
+### Ink editions
+
+[The field card and plate generator](../ink.js) reads the same three pairs as [the teaching illustration](../plates.js). It draws text once on a stationary plate. Shared registration crosses sit outside the moving group. The composite simulates overprint with multiply blending. The deliberate double-type mistake and the teaching plate visibility switches stay in the exercise.
+
+A configured material key has the form `riso~dune~-10`. The middle segment must be `lagoon`, `dune` or `reef`. The final segment is a canonical integer from −20 to 20. Keep this key in the second slot only. Resolve ingredients with `mixItem`, which returns the underlying guide plus the edition’s ink values and offset. The catalog lookup `item` continues to return only actual records. Regular `riso` recipes remain valid. Do not count configurations as guides or create separate cover images for them.
+
+Use [the browser tests](../tests/editions.py) for colors, registration, type, zoom, download, media, local storage, shared settings and recovery. Check both a single three-sheet PDF and the four-up series. Keep SVG and HTML exports script-free for these print sheets. The independent project preview uses the existing interactive prototype export.
+
 ### Guide covers
 
 After rebuilding guide data, run `npm install --no-save --package-lock=false sharp` and `node tools/gallery.cjs` from the project root. Sharp is needed only for this authoring step. Use `node tools/gallery.cjs --missing` with Sharp to create covers for new records while preserving existing images. To rebuild only the illustrated directory, run `node tools/gallery.cjs --markdown` without Sharp. The full generator crops the original panels and museum images into [guide covers](../assets/covers) and writes the [illustrated directory](gallery.md). Each thumbnail inherits the rights of its source. For a code-drawn motif, supply a matching 560 × 374 WebP cover with the guide key as its filename. Review each crop and run `python tests/directories.py`.

@@ -174,7 +174,7 @@ const diagrams=(()=>{
   'fish-repeat':'Offset one row by half a fish. Preserve a channel of ground between the two rows.'
  }
  function band(mix,file=false){
-  const g=item(mix[1])
+  const g=mixItem(mix[1])
   if(!Object.hasOwn(notes,g.key))return ''
   const {paper:p,ink:i,accent:a,secondary:s}=tokens(mix)
   let shapes

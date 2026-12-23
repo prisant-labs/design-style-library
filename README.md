@@ -46,6 +46,18 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Ink editions
+
+[Make your own field cards](https://projects.prisantlabs.com/design-style-library/#lesson/riso/lagoon/4) with a pair of inks and a single project. Choose **Edit content** to set the title and add one line per card. Slide the first plate to see where the inks overlap. Turn on the 4× loupe and move over the image by pointer, touch or arrow keys.
+
+[![A loupe shows the two screens overlapping on a field card](tour/ink-edition.png)](https://projects.prisantlabs.com/design-style-library/#lesson/riso/reef/-12)
+
+- **Plate 1** isolates the sun and moving marks. **Plate 2** holds the text and water. Save a single view as an editable SVG.
+- **Get print sheets** downloads a standalone HTML file. Print on landscape A4 at the same scale for each sheet. Every batch contains a composite and two black separations with matching marks. Select **Print all** to lay out four cards per page.
+- **Use in Mixer** carries your inks and offset into the material slot. The project keeps its type, layout, separate palette and other locks. Try a [Dune recipe with newspaper type and transit structure](https://projects.prisantlabs.com/design-style-library/#recipe/news,riso~dune~-10,map).
+
+These are digital studies. Long labels can be shortened on cards, fonts depend on the viewing system and the offsets are drawing units. Check real inks, stock, registration and file requirements with your printer. Links share settings only. Your text appears in the files you download.
+
 ## Print Room
 
 Put a name on [a painted bakery sign](https://projects.prisantlabs.com/design-style-library/#print-room/rotulo). Watch the same words land on a pencil sharpener poster, a Prairie house, a star chart, a bottle label and a land use map. Try a short name, then double it. Which design still works?
@@ -90,7 +102,7 @@ Filter by **Guide features** to see [the eighteen editable SVGs](https://project
 - [Risograph](https://projects.prisantlabs.com/design-style-library/#lesson/riso) lets you separate a two-color coastline, move one ink and see where another color appears.
 - [Museum After Hours](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet) lets you light a specimen drawer and see what happens when the labels fade.
 
-Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The study sliders affect only the drawing.
+Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The Risograph ink pair and offset travel with its material. The other two sliders affect only the study drawings.
 
 ## Words in pictures
 

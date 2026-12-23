@@ -95,7 +95,7 @@ with sync_playwright() as pw:
             page.locator('[data-study=apply][data-medium=d]').click()
             tap('ingredient')
             page.wait_for_selector('#working')
-            old[role] = key
+            old[role] = 'riso~lagoon~4' if key == 'riso' else key
             assert page.evaluate('S.mix') == old
             assert page.evaluate('S.medium') == 'd'
             assert page.evaluate('S.locks[0] && S.locks[' + str(role) + '] && S.custom.title==="Untouched"')

@@ -9,8 +9,8 @@ const parts=(()=>{
   return roles.slice(0,keys.length>3?4:3).map((_,i)=>typeof keys[i]==='string'?keys[i]:'')
  }
  function valid(key,i){
-  const g=item(key)
-  return !!g&&!g.group&&(!g.image||i===1||i===3)
+  const g=mixItem(key)
+  return !!g&&!g.group&&(!g.edition||i===1)&&(!g.image||i===1||i===3)
  }
  const missing=mix=>mix.some((key,i)=>!valid(key,i))
  const sourceName=(key,i)=>valid(key,i)?allName(key):'Missing '+label(i).toLowerCase()
@@ -67,7 +67,7 @@ const parts=(()=>{
  const swatches=new Map()
  function applied(g){
   if(!swatches.has(g)){
-   const t=tokens(['news',g.key,'map'])
+   const t=tokens(['news',g.edition?inkPress.tag(g.edition):g.key,'map'])
    swatches.set(g,{...t,ratio:contrast(t.paper,t.ink),colors:[t.paper,t.ink,t.accent,t.secondary]})
   }
   return swatches.get(g)
@@ -89,7 +89,7 @@ const parts=(()=>{
   const filter=catalog.filter
   if(filter==='near'){
    const points=all.map(applied)
-   const scores=paletteDistances(applied(item(paletteKey(S.mix))).colors,points)
+   const scores=paletteDistances(applied(mixItem(paletteKey(S.mix))).colors,points)
    return all.sort((a,b)=>scores.get(applied(a))-scores.get(applied(b)))
   }
   if(filter==='strong')return all.filter(g=>applied(g).ratio>=7)
@@ -105,7 +105,7 @@ const parts=(()=>{
   catalog.filter=ev.target.value
   choices(catalog.query)
  })
- const picture=g=>'<img class="partPhoto" alt="" src="'+e(g.image||'assets/covers/'+g.key+'.webp')+'">'
+ const picture=g=>g.edition?'<span class="partPhoto">'+inkPress.imprint(g.edition,0)+'</span>':'<img class="partPhoto" alt="" src="'+e(g.image||'assets/covers/'+g.key+'.webp')+'">'
  const descriptions=['Type','Surface','Layout','Colors']
  const layoutIcon={
   panorama:'M3 4h26v11H3zM3 19h7v2H3zM13 19h7v2h-7zM23 19h6v2h-6z',
@@ -203,7 +203,7 @@ const parts=(()=>{
   $('[data-act='+(delta<0?'prevPart':'nextPart')+']',modal).focus({preventScroll:true})
  }
  function dock(){
-  const thumbs=html(S.mix,(key,i)=>swatch(item(key),i))
+  const thumbs=html(S.mix,(key,i)=>swatch(mixItem(key),i))
   return `<div class="partDock">${btn('jumpParts','<span>'+thumbs+'</span> Edit parts '+icon('down'),'text')}${btn('quickExport','Export '+icon('download'),'outline','mix')}</div>`
  }
  function jump(selector){
@@ -212,7 +212,7 @@ const parts=(()=>{
   node.focus({preventScroll:true})
   node.scrollIntoView({block:'start',behavior:'instant'})
  }
- // A public recipe travels as validated catalog keys. Opening a link never
+ // A public recipe travels as validated keys and optional ink settings. Opening a link never
  // loads a stranger's content or modifies the reader's working mix.
  let shared=null
  const fragment=mix=>'#recipe/'+mix.join(',')
@@ -221,7 +221,7 @@ const parts=(()=>{
   shared=(keys.length===3||keys.length===4)&&!missing(keys)?keys:null
   hide()
   if(navigate&&shared&&location.hash!==fragment(shared))window.history.pushState({},'',fragment(shared))
-  queue=shared?uniq(shared.map(item)):[]
+  queue=shared?uniq(shared.map(k=>item(mixItem(k).key))):[]
   page='recipe';draw();window.scrollTo(0,0)
   $('.sharedRecipe h1,.recipeError h1').focus({preventScroll:true})
  }
@@ -230,9 +230,9 @@ const parts=(()=>{
   if(!shared)return `<section class="recipeError"><h1 tabindex="-1">This recipe is incomplete.</h1><p>Check the link for missing ingredients. Your mix is unchanged.</p>${route('mixer','Open your Mixer','black')}</section>`
   const rules=mixDescription(shared)
   const sources=html(shared,(key,i)=>{
-   const g=item(key)
+   const g=mixItem(key)
    const info=i===3?'Independent color':descriptor(g,i)
-   return `<article>${btn('detail',swatch(g,i)+'<span><small>'+e(label(i,shared))+'</small><strong>'+e(compactName(g))+'</strong><small>'+e(info)+'</small></span>'+icon('out'),'recipePart',key,'Open '+g.name)}<p>${e(rules[i])}</p></article>`
+   return `<article>${btn('detail',swatch(g,i)+'<span><small>'+e(label(i,shared))+'</small><strong>'+e(compactName(g))+'</strong><small>'+e(info)+'</small></span>'+icon('out'),'recipePart',g.key,'Open '+g.name)}<p>${e(rules[i])}</p></article>`
   })
   const media=html(Object.keys(mediumNames),m=>btn('medium',icon(mediumIcons[m])+mediumNames[m],S.medium===m?'on':'',m,'','aria-pressed="'+(S.medium===m)+'"'))
   return `<section class="sharedRecipe">
@@ -269,13 +269,13 @@ const parts=(()=>{
   $('#partCaption').textContent=before?'Current mix':'With '+compactName(g)
  }
  function audition(arg,fromPicker=false){
-  const [key,slot]=arg.split('|'),g=item(key),i=Number(slot)
+  const [key,slot]=arg.split('|'),g=mixItem(key),i=Number(slot)
   if(!valid(key,i)||!roles[i]||missing(S.mix))return
   const mix=S.mix.slice()
   mix[i]=g.key
   const locked=S.locks[i]||(i===3&&S.mix.length===3&&S.locks[1])
   const unchanged=mix[i]===S.mix[i]
-  const old=item(partKey(S.mix,i))
+  const old=mixItem(partKey(S.mix,i))
   const z=tokens(mix),warning=contrast(z.paper,z.accent)<1.4
   const explain=[
    'Use the display and reading faces. Keep the current layout and surfaces.',
@@ -292,7 +292,7 @@ const parts=(()=>{
     <div class="partChange"><small>${label(i,mix)}${locked?' · currently locked':''}</small>
      <div>${e(compactName(old))} ${icon('arrow')} <strong>${e(compactName(g))}</strong></div></div>
     <p>${explain[i]}</p>
-    <div class="partList">${html(mix,(id,j)=>`<div class="${j===i?'partSelected':''}">${swatch(item(id),j)}<span><small>${label(j,mix)}</small>${e(compactName(item(id)))}</span>${(j===i?held:S.locks[j])?icon('lock'):''}</div>`)}</div>
+    <div class="partList">${html(mix,(id,j)=>`<div class="${j===i?'partSelected':''}">${swatch(mixItem(id),j)}<span><small>${label(j,mix)}</small>${e(compactName(mixItem(id)))}</span>${(j===i?held:S.locks[j])?icon('lock'):''}</div>`)}</div>
     ${warning?'<p class="partWarning">The accent sits close to the paper color. Add a clear border or label to selected items.</p>':''}
     <div class="line">${btn('usePart',held?icon('lock')+(unchanged?'Lock in Mixer':locked?'Replace & lock':'Use & lock'):'Apply in Mixer','black grow')}${btn('backPart',fromPicker?'Back to choices':'Back to guide','outline')}</div>
     <small>Opens Mixer. You can undo this change.</small>
@@ -320,13 +320,13 @@ const parts=(()=>{
  }
  function saved(mix,i){
   const issues=missing(mix)
-  const rows=html(mix,(key,j)=>`<span>${valid(key,j)?picture(item(key)):icon('plus')}<span><small>${label(j,mix)}</small>${e(valid(key,j)?compactName(item(key)):'Choose replacement')}</span></span>`)
+  const rows=html(mix,(key,j)=>`<span>${valid(key,j)?picture(mixItem(key)):icon('plus')}<span><small>${label(j,mix)}</small>${e(valid(key,j)?compactName(mixItem(key)):'Choose replacement')}</span></span>`)
   return '<div class="savedMix partSaved">'+btn('savedMix',rows+'<b>'+(issues?'Repair':'Open')+icon('arrow')+'</b>','',i)+ib('removeMix','close','Remove saved mix',i)+'</div>'
  }
  function recovery(){
   const rows=html(S.mix,(key,i)=>{
    const ok=valid(key,i)
-   return `<div>${ok?picture(item(key)):icon('plus')}<span><small>${label(i)}</small>
+   return `<div>${ok?picture(mixItem(key)):icon('plus')}<span><small>${label(i)}</small>
    <strong>${ok?e(allName(key)):'Missing or incompatible source'}</strong></span>
    ${ok?icon('check'):btn('pick','Replace','outline',i)}${i===3?btn('rejoin','Use material colors','text'):''}</div>`
   })
@@ -336,25 +336,25 @@ const parts=(()=>{
  }
  function editor(){
   const rows=html(S.mix,(key,i)=>{
-   const g=item(key),locked=S.locks[i]
+   const g=mixItem(key),locked=S.locks[i]
    const change=btn('pick',swatch(g,i)+'<span><small>'+label(i)+'</small><strong>'+e(compactName(g))+'</strong></span>'+icon('down'),'picker',i,'Choose '+label(i))
-   return `<div class="ingredient">${change}${ib('detail','out','Open '+g.name,key)}${ib('lock',locked?'lock':'unlock',(locked?'Unlock ':'Lock ')+label(i),i,locked?'held':'')}</div>`
+   return `<div class="ingredient">${change}${ib('detail','out','Open '+g.name,g.key)}${ib('lock',locked?'lock':'unlock',(locked?'Unlock ':'Lock ')+label(i),i,locked?'held':'')}</div>`
   })
   const separate=S.mix.length===4
   const color=separate?btn('rejoin','Use material colors','text','','Remove the separate palette and its lock'):btn('pick',icon('plus')+' Separate colors','text',3,'Choose a palette without changing material')
   const z=tokens(S.mix)
   return `<div class="between"><h2>Ingredients</h2>${btn('roll',icon('shuffle')+' Shuffle unlocked','text','','',S.locks.every(Boolean)?'disabled':'')}</div>
-   ${rows}<div class="between partColor"><small>${separate?'Independent palette':'Linked to material'}</small>${color}</div>
+   ${rows}${mixItem(S.mix[1]).edition?route(inkPress.address(mixItem(S.mix[1]).edition),'Edit ink settings '+icon('arrow'),'inkEdit text'):''}<div class="between partColor"><small>${separate?'Independent palette':'Linked to material'}</small>${color}</div>
    ${palette(Object.values(z).slice(0,4))}
    ${btn('jumpProof','See preview '+icon('arrow'),'text partReturn')}
    ${contrast(z.paper,z.accent)<1.4?'<p class="partWarning">The accent may blend into the paper. Use a label or border to show selection.</p>':''}`
  }
  function record(mix){
   return rolesFor(mix).map((role,i)=>{
-   const key=mix[i],g=item(key)
+   const key=mix[i],g=mixItem(key)
    const work=g.image?g:g.art.work?item(g.art.work):null
    const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0'].filter(Boolean).join(' · '):'Forma · design interpretation'
-   return {version:1,role,key,label:label(i,mix),name:g.name,credit,url:work?.url||publicLink('#style/'+key)}
+   return {version:1,role,key,label:label(i,mix),name:g.name,credit,...(g.edition?{edition:g.edition}:{}),url:work?.url||publicLink(g.edition?'#'+inkPress.address(g.edition):'#style/'+key)}
   })
  }
  function credits(mix){
@@ -364,6 +364,10 @@ const parts=(()=>{
   const z=tokens(mix)
   const sources=record(mix).map(r=>r.label+' · '+r.name+' · '+r.credit+' · '+r.url)
   const vars=Object.entries(z).map(([key,value])=>'  --forma-'+key+': '+(['display','reading'].includes(key)?family(value):value)+';')
+  const ed=mixItem(mix[1]).edition
+  if(ed)vars.push('  /* Illustration inks and offsets in the 960 × 640 study grid */',
+   '  --forma-ink-first: '+ed.firstInk+';','  --forma-ink-second: '+ed.secondInk+';',
+   '  --forma-plate-x: '+ed.amount+';','  --forma-plate-y: '+ed.vertical+';')
   return ['/* Forma · recipe v1',...sources.map(s=>'   '+s.replaceAll('*/','* /')),'   Font names use local fallbacks. No fonts or images are embedded.','   Use a query container for the fluid spacing value.','*/',':root {',...vars,'}',''].join('\n')
  }
  function pick(key,i){

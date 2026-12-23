@@ -207,6 +207,7 @@ function affinity(k){
 }
 function getRecipe(id){
  if(id==='mix')return S.mix
+ if(id==='edition')return inkPress.mix()
  if(id==='pair')return pairs.recipe()
  if(id==='clues'&&$('#clues'))return threeClues.recipe()
  if(id==='recipe'&&page==='recipe')return parts.recipe()
@@ -223,8 +224,9 @@ function edit(){
 function showBrief(id){
  current=null
  mixForExport=getRecipe(id)
- show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),S.medium)}</select>${btn('edit','Edit content','outline')}</div>
- <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport))}</textarea>
+ const chosenMedium=id==='edition'?inkPress.medium():S.medium
+ show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select>${btn('edit','Edit content','outline')}</div>
+ <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport,chosenMedium))}</textarea>
  <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
 }
 function editCompare(){
@@ -255,7 +257,7 @@ function go(dest){
  if(dest==='print-room'||dest.startsWith('print-room/'))return printRoom.open(dest.split('/')[1],true)
  if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
- if(dest.startsWith('lesson/')&&item(dest.slice(7))?.lesson){lessons.open(dest.slice(7),true);return}
+ if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest));return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
@@ -274,7 +276,7 @@ function urlChange(){
  if(r==='print-room')return printRoom.open(id)
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to,false,mode))return
- if(r==='lesson'&&item(id)?.lesson){lessons.open(id);return}
+ if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1)));return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
@@ -328,7 +330,7 @@ const actions={
   }
   toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
- backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(item)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
+ backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
  reset:()=>reset(),
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
@@ -365,6 +367,7 @@ const actions={
  ingredient:k=>parts.pick(k,mixPick),
  medium:m=>{S.medium=m;persist();draw();$('[data-act=medium][data-id="'+m+'"]').focus({preventScroll:true})},
  entry:(i,b)=>{
+  if(b.closest('#inkProject'))return inkPress.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
   S.selected=+i;persist()
   let par=b.closest('[data-proof],#working,.enlarging .stage')
   const target=b.classList.contains('pNext')?'.pNext':b.closest('.steps')?'.steps .lit':'.entry.selected'
@@ -388,7 +391,7 @@ const actions={
  prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
  export:showBrief,copyBrief:()=>copy($('#brief').value),
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
- json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(item),ingredients:parts.record(mixForExport),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
+ json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
  keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
@@ -430,6 +433,7 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
  hide()
  if($('#clues .clueMix'))return threeClues.updateProof()
+ if(page==='lesson'&&$('#inkProject'))return lessons.redraw()
  if(!['compare','mixer','recipe'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{

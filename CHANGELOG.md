@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Ink editions
+
+- Turn project records into two-ink field cards. Zoom into the dot screen with a pointer, touch or keyboard. The sun moves independently of the lettering.
+- Save a composite or either plate as SVG. Open a standalone sheet set to print one card or a four-up series, with matching marks on both black separations.
+- Preview the current material on a website, phone, desktop or PDF spread before transferring it to Mixer. Save, undo, share or export the ink pair and offset. Existing mixes keep their original meaning.
+
 ### Words in pictures and faster first visits
 
 - Browse 234 pictures by the language in a museum title, technique or place and period. Follow a connection in either direction. Search the index by work or maker, inspect the highlighted wording and take both records into a brief.
