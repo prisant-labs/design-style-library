@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Dial in orbit · Forma</title>
+<desc>Original pocket radio motif. Tilt the ovals together and keep the dial off center.</desc>
+<g transform="translate(320 320) rotate(-24)" fill="none" stroke="#142958">
+<ellipse rx="306" ry="180" stroke-width="5"/>
+<ellipse rx="292" ry="166" stroke-width="12" stroke="#2872b8"/>
+<ellipse rx="262" ry="140" stroke-width="3"/>
+<ellipse rx="240" ry="122" fill="#142958"/>
+<g transform="translate(118 -4)">
+<circle r="101" fill="#bee4ff" stroke="#2872b8" stroke-width="7"/>
+<circle r="81" stroke-width="2"/>
+<circle r="65" fill="#2872b8"/>
+<ellipse rx="56" ry="17" stroke="white" stroke-width="4" transform="rotate(-26)"/>
+<circle r="23" fill="#f2fbff" stroke="none"/>
+<circle cx="70" cy="-57" r="6" fill="#ff5c24" stroke="none"/>
+</g>
+<g stroke="#bee4ff" stroke-width="4">
+<path d="M-176 30v-38"/>
+<path d="M-169 30v-14"/>
+<path d="M-162 30v-14"/>
+<path d="M-155 30v-14"/>
+<path d="M-148 30v-38"/>
+<path d="M-141 30v-14"/>
+<path d="M-134 30v-14"/>
+<path d="M-127 30v-14"/>
+<path d="M-120 30v-38"/>
+<path d="M-113 30v-14"/>
+<path d="M-106 30v-14"/>
+<path d="M-99 30v-14"/>
+<path d="M-92 30v-38"/>
+<path d="M-85 30v-14"/>
+<path d="M-78 30v-14"/>
+<path d="M-71 30v-14"/>
+<path d="M-64 30v-38"/>
+<path d="M-57 30v-14"/>
+<path d="M-50 30v-14"/>
+<path d="M-43 30v-14"/>
+<path d="M-36 30v-38"/>
+<path d="M-29 30v-14"/>
+<path d="M-22 30v-14"/>
+<path d="M-15 30v-14"/>
+<path d="M-8 30v-38"/>
+</g>
+<path d="M-160 43h150" stroke="white" stroke-width="2"/>
+<circle cx="-77" cy="43" r="5" fill="#ff5c24" stroke="none"/>
+</g>
+</svg>

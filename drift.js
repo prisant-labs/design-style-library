@@ -165,7 +165,7 @@ function inspectArt(key){
 }
 const publicLink=hash=>'https://projects.prisantlabs.com/design-style-library/'+hash
 const driftActions={
- share:k=>copy(publicLink('#style/'+k)),
+ share:k=>copy(publicLink('#style/'+k+profiles.fragment(k))),
  drift:k=>driftRoute(k),inspect:inspectArt,
  lens:k=>{driftRoute(driftFrom,driftTo,k,driftFilter);$('[data-act=lens][data-id='+k+']').focus({preventScroll:true})},
  driftRandom:()=>driftTo?driftRoute(...sample(samplePairs.filter(([k])=>k!==driftFrom))):driftRoute(sample(visualDeck).key),

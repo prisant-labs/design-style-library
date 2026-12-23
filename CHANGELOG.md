@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Styles across media
+
+- Added three original concept renders to the guide galleries. Switch a Y2K radio to gray, change a brass Art Deco light to graphite and follow a museum fern into a linen pattern.
+- Trace the shapes on each example. Download the dial, fan or repeat tile as editable SVGs online or offline. The tile retains its source credit.
+- Filter all three libraries by **3D examples** to open the illustrated applications directly. Copy a profile link to share the selected example or alternate view.
+- Fixed a double Back action that could leave the gallery when switching to a full-page guide and closing it quickly.
+
 ### Style profiles
 
 - Added full-page profiles for all 174 guides. Wide screens can browse and filter a smaller grid beside the open profile. Back and Escape return to the results.

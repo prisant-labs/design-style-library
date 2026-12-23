@@ -284,3 +284,57 @@ dialog.pfDock{
  body:has(.pfDock[open]) .lGrid:not(.fiveList){grid-template-columns:repeat(3,minmax(0,1fr))}
  body:has(.pfDock[open]) #results .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+.pfFour .pfStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pfRender{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#ecebe5}
+.pfRender.pf-mono{filter:grayscale(1)}
+.pfRender:is(.pf-fan,.pf-dial){padding:2.7%;background:#f1ebdc}
+.pfZoomed>.pfRender{max-height:77vh}
+.pfTests{margin:18px 0 0;font-size:14px}
+.pfTests small{display:block;line-height:1.4}
+.pfTests p{margin:3px 0 0;line-height:1.45}
+.pfSwitch,.pfSwitch>div,.pfSwitch a{display:flex;align-items:center;gap:4px}
+.pfSwitch{justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.pfSwitch>div{padding:4px;border-radius:8px;background:#eeede8;gap:0}
+.pfSwitch button,.pfSwitch a{font-weight:580;min-height:34px;font-size:13px;border-radius:6px;padding:0 13px}
+.pfSwitch a{padding:0 10px;border:1px solid #d9d8d1;background:white}
+.pfSwitch a:hover,.pfSwitch button:hover{background:#e2dfd8}
+.pfSwitch button[aria-pressed=true]{background:#201f1d;color:#fff}
+.pfCredit{margin-top:8px}
+.pfCredit a{text-decoration:underline;display:inline}
+.pfCredit .ic{width:13px;height:13px;vertical-align:middle}
+@container (max-width:960px){
+ .pfFour .pfStrip{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));contain:size;align-self:stretch;gap:5px}
+ .pfFour .pfThumb{gap:3px;overflow:visible}
+ .pfFour .pfThumb>span{width:auto;height:calc(100% - 16px);flex:none}
+ .pfTests{margin-top:10px;font-size:13px}
+}
+@container (max-width:520px){
+ .pfFour{grid-template-columns:minmax(0,1fr) 30%;gap:10px}
+ .pfFour .pfStrip{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+ .pfFour .pfThumb{gap:6px;font-size:10px}
+ .pfFour .pfThumb>span{height:auto;width:100%;max-width:100%}
+ .pfSwitch button,.pfSwitch a{padding:0 9px;font-size:12px}
+}
+@container (max-width:380px){
+ .pfFour .pfThumb{font-size:9px}
+ .pfSwitch button,.pfSwitch a{padding:0 6px;font-size:11px}
+ .pfSwitch .ic{width:14px}
+}
+.pfTraced{position:relative;min-width:0}
+.pfZoomed .pfTraced{max-width:115.5vh;margin:auto}
+.pfTrace{position:absolute;left:12px;top:12px;background:#141411de;color:white;font-size:13px;min-height:34px;border-radius:7px;padding:0 12px;border:1px solid #ffffff66}
+.pfTrace:hover{background:#141411}
+.pfOn .pfTrace{background:#fff27f;color:#1c1c17;border-color:#473e20}
+.pfLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.pfOn .pfLines{display:block}
+.pfCredit{font-size:12px;color:#535350;line-height:1.4}
+.pfCredit summary{cursor:pointer;padding-block:4px}
+@container (max-width:520px){
+ .pfTrace{left:5px;top:5px;font-size:11px;min-height:28px;padding:0 7px}
+ .pfSwitch a,.pfSwitch button{padding-inline:6px}
+ .pfSwitch a span{display:none}
+}
+@container (max-width:380px){
+ .pfSwitch a,.pfSwitch button{padding-inline:4px}
+}

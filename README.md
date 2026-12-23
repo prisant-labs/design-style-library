@@ -17,11 +17,20 @@ Turn on **Infinite scroll** just above the first results or beside **Show more**
 
 The same setting works in Directory, Moodboard, Explore, the design index, Find by image and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.
 
+## See a style in another medium
+
+[Browse the 3D examples](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=3D+examples). These are original concept renders. Turn on **Trace shape** or enlarge an example to see which lines carry the idea. Each SVG is an editable motif from the illustration.
+
+| [Y2K pocket radio](https://projects.prisantlabs.com/design-style-library/#style/y2k/radio) | [Art Deco wall light](https://projects.prisantlabs.com/design-style-library/#style/art-deco/sconce) | [Natural history linen](https://projects.prisantlabs.com/design-style-library/#style/natural/fabric) |
+| --- | --- | --- |
+| [![Blue radio with nested chrome rings](assets/transfers/radio.webp)](https://projects.prisantlabs.com/design-style-library/#style/y2k/radio) | [![Brass ribs and nine lit blades](assets/transfers/sconce.webp)](https://projects.prisantlabs.com/design-style-library/#style/art-deco/sconce) | [![A bolt of linen printed with fern sprigs](assets/transfers/fabric.webp)](https://projects.prisantlabs.com/design-style-library/#style/natural/fabric) |
+| Take the color away. Find the orbit in the dial. | Swap brass for graphite. Count the steps under the fan. | Compare the fern with its museum source. Tile the SVG edge to edge. |
+
 ## Style profiles
 
 [![Natural History Illustration as a field notebook with the original plate and a record sleeve beside it](tour/profile.png)](https://projects.prisantlabs.com/design-style-library/#style/natural)
 
-Open [Y2K](https://projects.prisantlabs.com/design-style-library/#style/y2k) or [Natural History Illustration](https://projects.prisantlabs.com/design-style-library/#style/natural). Wide screens have a **Side by side** view. Pick another card or scroll through results while keeping the profile open. **Full page** gives the artwork more room. The copy icon shares a public link to the guide.
+Open [Y2K](https://projects.prisantlabs.com/design-style-library/#style/y2k) or [Natural History Illustration](https://projects.prisantlabs.com/design-style-library/#style/natural). Wide screens have a **Side by side** view. Pick another card or scroll through results while keeping the profile open. **Full page** gives the artwork more room. The copy icon shares a public link to the guide, including the selected 3D example or its alternate view.
 
 - **Start with** previews a website, mobile app, desktop app or PDF using the current project. Stars mark suggested formats. Choose **Open … in Mixer** to apply the whole style. Use **View design brief** to read or download directions.
 - **Borrow one part** previews the change before you apply it. Try borrowing only the colors. The type, material and layout stay in place.

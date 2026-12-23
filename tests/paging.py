@@ -109,6 +109,19 @@ with sync_playwright() as pw:
         assert deeper.evaluate('c=>c===document.activeElement')
         assert abs(deeper.bounding_box()['y']-new_row)<4
         p.set_viewport_size({'width':1370,'height':855})
+        # Switch views and close in one frame. Both queued close events
+        # belong to one visit, so the second must not leave the results.
+        visit('index.html#explore')
+        p.evaluate("""()=>{
+            const back=history.back.bind(history)
+            window.backCount=0
+            history.back=()=>{window.backCount++;back()}
+            document.querySelector('.cover[data-id=y2k]').click()
+            document.querySelector('[data-act=pfSize]').click()
+            document.querySelector('#modal [data-act=close]').click()
+        }""")
+        p.wait_for_function("()=>!!history.state?.flowAt")
+        assert p.evaluate('window.backCount===1 && !modal.open && page==="explore"')
         visit('wall.html')
         assert switch.is_checked()
         old = keys()

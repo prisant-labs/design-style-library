@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Three fronds · repeating tile · Forma</title>
+<desc>Original textile interpretation after Ferns of Great Britain and Ireland:  Polypodium Phegopteris, Henry Bradbury (British, 1829–1860), Bradbury and Evans, 1855–1856. Cleveland Museum of Art, 1993.45. Gift of Robert Hershkowitz in honor of Evan H. Turner. Source CC0 · https://clevelandart.org/art/1993.45. Redrawn and repeated.</desc>
+<rect width="640" height="640" fill="#f8eed8"/>
+<defs>
+<g id="frond">
+<path d="M0 0Q-18 -76 0 -195" stroke="currentColor" fill="none" stroke-width="2.5"/>
+<g transform="translate(-9 -51.6) scale(1 1) rotate(-9)">
+<path d="M0 0Q29.16 -14 54 -8Q30.78 4 0 0" fill="currentColor"/>
+<path d="M1 -1L46.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-9 -54.4) scale(-1 1) rotate(-9)">
+<path d="M0 0Q29.16 -14 54 -8Q30.78 4 0 0" fill="currentColor"/>
+<path d="M1 -1L46.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-8.96 -60.3) scale(1 1) rotate(-11.4)">
+<path d="M0 0Q28.05 -14 51.94 -8Q29.61 4 0 0" fill="currentColor"/>
+<path d="M1 -1L44.67 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-8.96 -63.1) scale(-1 1) rotate(-11.4)">
+<path d="M0 0Q28.05 -14 51.94 -8Q29.61 4 0 0" fill="currentColor"/>
+<path d="M1 -1L44.67 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-8.84 -69) scale(1 1) rotate(-13.8)">
+<path d="M0 0Q26.9 -14 49.82 -8Q28.4 4 0 0" fill="currentColor"/>
+<path d="M1 -1L42.85 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-8.84 -71.8) scale(-1 1) rotate(-13.8)">
+<path d="M0 0Q26.9 -14 49.82 -8Q28.4 4 0 0" fill="currentColor"/>
+<path d="M1 -1L42.85 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-8.64 -77.7) scale(1 1) rotate(-16.2)">
+<path d="M0 0Q25.72 -14 47.64 -8Q27.15 4 0 0" fill="currentColor"/>
+<path d="M1 -1L40.97 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-8.64 -80.5) scale(-1 1) rotate(-16.2)">
+<path d="M0 0Q25.72 -14 47.64 -8Q27.15 4 0 0" fill="currentColor"/>
+<path d="M1 -1L40.97 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-8.36 -86.4) scale(1 1) rotate(-18.6)">
+<path d="M0 0Q24.51 -14 45.38 -8Q25.87 4 0 0" fill="currentColor"/>
+<path d="M1 -1L39.03 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-8.36 -89.2) scale(-1 1) rotate(-18.6)">
+<path d="M0 0Q24.51 -14 45.38 -8Q25.87 4 0 0" fill="currentColor"/>
+<path d="M1 -1L39.03 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-8 -95.1) scale(1 1) rotate(-21)">
+<path d="M0 0Q23.24 -14 43.04 -8Q24.54 4 0 0" fill="currentColor"/>
+<path d="M1 -1L37.02 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-8 -97.9) scale(-1 1) rotate(-21)">
+<path d="M0 0Q23.24 -14 43.04 -8Q24.54 4 0 0" fill="currentColor"/>
+<path d="M1 -1L37.02 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-7.56 -103.8) scale(1 1) rotate(-23.4)">
+<path d="M0 0Q21.93 -14 40.61 -8Q23.15 4 0 0" fill="currentColor"/>
+<path d="M1 -1L34.93 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-7.56 -106.6) scale(-1 1) rotate(-23.4)">
+<path d="M0 0Q21.93 -14 40.61 -8Q23.15 4 0 0" fill="currentColor"/>
+<path d="M1 -1L34.93 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-7.04 -112.5) scale(1 1) rotate(-25.8)">
+<path d="M0 0Q20.56 -14 38.08 -8Q21.7 4 0 0" fill="currentColor"/>
+<path d="M1 -1L32.74 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-7.04 -115.3) scale(-1 1) rotate(-25.8)">
+<path d="M0 0Q20.56 -14 38.08 -8Q21.7 4 0 0" fill="currentColor"/>
+<path d="M1 -1L32.74 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-6.44 -121.2) scale(1 1) rotate(-28.2)">
+<path d="M0 0Q19.12 -14 35.41 -8Q20.18 4 0 0" fill="currentColor"/>
+<path d="M1 -1L30.45 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-6.44 -124) scale(-1 1) rotate(-28.2)">
+<path d="M0 0Q19.12 -14 35.41 -8Q20.18 4 0 0" fill="currentColor"/>
+<path d="M1 -1L30.45 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-5.76 -129.9) scale(1 1) rotate(-30.6)">
+<path d="M0 0Q17.6 -14 32.59 -8Q18.58 4 0 0" fill="currentColor"/>
+<path d="M1 -1L28.03 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-5.76 -132.7) scale(-1 1) rotate(-30.6)">
+<path d="M0 0Q17.6 -14 32.59 -8Q18.58 4 0 0" fill="currentColor"/>
+<path d="M1 -1L28.03 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-5 -138.6) scale(1 1) rotate(-33)">
+<path d="M0 0Q15.97 -14 29.58 -8Q16.86 4 0 0" fill="currentColor"/>
+<path d="M1 -1L25.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-5 -141.4) scale(-1 1) rotate(-33)">
+<path d="M0 0Q15.97 -14 29.58 -8Q16.86 4 0 0" fill="currentColor"/>
+<path d="M1 -1L25.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-4.16 -147.3) scale(1 1) rotate(-35.4)">
+<path d="M0 0Q14.22 -14 26.33 -8Q15.01 4 0 0" fill="currentColor"/>
+<path d="M1 -1L22.64 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-4.16 -150.1) scale(-1 1) rotate(-35.4)">
+<path d="M0 0Q14.22 -14 26.33 -8Q15.01 4 0 0" fill="currentColor"/>
+<path d="M1 -1L22.64 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-3.24 -156) scale(1 1) rotate(-37.8)">
+<path d="M0 0Q12.28 -14 22.73 -8Q12.96 4 0 0" fill="currentColor"/>
+<path d="M1 -1L19.55 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-3.24 -158.8) scale(-1 1) rotate(-37.8)">
+<path d="M0 0Q12.28 -14 22.73 -8Q12.96 4 0 0" fill="currentColor"/>
+<path d="M1 -1L19.55 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-2.24 -164.7) scale(1 1) rotate(-40.2)">
+<path d="M0 0Q10.06 -14 18.63 -8Q10.62 4 0 0" fill="currentColor"/>
+<path d="M1 -1L16.02 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-2.24 -167.5) scale(-1 1) rotate(-40.2)">
+<path d="M0 0Q10.06 -14 18.63 -8Q10.62 4 0 0" fill="currentColor"/>
+<path d="M1 -1L16.02 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(-1.16 -173.4) scale(1 1) rotate(-42.6)">
+<path d="M0 0Q7.34 -14 13.58 -8Q7.74 4 0 0" fill="currentColor"/>
+<path d="M1 -1L11.68 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(-1.16 -176.2) scale(-1 1) rotate(-42.6)">
+<path d="M0 0Q7.34 -14 13.58 -8Q7.74 4 0 0" fill="currentColor"/>
+<path d="M1 -1L11.68 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+<g transform="translate(0 -182.1) scale(1 1) rotate(-45)">
+<path d="M0 0Q2.16 -14 4 -8Q2.28 4 0 0" fill="currentColor"/>
+<path d="M1 -1L3.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g><g transform="translate(0 -184.9) scale(-1 1) rotate(-45)">
+<path d="M0 0Q2.16 -14 4 -8Q2.28 4 0 0" fill="currentColor"/>
+<path d="M1 -1L3.44 -7" fill="none" stroke="#f8eed8" stroke-width=".76"/>
+</g>
+</g>
+<g id="sprig">
+<use href="#frond" transform="rotate(-47) scale(.7)"/>
+<use href="#frond" transform="rotate(15)"/>
+<use href="#frond" transform="rotate(62) scale(.58)"/>
+<path d="M0 0q-3 11 -16 15l-4 10m20 -25q1 21 11 26l-4 12m-7 -38q-7 17 -1 29l-9 10m10 -39q7 12 24 14l5 9" stroke="#884721" stroke-width="1.75" fill="none"/>
+<circle r="4" fill="#884721"/>
+</g>
+</defs>
+
+<use href="#sprig" color="#143f36" transform="translate(86 -95) rotate(-8)"/>
+<use href="#sprig" color="#143f36" transform="translate(406 -95) rotate(-8)"/>
+<use href="#sprig" color="#143f36" transform="translate(726 -95) rotate(-8)"/>
+<use href="#sprig" color="#64815c" transform="translate(-74 114) rotate(178)"/>
+<use href="#sprig" color="#64815c" transform="translate(246 114) rotate(178)"/>
+<use href="#sprig" color="#64815c" transform="translate(566 114) rotate(178)"/>
+
+
+<use href="#sprig" color="#143f36" transform="translate(86 545) rotate(-8)"/>
+<use href="#sprig" color="#143f36" transform="translate(406 545) rotate(-8)"/>
+<use href="#sprig" color="#143f36" transform="translate(726 545) rotate(-8)"/>
+<use href="#sprig" color="#64815c" transform="translate(-74 754) rotate(178)"/>
+<use href="#sprig" color="#64815c" transform="translate(246 754) rotate(178)"/>
+<use href="#sprig" color="#64815c" transform="translate(566 754) rotate(178)"/>
+
+</svg>

@@ -31,7 +31,7 @@ const library=(()=>{
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
   }else{
-   Object.assign(map,{Features:[g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+   Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
@@ -54,6 +54,7 @@ const library=(()=>{
   ['Retro tech',{Mood:['Retro','Technical'],Medium:['Mobile app','Desktop app']}],
   ['Ornament',{Mood:['Ornate','Precious']}],
   ['Vessel forms',{Features:['Vessel studio']}],
+  ['3D examples',{Features:['3D examples']}],
   ['From the museum',{Source:['Object study']}],
   ['Open layers',{Features:['Open layers']}],
   ['Print Room',{Features:['Print Room']}],
@@ -202,7 +203,12 @@ const library=(()=>{
   return {counts,list,alternatives}
  }
  const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
- const cover=(g,alt='')=>'<img loading="lazy" decoding="async" alt="'+e(alt)+'" src="'+(g.image?g.image:'assets/covers/'+g.key+'.webp')+'">'
+ const example=g=>checked('Features','3D examples')&&profiles.example(g)
+ const cover=(g,alt='')=>{
+  const study=example(g)
+  const src=study?.path||g.image||'assets/covers/'+g.key+'.webp'
+  return '<img loading="lazy" decoding="async" alt="'+e(study?.name||alt)+'" src="'+src+'">'
+ }
  const command=(action,text,cls='',arg='',label='',attrs='')=>'<button class="'+cls+'" data-lib="'+action+'" data-value="'+e(arg)+'" '+(label?'aria-label="'+e(label)+'" title="'+e(label)+'"':'')+' '+attrs+'>'+text+'</button>'
  const mini=(act,ico,title,key='',cls='')=>command(act,icon(ico),'ib '+cls,key,title)
  const presetId=()=>launches.findIndex(([,x])=>JSON.stringify(x)===JSON.stringify(state.facets))
@@ -647,5 +653,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {header,read,draw,updateMarks,focusSearch,position,toolLinks}
+ return {header,read,draw,example,updateMarks,focusSearch,position,toolLinks}
 })()

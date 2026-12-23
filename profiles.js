@@ -65,19 +65,108 @@ const profiles=(()=>{
   return '<div role="img" aria-label="'+label+' concept in '+e(g.name)+'" class="pfScene pf-'+kind+' pf-'+g.layout+' pfKey-'+g.key+'" style="'+style+'">'+
    '<div class="pfSet">'+(kind==='book'?book:record)+'</div></div>'
  }
+ // Only named, public studies may ride along in a shared profile link.
+ // The same scene key also restores the example after a trip to Mixer.
+ const studies={
+  y2k:{label:'Radio',subject:'Pocket radio',file:'orbit',asset:'Dial',views:[
+   ['radio','Color','radio.webp','A translucent blue pocket radio with a chrome rim and an off-center dial.',
+    'The case, display and dial repeat the orbit at three sizes. Try the gray view to see the edges.'],
+   ['mono','Gray','radio.webp','A grayscale view of the same pocket radio.',
+    'The lit rim still separates the shell from the display. Follow that bright edge all the way around.'],
+   ['dial','Drawing','orbit.svg','A tilted oval with a circular dial and short tuning marks.',
+    'Tilt the nested ovals together. Move the dial to one end and leave the other end free for type.']
+  ]},
+  'art-deco':{label:'Sconce',subject:'Wall light',file:'fan',asset:'Fan',views:[
+   ['sconce','Brass','sconce.webp','A brass wall light with nine luminous blades above five horizontal steps.',
+    'The fan opens above a narrow center line. Follow the same staircase down the base.'],
+   ['graphite','Graphite','graphite.webp','The same fan light and wall trim in graphite instead of brass.',
+    'Even in graphite, the longest blade points straight to the longest rib. The silhouette carries the design.'],
+   ['fan','Drawing','fan.svg','A symmetrical fan with nine blades and five stepped bars.',
+    'Start with the center blade. Rotate four shorter pairs out from it, then step the base inwards.']
+  ]},
+  natural:{label:'Fabric',subject:'Printed linen',file:'fern',asset:'Tile',work:'cma-157153',views:[
+   ['fabric','Linen','fabric.webp','A length of ivory linen printed with dark and light green fern sprigs.',
+    'Three fronds share one root. Turn every other row upside down to fit the tips between the stems.'],
+   ['fern','Repeat','fern.svg','A square, repeatable tile of fern sprigs with alternating light and dark rows.',
+    'Offset the pale rows by half a step. Repeat this tile edge to edge to continue the pattern.'],
+   ['plate','Source',null,'Three fern fronds rising from exposed roots on a nature print.',
+    'Start at the roots and trace three stems. The print on linen keeps their angles and simplifies the leaves.']
+  ]}
+ }
+ const study=g=>studies[g.key]
+ function example(g){
+  const s=study(g)
+  if(s)return {id:s.views[0][0],path:'assets/transfers/'+s.views[0][2],name:s.subject}
+ }
+ const plate=(g,id)=>study(g)?.views.find(v=>v[0]===id)
+ const fragment=k=>k===key&&showing()&&plate(item(k),scene)?'/'+scene:''
+ function updateLink(){
+  if(location.hash.startsWith('#style/')&&!$('#pictureSearch[open]')){
+   history.replaceState(history.state,'','#style/'+key+fragment(key))
+  }
+ }
+ let tracing=false
+ // Projected shell, display rim and wheel from the orthographic radio camera.
+ const dialTrace='<ellipse rx="454" ry="232" transform="translate(700 472) rotate(-20)"/><ellipse rx="350" ry="158" transform="translate(692 450) rotate(-18)"/><ellipse rx="121" ry="102" transform="translate(866 380) rotate(0)"/>'
+ const fanTrace='<path d="M720 76V888 M515 508H925V558H893V602H860V648H829V690H797V740H643V690H611V648H580V602H547V558H515Z"/>'+
+  html([-4,-3,-2,-1,0,1,2,3,4],i=>'<path d="M720 635L'+(720+Math.sin(.163*i)*(525-25*Math.abs(i)))+' '+(635-Math.cos(.163*i)*(525-25*Math.abs(i)))+'"/>')
+ const outlines={
+  radio:dialTrace,mono:dialTrace,sconce:fanTrace,graphite:fanTrace,
+  plate:'<path d="M271 618C261 559 226 590 225 527C227 453 113 381 61 292 M283 615C331 471 315 439 310 323Q311 241 446 94 M298 603C296 506 438 557 547 294"/><circle cx="285" cy="609" r="24"/>',
+  fabric:'<path d="M540 504Q595 437 645 417 M540 504Q475 465 463 444 M540 504Q587 500 646 498 M842 623Q865 541 939 523 M842 623Q799 555 766 538 M842 623Q902 581 945 609"/><circle cx="540" cy="504" r="13"/><circle cx="842" cy="623" r="13"/>'
+ }
+ function trace(){
+  if(!outlines[scene])return ''
+  const view=scene==='plate'?'603 893':'1440 960'
+  const line=outlines[scene]
+  return '<svg class="pfLines" aria-hidden="true" viewBox="0 0 '+view+'" fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="#27180a" stroke-width="10">'+line+'</g><g stroke="#fff17e" stroke-width="5">'+line+'</g></svg>'
+ }
+ function traceButton(){
+  return control('Trace',tracing?'Hide lines':'Trace shape','','pfTrace',selected(tracing))
+ }
+ function flipTrace(){
+  tracing=!tracing
+  const stage=$('.pfTraced',modal)
+  stage.classList.toggle('pfOn',tracing)
+  const button=$('.pfTrace',stage)
+  button.textContent=tracing?'Hide lines':'Trace shape'
+  button.setAttribute('aria-pressed',tracing)
+ }
+ function stage(image){
+  return !outlines[scene]?image:'<div class="pfTraced'+(tracing?' pfOn':'')+'">'+image+trace()+traceButton()+'</div>'
+ }
+ function studyImage(g,[id,,file,alt]){
+  const url=file?'assets/transfers/'+file:item(study(g).work).image
+  return '<img class="pfRender pf-'+id+'" src="'+e(url)+'" alt="'+e(alt)+'">'
+ }
+ function studyControls(g,v){
+  const s=study(g),w=s.work&&item(s.work)
+  const choices=html(s.views,([id,label])=>control('Test',label,id,'',selected(id===scene)))
+  const credit=w?'<details class="pfCredit"><summary>Henry Bradbury · Cleveland Museum of Art · CC0</summary>'+
+   external(w.url,w.name)+' · '+e([w.artist,w.date,w.credit].join(' · '))+'</details>':''
+  const title=v[0]==='plate'?'Museum print · '+w.technique:v[2].endsWith('.svg')?'Editable motif · Forma':s.subject+' · Forma concept'
+  return '<div class="pfTests"><div class="pfSwitch"><div role="group" aria-label="Change the example">'+choices+'</div>'+
+   '<a data-vector="transfer-'+s.file+'" href="assets/transfers/'+s.file+'.svg" download="forma-'+s.file+'.svg" aria-label="Download '+s.asset.toLowerCase()+' SVG">'+icon('download')+'<span>Download </span>'+s.asset+' SVG</a></div>'+
+   '<div aria-live="polite"><small>'+e(title)+'</small><p>'+e(v[4])+'</p></div>'+credit+'</div>'
+ }
  function pictures(g){
-  return [['original',g.look?'Source':'Artwork',artView(g)],['book','Book',printScene(g,'book')],['sleeve','Sleeve',printScene(g,'sleeve')]]
+  const s=study(g)
+  const examples=[['original',g.look?'Source':'Artwork',artView(g)],['book','Book',printScene(g,'book')],['sleeve','Sleeve',printScene(g,'sleeve')]]
+  if(s)examples.splice(1,0,[s.views[0][0],s.label,studyImage(g,s.views[0])])
+  return examples
  }
  function artPanel(g){
   const source=g.look?'Cleveland Museum of Art · CC0':g.art.kind+' · original interpretation'
-  const shot=reference.find(a=>a[0]===scene)
+  const v=plate(g,scene),active=v?study(g).views[0][0]:scene
+  const shot=reference.find(a=>a[0]===active)
   const caption=scene==='original'?source:shot?(scene==='book'?'Book cover':'Record sleeve')+' · Forma concept':mediumNames[format]+' preview · '+e(startCase())
   const zoom=scene==='original'?'inspect':'pfZoom'
-  const frame=shot?(scene==='original'?artView(g):printScene(g,scene)):device(g)
-  const options=html(reference,([id,label,thumb])=>control('View','<span aria-hidden="true">'+thumb+'</span>'+label,id,'pfThumb',selected(id===scene)))
-  return '<div class="pfShowcase">'+btn(zoom,frame+'<span class="pfZoom">'+icon('expand')+' '+(scene==='original'?'Inspect':'Enlarge')+'</span>','pfImage',g.key,(scene==='original'?'Inspect ':'Enlarge ')+g.name+' · '+(shot?shot[1]:mediumNames[format]))+
+  const frame=v?studyImage(g,v):shot?(scene==='original'?artView(g):printScene(g,scene)):device(g)
+  const options=html(reference,([id,label,thumb])=>control('View','<span aria-hidden="true">'+thumb+'</span>'+label,id,'pfThumb',selected(id===active)))
+  const picture=btn(zoom,frame+'<span class="pfZoom">'+icon('expand')+' '+(scene==='original'?'Inspect':'Enlarge')+'</span>','pfImage',g.key,(scene==='original'?'Inspect ':'Enlarge ')+g.name+' · '+(v?v[3]:shot?shot[1]:mediumNames[format]))
+  return '<div class="pfShowcase'+(study(g)?' pfFour':'')+'">'+(v?stage(picture):picture)+
    '<div class="pfStrip" role="group" aria-label="Examples">'+options+'</div></div>'+
-   '<small class="pfCaption" aria-live="polite">'+caption+'</small>'
+   (v?studyControls(g,v):'<small class="pfCaption" aria-live="polite">'+caption+'</small>')
  }
  function preview(g){
   const template=document.createElement('template')
@@ -263,8 +352,9 @@ const profiles=(()=>{
    restoring=focusCard
   }else focusCard=null
   if(!same||key!==g.key){
+   tracing=false
    format=g.key==='cabinet'&&S.case!=='Your content'?'d':parse(q).med[0]||g.best[0]||'w'
-   scene='original'
+   scene=(page==='library'&&library.example(g)?.id)||'original'
   }
   parent=null
   key=g.key
@@ -274,14 +364,18 @@ const profiles=(()=>{
    source={id:history.state.flowDetail,root:page}
   }
   layOut(g,extra)
-  if(location.hash.startsWith('#style/')&&!$('#pictureSearch[open]'))history.replaceState(history.state,'','#style/'+g.key)
+  updateLink()
  }
- function direct(id){
+ function direct(id,example){
   hide()
   page='explore';q='';filters={};section='guides';shuffled=null;limit=32
   draw()
   window.scrollTo(0,0)
   showDetail(id,true)
+  if(plate(item(id),example)){
+   scene=example
+   change()
+  }
  }
  function leave(){
   if(!showing())return
@@ -295,7 +389,7 @@ const profiles=(()=>{
   for(const c of $$('.pfCurrent',content))c.classList.remove('pfCurrent')
   if(modal.classList.contains('pfPage'))modal.replaceChildren()
   modal.removeAttribute('aria-label')
-  if(location.hash.startsWith('#style/')&&item(location.hash.slice(7))?.art&&page==='explore'){
+  if(location.hash.startsWith('#style/')&&item(location.hash.split('/')[1])?.art&&page==='explore'){
    history.replaceState({},'','#explore')
   }
   parent=null;key=null;focusCard=null;reference=null;previous.length=0
@@ -330,10 +424,19 @@ const profiles=(()=>{
   return control('Return','Back to profile','','text pfReturn')
  }
  function change(){
+  updateLink()
   const g=item(key)
   $('.pfMedia',modal).innerHTML=artPanel(g)
   $('.pfStart',modal).outerHTML=starts(g)
   scalePreview()
+  remember()
+ }
+ function test(id){
+  if(!plate(item(key),id))return
+  scene=id
+  updateLink()
+  $('.pfMedia',modal).innerHTML=artPanel(item(key))
+  $('.pfSwitch [aria-pressed=true]',modal).focus({preventScroll:true})
   remember()
  }
  function view(id){
@@ -357,9 +460,10 @@ const profiles=(()=>{
  function zoom(){
   const g=item(key)
   const shot=reference.find(a=>a[0]===scene)
-  const title=shot?shot[1]+' · Forma concept':mediumNames[format]+' · '+startCase()
+  const v=plate(g,scene)
+  const title=scene==='plate'?'Henry Bradbury · Cleveland Museum of Art · CC0':v?study(g).subject+' · '+v[1]:shot?shot[1]+' · Forma concept':mediumNames[format]+' · '+startCase()
   current=null
-  show(title,'<div class="pfZoomed">'+(shot?shot[2]:preview(g))+'</div>','wide pfLightbox')
+  show(title,'<div class="pfZoomed">'+(v?stage(studyImage(g,v)):shot?shot[2]:preview(g))+'</div>','wide pfLightbox')
  }
  function back(){
   if(!parent)return
@@ -407,8 +511,8 @@ const profiles=(()=>{
  window.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'&&split()&&!ev.defaultPrevented&&!$('#pictureSearch[open]'))hide()
  })
- return {open,direct,showing,split,closed,compare,child,leave,restore,
+ return {open,direct,showing,split,fragment,example,closed,compare,child,leave,restore,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
-  actions:{pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
+  actions:{pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

@@ -42,6 +42,14 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 [profiles.js](../profiles.js) assembles the gallery and suggested connections. Use a separate motif for the book where one exists. Use the original image for the sleeve. Check the spine, title length and correct source crop at large and small sizes. A studio link should say what the visitor can do there.
 
+### Three-dimensional examples
+
+The Radio, Sconce and Fabric views are original Forma renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.
+
+The [fern source](https://clevelandart.org/art/1993.45) is Henry Bradbury, Bradbury and Evans, *Ferns of Great Britain and Ireland: Polypodium Phegopteris*, 1855–1856, nature printing. Cleveland Museum of Art, Gift of Robert Hershkowitz in honor of Evan H. Turner, CC0. The textile reinterprets the three stems. The drawing, repeated sprigs, fabric and studio scene are original. Preserve the source credit in both the profile and the tile description.
+
+Use [profiles.js](../profiles.js) for view labels, trace coordinates, public example keys and the source association. Keep the example key unique within a guide. A copied link can include an example or alternate view. Keep tracing, filters and project content private. The 3D examples filter uses the primary scene of each study. Color, contrast and other guide filters continue to describe the guide artwork.
+
 ### Inside the mix
 
 [Recipe studies](recipe-studies.json) connect three guide records to the [illustrated recipe](../cutaway.js). Keep the name of the visible part, ingredient role, observation with the part on, question with it off, transferable rule and exercise together. Confirm the linked source by opening the relevant page. Describe one visible choice and separate it from Forma’s interpretation. The build puts this source first in each guide and keeps its note with exported briefs.

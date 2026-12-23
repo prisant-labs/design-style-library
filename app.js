@@ -308,7 +308,7 @@ function urlChange(){
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
  if(r==='style'&&research.isTerm(id)){go('index');showDetail(id);return}
- if(r==='style'&&item(id)?.art)return profiles.direct(id)
+ if(r==='style'&&item(id)?.art)return profiles.direct(id,to)
  if(r==='style'&&item(id)){go('explore');showDetail(id);return}
  if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
  if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}

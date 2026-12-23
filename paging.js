@@ -120,6 +120,7 @@ const paging=(()=>{
  function restore(){
   if(!peek||peek.url!==location.href||!(peek.guide?$('#results,#libList'):main?.end.isConnected))return false
   if(history.state?.flowAt===peek.id){
+   peek.returning=false
    hide()
    align()
    if(peek.button?.isConnected)peek.button.focus({preventScroll:true})
@@ -141,7 +142,10 @@ const paging=(()=>{
   if(!modal.open){
    stop(dialog);dialog=null
    if(picture?.end.isConnected)sync(picture)
-   if(peek&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]')){
+   // Switching from the dock to a modal queues a close event. A rapid
+   // dismissal can deliver both events before the browser traverses history.
+   if(peek&&!peek.returning&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]')){
+    peek.returning=true
     align()
     history.back()
    }

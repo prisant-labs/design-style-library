@@ -147,6 +147,7 @@ const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=
 const vectors=Object.fromEntries(guides.filter(g=>g.art.vector).map(g=>[g.key,read(g.art.vector)]))
 const notices=[...new Set([...read('forma.css').matchAll(/assets\/type\/(\w+)\.woff2/g)].map(m=>m[1]))].map(n=>read('assets/type/'+n+'.txt')).join('\n\n')
 const exportCSS=css+'\n/* Font notices\n'+notices.replaceAll('*/','* /')+'\n*/'
+for(const id of ['orbit','fan','fern'])vectors['transfer-'+id]=read('assets/transfers/'+id+'.svg')
 output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images,vectors})+';\n')
 save('guides',guides)
 save('media',media)
@@ -155,7 +156,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=5">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=15"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=16"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

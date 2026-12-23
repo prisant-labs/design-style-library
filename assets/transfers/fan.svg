@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Nine rays · Forma</title>
+<desc>Original wall light motif. Nine blades open from a single axis over five steps.</desc>
+<g transform="translate(320 430)" stroke-linejoin="round" stroke="#402d17" stroke-width="4">
+<g transform="rotate(-37.36)"><path fill="#f7dc9a" d="M0 0L-32 -321h64Z"/><path d="M0 0V-321" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(-28.02)"><path fill="#f7dc9a" d="M0 0L-32 -340h64Z"/><path d="M0 0V-340" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(-18.68)"><path fill="#f7dc9a" d="M0 0L-32 -359h64Z"/><path d="M0 0V-359" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(-9.34)"><path fill="#f7dc9a" d="M0 0L-32 -378h64Z"/><path d="M0 0V-378" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(0)"><path fill="#f7dc9a" d="M0 0L-32 -397h64Z"/><path d="M0 0V-397" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(9.34)"><path fill="#f7dc9a" d="M0 0L-32 -378h64Z"/><path d="M0 0V-378" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(18.68)"><path fill="#f7dc9a" d="M0 0L-32 -359h64Z"/><path d="M0 0V-359" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(28.02)"><path fill="#f7dc9a" d="M0 0L-32 -340h64Z"/><path d="M0 0V-340" stroke="#fff4d3" stroke-width="6"/></g>
+<g transform="rotate(37.36)"><path fill="#f7dc9a" d="M0 0L-32 -321h64Z"/><path d="M0 0V-321" stroke="#fff4d3" stroke-width="6"/></g>
+<rect x="-168" y="-85" width="336" height="30" fill="#ca893c"/>
+<rect x="-142" y="-55" width="284" height="30" fill="#ca893c"/>
+<rect x="-116" y="-25" width="232" height="30" fill="#ca893c"/>
+<rect x="-90" y="5" width="180" height="30" fill="#ca893c"/>
+<rect x="-64" y="35" width="128" height="30" fill="#ca893c"/>
+<rect x="-86" y="-83" width="12" height="127" fill="#f8d488"/>
+<rect x="-70" y="-83" width="12" height="152" fill="#f8d488"/>
+<rect x="-54" y="-83" width="12" height="177" fill="#f8d488"/>
+<rect x="-38" y="-83" width="12" height="202" fill="#f8d488"/>
+<rect x="-22" y="-83" width="12" height="227" fill="#f8d488"/>
+<rect x="-6" y="-83" width="12" height="252" fill="#f8d488"/>
+<rect x="10" y="-83" width="12" height="227" fill="#f8d488"/>
+<rect x="26" y="-83" width="12" height="202" fill="#f8d488"/>
+<rect x="42" y="-83" width="12" height="177" fill="#f8d488"/>
+<rect x="58" y="-83" width="12" height="152" fill="#f8d488"/>
+<rect x="74" y="-83" width="12" height="127" fill="#f8d488"/>
+<path fill="#233635" d="M-18 -84h36v260h-36z"/>
+<path fill="#f8d488" d="M0 -88l20 20 -20 20 -20 -20Z M0 135l15 15 -15 15 -15 -15Z"/>
+</g>
+</svg>

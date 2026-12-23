@@ -28,7 +28,20 @@ For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.p
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
-For [style profiles](profiles.js), run `python tests/profiles.py` and `python tests/paging.py`. Check the [profile copy](catalog/README.md#style-profiles), the selected gallery card during reflow, Back from Mixer, nested dialogs and resizing in both directions. Check with a long title, a vector guide and a museum study. Shared links include only the public guide key.
+For [style profiles](profiles.js), run `python tests/profiles.py` and `python tests/paging.py`. Check the [profile copy](catalog/README.md#style-profiles), the selected gallery card during reflow, Back from Mixer, nested dialogs and resizing in both directions. Check with a long title, a vector guide and a museum study. Shared links include only a public guide key and an optional example key.
+
+For [3D examples](catalog/README.md#three-dimensional-examples) run `python tests/transfers.py`. Open a render, toggle the trace and inspect the alignment at both sizes. Try every variant, copy a link and check a download with the network disabled. The generated SVGs and their copies in the offline export kit should agree. Keep the fold of the textile and the positions of the three center lines in mind when changing artwork.
+
+To rebuild the original scenes, use Blender 5.1 and Node with Sharp. The texture command creates the original tile and an ignored render input. Render from the repository root, inspect the four WebP files under `_local/verification` and copy those four files to `assets/transfers`. Verify the alignment of the overlays before publishing. The standard tests run without Blender or Sharp.
+
+```sh
+node tools/transfers.cjs --texture
+blender --background --factory-startup --python-exit-code 2 --python tools/transfers.py -- radio 1440 34
+blender --background --factory-startup --python-exit-code 2 --python tools/transfers.py -- sconce 1440 42
+blender --background --factory-startup --python-exit-code 2 --python tools/transfers.py -- graphite 1440 42
+blender --background --factory-startup --python-exit-code 2 --python tools/transfers.py -- fabric 1440 46
+node build.js
+```
 
 For [Value studio](values.js), run `python tests/values.py` and follow the [drawing format](catalog/README.md#value-studio). Check the outlines in Overlay, especially at the edges. Preview a worksheet on both A4 and US Letter. Check that a stroke, a new ground and a cleared page can each be undone. Verify that the grid, reference and trace never appear in the drawing downloads.
 
