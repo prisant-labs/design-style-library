@@ -267,5 +267,14 @@ const threeClues=(()=>{
   }
   render()
  })
- return {open,updateProof,recipe:()=>mix.slice()}
+ // Restore a partially answered round after a visit to Tools. The references
+ // stay in memory, including when a saved-only search has a private result.
+ function bookmark(){
+  const state=[context,step,selected.slice(),hands.slice(),answered.slice(),editing,lead,isolated.slice()]
+  return ()=>{
+   [context,step,selected,hands,answered,editing,lead,isolated]=state
+   render()
+  }
+ }
+ return {open,updateProof,bookmark,recipe:()=>mix.slice()}
 })()

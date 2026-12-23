@@ -1,0 +1,156 @@
+/* Design tools share the gallery header across all four app shells. */
+#bar .actions .tkLaunch{gap:7px;letter-spacing:-.02em;font-weight:620}
+#bar .tkLaunch .ic{display:block;color:#ce3e17;stroke-width:2.2;width:17px}
+[data-view=wall] #bar .tkLaunch .ic{color:#ff805e}
+#bar .tkLaunch[aria-current],#bar .tkLaunch:hover{color:#b43012}
+#bar .actions{flex-wrap:nowrap}
+@media(min-width:801px) and (max-width:1190px){
+ #bar{gap:8px}
+ body[data-view=""] #bar nav{gap:clamp(10px,1.4vw,20px);margin-left:8px}
+ body[data-view] #bar .actions{gap:12px}
+}
+@media(min-width:801px) and (max-width:1000px){
+ body[data-view=""] #bar nav{gap:1.45vw;margin-left:12px}
+ #bar a:not(.logo){font-size:13px;gap:5px}
+ #bar .logo{font-size:24px;gap:6px}
+ #bar .logo img{width:28px;height:28px}
+ #bar .actions .outline{padding-inline:8px}
+ body[data-view] #bar .actions{gap:9px}
+}
+@media(min-width:801px) and (max-width:925px){
+ #bar .actions a:not(.tkLaunch) .ic{display:none}
+}
+@media(max-width:525px){
+ #bar .actions .tkLaunch{gap:4px}
+ #bar .actions .tkLaunch .ic{width:15px}
+}
+@media(max-width:476px){
+ #bar .actions a:not(.tkLaunch) .ic{display:none}
+ #bar .actions a:not(.tkLaunch) span{display:none}
+}
+@media(max-width:375px){
+ #bar .actions a{font-size:13px}
+ #bar .actions .tkLaunch .ic{display:none}
+ #bar .actions .outline{padding:0 6px;min-height:34px}
+ #bar .logo{gap:5px;font-size:22px}
+ #bar .logo img{width:25px;height:25px}
+}
+@media(max-width:345px){
+ #bar .actions a{font-size:12px}
+ #bar .actions .outline{padding:0;border:0}
+}
+.tkHead,.tkHead>div:first-child,.tkBar,.tkBar [role=group],.tkCount,.tkFoot{display:flex;align-items:center}
+.tkHead,.tkBar,.tkFoot{justify-content:space-between}
+.tkHead{margin:clamp(25px,2.5vw,42px) 0 20px;gap:20px}
+.tkHead>div:first-child{gap:19px;flex-direction:row-reverse}
+.tkHead .text{font-size:13px;white-space:nowrap;gap:4px;color:#53534e}
+.tkHead .text:hover{color:#ab3217}
+.tkHead .search{max-width:435px}
+.tkBar{justify-content:flex-start;gap:22px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tkBar [role=group]{gap:5px}
+.tkBar [data-goal]{font-size:15px;min-height:39px;border-radius:32px;padding:0 18px}
+.tkBar [data-goal]:hover{background:var(--soft)}
+.tkBar [data-goal][aria-pressed=true]{background:var(--ink);color:white}
+#toolOutput{min-height:38px;padding-inline:10px;border-radius:8px;font-size:14px}
+.tkCount{margin-left:auto;gap:18px}
+.tkCount [hidden]{display:none}
+#toolList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(16px,1.6vw,30px)}
+.tkGo{display:flex;width:100%;flex-direction:column;align-items:stretch;gap:0;text-align:left}
+.tkGo:hover,.tkMore:hover{color:#b43012}
+.tkGo strong{display:block;font-size:clamp(18px,1.48vw,26px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+.tkGo strong span{white-space:nowrap}
+.tkGo strong .ic{height:.85em;width:.85em;vertical-align:baseline;margin-bottom:-.02em}
+.tkMeta{font:12px/1.4 DMMono,monospace;letter-spacing:-.015em;margin:14px 0 5px;color:#605e59}
+.tkFoot{gap:4px;min-height:32px}
+.tkFoot small{font-size:12px;line-height:1.5;color:#65635d}
+.tkMore{min-height:34px;font-size:13px;gap:4px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tkMore .ic{width:15px}
+.tkArt{display:flex;position:relative;isolation:isolate;background:#e7e4db;border-radius:11px;overflow:hidden;aspect-ratio:1.95}
+.tkArt img{min-width:0;width:100%;height:100%;object-fit:cover;display:block;flex:1;transition:transform .32s}
+.tkGo:is(:hover,:focus-visible) .tk-single img{transform:scale(1.045)}
+.tkArt .bands{display:flex;position:absolute;bottom:0;right:0;left:0;width:auto;height:16%;border-radius:0}
+.tkArt .bands i{flex:1}
+.tk-drawer img,.tk-match img{height:85%}
+.tk-match>i{position:absolute;inset:0 0 16%;display:grid;place-items:center}
+.tk-match .ic{width:15%;height:auto;padding:3%;border-radius:50%;background:#fff;color:#17171a}
+.tk-sheet{background:#181918}
+.tk-sheet img{position:absolute;width:148%;height:152%;top:-22%;left:-29%;opacity:.89}
+.tk-sheet svg{position:absolute;width:100%;height:100%;inset:0;stroke:white;stroke-width:3;fill:var(--ink);filter:drop-shadow(0 1px 2px black)}
+.tk-sheet svg path{fill:none;stroke-dasharray:7 3}
+.tk-cut{background:#1f2339;align-items:center;justify-content:center}
+.tk-cut img{flex:none;width:58%;height:74%;position:absolute;border:1px solid #fffc;border-radius:5px;box-shadow:-4px 3px 7px #0004;transform:skewY(-8deg) translateX(-24%)}
+.tk-cut img:nth-child(2){transform:skewY(-8deg) translateX(0)}
+.tk-cut img:nth-child(3){transform:skewY(-8deg) translateX(24%)}
+.tkGo:is(:hover,:focus-visible) .tk-cut img:first-child{transform:skewY(-8deg) translateX(-33%)}
+.tkGo:is(:hover,:focus-visible) .tk-cut img:last-child{transform:skewY(-8deg) translateX(33%)}
+.tk-double,.tk-ribbon,.tk-trio{gap:2px;background:var(--paper)}
+.tk-clue{background:#e7e3d9;display:flex;align-items:center;justify-content:center}
+.tk-clue img{flex:none;width:34%;height:auto;aspect-ratio:1;border-radius:50%;border:3px solid #e7e3d9;mix-blend-mode:multiply}
+.tk-clue img+img{margin-left:-5%}
+.tk-signal{background:#e6e1d6;align-items:center;justify-content:center}
+.tk-signal img{width:54%;height:auto;flex:none;border-radius:5px;box-shadow:0 4px 12px #1b161537;transform:translate(-29%,-8%) rotate(-6deg);position:absolute}
+.tk-signal img+img{transform:translate(30%,9%) rotate(6deg)}
+.tkGo:is(:hover,:focus-visible) .tk-signal img{transform:translate(-39%,-7%) rotate(-3deg)}
+.tkGo:is(:hover,:focus-visible) .tk-signal img+img{transform:translate(39%,8%) rotate(3deg)}
+.tkStart{display:flex;align-items:center;gap:16px 28px;justify-content:space-between;flex-wrap:wrap;padding:14px 0 20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.tkStyle{gap:18px;text-align:left}
+.tkStyle .art{width:clamp(88px,10vw,144px);flex:none;border-radius:7px}
+.tkStyle strong{display:block;margin-top:4px;font-size:clamp(20px,2vw,32px);letter-spacing:-.045em}
+.tkStyle:hover strong{color:#b43012}
+.tkStart .line{gap:8px}
+@media(max-width:600px){
+ .tkStart{padding-top:0}
+ .tkStart .line{width:100%}
+ .tkStart .line>*{flex:auto;padding-inline:10px;font-size:13px}
+ .tkStart .black{flex:1 0 100%}
+}
+.tkNone{grid-column:1/-1;text-align:center;padding:60px 0}
+.tkNone .line{justify-content:center}
+.tkNone p{margin:10px auto 22px}
+@media(min-width:1750px){#toolList{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1150px){#toolList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ .tkHead .search{max-width:360px}
+ .tkBar{gap:8px}
+ .tkBar [data-goal]{font-size:14px;padding:0 13px}
+ .tkFoot{flex-wrap:wrap;justify-content:flex-start;gap:0 12px}
+ .tkHead>div:first-child{gap:10px}
+ .tkFoot small{font-size:11px}
+}
+@media(max-width:760px){
+ #toolList{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+ .tkHead{align-items:stretch;flex-direction:column;gap:16px;margin:20px 0 12px}
+ .tkHead>div:first-child{flex-direction:row;justify-content:space-between}
+ .tkHead .search{max-width:100%;flex-basis:45px}
+ .tkHead h1{font-size:32px}
+ .tkBar{flex-wrap:wrap;justify-content:space-between;gap:8px}
+ .tkCount{gap:8px}
+}
+@media(max-width:600px){
+ .tkBar [role=group]{width:100%;justify-content:space-between;gap:1px}
+ .tkBar [data-goal]{flex:auto;min-height:38px;padding:0 10px}
+ .tkHead h1{font-size:28px}
+ .tkHead .text{white-space:nowrap;font-size:12px}
+ #toolOutput{font-size:13px;min-height:35px}
+ .tkBar{padding-bottom:8px;margin-bottom:16px}
+ #toolList{gap:20px 12px}
+ .tkArt{aspect-ratio:1.52;border-radius:7px}
+ .tkGo strong{font-size:16px;line-height:1.2}
+ .tkMeta{font-size:11px;margin:9px 0 3px}
+ .tkFoot{margin-top:5px;min-height:0}
+ .tkFoot small{font-size:11px;line-height:1.55}
+ .tkMore{font-size:12px}
+ .tk-cut img{width:62%}
+ .tkCount button,.tkCount small{font-size:12px}
+ .tkCount .ic{width:14px}
+ .tk-signal img{width:62%}
+ .tk-signal img:first-child{transform:translate(-20%,-14%) rotate(-6deg)}
+ .tk-signal img+img{transform:translate(21%,15%) rotate(6deg)}
+}
+@media(max-width:360px){
+ .tkHead h1{font-size:25px}
+ .tkBar [data-goal]{font-size:13px;padding-inline:7px}
+ .tkHead .search input{font-size:14px}
+ .tkGo strong{font-size:15px}
+ .tkBar select{max-width:43%}
+}

@@ -17,7 +17,7 @@ function header(){
  if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
  '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
- `<div class="actions line">${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
+ `<div class="actions line">${toolbox.launch()}${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
 function card(g,why=''){
  const w=g.image,k=g.key
@@ -255,6 +255,9 @@ function draw(){
  if(page==='index')showTerms()
 }
 function go(dest){
+ if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
+ if(dest.startsWith('recipe/'))return parts.openCard(dest.slice(7),true)
+ if(/^trail\/\d+$/.test(dest)&&editorial[+dest.slice(6)])return actions.curated(dest.slice(6))
  let target=dest
  if(dest==='index'||dest.startsWith('index/')){
   target=research.read(dest)
@@ -273,11 +276,13 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|atlas|index)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
  if(location.hash==='#content'){content.focus();return}
+ if(location.hash==='#tools'||location.hash.startsWith('#tools/'))return toolbox.open(location.hash.slice(1))
+ if(page==='tools'&&toolbox.resume())return
  if(document.documentElement.dataset.library&&(!location.hash||location.hash.startsWith('#view?'))){
   hide();page='library';library.read();draw();return
  }
@@ -408,7 +413,7 @@ const actions={
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
  json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
- keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
+ keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
  <h3>Design guides</h3><p>The collection includes original interpretations and 24 editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The ${guides.filter(g=>g.look).length} object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
@@ -455,7 +460,8 @@ document.addEventListener('keydown',ev=>{
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
  if(ev.ctrlKey||ev.metaKey){if(ev.key.toLowerCase()==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();if(ev.shiftKey)actions.redo();else actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
- if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='atlas'){$('#atlasFind').focus();return}if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
+ if(!modal.open&&!ev.altKey&&!ev.isComposing&&ev.key.toLowerCase()==='t'){ev.preventDefault();go('tools');$('#toolSearch').focus();return}
+ if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='tools'){$('#toolSearch').focus();return}if(page==='atlas'){$('#atlasFind').focus();return}if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
  if(modal.open&&modal.classList.contains('partWindow')){
   if(ev.key==='ArrowLeft')$('[data-act=prevPart]',modal)?.click()
   if(ev.key==='ArrowRight')$('[data-act=nextPart]',modal)?.click()

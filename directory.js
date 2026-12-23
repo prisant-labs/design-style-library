@@ -61,7 +61,7 @@ const library=(()=>{
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
- let clueRequest=null,clueLead=null
+ let clueRequest=null,clueLead=null,resumeClues=null
  let five=false,picks=[],held=[],undoRelax=null
  const openGroups=new Set(['Medium','Mood','Hue','Kind'])
  const expandedValues=new Set()
@@ -70,11 +70,25 @@ const library=(()=>{
  const dimensions=()=>Object.keys(state.facets).reduce((sum,k)=>sum+state.facets[k].length,0)+(state.saved?1:0)+(state.unseen?1:0)+(state.omit?1:0)+(state.allMoods?1:0)
  const sorts={featured:'Featured',name:'Name A–Z',early:'Oldest first',late:'Newest first',light:'Lightest first',dark:'Darkest first',texture:'Most detailed',random:'Shuffled'}
  const pick=(list,k,fallback)=>Object.hasOwn(list,k)?k:fallback
- function read(input=location.hash.slice(6)){
+ function toolLinks(){
+  if(!active())return null
+  // Carry only the same filters and public keys as the library view links.
+  const path=key=>{
+   const params=new URLSearchParams(encode())
+   params.set(key,'1')
+   return 'directory.html#view?'+params
+  }
+  return {five:path('five'),clues:path('clues')}
+ }
+ function position(){
+  return {resumeClues:$('#clues')?threeClues.bookmark():null,limit,selected,picks:picks.slice(),held:held.slice(),sidebar:$('#libFacets')?.scrollTop||0}
+ }
+ function read(input=location.hash.slice(6),prior){
   const v=new URLSearchParams(input)
   state=originals()
   clueRequest=view==='directory'?v.get('clues'):null
   clueLead=v.get('lead')
+  resumeClues=prior?.resumeClues
   five=view==='directory'&&v.get('five')==='1'
   const requested=k=>uniq((v.get(k)||'').split(',').filter(id=>measurements.has(item(id)))).slice(0,5)
   picks=five?requested('picks'):[]
@@ -93,7 +107,8 @@ const library=(()=>{
    const values=choices[k].filter(s=>v.getAll(k).includes(s))
    if(values.length){state.facets[k]=values;openGroups.add(k)}
   }
-  limit=36;selected=''
+  limit=prior?.limit||36;selected=prior?.selected||''
+  if(five&&prior){picks=prior.picks.slice();held=prior.held.slice()}
  }
  function encode(){
   const v=new URLSearchParams()
@@ -115,7 +130,7 @@ const library=(()=>{
  function header(){
   $('#bar').innerHTML='<a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Forma</a>'+
     '<nav aria-label="Library views">'+html(Object.entries(views),([key,name])=>'<a data-view-link="'+key+'" href="'+key+'.html'+(active()?e(fragment()):'')+'" '+(key===view?'class="active" aria-current="page"':'')+'>'+name+'</a>')+'<a href="#atlas">Atlas</a></nav>'+
-    '<div class="actions line">'+route('saved',icon('book')+'Saved'+(S.saved.length?' <span>'+S.saved.length+'</span>':''))+route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline')+'<a class="allTools" href="index.html">All tools '+icon('out')+'</a></div>'
+    '<div class="actions line">'+toolbox.launch()+route('saved',icon('book')+'Saved'+(S.saved.length?' <span>'+S.saved.length+'</span>':''))+route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline')+'</div>'
  }
  function sync(){
   const suffix=active()?fragment():''
@@ -429,6 +444,11 @@ const library=(()=>{
   if(clueRequest!==null){
    const request=clueRequest
    clueRequest=null
+   if(resumeClues){
+    const resume=resumeClues
+    resumeClues=null
+    return resume()
+   }
    return enterClues(request,false)
   }
   document.title=pages[view]+' · Forma'
@@ -619,5 +639,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {header,read,draw,updateMarks,focusSearch}
+ return {header,read,draw,updateMarks,focusSearch,position,toolLinks}
 })()

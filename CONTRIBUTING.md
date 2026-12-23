@@ -34,6 +34,8 @@ For guide keys or cover images that change, regenerate the [Atlas](catalog/READM
 
 For [index changes](catalog/README.md#design-index), run `python tests/research.py`. Test a delayed or unavailable `terms.js`, a saved entry after reload, a link in both directions and export of the complete collection. Opening Explore, Atlas or a museum work should not request the full dictionary.
 
+For [Design tools](toolbox.js), use existing routes, real artwork and the outputs you can obtain in that tool. Derive example lists from their guide, pair or trail records. Keep typed search text and per-visit snapshots out of links and persistent storage. Run `python tests/tools.py` and check the header in each library at phone and tablet widths. Test a filtered library, a partially answered Three clues round, a guide preview, an empty search and browser Back.
+
 ## Send a change
 
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.

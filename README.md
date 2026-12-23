@@ -1,6 +1,6 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [See all 156 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 156 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 156 illustrated guides, including 48 close studies of museum objects and 24 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
@@ -11,7 +11,17 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 
 Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 709 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
-[Open all design tools](https://projects.prisantlabs.com/design-style-library/) · [Bridge a swan and Y2K](https://projects.prisantlabs.com/design-style-library/#drift/swan/y2k/balance/all) · [Take the illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html)
+## Design tools
+
+[Open the visual tool finder](https://projects.prisantlabs.com/design-style-library/#tools) from Explore or any library. Search by what you want to do, then narrow by output. Try **transparent icon**, **brochure** or **night palette**. Use **T** to jump to Tools from the app, **/** to search and **Enter** to open the first match.
+
+[![The tool finder shows a poster wall, a color map, a pixel icon and a museum drawer.](tour/tools.png)](https://projects.prisantlabs.com/design-style-library/#tools)
+
+- Choose **Make**, **Discover** or **Study**. Open the count under a picture to browse a set, such as [six printable designs](https://projects.prisantlabs.com/design-style-library/#tools/print-room), [ten trails](https://projects.prisantlabs.com/design-style-library/#tools/trails) or [six diagram pairs](https://projects.prisantlabs.com/design-style-library/#tools/diagrams).
+- With **All** and **Any output** selected, type a guide name such as **Rinpa Folding Screen**. Read its guide, preview your project in that style, locate it on the Atlas or look for similar pictures. Previewing leaves your Mixer recipe intact.
+- **Find five** and **Three clues** carry active library filters. Those links follow the usual library rules for search and exclusion terms. Your separate Tools search stays in memory and out of the link. Back can restore a recent search in the same page. Reloading or switching documents can clear it.
+
+[Explore styles](https://projects.prisantlabs.com/design-style-library/) · [Bridge a swan and Y2K](https://projects.prisantlabs.com/design-style-library/#drift/swan/y2k/balance/all) · [Take the illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html)
 
 ![Drift connects a swan illustration to Y2K through three images.](tour/bridge.png)
 

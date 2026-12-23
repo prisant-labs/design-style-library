@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Design tools
+
+- Open Tools from Explore, Directory, Moodboard, Catalog or Browse. Search 20 activities and open 46 specific examples across six collections. Filter by goal and output, including SVG, PNG, printable sheets and working HTML.
+- Type a guide name to preview your own project without changing your mix. Find its place on the Atlas or start a visual search from the same picture.
+- Keep active library filters when starting Find five or Three clues. In the same document, Back can restore a partly answered round, previous search or example list. Tool searches stay out of shared URLs.
+
 ### Signal systems
 
 - Added six original illustrated guides and three hands-on comparisons. Forma now includes 156 guides, 24 editable vector originals and 21 visual pairs.
