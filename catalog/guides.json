@@ -8292,6 +8292,995 @@
   }
  },
  {
+  "key": "sky-shape",
+  "name": "Negative Space Landscape",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-150084",
+   "x": 41,
+   "y": 47,
+   "palette": "interpretation"
+  },
+  "look": "Two canopies pinch the pale sky just above the workers. Small scraps of the same light appear through the bridge underneath.",
+  "turn": "wash-distance",
+  "palette": [
+   "#f3e6c5",
+   "#2f291e",
+   "#775427",
+   "#797747"
+  ],
+  "layout": "panorama",
+  "font": "grotesk",
+  "density": 2,
+  "moods": [
+   "sunlit",
+   "airy",
+   "atmospheric"
+  ],
+  "materials": [
+   "oil",
+   "fabric"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "sky holes",
+   "negative painting",
+   "urban landscape"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Construction of an Elevated Railway:  Bridge over the Cours de Vincennes",
+    "url": "https://clevelandart.org/art/1980.289"
+   }
+  ],
+  "rule": "Paint the opening first. Give the sky a waist, then cut two echoes of its shape through the band below.",
+  "type": "Set a short upright title in the widest part of the opening. Align a smaller caption with the crossbeam.",
+  "exercise": "Block in the sky with one broad stroke. Draw the trees by trimming its edges. Add only enough bridge to separate the small openings.",
+  "caution": "Closing the slits underneath makes the bridge look like a wall. Lift out a wedge of light on each side of the support.",
+  "variants": "Rail cut / canopy opening",
+  "best": [
+   "w",
+   "m"
+  ],
+  "values": {
+   "size": [
+    1263,
+    864
+   ],
+   "colors": [
+    "#302821",
+    "#877645",
+    "#f3e6c5"
+   ],
+   "ground": 1,
+   "prompt": "Paint the sky between the trees. Can you keep it open beneath the bridge?",
+   "layers": [
+    {
+     "title": "Cut out the sky",
+     "note": "Start on a middle tone. Follow the gap between the two trees down to its narrowest point. Leave a flat ledge for the bridge.",
+     "paths": [
+      [
+       2,
+       "M0 0H1263V191L1219 207L1170 174L1137 176L1104 204L1078 151L1013 116L969 128L939 121L888 182L833 201L872 224L833 255L861 306L805 291L752 329L688 383L754 402L726 433L750 460L656 456L649 434L614 426L584 452L319 455L302 408L271 367L226 317L190 326L202 271L137 217L93 223L47 192L0 207Z"
+      ]
+     ]
+    },
+    {
+     "title": "Join the shadows",
+     "note": "Drag a near-black beam across the opening. Tie its ends to the trees and let the dark trunks run down into the fence.",
+     "paths": [
+      [
+       0,
+       "M0 381L55 430L103 417L128 448L172 443L194 475L209 443L261 469L301 454L320 459L830 463L899 425L975 475L1060 448L1081 466L1263 464V490L1082 483L1010 517L1022 607L1150 623L1164 483L1174 480L1181 631L1263 636V733L1175 710L1001 695L960 648L846 636L836 657L559 653L552 541L579 539L570 502L372 501L336 534L262 519L265 562L218 507L202 546L76 543L71 610L51 613L49 522L0 512Z"
+      ],
+      [
+       0,
+       "M0 620L187 636L184 574L250 596L255 616L315 609L317 553L371 536L430 550L443 610L558 606V650L461 654L351 742L0 753Z"
+      ],
+      [
+       0,
+       "M647 670L670 668L741 741L704 739Z"
+      ],
+      [
+       0,
+       "M693 676L729 672L805 728L766 732Z"
+      ],
+      [
+       0,
+       "M728 754L1050 720L1097 739L777 778Z"
+      ],
+      [
+       0,
+       "M1021 780L1263 768V798L1027 804Z"
+      ]
+     ]
+    },
+    {
+     "title": "Let light through",
+     "note": "Cut two pieces of sky out of the dark band. Make one a steep triangle and the other a long sliver. Add the workers last.",
+     "paths": [
+      [
+       2,
+       "M394 502L450 512L536 514L471 593L437 542Z"
+      ],
+      [
+       2,
+       "M654 538L875 498L874 548L791 544L724 568L661 560Z"
+      ],
+      [
+       2,
+       "M1062 499L1157 496L1145 521L1076 524Z"
+      ],
+      [
+       2,
+       "M1184 493L1263 489V505L1189 520Z"
+      ],
+      [
+       1,
+       "M574 496L854 499L789 512L635 517L602 534Z"
+      ],
+      [
+       1,
+       "M0 645L308 661L301 686L0 659Z"
+      ],
+      [
+       1,
+       "M183 711L316 705L364 728L213 729Z"
+      ],
+      [
+       1,
+       "M625 569L862 583L845 613L625 601Z"
+      ],
+      [
+       1,
+       "M1046 660L1263 688V705L1058 678Z"
+      ],
+      [
+       0,
+       "M454 459L456 437L465 434L462 425L467 421L473 428L478 409L483 407L471 446L468 459Z"
+      ],
+      [
+       0,
+       "M484 457L487 424L493 418L503 426L511 440L499 436L497 455Z"
+      ],
+      [
+       0,
+       "M505 457L518 433L523 427L545 421L533 430L520 440L521 457Z"
+      ],
+      [
+       0,
+       "M641 458L648 432L660 442L668 460Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "chalk-profile",
+  "name": "Chalk on Toned Paper",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-168494",
+   "x": 43,
+   "y": 30,
+   "palette": "interpretation"
+  },
+  "look": "The cheek and the paper outside the nose are close in tone. A tuft of dark beard meets the nostril. Fine lines escape the hair at the neck.",
+  "turn": "lost-edge",
+  "palette": [
+   "#ecd9bd",
+   "#372b24",
+   "#845337",
+   "#ad805d"
+  ],
+  "layout": "seal",
+  "font": "book",
+  "density": 1,
+  "moods": [
+   "warm",
+   "intimate",
+   "quiet"
+  ],
+  "materials": [
+   "chalk",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "toned ground",
+   "head study",
+   "portrait drawing"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Study for the Frieze of Sainte Geneviève",
+    "url": "https://clevelandart.org/art/2010.245"
+   }
+  ],
+  "rule": "Keep the sheet as a middle value. Press the darkest masses into it on opposite sides and lift a small light between them.",
+  "type": "Choose a book serif with fine joins. Keep the caption low and let the face look into a generous margin.",
+  "exercise": "Begin on a middle tone. Place the beard and the back of the head with two large marks. Use the lightest chalk on just one plane of the face.",
+  "caution": "A heavy line around the forehead can flatten its turn. Break the contour where the paper and skin meet.",
+  "variants": "Sanguine study / graphite and chalk",
+  "best": [
+   "m",
+   "p",
+   "w"
+  ],
+  "values": {
+   "size": [
+    917,
+    893
+   ],
+   "colors": [
+    "#3c3029",
+    "#bd9470",
+    "#f5dfb9"
+   ],
+   "ground": 1,
+   "prompt": "Where can the face borrow its color from the paper?",
+   "layers": [
+    {
+     "title": "Set the tilt",
+     "note": "Place the beard against one side of the page and the sweep of hair on the other. The paper between them already carries most of the face.",
+     "paths": [
+      [
+       0,
+       "M8 626Q37 443 166 374L233 251L276 268L308 366L383 402L313 543L228 591L246 559L170 605L190 579L76 622L83 605Z"
+      ],
+      [
+       0,
+       "M472 106Q591 6 769 125Q864 190 881 369L863 537L843 487L822 635L797 598L694 641L735 615L577 660L659 587L612 558L666 478L577 520L492 504L638 447L644 349Q533 391 462 330Q538 313 532 220L612 272L657 170Q632 65 472 106Z"
+      ]
+     ]
+    },
+    {
+     "title": "Lift one plane",
+     "note": "Use a single pale shape from the bridge of the nose to the cheek. Stop before the ear. Keep the forehead close to the paper.",
+     "paths": [
+      [
+       2,
+       "M243 202L328 176L370 164L361 201L400 196L441 221L492 220L434 309L350 344L305 309L329 268L286 220Z"
+      ],
+      [
+       1,
+       "M270 235L331 261L316 296L345 335L305 292Z"
+      ],
+      [
+       1,
+       "M556 368Q608 368 636 305L631 392L605 388L568 453L524 435Z"
+      ]
+     ]
+    },
+    {
+     "title": "Find the accents",
+     "note": "Touch in the eyelid and the nostril. Leave daylight between these marks and the dark hair. Skip a continuous line around the face.",
+     "paths": [
+      [
+       0,
+       "M242 221Q226 195 273 189L350 162Q398 110 509 88L423 117L358 170L261 196Z"
+      ],
+      [
+       0,
+       "M255 222Q279 229 285 258L267 246Z"
+      ],
+      [
+       0,
+       "M375 202L405 164L423 205L404 183Z"
+      ],
+      [
+       0,
+       "M393 128Q447 134 456 182L433 151Z"
+      ],
+      [
+       0,
+       "M539 432L574 413L599 386Q646 359 647 416L615 396L577 447L571 428Z"
+      ],
+      [
+       0,
+       "M274 585L391 501L311 597L297 772Z"
+      ],
+      [
+       0,
+       "M415 730L684 564L613 630Z"
+      ],
+      [
+       2,
+       "M550 407Q606 338 640 382L609 372Z"
+      ],
+      [
+       2,
+       "M531 452L558 458L544 478L518 478Z"
+      ],
+      [
+       1,
+       "M683 187Q804 365 694 506Q787 344 683 187Z"
+      ],
+      [
+       1,
+       "M765 551Q859 423 839 280Q880 403 765 551Z"
+      ],
+      [
+       1,
+       "M95 526L203 388L174 443Z"
+      ],
+      [
+       1,
+       "M154 541L232 397L212 468Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "wash-distance",
+  "name": "Layered Wash Landscape",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-693424",
+   "x": 50,
+   "y": 58,
+   "palette": "interpretation"
+  },
+  "look": "A pale ridge sits close in tone to the sky. The next band is much darker. Two riders cross the lower strip, one dark against light and one light against dark.",
+  "turn": "sky-shape",
+  "palette": [
+   "#eae0cf",
+   "#352d28",
+   "#83402f",
+   "#8f897c"
+  ],
+  "layout": "panorama",
+  "font": "serif",
+  "density": 1,
+  "moods": [
+   "open",
+   "hazy",
+   "horizontal"
+  ],
+  "materials": [
+   "watercolor",
+   "graphite",
+   "gouache",
+   "paper"
+  ],
+  "era": "1800s",
+  "aliases": [
+   "aerial perspective",
+   "ink wash",
+   "landscape painting"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · View of the Midwest Plains",
+    "url": "https://clevelandart.org/art/2025.146"
+   }
+  ],
+  "rule": "Push a ridge back by narrowing its jump in value. Reserve the strongest changes for two tiny marks at the front.",
+  "type": "Spread a quiet serif title across the sky. Place one compact pair of labels at the near edge.",
+  "exercise": "Stack three uneven washes. Leave a gap in the far bank for water. Put a dark mark on the light foreground and a light one against the near bank.",
+  "caution": "Equal contrast at every ridge turns distance into stripes. Bring the furthest land closer to the sky in tone.",
+  "variants": "Lake in haze / crossing at dusk",
+  "best": [
+   "w",
+   "m"
+  ],
+  "values": {
+   "size": [
+    900,
+    560
+   ],
+   "colors": [
+    "#433836",
+    "#948777",
+    "#e4d7bb"
+   ],
+   "ground": 2,
+   "prompt": "How far can you push a ridge back with only three tones?",
+   "layers": [
+    {
+     "title": "Stack the land",
+     "note": "Keep the sky in reserve. Set the far ridge just above the midpoint, then break the long edge with two unequal rises.",
+     "paths": [
+      [
+       1,
+       "M0 252L91 247L121 233L168 238L209 259L394 249L433 224L527 224L614 249L690 241L742 248L824 238L900 249V560H0Z"
+      ],
+      [
+       1,
+       "M205 75L277 54L313 58L350 25L440 0H769L586 54L523 68L401 80L327 101Z"
+      ],
+      [
+       1,
+       "M0 177L95 181L128 165L175 178L215 166L296 192L465 198L297 214L79 209L0 192Z"
+      ]
+     ]
+    },
+    {
+     "title": "Bring a bank forward",
+     "note": "Carry a much darker wash across the front. Hold back a shallow strip at the bottom. Pull one small piece of sky down into the water.",
+     "paths": [
+      [
+       0,
+       "M0 337L77 336L173 342L256 328L337 335L454 329L553 312L608 321L731 299L900 302V475L831 461L798 477L627 470L579 481L545 465L423 464L278 448L187 453L131 442L42 476L0 465Z"
+      ],
+      [
+       0,
+       "M0 290L164 276L282 285L401 265L561 267L659 261L900 267V277L548 279L383 277L327 300L208 305L155 297L0 304Z"
+      ],
+      [
+       2,
+       "M330 300L380 289L407 290L434 277L542 289L466 303L437 316L364 310Z"
+      ],
+      [
+       2,
+       "M22 313L104 303L142 311Z"
+      ]
+     ]
+    },
+    {
+     "title": "Reverse two marks",
+     "note": "Put a dark rider just below the edge of the bank. Lift a light rider out of the dark to the right. Check them at thumbnail size.",
+     "paths": [
+      [
+       1,
+       "M529 404L639 375L612 393L794 364L819 390L719 382L596 418Z"
+      ],
+      [
+       1,
+       "M152 372L265 355L332 372L242 369Z"
+      ],
+      [
+       1,
+       "M80 425L208 414L278 422L99 437Z"
+      ],
+      [
+       0,
+       "M319 516L348 489L338 475L329 485L326 476L336 461L355 473L361 463L358 457L364 453L370 457L368 462L375 477L388 477L404 489L388 484L400 505L382 497L377 489L360 493L368 504L354 499L339 511Z"
+      ],
+      [
+       0,
+       "M88 489L137 484L205 495L139 495Z"
+      ],
+      [
+       0,
+       "M246 524L386 510L465 521L318 519Z"
+      ],
+      [
+       2,
+       "M638 508L656 482L651 471L643 473L652 462L665 475L669 462L665 457L672 454L677 458L676 469L682 478L693 473L711 485L696 481L712 499L687 490L673 491L684 502L666 497Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "lost-edge",
+  "name": "Lost and Found Edges",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-147607",
+   "x": 56,
+   "y": 56,
+   "palette": "interpretation"
+  },
+  "look": "The upper left rim of the round pan is close to the wall in tone. The opposite edge forms a dark crescent against the lit interior. A pale jug sits across from it.",
+  "turn": "chalk-profile",
+  "palette": [
+   "#e4d1aa",
+   "#32231a",
+   "#86452f",
+   "#998568"
+  ],
+  "layout": "frame",
+  "font": "book",
+  "density": 2,
+  "moods": [
+   "warm",
+   "subdued",
+   "tactile"
+  ],
+  "materials": [
+   "oil",
+   "canvas"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "still life",
+   "edge control",
+   "reflected light"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Still Life with Herrings",
+    "url": "https://clevelandart.org/art/1974.1"
+   }
+  ],
+  "rule": "Lose one side of a round form in its surroundings. Recover the volume with a short dark arc and an offset patch of light.",
+  "type": "Set the name in a soft serif with an open bowl. Align the credit with the front edge of the table.",
+  "exercise": "Place a light oval inside a darker one. Paint over part of the outer rim with the wall color. See how little outline still reads as round.",
+  "caution": "An unbroken rim can look like a flat ring. Merge part of the edge into the wall and let the reflected light describe its curve.",
+  "variants": "Brass in shadow / pottery in window light",
+  "best": [
+   "w",
+   "p"
+  ],
+  "values": {
+   "size": [
+    723,
+    893
+   ],
+   "colors": [
+    "#37261f",
+    "#856043",
+    "#e7cf9e"
+   ],
+   "ground": 1,
+   "prompt": "Let the pan dissolve into the wall. How little of its rim do you need?",
+   "layers": [
+    {
+     "title": "Connect the shade",
+     "note": "Join the shadow on the wall to the space behind the jug. Place a dark disk on the right and a deep band below the table.",
+     "paths": [
+      [
+       0,
+       "M115 455L114 247Q88 55 320 75L354 112L332 355L371 511L299 553L225 590L180 462Z"
+      ],
+      [
+       0,
+       "M347 496Q350 321 514 355Q682 412 622 584Q573 701 401 647Z"
+      ],
+      [
+       0,
+       "M0 792L259 804L723 773V893H0Z"
+      ]
+     ]
+    },
+    {
+     "title": "Lose the rim",
+     "note": "Brush the wall tone across the upper left of the disk. Leave a dark crescent on the right. Inside it, pull a pale oval away from the wall.",
+     "paths": [
+      [
+       1,
+       "M319 370L376 311Q581 314 555 490Q523 651 407 650L330 554Z"
+      ],
+      [
+       2,
+       "M423 601Q367 481 491 421L528 426Q571 525 483 606Q445 642 423 601Z"
+      ],
+      [
+       2,
+       "M0 679L279 656L470 661L723 638V720L436 711L0 744Z"
+      ],
+      [
+       0,
+       "M450 652Q586 587 538 393Q604 551 489 652Z"
+      ]
+     ]
+    },
+    {
+     "title": "Echo the light",
+     "note": "Carry the pan’s light into the jug and the hanging fish. Cut the glass back into the table. Let the jug handle borrow its hole from the wall.",
+     "paths": [
+      [
+       2,
+       "M82 415L203 410L205 525Q264 626 198 684L197 700L88 704Q104 680 75 639L88 568Q5 429 91 425Z"
+      ],
+      [
+       2,
+       "M302 164L326 129L338 266L324 408L301 316Z"
+      ],
+      [
+       2,
+       "M338 201L351 231L352 412L335 372Z"
+      ],
+      [
+       1,
+       "M89 444Q33 450 93 554L108 513Z"
+      ],
+      [
+       1,
+       "M121 457L196 455L205 540L164 576Z"
+      ],
+      [
+       1,
+       "M245 608L344 617L322 720L267 724Z"
+      ],
+      [
+       1,
+       "M183 718L268 585L364 552L343 601L280 614L248 696Z"
+      ],
+      [
+       1,
+       "M636 605L659 563L688 605L694 698L623 707Z"
+      ],
+      [
+       0,
+       "M284 176L308 134L290 245L317 433L290 361Z"
+      ],
+      [
+       0,
+       "M325 85L380 181L467 342L335 148Z"
+      ],
+      [
+       0,
+       "M44 693L64 699L52 716L32 708Z"
+      ],
+      [
+       0,
+       "M68 717L84 711L96 729L71 735Z"
+      ],
+      [
+       0,
+       "M256 635L339 632L332 654L259 665Z"
+      ],
+      [
+       0,
+       "M327 391L350 470L331 449L314 488L313 435Z"
+      ],
+      [
+       0,
+       "M290 394L306 427L303 458L292 450L275 476Z"
+      ],
+      [
+       0,
+       "M315 138L296 62L268 60L318 42L329 67Z"
+      ],
+      [
+       2,
+       "M302 151L315 92L307 61L326 41L320 92L323 125Z"
+      ],
+      [
+       2,
+       "M226 41L310 60L287 65Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "ink-diagonal",
+  "name": "Diagonal Ink Rhythm",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-155094",
+   "x": 54,
+   "y": 47,
+   "palette": "interpretation"
+  },
+  "look": "Several pale strips climb from lower left to upper right. Dark sleeves and a hat interrupt the diagonals. A round tan shape cuts into the black at lower left.",
+  "turn": "night-reserve",
+  "palette": [
+   "#fff1c7",
+   "#271f21",
+   "#992b27",
+   "#29577a"
+  ],
+  "layout": "strips",
+  "font": "block",
+  "density": 3,
+  "moods": [
+   "graphic",
+   "energetic",
+   "rhythmic"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "era": "1900s",
+  "aliases": [
+   "brush silhouettes",
+   "diagonal composition",
+   "ink drawing"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Flowers of a Hundred Worlds (Momoyogusa): Otsu-e (Otsu-e)",
+    "url": "https://clevelandart.org/art/1989.85.8"
+   }
+  ],
+  "rule": "Break a family of diagonal shapes into unequal lengths. Cut a light notch in one and repeat its angle in a second.",
+  "type": "Use condensed headlines in short runs. Align their starts to a rising edge and keep the lines of type horizontal.",
+  "exercise": "Paint three dark wedges pointing uphill. Carve a round opening out of one. Break the direction once, with a short stroke across it.",
+  "caution": "Evenly spaced stripes hide the gestures. Widen a gap near one end and let two silhouettes touch at the other.",
+  "variants": "Procession poster / oblique page divider",
+  "best": [
+   "w",
+   "d",
+   "p"
+  ],
+  "values": {
+   "size": [
+    900,
+    631
+   ],
+   "colors": [
+    "#24202a",
+    "#ca4832",
+    "#fff0c3"
+   ],
+   "ground": 2,
+   "prompt": "Keep the direction of the figures even after their faces disappear.",
+   "layers": [
+    {
+     "title": "Tip the masses",
+     "note": "Pull three wedges toward the upper right. Make the longest one reach nearly to the bottom. Leave strips of paper between the dark shapes.",
+     "paths": [
+      [
+       0,
+       "M57 154L150 50L176 91L197 154L146 206L113 218L77 259Z"
+      ],
+      [
+       0,
+       "M124 504L332 240L327 332L364 306L238 507L185 567L140 548Z"
+      ],
+      [
+       0,
+       "M287 485L335 434L381 454L322 552L274 526Z"
+      ],
+      [
+       0,
+       "M408 463L573 262L616 191L692 213L661 336L558 423L493 412L520 363L482 381L471 486L429 495Z"
+      ]
+     ]
+    },
+    {
+     "title": "Return the paper",
+     "note": "Cut the round hole at lower left. Change the spacing of the dark wedges with a narrow slit. Use two thin diagonals to carry the movement across the gap.",
+     "paths": [
+      [
+       2,
+       "M251 372Q250 329 292 332Q328 331 323 374Q307 431 266 395Z"
+      ],
+      [
+       2,
+       "M449 478L607 272L499 439L470 462Z"
+      ],
+      [
+       2,
+       "M133 101L162 99L159 131L128 124Z"
+      ],
+      [
+       0,
+       "M190 141L380 16L219 142Z"
+      ],
+      [
+       0,
+       "M10 467L197 348L326 286L232 346L85 424Z"
+      ],
+      [
+       0,
+       "M163 231L356 141L300 217L235 291L237 243L161 265Z"
+      ],
+      [
+       0,
+       "M650 148Q708 43 766 201L710 184Z"
+      ],
+      [
+       0,
+       "M729 345L778 263L819 243L874 278L808 410Z"
+      ]
+     ]
+    },
+    {
+     "title": "Interrupt the sweep",
+     "note": "Thread a band of red through the central dark. Let one short stroke cut across the flow. Repeat a smaller accent at the left edge.",
+     "paths": [
+      [
+       1,
+       "M534 258L559 230L608 266L599 289L571 283Z"
+      ],
+      [
+       1,
+       "M597 286L495 412L514 368Z"
+      ],
+      [
+       1,
+       "M587 212L648 139L632 182L672 202L621 197Z"
+      ],
+      [
+       1,
+       "M49 167L90 136L120 197L93 222Z"
+      ],
+      [
+       1,
+       "M7 243L61 178L65 205Z"
+      ],
+      [
+       1,
+       "M266 370Q276 322 313 347L310 385L287 394Z"
+      ],
+      [
+       1,
+       "M694 471L777 406L744 460Z"
+      ],
+      [
+       0,
+       "M277 380Q267 358 289 349L301 364L283 362Z"
+      ],
+      [
+       0,
+       "M376 160L394 132L427 140L435 163Z"
+      ],
+      [
+       0,
+       "M560 167L554 137L571 146Z"
+      ],
+      [
+       0,
+       "M785 58L826 26L816 59L847 55L844 96Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "night-reserve",
+  "name": "Low-Key Nocturne",
+  "family": "Painting & drawing",
+  "art": {
+   "kind": "Museum study",
+   "work": "cma-314367",
+   "x": 45,
+   "y": 77,
+   "palette": "interpretation"
+  },
+  "look": "A wide red border surrounds a dark grove. The figure sits well below the center. Her face, raised arm and outstretched hand form a broken line of light.",
+  "turn": "ink-diagonal",
+  "palette": [
+   "#28252d",
+   "#f4e3bf",
+   "#e6a779",
+   "#a24e40"
+  ],
+  "layout": "frame",
+  "font": "serif",
+  "density": 2,
+  "moods": [
+   "dark",
+   "luminous",
+   "dramatic"
+  ],
+  "materials": [
+   "tempera",
+   "gold",
+   "paper"
+  ],
+  "era": "Early modern",
+  "aliases": [
+   "low key painting",
+   "nocturne",
+   "selective highlights"
+  ],
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · A heroine waiting for her lover: Vasakasajja Nayika, from the \"Nurpur\" Rasikapriya",
+    "url": "https://clevelandart.org/art/2018.116"
+   }
+  ],
+  "rule": "Keep a large field dark. Join the lower shapes with a middle value and spend the brightest marks along one gesture.",
+  "type": "Use a small bright serif heading near the gesture. Set the supporting line in a dimmer tint with enough contrast to read.",
+  "exercise": "Lay in the frame and the seat against one field of dark. Add the face and two hands. Try taking away every other highlight.",
+  "caution": "A bright border can overpower the small figure. Hold the surround to the middle tone and test the picture from across the room.",
+  "variants": "Twilight garden / pool of lamplight",
+  "best": [
+   "w",
+   "p"
+  ],
+  "values": {
+   "size": [
+    649,
+    900
+   ],
+   "colors": [
+    "#232533",
+    "#a04639",
+    "#f4d190"
+   ],
+   "ground": 0,
+   "prompt": "Hold a whole garden in shadow. Where will the eye find the figure?",
+   "layers": [
+    {
+     "title": "Keep the night",
+     "note": "Save a very large dark field. Lay in the red frame at a middle value, with narrow bands across the top and bottom.",
+     "paths": [
+      [
+       1,
+       "M19 8H631L638 879L14 884ZM66 67L70 831L579 825V66Z"
+      ]
+     ]
+    },
+    {
+     "title": "Seat the figure",
+     "note": "Set a low oval under the figure. Connect the skirt to the seat with one tone. Leave more dark space overhead than you think you need.",
+     "paths": [
+      [
+       1,
+       "M123 648Q163 576 345 598Q498 624 391 699Q238 771 134 681Z"
+      ],
+      [
+       1,
+       "M185 539L262 509L351 527L314 553L299 578Q470 635 285 689L213 638L206 552Z"
+      ],
+      [
+       1,
+       "M117 826L178 786L290 761L331 770L421 739L492 765L577 767V826Z"
+      ],
+      [
+       0,
+       "M197 605L228 599L217 650L266 685L229 676Z"
+      ],
+      [
+       0,
+       "M308 596Q384 606 383 650L370 623Z"
+      ],
+      [
+       0,
+       "M257 518Q274 454 313 467L297 514Z"
+      ]
+     ]
+    },
+    {
+     "title": "Spend the light",
+     "note": "Start with the face. Reach up and then out to the left. Echo a little light at the water’s edge without brightening the entire garden.",
+     "paths": [
+      [
+       2,
+       "M275 497L286 471L301 477L313 490L304 493L298 505L283 506L281 522L269 521Z"
+      ],
+      [
+       2,
+       "M319 530L333 517L330 476L324 471L342 469L347 536L336 543L316 541Z"
+      ],
+      [
+       2,
+       "M222 546L167 555L136 578L143 563L203 535Z"
+      ],
+      [
+       2,
+       "M451 675L470 665L479 652L474 643L486 650L506 640L491 658L503 670L499 706L515 720L486 739L484 680L463 681Z"
+      ],
+      [
+       2,
+       "M70 708L104 734L171 770L182 797L163 788L156 777L139 781L145 770L99 748L84 800L87 748L73 749Z"
+      ],
+      [
+       2,
+       "M183 792L257 768L204 790L159 811Z"
+      ],
+      [
+       1,
+       "M82 279L93 263L111 283L95 296Z"
+      ],
+      [
+       1,
+       "M164 389L177 374L183 393L173 408Z"
+      ],
+      [
+       1,
+       "M226 305L246 289L252 312L233 324Z"
+      ],
+      [
+       1,
+       "M158 217L169 203L181 224L173 233Z"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
   "key": "luggage-label",
   "materialNote": "Keep ink areas flat. Repeat a few pale bands against the darkest shape to suggest speed.",
   "name": "Airline Luggage Label",

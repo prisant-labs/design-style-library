@@ -19,6 +19,8 @@ const toolbox=(()=>{
   return [
    tool('compose','Make','Poster Bench','Design a poster series','#compose','swiss-style art-nouveau wood','SVG PNG HTML Print',
     'posters type test station title distance typography layout platform wall series folio lettering',series('poster','compose')),
+   tool('values','Make','Value studio','Paint in three tones','#values','sky-shape chalk-profile ink-diagonal','SVG PNG Print',
+    'painting drawing artist practice brush light shade shadow value contrast sketch negative space art worksheet trace chalk landscape ink',series('values')),
    tool('vessel','Make','Vessel studio','Shape a ceramic in 3D','#vessel','bottle-form fluted-body stem-cup','SVG OBJ PNG',
     'vase pottery potter wheel clay lathe profile silhouette section dimensions 3d model physical object design ceramics flutes mesh jar porcelain glaze',series('vessel')),
    tool('room','Make','Reading room','Color a room from a painting','#room','cma-680376 cma-715339 cma-132924','PNG',

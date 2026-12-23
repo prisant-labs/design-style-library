@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Value studio
+
+- Added six painting and drawing guides, bringing the library to 174 guides, including 60 museum studies. Follow a sliver of sky under a bridge, a chalk profile, a distant ridge, the edge of a pan, diagonal ink shapes and a figure in a night garden.
+- Reveal three passes of each drawing. Compare them with the original, isolate a tone or soften the reference to see the largest shapes.
+- Paint a sketch with three brushes, overlay it on the example, export SVG or PNG and print a practice sheet with two frames and a fold-under study.
+
 ### Find by image
 
 - Search a detail in a local picture or start with one of twelve details across six museum works. Drag a frame, sample a pixel with the magnifier or copy a palette.

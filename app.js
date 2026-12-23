@@ -177,7 +177,7 @@ function showDetail(k){
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}${research.workLink(g)}${pictureFinder.invite(g)}
-  ${pottery.museumLink(k)}
+  ${pottery.museumLink(k)}${valueStudio.invite(k)}
   ${g.family==='Painting'&&page!=='room'?route('room/'+k,'Try this painting in the Reading room '+icon('arrow'),'drawerLink'):''}
   ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
   ${parts.tray(g)}
@@ -200,6 +200,7 @@ function showDetail(k){
  <p class="leadText">${e(g.rule)}</p>
  ${g.recipeStudy?cutaway.invite(g):''}
  ${g.art.work?pictureFinder.invite(item(g.art.work)):''}
+ ${g.values&&page!=='values'?route('values/'+k,'<span><small>Value studio</small>Paint this in three tones</span>'+icon('arrow'),'studyInvite'):''}
  ${g.vessel&&page!=='vessel'?route('vessel/'+k,'<span><small>Vessel studio</small>Shape the profile in 3D</span>'+icon('arrow'),'studyInvite'):''}
  ${g.bindery&&page!=='bindery'?route('bindery/'+k,'<span><small>Bindery</small>Wrap a notebook in this paper</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?signals.invite(k):''}
@@ -275,6 +276,7 @@ function draw(){
 }
 function go(dest){
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
+ if(dest==='values'||dest.startsWith('values/'))return valueStudio.open(dest,true)
  if(dest==='vessel'||dest.startsWith('vessel/'))return pottery.open(dest,true)
  if(dest==='room'||dest.startsWith('room/'))return readingRoom.open(dest,true)
  if(dest==='bindery'||dest.startsWith('bindery/'))return bindery.open(dest.split('/')[1],true)
@@ -298,7 +300,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -319,6 +321,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ if(r==='values')return valueStudio.open(location.hash.slice(1))
  if(r==='vessel')return pottery.open(location.hash.slice(1))
  if(r==='room')return readingRoom.open(location.hash.slice(1))
  if(r==='bindery')return bindery.open(id)

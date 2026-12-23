@@ -31,7 +31,7 @@ const library=(()=>{
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
   }else{
-   Object.assign(map,{Features:[g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+   Object.assign(map,{Features:[g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))

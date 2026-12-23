@@ -1,8 +1,8 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 168 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 174 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
-Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 168 illustrated guides, including 54 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
+Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 174 illustrated guides, including 60 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
 
 | [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) | [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) | [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The same setting works in Directory, Moodboard, Explore, the design index, Find 
 
 ## Atlas
 
-[Draw a path across all 168 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
+[Draw a path across all 174 guides](https://projects.prisantlabs.com/design-style-library/#atlas) or [follow a painted bakery sign to a star chart](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere). The map puts warmer pictures on the left and lighter pictures toward the bottom. Try **Detail** for a different neighborhood, or **Squint** to see blocks of color without the lettering. Choose a filter under **All guides** and type a material or a mood. The other pictures fade in place.
 
 [![Five stops from a painted sign to a star chart on the color map](tour/atlas.png)](https://projects.prisantlabs.com/design-style-library/#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere)
 
@@ -61,6 +61,18 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+
+## Value studio
+
+[![A bridge between trees and its three-tone study, with the pale sky cut through the shadows below](tour/values.png)](https://projects.prisantlabs.com/design-style-library/#values/sky-shape/study/3)
+
+[Draw the space between two trees](https://projects.prisantlabs.com/design-style-library/#values/sky-shape/study/1). Step through the three passes. Choose **Light** above the pictures to isolate the patches of sky. **Grayscale** removes color and **Squint** blurs the reference. Slide the divider in [a chalk portrait](https://projects.prisantlabs.com/design-style-library/#values/chalk-profile/overlay/3) to see how much of the face can be left to the paper. The percentages estimate the share of each tone in the drawing.
+
+- **Paint** keeps a separate sketch for each of the [six works](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Value+studio). Pick a brush, change its size and draw. **Trace** shows a faint reference. **Start from the study** lays down the current pass. Undo works on strokes, clear and the starting study.
+- Focus the paper and use **1**, **2** or **3** for the three tones. Move with the arrows and press Space to dab. Hold Shift while moving to draw. Try **Overlay my sketch** to check placement against the example.
+- **Export** saves the drawing as an editable SVG or a 2,400-pixel PNG. Sketches last until reload and stay out of links and browser storage. Export before leaving the page. **Worksheet** prints the source, two practice frames and a fold-under example on A4 or US Letter.
+
+The illustrations are original interpretations after six CC0 works at the Cleveland Museum of Art. Each studio links to the museum record.
 
 ## Find by image
 

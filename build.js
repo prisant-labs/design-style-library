@@ -68,6 +68,18 @@ for(const [key,form] of Object.entries(load('catalog/vessels.json'))){
  guide.family='Vessel forms'
  guide.vessel=form
 }
+// These are hand-drawn value studies, each registered to a full museum image.
+for(const [key,study] of Object.entries(load('catalog/values.json'))){
+ const guide=guides.find(g=>g.key===key)
+ const tone=v=>Number.isInteger(v)&&v>=0&&v<3
+ if(!guide?.art.work||guide.vessel||!study.prompt||!tone(study.ground)||
+    study.size.length!==2||!study.size.every(n=>Number.isInteger(n)&&n>0&&n<=4096)||
+    study.colors.length!==3||!study.colors.every(s=>/^#[a-f0-9]{6}$/i.test(s))||
+    study.layers.length!==3||!study.layers.every(layer=>layer.title&&layer.note&&layer.paths.length&&
+     layer.paths.every(([t,d])=>tone(t)&&/^M[MLHVQCZ0-9 .-]+Z$/.test(d))))throw Error('Invalid value study '+key)
+ guide.family='Painting & drawing'
+ guide.values=study
+}
 const vectorAssets=load('catalog/vector-assets.json')
 const vision=load('catalog/vision.json')
 // Museum studies use their source pixels and do not require another image measurement.
@@ -135,7 +147,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=5">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=13"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=14"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

@@ -79,8 +79,8 @@ with sync_playwright() as pw:
         p.locator('.flowEnd input').check()
         p.wait_for_selector('.flowTop progress[value="108"]',state='attached')
         reveal(144)
-        reveal(168)
-        assert len(keys()) == len(set(keys())) == 168
+        reveal(174)
+        assert len(keys()) == len(set(keys())) == 174
         assert p.locator('[data-flow-done]').is_visible()
         p.fill('#libSearch','no results zzzzxxy')
         assert not keys() and not p.locator('.flowTop').count()

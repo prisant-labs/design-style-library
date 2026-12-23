@@ -28,6 +28,8 @@ For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.p
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
+For [Value studio](values.js), run `python tests/values.py` and follow the [drawing format](catalog/README.md#value-studio). Check the outlines in Overlay, especially at the edges. Preview a worksheet on both A4 and US Letter. Check that a stroke, a new ground and a cleared page can each be undone. Verify that the grid, reference and trace never appear in the drawing downloads.
+
 For [Find by image](finder.js), run `python tests/finder.py`. Test the chooser, paste, an unreadable file, a transparent area and the Back button. Check the [museum details](catalog/README.md#find-by-image) offline in all four entry pages. Keep filenames, local pixels and image filter text out of URLs, history, requests, storage and saved projects. Use only museum examples for public screenshots.
 
 For [Vessel studio](vessel.js), run `python tests/vessels.py`. Review the edited silhouette, the section and the downloaded shelf image together. The tests check the OBJ for shared edges, non-degenerate faces, signed volume and consistent size with the SVG. Read the [profile notes](catalog/README.md#vessel-studio) when changing the drawings or controls.

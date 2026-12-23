@@ -149,7 +149,7 @@ with sync_playwright() as pw:
         assert secret not in p.evaluate("JSON.stringify([history.state,location.href,localStorage])")
         button('reset').click()
         p.select_option('#picScope','guides')
-        assert p.locator('#picResults progress').get_attribute('max') == '168'
+        assert p.locator('#picResults progress').get_attribute('max') == '174'
         p.locator('#picResults .flowMore button').click()
         assert len(keys()) == 36
         p.locator('#picResults .flowTop input').check()
