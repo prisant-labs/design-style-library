@@ -139,7 +139,7 @@ function inspectArt(key){
  show(g.name,`<div class="magnifier">${w.image?'<img draggable="false" alt="'+e(w.name)+'" src="'+w.image+'">':artView(g)}</div>
  <div class="between magnifyTools"><label>Zoom <input id="zoom" type="range" min="1" max="4" step=".1" value="${g.look?2:1}"></label>${btn('original','Fit picture','outline')}${btn('detail','Read '+(g.image?'record':'guide'),'black',key)}</div>
  <p>${e(g.look||g.rule||w.technique)}</p>
- <small>Move over the picture or use arrow keys to pan. ${w.image?external(w.url,w.name+' · Cleveland Museum of Art · CC0'):'AI illustration · original interpretation'}</small>`,'wide loupe')
+ <small>Move over the picture or use arrow keys to pan. ${w.image?external(w.url,w.name+' · Cleveland Museum of Art · CC0'):g.art.vector?'Original vector study · Forma contributors · MIT':'AI illustration · original interpretation'}</small>`,'wide loupe')
  const viewport=$('.magnifier'),art=viewport.firstElementChild,slider=$('#zoom')
  let cx=x,cy=y
  function update(){art.style.transformOrigin=cx+'% '+cy+'%';art.style.transform='scale('+slider.value+')'}
@@ -163,7 +163,7 @@ function inspectArt(key){
  $('[data-act=original]',modal).onclick=()=>{slider.value=1;cx=50;cy=50;update()}
  update();viewport.focus({preventScroll:true})
 }
-const publicLink=hash=>'https://prisant-labs.github.io/design-style-library/'+hash
+const publicLink=hash=>'https://projects.prisantlabs.com/design-style-library/'+hash
 const driftActions={
  share:k=>copy(publicLink('#style/'+k)),
  drift:k=>driftRoute(k),inspect:inspectArt,

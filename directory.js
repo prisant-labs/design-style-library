@@ -9,9 +9,9 @@ const library=(()=>{
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
  const groups={alpha:'A–Z',era:'Era',family:'Family'}
  const shades={Red:'#dc3a32',Orange:'#f58235',Yellow:'#efc953',Green:'#4d9a63',Teal:'#1baca4',Blue:'#356bc9',Purple:'#8350ba',Pink:'#ef7ca8',Brown:'#845036',Black:'#1a1b1d',Gray:'#9b9c9e',White:'#faf9f3'}
- const bullets={Medium:'Best for',Hue:'Color',Mood:'Mood',Density:'Density',Family:'Family',Era:'Era',Material:'Material',Type:'Typography',Composition:'Composition',Source:'Source',Light:'Brightness',Contrast:'Contrast',Detail:'Detail',Kind:'Object type',Region:'Place or culture',When:'Object date',Process:'Technique'}
+ const bullets={Features:'Guide features',Medium:'Best for',Hue:'Color',Mood:'Mood',Density:'Density',Family:'Family',Era:'Era',Material:'Material',Type:'Typography',Composition:'Composition',Source:'Source',Light:'Brightness',Contrast:'Contrast',Detail:'Detail',Kind:'Object type',Region:'Place or culture',When:'Object date',Process:'Technique'}
  const universal=['Hue','Light','Contrast','Detail','Source']
- const guideFacets=['Medium','Hue','Mood','Density','Era','Family','Type','Material','Composition','Light','Contrast','Detail','Source']
+ const guideFacets=['Medium','Hue','Mood','Density','Era','Family','Features','Type','Material','Composition','Light','Contrast','Detail','Source']
  const workFacets=['Hue','Kind','Region','When','Process','Light','Contrast','Detail']
  const methods=['woodblock','woodcut','etching','engraving','lithograph','ink','watercolor','gold','albumen','silk','cotton','velvet','linen','porcelain','enamel','silver','bronze','lacquer','embroidery','glaze']
  const palettes=new Map()
@@ -31,7 +31,7 @@ const library=(()=>{
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
   }else{
-   Object.assign(map,{Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+   Object.assign(map,{Features:[g.art.vector?'Editable SVG':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
@@ -53,7 +53,8 @@ const library=(()=>{
   ['Dense interfaces',{Medium:['Desktop app'],Density:['Dense']}],
   ['Retro tech',{Mood:['Retro','Technical'],Medium:['Mobile app','Desktop app']}],
   ['Ornament',{Mood:['Ornate','Precious']}],
-  ['From the museum',{Source:['Object study']}]
+  ['From the museum',{Source:['Object study']}],
+  ['Editable SVGs',{Features:['Editable SVG']}]
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
@@ -115,9 +116,9 @@ const library=(()=>{
   if(location.hash!==suffix)history.replaceState({},'',location.pathname.split('/').at(-1)+location.search+suffix)
   for(const a of $$('[data-view-link]'))a.setAttribute('href',a.dataset.viewLink+'.html'+suffix)
  }
- const landing=['art-deco','wood','concrete','riso','y2k','natural','swiss-style','art-nouveau','tape','psychedelic-posters','ma','cyano','synth','tile','op-art','liminal','map','pixel-art','motion-study','press','crow','bookplate','glass','vaporwave','zine','memphis','craft','bauhaus','new-wave-typo']
+ const landing=['art-deco','wood','concrete','riso','googie','y2k','natural','swiss-style','art-nouveau','tape','psychedelic-posters','ma','cyano','filete','synth','tile','op-art','liminal','map','pixel-art','motion-study','geological-section','press','crow','bookplate','glass','vaporwave','zine','memphis','craft','bauhaus','new-wave-typo']
  const guideOrder=uniq([...landing.map(item).filter(Boolean),...guides])
- const wallStart=['swiss-style','cma-680376','y2k','concrete','wood','riso','cma-164667','art-nouveau','cma-668290','natural','tape','night-rain','cma-715339','op-art','psychedelic-posters','swan','cma-155094','art-deco','cyano','cma-143244','liminal','zine','cma-108099','glass','memphis','cma-156505','synth','cma-314125','cma-109192','cma-154655','cabinet','tile','stipple','pixel-art','cma-124166']
+ const wallStart=['swiss-style','cma-680376','y2k','concrete','wood','riso','cma-164667','art-nouveau','cma-668290','natural','tape','night-rain','cma-715339','op-art','psychedelic-posters','swan','katagami','cma-155094','art-deco','cyano','cma-143244','liminal','zine','cma-108099','glass','memphis','cma-156505','synth','cma-314125','cma-109192','cma-154655','cabinet','tile','stipple','pixel-art','cma-124166']
  function stream(){
   if(state.source==='guides')return guideOrder
   if(state.source==='works')return orderedWorks

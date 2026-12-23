@@ -1,0 +1,98 @@
+[
+  {
+    "key": "googie",
+    "other": "streamline",
+    "theme": "Motion",
+    "question": "Can a building look fast?",
+    "reads": [
+      "Follow the striped roof. Its sharp turn points up to the sign while the counter below stays level.",
+      "The deck sweeps into a rounded bow. The white rim takes your eye forward in one uninterrupted curve."
+    ],
+    "traces": [
+      "M9 95L104 99L239 50 M21 154H194",
+      "M58 147C102 94 205 12 242 9Q283 2 277 39"
+    ],
+    "recipe": "010",
+    "task": "Draw a route to the first action. Use a change of angle for a sudden stop or a continuous sweep to carry the eye past it."
+  },
+  {
+    "key": "geological-section",
+    "other": "topo",
+    "theme": "Terrain",
+    "question": "What does a mountain hide?",
+    "reads": [
+      "The dotted sandstone sinks below the ridge, rises and dips again. Cut into a landscape to see what continues underneath.",
+      "The red path crosses clusters of contour lines. Look down on the land to see where a route meets a steep climb."
+    ],
+    "traces": [
+      "M30 61C70 56 79 117 120 93S183 9 227 53S275 85 282 80",
+      "M47 159L58 155L67 143L87 145L123 128L151 123L152 104L168 95L180 94L193 85L222 87L245 55L260 56L270 29L290 19"
+    ],
+    "recipe": "001",
+    "task": "Show a journey from two angles. Give a map the route and a section the hidden layers. Keep one shared landmark in both."
+  },
+  {
+    "key": "filete",
+    "other": "art-nouveau",
+    "theme": "Ornament",
+    "question": "Where does the frame end?",
+    "reads": [
+      "The curls turn inward from both edges of the sign. The name has its own open space, even with four flowers around it.",
+      "Follow the long curve from the hair to the shoulder. The figure and the surrounding leaves share the same sweeping line."
+    ],
+    "traces": [
+      "M51 59C69 46 81 77 59 84Q46 85 51 71 M249 59C231 46 219 77 241 84Q254 85 249 71",
+      "M139 28Q108 48 145 88C177 124 110 122 96 169Q93 182 125 195"
+    ],
+    "recipe": "101",
+    "task": "Draw a border for a title. First leave an open field for the words. Then let the last stroke of a letter grow into the frame."
+  },
+  {
+    "key": "luggage-label",
+    "other": "riso",
+    "theme": "Depth",
+    "question": "How far away is the sun?",
+    "reads": [
+      "A hard edge hides the disc behind the peak. The flat colors hold their distance even on a small sticker.",
+      "Look at the band where the pink disc reaches the mountains. A fine screen lets the ink colors mingle along the ridge."
+    ],
+    "traces": [
+      "M87 95L108 102L139 77L156 90 M120 40Q88 41 87 78",
+      "M157 48L178 58L210 63L230 74Q240 61 244 52"
+    ],
+    "recipe": "010",
+    "task": "Start with two overlapping shapes. Try a solid cutout, then let one shape show through. Check the edge again at thumbnail size."
+  },
+  {
+    "key": "oscilloscope",
+    "other": "term",
+    "theme": "Signals",
+    "question": "What does a grid measure?",
+    "reads": [
+      "The dashed cursors span four equal divisions. At two milliseconds per division, one cycle takes eight milliseconds.",
+      "The grid recedes toward a green ridge. Its narrowing gaps suggest depth even before you read the coordinates."
+    ],
+    "traces": [
+      "M78 53V121 M78 101H163 M163 53V121",
+      "M28 187L113 132L151 113 M157 188L155 143L160 115 M267 188L209 140L178 120"
+    ],
+    "recipe": "100",
+    "task": "Make one distance countable and another look deep. Keep the scale beside the measured line so readers know which reading to trust."
+  },
+  {
+    "key": "katagami",
+    "other": "mola",
+    "theme": "Openings",
+    "question": "What can a cut reveal?",
+    "reads": [
+      "A narrow bridge separates each reed in the stencil. Paste passing through an opening protects the cloth underneath from dye.",
+      "On this Guna panel from Panamá, narrow colored contours appear between nested shapes. Trace the material revealed by each turn."
+    ],
+    "traces": [
+      "M13 22L38 43L65 23 M13 100L38 121L65 101 M13 177L38 196L65 177",
+      "M88 97L151 55L212 99L151 145Z"
+    ],
+    "recipe": "010",
+    "task": "Cut the same shape from two sheets. Use one as a stencil, then stack the sheets so that a narrow rim of the lower color shows through."
+  }
+]

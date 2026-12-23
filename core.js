@@ -41,7 +41,7 @@ const route=(r,label,cls='')=>`<a class="${cls}" href="#${r}">${label}</a>`
 const external=(url,name)=>`<a href="${e(url)}" target="_blank" rel="noreferrer">${e(name)} ${icon('out')}</a>`
 const options=(arr,selected)=>html(arr,([value,label])=>`<option value="${e(value)}" ${value===selected?'selected':''}>${e(label)}</option>`)
 const opt=a=>a.map(i=>[i,cap(i)])
-const fmt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const fmt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim()
 const chips=s=>`<span class="tag">${e(s)}</span>`
 const tags=g=>[...g.moods,...g.materials,g.era,['','airy','balanced','dense'][g.density]]
 const presets={
@@ -114,6 +114,7 @@ function artView(g,cls=''){
  if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`
  const a=g.art
  if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name)+' · museum detail"></span>'
+ if(a.vector)return '<span class="art '+cls+'"><img loading="lazy" src="'+a.vector+'" alt="'+e(a.alt)+'"></span>'
  if(a.sheet){
   let i=a.panel-1
   return `<span class="art ${cls}" style="background:${g.palette[0]}"><img loading="lazy" alt="${e(g.name)} illustration" class="sheet p${i} sheet-${a.sheet.split('/').at(-1).split('.')[0]}" src="${a.sheet}"></span>`

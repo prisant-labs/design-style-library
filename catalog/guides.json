@@ -6744,5 +6744,324 @@
    "d",
    "p"
   ]
+ },
+ {
+  "key": "luggage-label",
+  "materialNote": "Keep ink areas flat. Repeat a few pale bands against the darkest shape to suggest speed.",
+  "name": "Airline Luggage Label",
+  "family": "Everyday graphics",
+  "layout": "frame",
+  "font": "caps",
+  "era": "1930s",
+  "density": 2,
+  "moods": [
+   "bold",
+   "optimistic",
+   "retro"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "baggage sticker",
+   "luggage sticker",
+   "airline ephemera"
+  ],
+  "palette": [
+   "#da4622",
+   "#fff1d1",
+   "#10324a",
+   "#377c94"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "rule": "Fit a whole journey inside a cut edge. Curve the route over one silhouette and let a single name fill the lower half.",
+  "type": "Curve only the short service name. Set the headline in wide, blunt capitals on a straight baseline and open up the tracking of the tiny caption.",
+  "exercise": "Fit a destination, a service and a single landscape into a circle. Cover the outer letters and check whether the picture still promises the right journey.",
+  "caution": "A circle steals space at both ends of each line. Shorten the name before tightening the last two letters.",
+  "variants": "Mountain crossing at noon / overnight coastal route",
+  "refs": [
+   {
+    "name": "SFO Museum · Passenger documents",
+    "url": "https://www.sfomuseum.org/exhibitions/passenger-documented-airline-luggage-labels-bag-tags-and-tickets",
+    "note": "Compare the illustrated labels that advertised airline services with the tags used to track bags. This imaginary airline uses one aircraft and a ridge to sell a route."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/luggage-label.svg",
+   "alt": "Fictional round baggage sticker with a navy aircraft, a red sun and angular snow peaks inside the rim."
+  }
+ },
+ {
+  "key": "filete",
+  "materialNote": "Pull a warm highlight along one side of the painted stroke. Keep the deepest green around the letters.",
+  "name": "Filete porteño",
+  "family": "Margins & lettering",
+  "layout": "frame",
+  "font": "serif",
+  "era": "Historic",
+  "density": 3,
+  "moods": [
+   "warm",
+   "ornate",
+   "bold"
+  ],
+  "materials": [
+   "paint",
+   "wood"
+  ],
+  "aliases": [
+   "fileteado porteño",
+   "fileteado",
+   "Buenos Aires sign painting"
+  ],
+  "palette": [
+   "#032726",
+   "#fff19d",
+   "#bd4225",
+   "#48b591"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "rule": "Let one painted word set the slope of the sign. Pull a shadow down from each stroke and turn the surrounding leaves back toward the letters.",
+  "type": "Use a sturdy serif with open counters for one large word. A narrow upright line above it can carry the rest of the name. Keep the accent in CAFÉ clear of the frame.",
+  "exercise": "Trace the outside of the first and last letters. Extend those curves into two painted flourishes, then cover the flowers and read the name from across the room.",
+  "caution": "Shadow can close the gap between two letters. Check the dark shape between them before adding highlights.",
+  "variants": "Corner shop fascia / painted cart panel",
+  "refs": [
+   {
+    "name": "UNESCO · Filete porteño in Buenos Aires",
+    "url": "https://ich.unesco.org/en/RL/filete-porteo-in-buenos-aires-a-traditional-painting-technique-01069",
+    "note": "Follow the lettering from vehicles to shop signs in Buenos Aires. The café here is fictional. Its digitally mirrored scrolls study one part of a living hand-painted practice."
+   },
+   {
+    "name": "Buenos Aires · El fileteado, un genuino arte porteño",
+    "url": "https://turismo.buenosaires.gob.ar/es/article/el-fileteado-un-genuino-arte-porte%C3%B1o",
+    "note": "Read how contemporary practitioners adapt the craft to new surfaces and palettes."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/filete.svg",
+   "alt": "An imagined shop sign with shaded gold letters, reflected leaves, flowers and curled brushwork on bottle green."
+  }
+ },
+ {
+  "key": "googie",
+  "materialNote": "Repeat a narrow stripe in a solid field. Reserve the warmest light for one visible landmark.",
+  "name": "Googie",
+  "family": "Architecture",
+  "layout": "stage",
+  "font": "block",
+  "era": "1950s",
+  "density": 2,
+  "moods": [
+   "optimistic",
+   "playful",
+   "bold"
+  ],
+  "materials": [
+   "glass",
+   "neon",
+   "steel"
+  ],
+  "aliases": [
+   "Googie architecture",
+   "roadside modernism",
+   "coffee shop architecture"
+  ],
+  "palette": [
+   "#174877",
+   "#fff4cf",
+   "#f85530",
+   "#48b0b9"
+  ],
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "rule": "Point a long rising canopy at the sign. Hold the window grid level below that diagonal so the eye can measure the lift.",
+  "type": "Give a short, heavy sans name its own tilted signboard. Keep menu rows level and use tabular figures for prices.",
+  "exercise": "Draw the building in three strokes. Aim the roof at the sign, keep the counter level and angle a support back to the ground. Shrink it to a roadside glance.",
+  "caution": "A starburst on every corner cancels the main landmark. Keep one beacon and make the repeating windows quiet.",
+  "variants": "Twilight diner / sunlit drive-in canopy",
+  "refs": [
+   {
+    "name": "Los Angeles Conservancy · Johnie’s Coffee Shop",
+    "url": "https://www.laconservancy.org/learn/historic-places/johnies-coffee-shop/",
+    "note": "Look at the steep roof stripe, glass wall and oversize sign of this Los Angeles coffee shop. In the imagined Comet diner the roof and sign form one pointing gesture."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/googie.svg",
+   "alt": "A sharply tilted striped canopy points to a roadside beacon above a level row of diner lights."
+  }
+ },
+ {
+  "key": "oscilloscope",
+  "materialNote": "Use a low-contrast grid and a thin luminous line. Keep text opaque and the active cursors dashed.",
+  "name": "Oscilloscope Display",
+  "family": "Instruments & maps",
+  "layout": "console",
+  "font": "mono",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "dark"
+  ],
+  "materials": [
+   "screen",
+   "light"
+  ],
+  "aliases": [
+   "scope trace",
+   "waveform monitor",
+   "graticule"
+  ],
+  "palette": [
+   "#041a20",
+   "#b8d9c6",
+   "#d8ff42",
+   "#69edff"
+  ],
+  "best": [
+   "d",
+   "w",
+   "m"
+  ],
+  "rule": "Make distance measurable. Dim the grid behind the signal and draw two cursors through the same point in successive cycles.",
+  "type": "Use tabular numerals with distinct zeroes. Pair every scale with its unit and put the measured interval directly between the cursors.",
+  "exercise": "Count four horizontal divisions at two milliseconds each. On a tracing, shift both cursors one division right. The interval should still read eight milliseconds.",
+  "caution": "Glow can turn a thin peak into a plateau. Keep a sharp centerline and reserve a separate color and dashed stroke for the cursors.",
+  "variants": "Single pulse inspection / paired trace comparison",
+  "refs": [
+   {
+    "name": "Tektronix · Oscilloscope operator training, page 18",
+    "url": "https://download.tek.com/manual/071219901web.pdf#page=18",
+    "note": "Read time horizontally and voltage vertically across the instrument grid. The invented trace repeats every eight milliseconds, giving 125 cycles per second."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/oscilloscope.svg",
+   "alt": "Two cursor lines mark an eight millisecond period on a scope display with two milliseconds per division."
+  }
+ },
+ {
+  "key": "geological-section",
+  "materialNote": "Pair dots, short dashes and stacked blocks with three flat colors. Keep the marks at a consistent scale.",
+  "name": "Geological Cross Section",
+  "family": "Instruments & maps",
+  "layout": "plate",
+  "font": "book",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "organic"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "geologic section",
+   "geological profile",
+   "stratigraphy"
+  ],
+  "palette": [
+   "#f1e6cb",
+   "#322843",
+   "#e18a49",
+   "#6da79a"
+  ],
+  "best": [
+   "p",
+   "w",
+   "d"
+  ],
+  "rule": "Cut a surface profile across a folded stack. Keep each layer’s hatch and color consistent wherever it reappears, even on the other side of a valley.",
+  "type": "Use a book serif for material names and a compact monospaced face for endpoints and figure labels. Keep the legend outside the hatching.",
+  "exercise": "Trace a dotted layer across the ridge. Cover the color key and follow the second occurrence using texture alone. Check the narrowest seam at print size.",
+  "caution": "An illustrated cut can look like a measured survey. Identify imagined terrain and declare scale or exaggeration when plotting real data.",
+  "variants": "Folded ridge section / urban excavation profile",
+  "refs": [
+   {
+    "name": "USGS · Hypothetical ridge and valley, figure 13",
+    "url": "https://pubs.usgs.gov/of/1984/0600/report.pdf#page=85",
+    "note": "Compare the marks for sandstone and shale in the example section. Fold Pass is an invented profile. Its three texture keys belong to this drawing."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/geological-section.svg",
+   "alt": "An invented geological cross section with a jagged western ridge above curved bands of dots, dashes and masonry hatching."
+  }
+ },
+ {
+  "key": "katagami",
+  "materialNote": "Reserve pale marks on indigo. Leave a narrow strip of unbroken ground between repeated openings.",
+  "name": "Katagami",
+  "family": "Ornament & print",
+  "layout": "frame",
+  "font": "book",
+  "era": "Historic",
+  "density": 3,
+  "moods": [
+   "tactile",
+   "precise",
+   "organic"
+  ],
+  "materials": [
+   "paper",
+   "textile",
+   "dye"
+  ],
+  "aliases": [
+   "Japanese paper stencils",
+   "型紙",
+   "textile stencil"
+  ],
+  "palette": [
+   "#532b1f",
+   "#faf1d6",
+   "#10385c",
+   "#eecb8e"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "rule": "Draw the openings first and follow the narrow bridges of paper between them. Repeat the cut unit until the gaps form a second rhythm.",
+  "type": "Give a specimen label a solid ground of its own. Set a short serif name above a smaller spaced caption, with a clear margin equal to one leaf.",
+  "exercise": "Trace the paper around one reed. Repeat the unit four times and check the joins. Match the stencil openings to the undyed marks on the cloth.",
+  "caution": "Fine parts can become detached when cut. Mark the connecting bridges and identify any part that would need reinforcement.",
+  "variants": "Reed and ripple repeat / narrow stencil border",
+  "refs": [
+   {
+    "name": "Cooper Hewitt · Martial Iris",
+    "url": "https://www.cooperhewitt.org/2019/04/01/martial-iris/",
+    "note": "In Japanese katagami practice, a cut paper stencil guides resist paste onto fabric. Compare the paper tool with the uncolored marks after dyeing. The reeds here are an invented repeat."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/katagami.svg",
+   "alt": "A repeating five-leaf reed and ripple study contrasts a brown paper stencil on the left and an indigo textile interpretation on the right."
+  }
  }
 ]

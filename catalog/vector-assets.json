@@ -1,0 +1,350 @@
+{
+  "luggage-label": {
+    "alt": "Fictional round baggage sticker with a navy aircraft, a red sun and angular snow peaks inside the rim.",
+    "svg": "9c90b2e11005a702e571f2b3ae215b5dbe8a4d4bab0d2e9184a542c4aacb4770",
+    "cover": "133b4733ff85fbe2b0fc978ff145df4c944d8361f37272ebccdb1a13f444c4a2",
+    "signal": {
+      "tone": [
+        -5,
+        4,
+        6,
+        -5,
+        5,
+        1,
+        20,
+        5,
+        5,
+        0,
+        -10,
+        5,
+        -5,
+        -10,
+        -10,
+        -5
+      ],
+      "edge": [
+        0,
+        10,
+        10,
+        0,
+        7,
+        6,
+        6,
+        8,
+        7,
+        10,
+        9,
+        8,
+        0,
+        10,
+        9,
+        0
+      ],
+      "angle": [
+        25,
+        14,
+        14,
+        36,
+        5,
+        6
+      ],
+      "texture": [
+        119,
+        51,
+        28,
+        30,
+        122
+      ]
+    }
+  },
+  "filete": {
+    "alt": "An imagined shop sign with shaded gold letters, reflected leaves, flowers and curled brushwork on bottle green.",
+    "svg": "8fb76365a6e087860b5c7bea73dbb9fb5e0f52acd3112543a8d120121955c2fd",
+    "cover": "8b1ef647d6bfb3812367baf6eeeb9f6249d0bb426b53a2d581be12717277c084",
+    "signal": {
+      "tone": [
+        -1,
+        -9,
+        -9,
+        -1,
+        6,
+        -2,
+        -2,
+        6,
+        6,
+        12,
+        5,
+        6,
+        -0.0,
+        -9,
+        -9,
+        -0.0
+      ],
+      "edge": [
+        6,
+        5,
+        5,
+        6,
+        8,
+        5,
+        5,
+        8,
+        8,
+        7,
+        7,
+        8,
+        6,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        29,
+        11,
+        14,
+        33,
+        6,
+        7
+      ],
+      "texture": [
+        75,
+        59,
+        33,
+        40,
+        65
+      ]
+    }
+  },
+  "googie": {
+    "alt": "A sharply tilted striped canopy points to a roadside beacon above a level row of diner lights.",
+    "svg": "45073826ff1bd3dbbdf77e75886307689b407a2a2974bb5f905668673a8b6d85",
+    "cover": "a1dbe2eefbc4475b6d1d6bc89c8bb3863a613bf60e318a83d2b3e834e07d1614",
+    "signal": {
+      "tone": [
+        -19,
+        -2,
+        -13,
+        -6,
+        12,
+        40,
+        8,
+        4,
+        15,
+        21,
+        10,
+        -3,
+        -15,
+        -15,
+        -16,
+        -19
+      ],
+      "edge": [
+        3,
+        2,
+        1,
+        5,
+        7,
+        4,
+        8,
+        12,
+        9,
+        11,
+        8,
+        7,
+        6,
+        7,
+        7,
+        4
+      ],
+      "angle": [
+        30,
+        9,
+        18,
+        35,
+        4,
+        4
+      ],
+      "texture": [
+        110,
+        63,
+        24,
+        28,
+        78
+      ]
+    }
+  },
+  "oscilloscope": {
+    "alt": "Two cursor lines mark an eight millisecond period on a scope display with two milliseconds per division.",
+    "svg": "e6bfd323103ae96a18532c9057fb7843ff363403cb3f3cadbace0e05bec4802b",
+    "cover": "8bce03ca41e34e566191e35bb4018535ceb48488c95e8ea03e31bbb61c98c25c",
+    "signal": {
+      "tone": [
+        -5,
+        0,
+        -4,
+        7,
+        -9,
+        10,
+        9,
+        -5,
+        10,
+        11,
+        12,
+        -5,
+        -10,
+        -5,
+        -6,
+        -10
+      ],
+      "edge": [
+        4,
+        8,
+        5,
+        7,
+        2,
+        12,
+        12,
+        2,
+        9,
+        13,
+        15,
+        3,
+        0,
+        4,
+        4,
+        0
+      ],
+      "angle": [
+        44,
+        11,
+        8,
+        26,
+        5,
+        5
+      ],
+      "texture": [
+        29,
+        27,
+        11,
+        11,
+        31
+      ]
+    }
+  },
+  "geological-section": {
+    "alt": "An invented geological cross section with a jagged western ridge above curved bands of dots, dashes and masonry hatching.",
+    "svg": "17f9d97a00a164ff2571e9481998ac4b0878e119a7d0f6e10e1712bb95988ec9",
+    "cover": "1ae697805162126612cc22e70a50e44ccf3556efa912575a2a3962bce943dd1a",
+    "signal": {
+      "tone": [
+        22,
+        26,
+        22,
+        27,
+        -10,
+        -6,
+        -20,
+        -11,
+        -10,
+        -22,
+        -28,
+        -8,
+        5,
+        5,
+        1,
+        7
+      ],
+      "edge": [
+        6,
+        3,
+        3,
+        2,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        6,
+        7,
+        6,
+        6
+      ],
+      "angle": [
+        19,
+        16,
+        20,
+        33,
+        7,
+        5
+      ],
+      "texture": [
+        191,
+        43,
+        16,
+        17,
+        57
+      ]
+    }
+  },
+  "katagami": {
+    "alt": "A repeating five-leaf reed and ripple study contrasts a brown paper stencil on the left and an indigo textile interpretation on the right.",
+    "svg": "46d85b0a6c28cdf192df896c6490903777aef5b70a9e809956eb217ef284c1c9",
+    "cover": "b2e14954f4ee2275a2235d0f9e8b524a4ba8471ccacb98818b74f9f3a4e8d1fd",
+    "signal": {
+      "tone": [
+        -2,
+        -2,
+        -8,
+        -8,
+        -10,
+        13,
+        16,
+        -8,
+        -4,
+        12,
+        13,
+        -2,
+        1,
+        -0.0,
+        -5,
+        -5
+      ],
+      "edge": [
+        6,
+        7,
+        6,
+        5,
+        5,
+        7,
+        8,
+        6,
+        6,
+        7,
+        7,
+        6,
+        6,
+        7,
+        6,
+        5
+      ],
+      "angle": [
+        35,
+        20,
+        10,
+        19,
+        7,
+        9
+      ],
+      "texture": [
+        109,
+        61,
+        33,
+        40,
+        56
+      ]
+    }
+  }
+}

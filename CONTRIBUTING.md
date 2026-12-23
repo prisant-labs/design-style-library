@@ -12,7 +12,7 @@ python -m playwright install --only-shell chromium
 python tests/verify.py
 ```
 
-The verifier checks generated files without replacing them, checks script syntax, validates catalog relationships and runs browser tests for offline navigation, filters, comparison, local visual search, exports and printing. It writes test output under the ignored verification folder. On Linux the Playwright installer may also need its system dependencies.
+The verifier checks generated files without replacing them, checks script syntax, validates catalog relationships and runs browser tests for offline navigation, filters, comparison, local visual search, exports and printing. It also checks gallery consistency, the SVG artwork, shared visual pairs and their standalone downloads. It writes screenshots under the ignored verification folder. On Linux the Playwright installer may also need its system dependencies.
 
 Run `node build.js` after authoring changes. Review the generated diff before staging it. Content or artwork changes may also require the cover and measurement steps in the catalog guide. Avoid changing expected counts without reconciling the underlying records.
 

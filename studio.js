@@ -46,7 +46,7 @@ function project(){
 }
 const getMix=key=>[key,key,key]
 function fontName(g){
- return ({news:'Grenze',y2k:'Space',wood:'Georgia','art-deco':'Bodoni'})[g.key]||({book:'Georgia',caps:'Bodoni',serif:'Bodoni',mono:'DMMono',block:'Barlow',geo:'Space',grotesk:'DM',hand:'Caveat',round:'Space'})[g.font]
+ return ({'luggage-label':'Barlow',news:'Grenze',y2k:'Space',wood:'Georgia','art-deco':'Bodoni'})[g.key]||({book:'Georgia',caps:'Bodoni',serif:'Bodoni',mono:'DMMono',block:'Barlow',geo:'Space',grotesk:'DM',hand:'Caveat',round:'Space'})[g.font]
 }
 const rgb=c=>[1,3,5].map(x=>parseInt(c.slice(x,x+2),16))
 const lum=c=>rgb(c).reduce((sum,x,i)=>sum+[.2126,.7152,.0722][i]*(x<11?x/3294.6:((x/255+.055)/1.055)**2.4),0)
@@ -65,7 +65,7 @@ function tokens(mix){
 }
 function skin(a){
  if(a.image)return 'archive'
- return ({synth:'walnut',cabinet:'velvet',tape:'machine',news:'stock',term:'crt',radar:'crt',cyber:'crt',blue:'draft',concrete:'cement',glass:'shiny',y2k:'shiny',riso:'dots'})[a.key]||(['paper','parchment'].some(v=>a.materials.includes(v))?'stock':a.materials.includes('metal')?'machine':'plain')
+ return ({synth:'walnut',cabinet:'velvet',tape:'machine',news:'stock',term:'crt',oscilloscope:'crt',radar:'crt',cyber:'crt',blue:'draft',concrete:'cement',glass:'shiny',y2k:'shiny',riso:'dots'})[a.key]||(['paper','parchment'].some(v=>a.materials.includes(v))?'stock':a.materials.includes('metal')?'machine':'plain')
 }
 const pad=i=>String(i+1).padStart(2,'0')
 function proof(mix,medium=S.medium,selected=S.selected){
@@ -84,19 +84,20 @@ function proof(mix,medium=S.medium,selected=S.selected){
  })}</div>`
  const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
  let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
- return `<div class="viewport m-${medium}"><div class="proof k-${k} t-${t.key} s-${skin(a)} material-${a.key}" style="${vars}">${body}</div></div>`
+ return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}" style="${vars}">${body}</div></div>`
 }
 function mixDescription(mix){
  const [t,a,l]=mix.map(item)
- return [t.type,a.image?`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`,arrangements[l.layout][0]]
+ return [t.type,a.image?`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`,l.art.vector?l.rule:arrangements[l.layout][0]]
 }
 function materialNote(g){
+ if(g.materialNote)return g.materialNote
  return ({walnut:'Let warm wood enclose black metal and use amber only on the active key.',velvet:'Light the identification slip against deep green velvet. Use a thin brass rail.',machine:'Bevel the edge of each bank and keep the label on a flat, matte inset.',stock:'Use the tooth of the stock in the printed area. Keep small text sharply registered.',crt:'Use thin scan lines around the readout. Give live type a solid field.',draft:'Reduce the ruling to a faint grid behind the white marks.',cement:'Cut heavy slab edges around a quiet, flat reading surface.',shiny:'Restrict reflections to the outer edge of the display surface.',dots:'Overlap two screens to get a third ink color. Keep tiny labels on one plate.',plain:'Let the leading image carry the texture and keep text fields solid.'})[skin(g)]
 }
 function brief(mix,m=S.medium){
  const [t,a,l]=mix.map(item)
  const p=project(),z=tokens(mix),all=uniq([t,a,l]),rules=mixDescription(mix)
- const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url))
+ const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector?'\n  '+r.note:'')))
  return [
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',

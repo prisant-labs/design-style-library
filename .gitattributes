@@ -6,5 +6,6 @@
 data.js linguist-generated
 kit.js linguist-generated
 catalog/vision.json linguist-generated
+catalog/vector-assets.json linguist-generated
 catalog/guides.json linguist-generated
 examples/*.html linguist-generated

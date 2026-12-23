@@ -39,6 +39,32 @@
 .m-d .k-strips .rMeta{max-width:none}
 @container(max-width:510px){.m-d .k-strips .rows{grid-template-columns:1fr}.m-d .k-panorama .lead{display:block}}
 @media print{.k-strips .rows{display:block;background:transparent}.k-strips .entry{display:flex}.k-strips .mini{width:12%}}
+/* These illustrations can lend type, material or layout independently. */
+.proof.t-luggage-label .proofTitle{font-weight:700;text-transform:uppercase;letter-spacing:.025em}
+.proof.t-googie .proofTitle{font-weight:700;letter-spacing:-.022em;text-transform:uppercase;font-style:italic}
+.proof.t-filete .proofTitle{font-weight:850;letter-spacing:-.03em;text-shadow:.045em .06em 0 color-mix(in srgb,var(--accent) 60%,transparent)}
+.proof.t-oscilloscope .proofTitle{letter-spacing:.025em;text-transform:uppercase;font-size:6.2cqi;line-height:1.1}
+.proof.t-oscilloscope .rMeta{font-variant-numeric:tabular-nums}
+.proof.t-geological-section .proofTitle{letter-spacing:-.025em}
+.proof.t-katagami .proofTitle{letter-spacing:.06em;text-transform:uppercase;font-size:6.5cqi}
+.layout-googie .lead:before{display:block;content:"";height:3.6cqi;background:var(--accent);clip-path:polygon(0 68%,36% 80%,100% 0,100% 20%,36% 100%,0 87%)}
+.proof.layout-googie .caption{border-inline-start:.55em solid var(--accent)}
+.proof.layout-filete .visual{border-radius:2.2em .5em;padding:.48em;outline:.12em solid var(--accent);outline-offset:.28em}
+.proof.layout-filete .visual .art{border-radius:1.8em .25em}
+.layout-filete .proofDeck{margin-block-end:2em}
+.proof.layout-luggage-label .visual{border-radius:50%;overflow:hidden;aspect-ratio:1.5;padding:0}
+.proof.layout-luggage-label .visual .art{height:100%}
+.proof.layout-katagami .proofDeck{border-block:.25em dotted;padding-block:.65em}
+.layout-geological-section .entry .num{border-radius:1px;border-width:0 0 3px}
+.layout-geological-section .entry:nth-child(3n+2) .num{border-bottom-style:dotted}
+.layout-geological-section .entry:nth-child(3n) .num{border-bottom-style:dashed}
+.proof.layout-oscilloscope .entry{box-shadow:none;border-left:3px solid}
+.proof.layout-oscilloscope .entry:before{border-radius:0}
+.material-oscilloscope .visual:after,.material-katagami .visual:after{content:"";position:absolute;inset:0;pointer-events:none}
+.material-oscilloscope .visual:after{background:linear-gradient(#73eeff44 1px,transparent 1px),linear-gradient(90deg,#73eeff44 1px,transparent 1px);background-size:10% 12.5%;border-inline:1px solid #73eeffaa}
+.material-katagami .visual:after{background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 4px)}
+.material-filete .pHead{border-bottom:3px double var(--accent)}
+.material-luggage-label .pHead{border-top:4px double}
 /* Responsive artboards */
 .viewport{container-type:inline-size;width:100%;margin:auto}
 .viewport.m-m{max-width:370px}

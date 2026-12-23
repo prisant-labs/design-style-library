@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<title>Alta Air Lines</title>
+<desc>Fictional round baggage sticker with a navy aircraft, a red sun and angular snow peaks inside the rim.</desc>
+<metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+<defs>
+<clipPath id="label">
+<circle cx="450" cy="300" r="227" fill="#fff1d1" stroke="none" stroke-width="1"/>
+</clipPath>
+<path id="arc" d="M212 300a238 238 0 1 1 476 0"/>
+<linearGradient id="air" x2="0" y2="1">
+<stop offset="0" stop-color="#4992a7"/>
+<stop offset="1" stop-color="#b9ddc5"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="900" height="600" rx="0" fill="#da4622"/>
+<path d="M0 255H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 270H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 285H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 300H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 315H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 330H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 345H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<g transform="translate(900 0) scale(-1 1)" >
+<path d="M0 255H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 270H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 285H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 300H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 315H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 330H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+<path d="M0 345H233" fill="none" stroke="#fff1d1" stroke-width="7"/>
+</g>
+<circle cx="450" cy="300" r="286" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="450" cy="300" r="274" fill="#10324a" stroke="none" stroke-width="1"/>
+<circle cx="450" cy="300" r="265" fill="none" stroke="#fff1d1" stroke-width="2"/>
+<text font-family="Arial,sans-serif" font-weight="bold" fill="#fff1d1" font-size="30" letter-spacing="8">
+<textPath href="#arc" startOffset="50%" text-anchor="middle">TRANSALPINE SERVICE</textPath>
+</text>
+<circle cx="450" cy="300" r="233" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<g clip-path="url(#label)">
+<rect x="190" y="68" width="520" height="470" rx="0" fill="url(#air)"/>
+<circle cx="367" cy="215" r="115" fill="#da4622" stroke="none" stroke-width="1"/>
+<path d="M165 371L266 301L335 309L417 232L484 273L552 200L760 367V544H165Z" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<path d="M179 363L265 318L327 343L417 232L393 292L421 281L372 348L480 285L552 200L524 275L560 257L515 326L622 273L749 364V534H179Z" fill="#377c94" stroke="none" stroke-width="1"/>
+<path d="M200 331L283 341L349 308L368 328L396 315L441 342L516 303L555 322L625 308L710 340V545H200Z" fill="#10324a" stroke="none" stroke-width="1"/>
+<path d="M204 273L317 223" fill="none" stroke="#fff1d1" stroke-width="3"/>
+<path d="M204 264L312 217" fill="none" stroke="#fff1d1" stroke-width="3"/>
+<path d="M204 255L307 211" fill="none" stroke="#fff1d1" stroke-width="3"/>
+<path d="M204 246L302 205" fill="none" stroke="#fff1d1" stroke-width="3"/>
+<g transform="translate(465 174) rotate(-15) scale(.84)" >
+<path d="M-157 -7L-175 -51L-151 -51L-120 -14L-19 -19L-102 -86L-72 -86L47 -20L119 -20Q153 -20 170 -4Q186 10 101 12L53 13L-79 76H-105L-22 12L-127 5L-163 22H-183L-155 -1Z" fill="#10324a" stroke="none" stroke-width="1"/>
+<circle cx="-84" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="-65" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="-46" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="-27" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="-8" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="11" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="49" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="68" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="87" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<circle cx="106" cy="-5" r="4" fill="#fff1d1" stroke="none" stroke-width="1"/>
+<path d="M-110 2H130" fill="none" stroke="#da4622" stroke-width="4"/>
+</g>
+<text x="450" y="440" text-anchor="middle" font-size="117" fill="#fff1d1" font-family="Arial,sans-serif" font-weight="900" letter-spacing="0">ALTA</text>
+<rect x="280" y="461" width="340" height="9" rx="0" fill="#da4622"/>
+<text x="450" y="503" text-anchor="middle" font-size="25" fill="#fff1d1" font-family="monospace" font-weight="600" letter-spacing="7">AIR LINES</text>
+</g>
+<g transform="translate(206 356)" >
+<path d="M0 14L3.53 4.85L13.31 4.33L5.71 -1.85L8.23 -11.33L0 -6L-8.23 -11.33L-5.71 -1.85L-13.31 4.33L-3.53 4.85Z" fill="#da4622" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(900 0) scale(-1 1)" >
+<g transform="translate(206 356)" >
+<path d="M0 14L3.53 4.85L13.31 4.33L5.71 -1.85L8.23 -11.33L0 -6L-8.23 -11.33L-5.71 -1.85L-13.31 4.33L-3.53 4.85Z" fill="#da4622" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="450" y="553" text-anchor="middle" font-size="19" fill="#fff1d1" font-family="monospace" font-weight="600" letter-spacing="4">NORTHBOUND</text>
+</svg>

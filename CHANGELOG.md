@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Collection and comparison
+
+- Added Airline Luggage Label, Filete porteño, Googie, Geological Cross Section, Oscilloscope Display and Katagami. All six have original editable SVGs with source observations and an exercise. The collection now has 126 guides and 691 distinct pictures.
+- Look twice pairs each new drawing with an existing guide. Trace a line across each image and build a working combination from the two. Share the ingredients, download the artwork or export a prototype.
+- Find editable illustrations, interactive studies and visual pairs with the Guide features filter. Search now preserves words written in scripts such as Japanese.
+
 ### Discovery
 
 - Find five in Directory chooses contrasting pictures within the current filters. Keep favorites, swap individual results, save the set or share a repeatable selection.

@@ -4,7 +4,7 @@ Keep the app usable by opening the checked-in HTML directly, offline, in a moder
 
 ## Source of truth
 
-- Read [the catalog guide](catalog/README.md) before editing guide records. Generated files include catalog/guides.json, catalog/media.json, data.js, kit.js and the three library HTML pages. Edit the authoring files and build.js first.
+- Read [the catalog guide](catalog/README.md) before editing guide records. Generated files include catalog/guides.json, catalog/media.json, catalog/vector-assets.json, catalog/gallery.md, data.js, kit.js and the three library HTML pages. Edit the authoring files and build.js first.
 - Use stable identifiers. Separate historical records, source observations and original interpretations. Deduplicate works. Keep credit and reuse information with every asset.
 - Keep private notes, user data, local plans, browser output and session logs under the ignored _local folder. Never include personal identifiers or machine-specific paths in public changes.
 

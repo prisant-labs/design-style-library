@@ -1,23 +1,27 @@
 /* Build small guide covers and a GitHub-native visual directory. Optional Sharp dependency. */
-const sharp=require('sharp')
+const check=process.argv.includes('--check')
+const covers=!check&&!process.argv.includes('--markdown')
+const sharp=covers?require('sharp'):null
 const fs=require('node:fs')
 const guides=require('../catalog/guides.json')
+const pairs=new Set(require('../catalog/pairs.json').map(p=>p.key))
 const works=new Map(require('../catalog/objects.json').map(w=>[w.key,w]))
 const base='https://projects.prisantlabs.com/design-style-library/'
 const labels={w:'Web',d:'Desktop',m:'Mobile',p:'Print'}
 const slug=s=>s.toLowerCase().replace(/[&,]/g,'').replaceAll(' ','-')
 async function build(){
- fs.mkdirSync('assets/covers',{recursive:true})
+ if(covers)fs.mkdirSync('assets/covers',{recursive:true})
  const sorted=guides.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'))
  const families=[...new Set(guides.map(g=>g.family))].sort()
- const lines=['# Forma visual directory','Browse all '+guides.length+' guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.','','[Directory]('+base+'directory.html) · [Moodboard]('+base+'wall.html) · [Catalog]('+base+'catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)','','The 84 illustrated concepts are AI interpretations. The 36 museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.','',families.map(f=>'['+f+'](#'+slug(f)+')').join(' · ')]
+ const count=kind=>guides.filter(g=>g.art[kind]).length
+ const lines=['# Forma visual directory','Browse all '+guides.length+' guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.','','[Directory]('+base+'directory.html) · [Moodboard]('+base+'wall.html) · [Catalog]('+base+'catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)','',count('sheet')+' concepts use AI illustrations. '+count('vector')+' original vector studies include editable SVGs. The '+count('work')+' museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.','',families.map(f=>'['+f+'](#'+slug(f)+')').join(' · ')]
  for(const family of families){
   lines.push('','## '+family,'','| Preview | Style and qualities | What to try |','|---|---|---|')
   for(const g of sorted.filter(g=>g.family===family)){
    const art=g.art,w=works.get(art.work),dest='assets/covers/'+g.key+'.webp'
    let picture
-   if(w)picture=sharp(w.image)
-   else if(art.sheet){
+   if(covers&&w)picture=sharp(w.image)
+   else if(covers&&art.sheet){
     picture=sharp(art.sheet)
     const {width,height}=await picture.metadata(),i=art.panel-1
     const seam=art.sheet.endsWith('/7.webp')?.475:art.sheet.endsWith('/12.webp')?.489:.5
@@ -26,12 +30,15 @@ async function build(){
     picture=picture.extract({left:i%2*half+5,top:top+5,width:half-10,height:bottom-top-10})
    }
    if(picture)await picture.resize(560,374,{fit:'cover'}).webp({quality:85}).toFile(dest)
-   else if(!fs.existsSync(dest))throw new Error('Missing motif cover '+dest)
-   const link=w?'[Museum record]('+w.url+')':art.sheet?'AI study':'Code-drawn motif'
-   lines.push('| [<img src="../'+dest+'" alt="'+g.name+'" width="260">](../'+(w?w.image:dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
+   else if(!fs.existsSync(dest))throw new Error('Missing guide cover '+dest)
+   const link=w?'[Museum record]('+w.url+')':art.sheet?'AI study':art.vector?'[Editable SVG](../'+art.vector+')'+(pairs.has(g.key)?' · [Look twice]('+base+'#pair/'+g.key+')':''):'Code-drawn motif'
+   lines.push('| [<img src="../'+dest+'" alt="'+g.name+'" width="260">](../'+(w?w.image:art.vector||dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
   }
   lines.push('','[Back to the top](#forma-visual-directory)')
  }
- fs.writeFileSync('catalog/gallery.md',lines.join('\n')+'\n')
+ const file='catalog/gallery.md', markdown=lines.join('\n')+'\n'
+ if(check){
+  if(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')!==markdown)throw Error('Stale gallery. Run node tools/gallery.cjs --markdown')
+ }else fs.writeFileSync(file,markdown)
 }
 build().catch(e=>{console.error(e);process.exitCode=1})

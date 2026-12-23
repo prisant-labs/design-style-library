@@ -5,6 +5,8 @@ const metrics={}
 async function processImages(){
  for(const g of [...works,...guides]){
   if(g.art?.work){metrics[g.key]=metrics[g.art.work];continue}
+  // tools/vector-covers.py measures the SVG drawings in the same renderer as their thumbnails.
+  if(g.art?.vector)continue
   if(!g.image&&!g.art.sheet) continue
   const source=sharp(g.image||g.art.sheet)
   if(g.art){

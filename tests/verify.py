@@ -17,10 +17,11 @@ def main():
         sys.exit("Python assertions must be enabled.")
     start = time.monotonic()
     run("node", "build.js", "--check")
+    run("node", "tools/gallery.cjs", "--check")
     for script in sorted(ROOT.glob("*.js")):
         run("node", "--check", script.name)
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
-    for name in ("check", "directories", "five", "drift", "lessons"):
+    for name in ("check", "directories", "five", "drift", "lessons", "pairs"):
         run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
     print(f"Forma checks passed in {time.monotonic() - start:.1f}s.")
 

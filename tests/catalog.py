@@ -3,6 +3,8 @@ from pathlib import Path
 from collections import Counter
 from urllib.parse import urlparse
 import json, re
+from hashlib import sha256
+from xml.etree import ElementTree
 def read(name):return json.loads(Path('catalog',name+'.json').read_text('utf8'))
 guides,works,index,connections=map(read,['guides','objects','lexicon','connections'])
 all_keys=[v['key'] for v in guides+works+index]
@@ -28,6 +30,36 @@ for g in guides:
   assert g['art']['work'] in {w['key'] for w in works}
   assert len(g['look'])>30 and g['turn'] in {d['key'] for d in guides}
   assert all(0<=g['art'][axis]<=100 for axis in ('x','y'))
+vectors=read('vector-studies')
+vector_assets=read('vector-assets')
+assert set(vector_assets)=={v['key'] for v in vectors}=={g['key'] for g in guides if g['art'].get('vector')}
+for row in vectors:
+ key=row['key']
+ g=next(g for g in guides if g['key']==key)
+ assert all(g[name]==val for name,val in row.items())
+ assert all(ref['name'] and ref['note'] and urlparse(ref['url']).scheme=='https' for ref in row['refs'])
+ assert g['materialNote'] and g['font'] and g['density'] in (1,2,3)
+ assert re.fullmatch('[a-z0-9-]+',key) and g['art']['vector']==f'assets/vectors/{key}.svg'
+ svg=asset(g['art']['vector']).read_text('utf8')
+ cover=asset(f'assets/covers/{key}.webp').read_bytes()
+ visuals=vector_assets[key]
+ assert sha256(svg.encode()).hexdigest()==visuals['svg'] and sha256(cover).hexdigest()==visuals['cover'], 'Run python tools/vector-covers.py'
+ root=ElementTree.fromstring(svg)
+ assert root.find('{*}desc').text==visuals['alt']==g['art']['alt']
+ assert len(visuals['alt'])>40 and root.find('{*}title').text
+ assert root.find('{*}metadata').text.strip()==Path('LICENSE').read_text('utf8').strip()
+ for node in root.iter():
+  assert node.tag.split('}')[-1] in ('svg','title','desc','metadata','defs','path','rect','circle','g','text','textPath','clipPath','linearGradient','stop','pattern','filter','feGaussianBlur')
+  for name,value in node.attrib.items():
+   assert not name.lower().startswith('on') and not re.search(r'(?:https?:|file:|data:|javascript:)',value,re.I)
+   if name.endswith('href'):assert value.startswith('#')
+pairs=read('pairs')
+assert len(set(p['key'] for p in pairs))==len(pairs)
+for p in pairs:
+ assert p['key'] in vector_assets and p['other'] in {g['key'] for g in guides} and p['key']!=p['other']
+ assert len(p['reads'])==len(p['traces'])==2 and all(p['reads']) and p['question'] and p['task']
+ assert all(re.fullmatch('[MLCSQTHVZ0-9 .,-]+',d) for d in p['traces'])
+ assert re.fullmatch('[01]{3}',p['recipe']) and len(set(p['recipe']))==2
 lessons=read('lessons')
 assert {g['key']:g['lesson'] for g in guides if 'lesson' in g}==lessons
 for key,l in lessons.items():
@@ -51,9 +83,10 @@ assert all(t['url'].startswith('https://vocab.getty.edu/aat/') and t['descriptio
 assert {v['work'] for v in connections.values()}<=set(w['key'] for w in works)
 built=json.loads(Path('data.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
 assert built['guides']==guides and built['works']==works
-assert built['vision']==read('vision')
+assert built['pairs']==pairs
+assert built['vision']=={**read('vision'),**{k:v['signal'] for k,v in vector_assets.items()}}
 for v in works+guides:
- if v.get('image') or v.get('art',{}).get('work') or v.get('art',{}).get('sheet'):
+ if v.get('image') or v.get('art',{}).get('work') or v.get('art',{}).get('sheet') or v.get('art',{}).get('vector'):
   signal=built['vision'][v['key']]
   assert [len(signal[k]) for k in ('tone','edge','angle','texture')]==[16,16,6,5]
 assert [t.get('example') for t in built['dictionary']]==[connections.get(t['key']) for t in index]

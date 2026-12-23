@@ -56,6 +56,18 @@ for (const row of lines('studies')){
   layout,font,density:+density,moods:moods.split(' '),materials:materials.split(' '),era,aliases:aliases.split(', '),
   refs:[{name:'Cleveland Museum of Art · '+work.name,url:work.url}],rule,type,exercise,caution,variants,best:[...mediaByLayout[layout]]})
 }
+const vectorAssets=load('catalog/vector-assets.json')
+const vision=load('catalog/vision.json')
+for(const record of load('catalog/vector-studies.json')){
+ const {key}=record, asset=vectorAssets[key]
+ if(!asset||!/^[a-z0-9-]+$/.test(key)||guides.some(g=>g.key===key))throw Error('Invalid vector study '+key)
+ guides.push({...record,art:{kind:'Original vector study',vector:'assets/vectors/'+key+'.svg',alt:asset.alt}})
+ vision[key]=asset.signal
+}
+const pairs=load('catalog/pairs.json')
+for(const pair of pairs){
+ if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
+}
 for(const [key,lesson] of Object.entries(load('catalog/lessons.json'))){
  const guide=guides.find(g=>g.key===key)
  if(!guide||lesson.points.length!==3||!lesson.sources.length||![1,2].includes(lesson.role))throw Error('Invalid lesson '+key)
@@ -67,13 +79,15 @@ const dictionary=load('catalog/lexicon.json')
 const connections=load('catalog/connections.json')
 for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]
 const register=[0,9,47,95,121,168,198,241,285,327,357,395].map(i=>works[i].key)
-const data={guides,works,dictionary,media,register,vision:load('catalog/vision.json')}
+const data={guides,works,dictionary,media,register,vision,pairs}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
+// File URLs cannot reliably download sibling files. Keep the originals in the lazy export kit.
+const vectors=Object.fromEntries(guides.filter(g=>g.art.vector).map(g=>[g.key,read(g.art.vector)]))
 const notices=[...new Set([...read('forma.css').matchAll(/assets\/type\/(\w+)\.woff2/g)].map(m=>m[1]))].map(n=>read('assets/type/'+n+'.txt')).join('\n\n')
 const exportCSS=css+'\n/* Font notices\n'+notices.replaceAll('*/','* /')+'\n*/'
-output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images})+';\n')
+output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images,vectors})+';\n')
 save('guides',guides)
 save('media',media)
 output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
@@ -81,7 +95,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n</head>')
-  .replace('<script src="app.js','<script src="directory.js?v=3"></script>\n<script src="app.js')
+  .replace('<script src="app.js','<script src="directory.js?v=4"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

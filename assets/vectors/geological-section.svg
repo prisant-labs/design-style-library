@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<title>Fold Pass</title>
+<desc>An invented geological cross section with a jagged western ridge above curved bands of dots, dashes and masonry hatching.</desc>
+<metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+<defs>
+<pattern id="stone" width="24" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="4" r="1.6" fill="#322843" stroke="none" stroke-width="1"/>
+<circle cx="15" cy="10" r="1.6" fill="#322843" stroke="none" stroke-width="1"/>
+</pattern>
+<pattern id="clay" width="49" height="16" patternUnits="userSpaceOnUse">
+<path d="M1 4H35M22 12H48" fill="none" stroke="#322843" stroke-width="1.6"/>
+</pattern>
+<pattern id="chalk" width="54" height="28" patternUnits="userSpaceOnUse">
+<path d="M0 2H54M0 16H54M17 2V16M40 16V28M40 0V2" fill="none" stroke="#322843" stroke-width="1.5"/>
+</pattern>
+<clipPath id="ridge">
+<path d="M50 248L98 201L177 140L266 208L320 242L407 178L490 207L577 155L644 101L743 196L811 232L850 202V500H50Z" fill="#322843" stroke="none" stroke-width="1"/>
+</clipPath>
+</defs>
+<rect x="0" y="0" width="900" height="600" rx="0" fill="#f1e6cb"/>
+<path d="M50 100H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 150H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 200H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 250H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 300H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 350H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 400H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 450H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<path d="M50 500H850" fill="none" stroke="#cbbfa5" stroke-width="1"/>
+<text x="51" y="62" text-anchor="start" font-size="39" fill="#322843" font-family="Georgia,serif" font-weight="700" letter-spacing="2">FOLD PASS</text>
+<text x="705" y="53" text-anchor="middle" font-size="17" fill="#322843" font-family="monospace" font-weight="600" letter-spacing="2">FIELD SECTION   /   03</text>
+<g clip-path="url(#ridge)">
+<g transform="translate(0 0)" >
+<rect x="0" y="0" width="900" height="580" rx="0" fill="#f3dbad"/>
+<rect x="0" y="0" width="900" height="580" rx="0" fill="url(#clay)"/>
+</g>
+<g transform="translate(0 -69)" >
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="#e18a49" stroke="#322843" stroke-width="3"/>
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="url(#stone)" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(0 6)" >
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="#6da79a" stroke="#322843" stroke-width="3"/>
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="url(#chalk)" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(0 81)" >
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="#f3dbad" stroke="#322843" stroke-width="3"/>
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="url(#clay)" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(0 156)" >
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="#e18a49" stroke="#322843" stroke-width="3"/>
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="url(#stone)" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(0 231)" >
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="#6da79a" stroke="#322843" stroke-width="3"/>
+<path d="M25 191C192 184 178 381 361 307S549 56 682 192S885 187 917 141L917 780H25Z" fill="url(#chalk)" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<path d="M50 248L98 201L177 140L266 208L320 242L407 178L490 207L577 155L644 101L743 196L811 232L850 202" fill="none" stroke="#322843" stroke-width="5"/>
+<path d="M50 248V500H850V202" fill="none" stroke="#322843" stroke-width="4"/>
+<text x="75" y="181" text-anchor="middle" font-size="19" fill="#322843" font-family="monospace" font-weight="600" letter-spacing="1">West</text>
+<text x="824" y="165" text-anchor="middle" font-size="19" fill="#322843" font-family="monospace" font-weight="600" letter-spacing="1">East</text>
+<circle cx="178" cy="139" r="5" fill="#322843" stroke="none" stroke-width="1"/>
+<circle cx="644" cy="100" r="5" fill="#322843" stroke="none" stroke-width="1"/>
+<g transform="translate(52 536)" >
+<rect x="0" y="0" width="53" height="25" rx="0" fill="#e18a49"/>
+<rect x="0" y="0" width="53" height="25" rx="0" fill="url(#stone)"/>
+<text x="66" y="20" text-anchor="start" font-size="20" fill="#322843" font-family="Georgia,serif" font-weight="700" letter-spacing="0">Sandstone</text>
+</g>
+<g transform="translate(265 536)" >
+<rect x="0" y="0" width="53" height="25" rx="0" fill="#6da79a"/>
+<rect x="0" y="0" width="53" height="25" rx="0" fill="url(#chalk)"/>
+<text x="66" y="20" text-anchor="start" font-size="20" fill="#322843" font-family="Georgia,serif" font-weight="700" letter-spacing="0">Limestone</text>
+</g>
+<g transform="translate(473 536)" >
+<rect x="0" y="0" width="53" height="25" rx="0" fill="#f3dbad"/>
+<rect x="0" y="0" width="53" height="25" rx="0" fill="url(#clay)"/>
+<text x="66" y="20" text-anchor="start" font-size="20" fill="#322843" font-family="Georgia,serif" font-weight="700" letter-spacing="0">Shale</text>
+</g>
+<text x="738" y="555" text-anchor="middle" font-size="15" fill="#322843" font-family="monospace" font-weight="600" letter-spacing="1">IDEALIZED PROFILE</text>
+</svg>
