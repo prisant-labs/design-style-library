@@ -208,7 +208,7 @@ function affinity(k){
  show('Color relatives',`<div class="seed">${artView(g)}<div><h2>${e(g.name)}</h2>${colorBands(src)}</div></div><p>Closest palettes by perceptual color distance. A visual resemblance doesn’t imply a historical link.</p>${grid(queue)}`,'wide echoes')
 }
 function getRecipe(id){
- return id==='mix'?S.mix:id==='pair'?pairs.recipe():getMix(id)
+ return id==='mix'?S.mix:id==='pair'?pairs.recipe():id==='clues'&&$('#clues')?threeClues.recipe():getMix(id)
 }
 function chooseIngredient(i){
  mixPick=+i;current=null
@@ -430,13 +430,15 @@ document.addEventListener('change',ev=>{
 document.addEventListener('submit',ev=>{
  if(ev.target.id!=='edit')return
  ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
- hide();if(!['compare','mixer'].includes(page))go('mixer');else draw()
+ hide()
+ if($('#clues .clueMix'))return threeClues.updateProof()
+ if(!['compare','mixer'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
  if(ev.ctrlKey||ev.metaKey){if(ev.key==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
- if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='library'){$('#libSearch').focus();return}if(!$('#query'))go('explore');$('#query').focus()}
+ if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
  if(modal.open&&current){
   if(ev.key==='ArrowLeft')step(-1)
   if(ev.key==='ArrowRight')step(1)

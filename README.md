@@ -15,6 +15,16 @@ Switch views to carry your filters along. Values in one group are alternatives u
 
 ![Drift connects a swan illustration to Y2K through three images.](tour/bridge.png)
 
+## Search by eye with Three clues
+
+[Start with pictures](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&clues=1). Pick a palette, a pattern of light and shadow, and a close-up. Switch on **Colors only** or **Light maps only** to see what survives when the subject disappears. Skip a round or reshuffle the options. The results show up to five other pictures from your current filters.
+
+[Try Risograph color, Rinpa light and seed packet texture](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&clues=riso,rinpa,seed-packet). Change just the light clue and watch the matches move. Each bar shows where that picture ranks for one clue, with the closest first. The overall order balances those ranks and favors variety.
+
+Below the matches, choose a thumbnail to try its typography with the selected color and structure. A related guide supplies type or structure for museum works. You can edit your project, get a brief or download a working prototype here. **Open in Mixer** replaces the current mix and clears its locks.
+
+Copy link includes search terms, filters, clues and the selected match. The recipient sees their own project content. Saved and recently viewed filters keep choices out of the link and disable replay.
+
 ## Try Find five
 
 [Explore five directions](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&five=1) in Directory. Set a few filters, keep a favorite, and swap a single picture or replace the rest. The shortlist favors variety in family, layout, hue and light. The selected sort order breaks ties on the first pass.

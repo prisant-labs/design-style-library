@@ -1,0 +1,194 @@
+/* The search starts with pictures. The names come back with the results. */
+.fiveSearch{width:min(62%,890px)}
+.openClues{white-space:nowrap;flex:none;min-height:46px;font-size:15px}
+.clueMark{display:inline-block;position:relative;width:14px;height:14px;margin-inline:6px;flex:none;border-radius:100%;background:#ed5329;box-shadow:-6px 0 #ffb741,6px 0 #5947ac}
+#clues{margin:0 auto;padding:20px 0 52px;max-width:1650px}
+#clues h1:focus{outline:0}
+.clueTop,.clueIntro,.clueProgress,.clueProgress li,.clueControls,.clueSignal,.clueInfo,.clueSources>div,.clueMix,.clueIngredients{display:flex;align-items:center}
+.clueTop{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line);padding:0 0 16px}
+.clueTop>button{justify-self:start}
+.clueTop strong{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.04em}
+.clueTop span,.clueLetter,.clueCover span,.clueRank span:last-child,.clueProgress b{font:12px/1.2 DMMono,monospace}
+.clueTop span{text-align:right;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.clueIntro{justify-content:space-between;gap:16px 32px;margin:clamp(26px,4vh,55px) 0 clamp(24px,3vh,36px);flex-wrap:wrap}
+.clueIntro h1,.clueEmpty h1{font-size:clamp(34px,3.8vw,66px);line-height:1.04}
+.clueIntro p{margin:10px 0 0;font-size:16px}
+.clueProgress{list-style:none;gap:15px;padding:0;margin:0}
+.clueProgress li{gap:8px;border-bottom:2px solid var(--line);padding:9px 2px 14px;color:var(--muted);min-width:102px;font-size:14px;font-weight:560}
+.clueProgress li[aria-current]{border-color:var(--hot);color:var(--ink)}
+.clueProgress li[aria-current] b{background:var(--ink);color:white}
+.clueProgress b,.clueProgress .clueTile{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);overflow:hidden}
+.clueProgress small{position:absolute;width:1px;height:1px;overflow:hidden}
+.clueTile img,.clueTile .clueBars,.clueTile .clueMatrix{width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+.clueGrid,.clueMatches,.clueSources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,24px)}
+.clueGrid:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:auto}
+.clueGrid:has(>:last-child:nth-child(3)){max-width:1240px;margin:auto}
+@media(min-width:731px){.clueGrid:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.clueOption{position:relative;display:block;overflow:hidden;border-radius:12px;background:#f5f4f0;box-shadow:0 0 0 1px #0001;isolation:isolate}
+.clueArt,.clueCover{display:block;overflow:hidden;width:100%;position:relative;height:clamp(238px,min(29vw,48vh),512px)}
+.clueArt>img,.clueCover>img{display:block;width:100%;height:100%;object-fit:cover}
+.clueInstructions{display:flex;gap:0 16px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.clueInstructions p{margin:0}
+.clueSwitch{font-size:14px;min-height:34px}
+.clueSwitch i{background:#deddd7;width:32px;height:18px;border-radius:14px;display:flex;align-items:center;padding:3px}
+.clueSwitch i:before{content:'';width:12px;height:12px;background:white;border-radius:50%;box-shadow:0 1px 2px #0002}
+.clueSwitch[aria-pressed=true] i{background:#c83d19;justify-content:flex-end}
+.clueSwitch:hover{color:#ad3515}
+.clue-form .clueArt img{filter:grayscale(1)}
+.clue-form .clueArt .clueMatrix{position:absolute;inset:0;opacity:0}
+.clue-form.isolating .clueArt .clueMatrix{opacity:1}
+.clue-hue .clueSignal{position:absolute;inset:auto 0 0}
+.clue-hue .clueOption{padding-bottom:clamp(64px,5.4vw,86px)}
+.clue-hue.isolating .clueSignal{height:100%}
+.clue-grain.isolating .clueArt img{transform:none;object-fit:contain;background:#e8e7e2}
+@media(prefers-reduced-motion:no-preference){
+ .clue-form .clueArt .clueMatrix{transition:opacity .22s}
+ .clue-hue .clueSignal{transition:height .3s cubic-bezier(.25,.65,.29,1)}
+ .clue-grain .clueArt img{transition:transform .32s cubic-bezier(.25,.65,.29,1)}
+}
+.clue-grain .clueArt img{transform:scale(2.25);transform-origin:var(--center)}
+.clueLetter,.clueCover span{position:absolute;left:14px;top:14px;color:white;background:var(--ink);display:grid;place-items:center;border-radius:50%;width:32px;height:32px;border:1px solid #fff8}
+.clueOption:is(:hover,:focus-visible){box-shadow:0 0 0 3px var(--ink)}
+.clueOption:is(:hover,:focus-visible) .clueLetter{background:white;color:var(--ink)}
+.clueOption:is(:hover,:focus-visible) .clueLetter:after{content:' ↗';position:absolute;left:calc(100% + 4px);background:var(--ink);color:white;padding:4px 6px;border-radius:20px}
+.clueSignal{height:clamp(64px,5.4vw,86px);gap:14px;background:#f6f5f0;font-size:16px;letter-spacing:-.03em;text-align:left}
+.clueBars{display:flex;width:100%;height:100%}
+.clueBars i{flex:1}
+.clueMatrix{display:grid;grid-template-columns:repeat(4,1fr)}
+.clueSignal>.clueMatrix,.clueSignal>img{width:44px;height:44px;flex:none;object-fit:cover;margin-left:16px;border-radius:4px;overflow:hidden}
+.clueControls{gap:16px;justify-content:center;padding-top:28px}
+.clueControls button{min-height:44px}
+@media(min-width:930px) and (max-height:830px){
+ #clues{padding-top:10px}
+ .clueTop{padding-bottom:8px}
+ .clueIntro{margin:18px 0}
+ .clueControls{padding-top:16px}
+ .clueArt{height:clamp(180px,min(29vw,100vh - 405px),390px)}
+}
+.clueEmpty{padding:12vh 0}
+.clueSources{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px}
+.clueSources>div{padding:10px;background:var(--paper);border-radius:10px;gap:14px}
+.clueSources button{display:block;text-align:left}
+.clueSources .text{margin-left:auto;padding:0 8px;flex:none;font-size:13px}
+.clueSources .text .ic{width:15px;margin-right:5px}
+.clueSources b{display:block;color:var(--muted);font-weight:460}
+.clueSources .clueTile{width:52px;height:52px;flex:none;border-radius:6px;overflow:hidden;background:var(--soft)}
+.clueSources>div>span:nth-child(2){min-width:0}
+.clueSources span button{width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.clueMatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1vw,22px)}
+.clueCover{height:clamp(188px,19.8vw,350px);border-radius:9px 9px 0 0;background:var(--soft)}
+.clueCover:hover{opacity:.9}
+.clueMatches .clueBars{height:10px}
+.clueMatches article{display:flex;flex-direction:column}
+.clueRanks{margin-top:auto}
+.clueInfo{padding:14px 0 10px;gap:0;align-items:flex-start;overflow-wrap:anywhere}
+.clueInfo>div{flex:1;min-width:0}
+.clueInfo .cmp{position:static;opacity:1;box-shadow:none;background:none}
+.clueInfo .cmp:hover{background:var(--soft)}
+.clueInfo .ib{width:32px;height:36px}
+.clueInfo h3 button{max-width:100%;overflow-wrap:anywhere;font-size:18px;line-height:1.12;letter-spacing:-.035em;text-align:left;font-weight:630}
+.clueInfo h3 button:hover,.clueSources span button:hover,.clueIngredients button:hover{text-decoration:underline}
+.clueRank{display:flex;align-items:center;gap:8px;margin:4px 0;color:#575751;font-size:13px}
+.clueRank span:first-child{min-width:48px}
+.clueRank span:last-child{font-size:11px;min-width:68px;text-align:right}
+.clueRank i{flex:1;height:4px;background:linear-gradient(to right,#343431 var(--strength),var(--line) 0);border-radius:2px}
+.clueMethod{padding:20px 0 26px}
+.clueMethod summary{font-size:14px;cursor:pointer;min-height:30px}
+.clueMix{display:grid;grid-template-columns:minmax(318px,32%) minmax(0,1fr);align-items:start;padding:clamp(22px,3vw,48px);border-radius:14px;background:#f5f4ef;gap:clamp(20px,5vw,80px)}
+.clueBench h2{font-size:clamp(28px,2.6vw,42px);letter-spacing:-.05em}
+.clueMix p{font-size:14px;line-height:1.52}
+.clueLeads{display:grid;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 12px}
+.clueLeads button{aspect-ratio:1;position:relative;border-radius:6px;background:#eee}
+.clueLeads button img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.clueLeads button span{font:11px DMMono,monospace;color:white;background:var(--ink);position:absolute;left:0;bottom:0;padding:3px;border-radius:0 5px 0 5px}
+.clueLeads [aria-pressed=true]{box-shadow:0 0 0 3px var(--hot)}
+.clueLeads [aria-pressed=true] span{background:#b2340d}
+.clueLeads [aria-pressed=false]:hover{box-shadow:0 0 0 2px var(--ink)}
+.clueLeadName{display:block;font-size:17px;overflow-wrap:anywhere}
+.clueIngredients{align-items:stretch;flex-direction:column;gap:14px;padding:20px 0;border-block:1px solid var(--line);margin:24px 0}
+.clueIngredients button{gap:14px;text-align:left;justify-content:flex-start;line-height:1.25;overflow-wrap:anywhere}
+.clueIngredients small{display:block;font-size:12px}
+.clueIngredients img{width:46px;height:46px;object-fit:cover;border-radius:5px}
+.clueBench>small{display:block;margin-top:10px;font-size:12px}
+.clueSample>.between{margin-bottom:12px}
+.clueSample .stage{padding:clamp(8px,2vw,30px);background:#e8e6df}
+.clueSample .stage:has(.m-p){max-height:82vh;overflow:auto}
+.clueSample .stage:has(.m-m){background:transparent;padding:0}
+@media(max-width:1120px){
+ .clueMatches{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+ .clueCover{height:27vw}
+ .clueSources>div{gap:8px}
+ .clueSignal{font-size:14px;gap:9px}
+ .clueSignal>.clueMatrix,.clueSignal>img{margin-left:9px}
+ .clueIntro p{font-size:15px}
+ .fiveSearch{width:65%}
+ .openClues,.findFive{font-size:14px;padding:0 12px}
+}
+@media(max-width:930px){
+ .clueSources{grid-template-columns:minmax(0,1fr);gap:6px}
+ .clueSources .clueTile{width:40px;height:40px}
+ .clueMix{gap:20px;grid-template-columns:minmax(265px,38%) minmax(0,1fr)}
+ .clueBench .line button{padding:0 10px}
+ .clueIntro h1{font-size:40px}
+ .clueIntro{margin:22px 0}
+ .clueArt{height:28vw}
+ .clueProgress{gap:10px}
+ .clueProgress li{padding:0 0 8px}
+ .fiveSearch{width:100%}
+ [data-view=directory] .libTitle{flex-direction:column;align-items:stretch}
+}
+@media(max-width:730px){
+ #clues{padding-top:10px}
+ .clueTop{padding-bottom:8px}
+ .clueTop span{font-size:10px;letter-spacing:0}
+ .clueTop strong{font-size:16px;gap:9px}
+ .clueTop button{font-size:13px;gap:5px}
+ .clueIntro h1,.clueEmpty h1{font-size:clamp(29px,7.6vw,38px)}
+ .clueIntro p{font-size:14px;line-height:1.36;margin-top:7px}
+ .clueIntro{margin:18px 0 15px;gap:14px}
+ .clueProgress{width:100%}
+ .clueProgress li{flex:1;font-size:13px;min-width:0;gap:6px}
+ .clueProgress b,.clueProgress .clueTile{width:24px;height:24px;font-size:10px}
+ .clueGrid,.clueMatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .clueArt{height:min(46vw,23vh)}
+ .clueLetter,.clueCover span{width:24px;height:24px;font-size:11px;top:8px;left:8px}
+ .clueSignal{height:42px;font-size:12px;line-height:1.15;padding-right:4px}
+ .clue-hue .clueSignal{height:34px;padding-right:0}
+ .clue-hue .clueOption{padding-bottom:34px}
+ .clueInstructions p{margin-top:0}
+ .clueSwitch{font-size:13px}
+ .clueSignal>.clueMatrix,.clueSignal>img{width:30px;height:30px;margin-left:6px}
+ .clueControls,.clueIntro .line{gap:9px}
+ .clueControls{padding:16px 0 0;flex-wrap:wrap}
+ .clueControls button,.clueIntro .line button{font-size:13px;gap:5px}
+ .clueControls .outline,.clueIntro .line button{padding:0 10px}
+ .clueSources{margin-bottom:18px}
+ .clueSources>div{padding:6px 8px}
+ .clueCover{height:46vw}
+ .clueInfo{flex-wrap:wrap;padding:10px 0 2px}
+ .clueInfo>div{flex:auto;width:100%}
+ .clueInfo{flex:1;align-content:space-between}
+ .clueInfo h3 button{font-size:16px;min-height:24px}
+ .clueInfo .ib{width:38px}
+ .clueRank{font-size:12px;gap:4px}
+ .clueRank span:first-child{min-width:40px}
+ .clueRank span:last-child{font-size:10px;min-width:61px}
+ .clueMatches{row-gap:22px}
+ .clueMix{grid-template-columns:100%;padding:16px}
+ .clueSample>.between{gap:4px;font-size:14px}
+ .clueSample .line{gap:4px}
+ .clueBench .line button{font-size:13px}
+ .clueIngredients{margin:18px 0}
+ .openClues{min-height:44px}
+}
+@media(max-width:625px){
+ .fiveSearch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fiveSearch .lSearch{grid-column:1/-1}
+}
+@media(max-width:365px){
+ .clueBench .line{gap:6px}
+ .clueTop strong .clueMark,.clueControls .ic,.clueIntro .line .ic{display:none}
+ .clueTop span{max-width:80px;justify-self:end}
+ .clueControls button,.clueIntro .line button{font-size:12px}
+ .clueControls .outline,.clueIntro .line button{padding-inline:8px}
+}

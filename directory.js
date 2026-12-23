@@ -59,6 +59,7 @@ const library=(()=>{
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
+ let clueRequest=null,clueLead=null
  let five=false,picks=[],held=[],undoRelax=null
  const openGroups=new Set(['Medium','Mood','Hue','Kind'])
  const expandedValues=new Set()
@@ -70,6 +71,8 @@ const library=(()=>{
  function read(input=location.hash.slice(6)){
   const v=new URLSearchParams(input)
   state=originals()
+  clueRequest=view==='directory'?v.get('clues'):null
+  clueLead=v.get('lead')
   five=view==='directory'&&v.get('five')==='1'
   const requested=k=>uniq((v.get(k)||'').split(',').filter(id=>measurements.has(item(id)))).slice(0,5)
   picks=five?requested('picks'):[]
@@ -406,9 +409,27 @@ const library=(()=>{
   sync()
   if(resetScroll){window.scrollTo(0,0)}
  }
+ function enterClues(request,navigate){
+  threeClues.open({pool:filtered().list,source:sourceNames[state.source],request,navigate,lead:navigate?null:clueLead,params:encode(),
+   privateView:state.saved||state.unseen,describe:g=>measurements.get(g),exit:exitClues})
+ }
+ function exitClues(){
+  draw()
+  $('[data-lib=clues]').focus({preventScroll:true})
+  window.scrollTo(0,0)
+ }
+ function focusSearch(){
+  if($('#clues'))exitClues()
+  $('#libSearch').focus()
+ }
  function draw(){
+  if(clueRequest!==null){
+   const request=clueRequest
+   clueRequest=null
+   return enterClues(request,false)
+  }
   document.title=pages[view]+' · Forma'
-  const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('five','Find five','findFive')+'</div>':searchBar()
+  const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('clues','<i class="clueMark" aria-hidden="true"></i>Three clues','openClues outline')+command('five','Find five','findFive')+'</div>':searchBar()
   content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${search}</div>
    <div id="libButtons"></div>
    <div class="libBody">${view==='directory'?'<aside id="libFacets" aria-label="Filter the collection"></aside>':''}
@@ -419,6 +440,7 @@ const library=(()=>{
   refresh()
  }
  function updateMarks(){
+  if($('#clues'))return
   if(five||state.saved||state.unseen)refresh()
  }
  function toggle(arg){
@@ -524,6 +546,7 @@ const library=(()=>{
   const button=ev.target.closest('[data-lib]')
   if(!button)return
   const {lib:action,value}=button.dataset
+  if(action==='clues')return enterClues('1',true)
   if(action==='open')return filterSheet()
   if(action==='savedViews')return shelves()
   if(['five','again','keep','swap','saveFive','relax','undoRelax'].includes(action))return updateFive(action,value)
@@ -593,5 +616,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {header,read,draw,updateMarks}
+ return {header,read,draw,updateMarks,focusSearch}
 })()

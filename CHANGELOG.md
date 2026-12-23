@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Three clues
+
+- Search by eye within Directory filters. Choose color, light and texture from pictures before seeing the names. Isolate the palettes or light maps, zoom out of a detail, skip a clue or change just one.
+- Reveal up to five other pictures with a rank for each clue. Compare styles, save the matches or share a replay link. Views based on personal collections or viewing history keep selections local.
+- Choose a match to see a working design with your own content. Export the combination directly or carry the ingredients into Mixer.
+
 ### Open layers
 
 - Hide or isolate parts of six original drawings. Slide the original across your edit, send a link to that combination or save the visible layers as an editable SVG.

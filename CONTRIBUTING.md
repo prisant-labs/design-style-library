@@ -14,6 +14,8 @@ python tests/verify.py
 
 The verifier checks generated files without replacing them, checks script syntax, validates catalog relationships and runs browser tests for offline navigation, filters, comparison, local visual search, exports and printing. It also checks gallery consistency, the SVG artwork, layer visibility, shared visual pairs and their standalone downloads. It writes screenshots under the ignored verification folder. On Linux the Playwright installer may also need its system dependencies.
 
+Run `python tests/clues.py` to exercise picture choices, filter boundaries, replay, the interactive project preview and the exported prototype. Test the directory with both a tiny filter result and the full image collection. Check that the pictures chosen as clues never appear among their own matches. Keep saved or recently viewed selections and project text out of replay links.
+
 For changes to project data or print layout, `python tests/registers.py` exercises a field survey, 200 identically titled records with distinct captions, and an empty list. Inspect the resulting `_local/verification/register.pdf` for repeated headings, row breaks and readable notes. Keep this evidence local.
 
 Run `node build.js` after authoring changes. Review the generated diff before staging it. Content or artwork changes may also require the cover and measurement steps in the catalog guide. Avoid changing expected counts without reconciling the underlying records.

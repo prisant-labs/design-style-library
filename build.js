@@ -94,8 +94,8 @@ output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
 for(const [view,label] of Object.entries({directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'})){
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
-  .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n</head>')
-  .replace('<script src="app.js','<script src="directory.js?v=5"></script>\n<script src="app.js')
+  .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js"></script>\n':'')+'<script src="directory.js?v=6"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})
