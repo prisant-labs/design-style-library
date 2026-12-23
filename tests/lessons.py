@@ -95,7 +95,7 @@ with sync_playwright() as pw:
             page.locator('[data-study=apply][data-medium=d]').click()
             tap('ingredient')
             page.wait_for_selector('#working')
-            old[role] = {'riso':'riso~lagoon~4','art-deco':'art-deco~gala~4~color'}.get(key,key)
+            old[role] = {'riso':'riso~lagoon~4','art-deco':'art-deco~gala~4~color','cabinet':'cabinet~velvet~43'}.get(key,key)
             assert page.evaluate('S.mix') == old
             assert page.evaluate('S.medium') == 'd'
             assert page.evaluate('S.locks[0] && S.locks[' + str(role) + '] && S.custom.title==="Untouched"')

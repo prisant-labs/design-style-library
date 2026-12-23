@@ -166,6 +166,7 @@ function showDetail(k){
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}${research.workLink(g)}
+  ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
   ${parts.tray(g)}
   <h3>Borrow the balance</h3><p>The ${['left','middle','right'][peak]} third has the most variation between neighboring rows of pixels. Try anchoring the main image there and leave the quieter area for type.</p><small>Local image analysis · estimated colors, including the background</small>
   <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+' Use in mixer','black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
@@ -209,6 +210,7 @@ function getRecipe(id){
  if(id==='mix')return S.mix
  if(id==='edition')return inkPress.mix()
  if(id==='program')return playbill.mix()
+ if(id==='register')return nightRegister.mix()
  if(id==='pair')return pairs.recipe()
  if(id==='clues'&&$('#clues'))return threeClues.recipe()
  if(id==='recipe'&&page==='recipe')return parts.recipe()
@@ -227,7 +229,7 @@ function edit(){
 function showBrief(id){
  current=null
  mixForExport=getRecipe(id)
- const chosenMedium=id==='edition'?inkPress.medium():id==='program'?playbill.medium():S.medium
+ const chosenMedium=id==='edition'?inkPress.medium():id==='program'?playbill.medium():id==='register'?nightRegister.medium():S.medium
  show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select>${btn('edit','Edit content','outline')}</div>
  <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport,chosenMedium))}</textarea>
  <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
@@ -260,7 +262,7 @@ function go(dest){
  if(dest==='print-room'||dest.startsWith('print-room/'))return printRoom.open(dest.split('/')[1],true)
  if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
- if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest)||playbill.fromPath(dest));return}
+ if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest)||playbill.fromPath(dest)||nightRegister.fromPath(dest));return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
@@ -279,7 +281,7 @@ function urlChange(){
  if(r==='print-room')return printRoom.open(id)
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to,false,mode))return
- if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1))||playbill.fromPath(location.hash.slice(1)));return}
+ if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1))||playbill.fromPath(location.hash.slice(1))||nightRegister.fromPath(location.hash.slice(1)));return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
@@ -370,6 +372,7 @@ const actions={
  ingredient:k=>parts.pick(k,mixPick),
  medium:m=>{S.medium=m;persist();draw();$('[data-act=medium][data-id="'+m+'"]').focus({preventScroll:true})},
  entry:(i,b)=>{
+  if(b.closest('#nightDesk,#cabinetProject'))return nightRegister.choose(+i,!!b.closest('#nightDesk'))
   if(b.closest('#programProject'))return playbill.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
   if(b.closest('#inkProject'))return inkPress.choose(+i,b.matches('.pNext')?'.pNext':'.entry.selected')
   S.selected=+i;persist()
@@ -378,7 +381,8 @@ const actions={
   const data=project()
   $$('[data-proof],#working,.enlarging .stage').forEach(p=>{
    const mix=p.id==='working'?S.mix:getRecipe(p.dataset.proof||expanded)
-   if($('.registerIndex',p)&&S.medium!=='p'){
+   if($('.drawerRack',p))nightRegister.selectMount(p,+i,mix,S.medium,data,S.case,p===par)
+   else if($('.registerIndex',p)&&S.medium!=='p'){
     $('.lead',p).outerHTML=proofLead(mix,S.medium,+i,data.records)
     $('.pHead b',p).textContent=pad(+i)+' / '+data.records.length
     $$('.entry',p).forEach((row,j)=>{
@@ -437,7 +441,7 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();S.custom=Object.fromEntries(new FormData(ev.target));S.selected=0;S.case='Your content';persist()
  hide()
  if($('#clues .clueMix'))return threeClues.updateProof()
- if(page==='lesson'&&$('#inkProject,#programProject'))return lessons.redraw()
+ if(page==='lesson'&&$('#inkProject,#programProject,#cabinetProject'))return lessons.redraw()
  if(!['compare','mixer','recipe'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{

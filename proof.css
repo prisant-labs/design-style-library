@@ -264,6 +264,89 @@
 .m-d .caption strong{font-size:1.4em}
 }
 /* A bounded index keeps the current record close on small screens. */
+/* Drawer addresses stay outside the adjustable pool of light. */
+.drawerProof{--lining:#122922;--brim:#b68b55;--slip:#f6e9c9;--pen:#32200c;--shadow:#070d0b;--thread:#e3bc75}
+.drawerProof[data-lining=archive]{--lining:#26394d;--brim:#8eaaaf;--slip:#ebf0ef;--pen:#192d41;--shadow:#0c151f;--thread:#c8dbe0}
+.drawerProof[data-lining=daylight]{--lining:#decaa6;--brim:#725239;--slip:#fff9eb;--pen:#402a1c;--shadow:#927453;--thread:#624321}
+.drawerProof .pBody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3.5cqi;align-items:start}
+.drawerRack,.drawerProof .lead{min-width:0;text-align:left}
+.drawerProof .lead{display:block;margin-bottom:0}
+.drawerProof .lead .visual .art{aspect-ratio:1.48;background:var(--lining);box-shadow:inset 0 0 2.5em #0007}
+.drawerProof .lead .visual .art img{object-fit:contain}
+.drawerProof .lead .visual .botanical,.drawerRack .rows .entry .botanical{aspect-ratio:360/210}
+.drawerProof .caption{margin-top:1em;border:0;border-top:1px solid var(--rule);padding:.8em 0 .1em}
+.drawerProof .caption strong{font:500 1.6em/1.07 var(--display),serif;letter-spacing:-.03em}
+.drawerProof .caption small:first-child{display:inline-flex;padding:.25em .6em;color:var(--slip);background:var(--pen);font:600 .94em DMMono,monospace}
+.drawerProof .caption a{display:inline-block;text-decoration:underline;text-underline-offset:.2em;color:inherit;margin:.7em 0;font-size:.9em}
+.drawerTools,.drawerNav,.drawerMemory{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.drawerTools{justify-content:space-between;margin-bottom:.6em}
+.drawerNav{flex:1 0 auto;flex-wrap:nowrap}
+.drawerRack :is(select,input,button){font:500 max(12px,.89em)/1.2 DM,sans-serif;min-width:0;min-height:38px;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:4px;padding:.45em .65em}
+.drawerRack button:hover:not(:disabled,.entry){background:var(--tint)}
+.drawerRack :is(button,input,select):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.drawerRack .drawerNav button{font-size:18px;padding:.25em .5em;min-width:38px}
+.drawerRack .drawerChoice{flex:1;text-align:center;padding:.5em .2em;cursor:pointer}
+.drawerRack .drawerChoice option{background:var(--paper);color:var(--ink)}
+.drawerRack .drawerFind{flex:1 0 148px;width:100%;max-width:100%}
+.drawerFind::placeholder{color:inherit;opacity:.81}
+.drawerResults:not(:empty){display:flex;flex-direction:column;padding:.65em 0 .9em;gap:.35em;font-size:.88em}
+.drawerResults button{display:block;width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-align:left}
+.drawerMemory{margin-top:.65em}
+.drawerMemory span{font:normal max(11px,.8em) DMMono,monospace;margin-left:auto}
+.drawerRack button[hidden],.drawerProof :is(.drawerRead,.drawerBack){display:none}
+.m-m .drawerProof .drawerRead,.m-m .drawerProof .drawerBack{display:block}
+.drawerProof .drawerBack{margin:.7em 0 0;color:inherit;font:500 14px DM,sans-serif;border:1px solid var(--rule);padding:.6em}
+@container(max-width:720px){
+ .drawerProof .drawerRead,.drawerProof .drawerBack{display:block}
+}
+.drawerRack .drawerPin[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.drawerFrame{padding:1.7%;background:linear-gradient(130deg,#ffffff0f,transparent 44%,#0003),repeating-linear-gradient(90deg,#0002 0,transparent 1px 4px),var(--shadow);border:1px solid var(--brim);box-shadow:inset 0 0 0 2px var(--shadow),0 .35em .9em #0002;position:relative}
+.drawerRack .drawerFrame .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;border:none}
+.drawerRack .drawerFrame .rows :is(.entry,.drawerVacant){display:flex;justify-content:flex-start;flex-direction:column;min-width:0;align-items:stretch;gap:0;padding:6%;margin:0;background:radial-gradient(ellipse at 50% 10%,#ffffff0b,transparent 80%),var(--lining);border:2px solid transparent;border-radius:1px;box-shadow:inset 0 0 1em #0005;color:var(--thread);position:relative}
+.drawerRack .rows .entry.selected{background:radial-gradient(ellipse at 50% 5%,#ffe8b530,transparent 90%),var(--lining);border-color:var(--thread);outline:1px solid var(--thread);outline-offset:-6px}
+.drawerRack .rows .entry.selected:before{content:"";display:block;width:23%;height:5px;position:absolute;top:0;left:38.5%;background:var(--thread)}
+.drawerRack .drawerFrame .rows .entry:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 5px #111;z-index:2}
+.drawerRack .rows .entry .mini{aspect-ratio:1.48;width:100%;margin:0 0 8%;opacity:var(--nearby);background:transparent;border-radius:0;box-shadow:none}
+.drawerRack .rows .mini img{object-fit:contain}
+.drawerRack .rows .entry:is(.selected,:focus-visible) .mini{opacity:1}
+@media(hover:hover){.drawerRack .rows .entry:hover .mini{opacity:1}}
+.drawerRack .rows .entry .drawerSlip{display:grid;min-width:0;grid-template-columns:auto minmax(0,1fr);column-gap:6%;row-gap:.3em;align-content:center;align-items:center;background:var(--slip);color:var(--pen);padding:6% 5%;box-shadow:0 .16em .25em #0004;flex:1;font-size:max(.87em,11px);line-height:1.2}
+.drawerRack .drawerSlip .num{font:600 1em DMMono,monospace;line-height:1;color:inherit;border-right:1px solid;padding-right:.45em;margin:0}
+.drawerRack .drawerSlip :is(.rName,.rMeta){display:block;text-align:left;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;color:inherit;margin:0;font-family:DM,sans-serif}
+.drawerProof .drawerRack .drawerSlip .rName{display:-webkit-box;line-height:1.22;max-height:2.44em;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+.drawerRack .drawerSlip .rMeta{grid-column:1/-1;font-size:max(.91em,10px)}
+.drawerRack .rows .entry.selected .num{background:var(--pen);color:var(--slip);padding:.18em .28em;border:none}
+.drawerRack .drawerFrame .rows .drawerVacant{justify-content:center;text-align:center;font:normal .85em DMMono,monospace;min-height:10em;gap:.3em}
+.drawerVacant span{font-size:1.25em}
+.drawerPull{display:block;position:relative;margin:2% auto 0;border:1px solid var(--shadow);width:26%;height:13px;background:linear-gradient(0deg,#0004,transparent 50%,#fff4),linear-gradient(90deg,var(--brim),var(--slip),var(--brim));box-shadow:0 2px 3px #0007;border-radius:2px}
+.drawerPull:before,.drawerPull:after{content:"";position:absolute;top:3px;left:6%;width:5px;height:5px;background:var(--pen);border-radius:50%}
+.drawerPull:after{left:auto;right:6%}
+@media(prefers-reduced-motion:no-preference){.drawerRack .mini{transition:opacity .22s ease}}
+.m-m .drawerProof .pBody{display:flex;flex-direction:column;align-items:stretch}
+.m-m .drawerRack .drawerSlip{display:flex!important;flex-direction:column;justify-content:center;gap:.25em}
+.m-m .drawerRack .drawerSlip .num{border-right:none;padding:0}
+.m-m .drawerRack .drawerSlip .rName{max-width:100%}
+.m-m .drawerRack .drawerSlip .rMeta{display:none}
+.m-p .drawerProof .page .rows{display:block}
+.m-p .drawerProof .page .entry{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.45em;text-align:left;box-shadow:none}
+.m-p .drawerProof .page .rMeta{grid-column:2}
+@container(max-width:720px){
+ .drawerProof .pBody{display:flex;flex-direction:column;align-items:stretch}
+ .drawerRack .drawerFrame .rows{gap:4px}
+ .drawerRack .drawerFrame .rows .entry{padding:8% 6% 6%}
+ .drawerProof .lead .visual .art{max-height:25em}
+ .drawerProof .lead .caption{font-size:max(13px,1em)}
+}
+@container(max-width:460px){
+ .drawerRack .rows .entry .drawerSlip{display:flex;flex-direction:column;justify-content:center;gap:.25em}
+ .drawerRack .drawerSlip .num{border-right:none;padding:0}
+ .drawerRack .drawerSlip .rName{max-width:100%}
+ .drawerRack .drawerSlip .rMeta{display:none}
+ .drawerRack .drawerFrame .rows .entry{padding:8% 4% 5%}
+ .drawerRack .drawerFrame .rows .drawerVacant{min-height:8em;font-size:10px}
+ .drawerRack .drawerMemory span{font-size:11px}
+ .drawerRack .drawerFrame .rows .entry.selected{outline-offset:-4px}
+}
 .registerIndex{min-width:0}
 .proof .registerNav{display:flex;align-items:center;justify-content:space-between;gap:.25em;color:var(--ink);border-block:1px solid var(--rule);margin:.65em 0;padding:.32em 0}
 .registerNav span{font:normal .86em DMMono,monospace}

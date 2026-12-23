@@ -46,6 +46,17 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Night Archive
+
+[Open the museum drawers](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet/velvet/43). The strip across the top shows all 601 works in order, six per drawer. Each square represents the most chromatic of the work’s six sampled colors. Drag along the strip or press **Surprise me**. Pin one work, then follow a palette to another drawer. The pin lasts for the current preview. Use the bookmark to keep the work on this device.
+
+[![Six Japanese prints beside the selected waterfall, with a band of color for 101 drawers](tour/night-archive.png)](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet/velvet/43/cma-95381)
+
+- Search for a name, technique, accession number or address such as **07 B2**. Use arrow keys between mounts and Page Up or Page Down to change drawers. Home and End reach the first and last entries. On a narrow screen choose **Details** to inspect a mount.
+- **Download color index** saves a script-free HTML file with swatches and links to the works. Open a credit for the full title and hex values. Print A4 landscape with backgrounds. Colors include the image backgrounds. An address describes this edition’s order. Public work links use the museum key.
+- Switch to **200 field records** for a fictional survey in 34 drawers. **Save working HTML** exports the survey as a standalone interactive register. These examples leave your project intact.
+- **Light your own collection** previews your project in four media. **Use in Mixer** locks the structure and keeps the other ingredients. [Try a two-ink register](https://projects.prisantlabs.com/design-style-library/#recipe/news,riso~reef~-11,cabinet~archive~24). The HTML export keeps the drawer search and a printable list with full notes.
+
 ## Folded programs
 
 [Open the Art Deco program](https://projects.prisantlabs.com/design-style-library/#lesson/art-deco/gala/4/color). Drag the cover left or use the arrow keys over the program. Select an inner page to read it up close. The back doubles as an admission ticket. Choose which entry it features.
@@ -114,7 +125,7 @@ Filter by **Guide features** to see [the eighteen editable SVGs](https://project
 - [Risograph](https://projects.prisantlabs.com/design-style-library/#lesson/riso) lets you separate a two-color coastline, move one ink and see where another color appears.
 - [Museum After Hours](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet) lets you light a specimen drawer and see what happens when the labels fade.
 
-Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The Risograph ink pair and offset travel with its material. The Art Deco cover, step count and ink mode travel with its structure. The Museum After Hours light control affects only the study drawing.
+Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The Risograph ink pair and offset travel with its material. The Art Deco cover, step count and ink mode travel with its structure. Museum After Hours transfers the lining and the level of light on nearby images. The deliberate errors stay in the studies.
 
 ## Words in pictures
 

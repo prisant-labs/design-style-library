@@ -89,6 +89,7 @@ function revealRecord(parent,showDetail=false){
   disc.setAttribute('cx',x);disc.setAttribute('cy',y)
   art.querySelector('[data-flight]').setAttribute('transform','translate('+(+x>520?0:583)+' 0)')
  }
+ if(parent.querySelector('.drawerRack'))return syncDrawer(parent,showDetail)
  const index=parent.querySelector('.registerIndex')
  if(!index)return
  const rows=index.querySelector('.rows'),active=rows.querySelector('.selected')
@@ -103,53 +104,70 @@ function revealRecord(parent,showDetail=false){
   const caption=parent.querySelector('.caption')
   const box=caption.getBoundingClientRect()
   if(box.top<0||box.bottom>innerHeight)caption.scrollIntoView({block:'center',behavior:'instant'})
+  if(active.closest('.k-drawer'))active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
  }
 }
 
 function navigateRecord(event){
  const row=event.target.closest('.entry')
- if(!row||!row.closest('.registerIndex')||event.ctrlKey||event.metaKey||event.altKey)return false
+ if(!row||event.ctrlKey||event.metaKey||event.altKey)return false
+ const rack=row.closest('.drawerRack'),grid=row.closest('.k-drawer')
+ if(!rack&&!row.closest('.registerIndex')&&!grid)return false
  const rows=row.parentElement.querySelectorAll('.entry')
- const move={ArrowUp:-1,ArrowDown:1,Home:-rows.length,End:rows.length,PageUp:-10,PageDown:10}
+ const columns=rack?3:grid&&rows.length>1&&rows[1].offsetTop===rows[0].offsetTop?
+  Array.from(rows).filter(b=>b.offsetTop===rows[0].offsetTop).length:1
+ const count=rack?Number(rack.dataset.count):rows.length
+ const step=rack?6:10
+ const move={ArrowUp:-columns,ArrowDown:columns,Home:-count,End:count,PageUp:-step,PageDown:step}
+ if(grid){move.ArrowLeft=-1;move.ArrowRight=1}
  if(!Object.hasOwn(move,event.key))return false
  event.preventDefault()
- rows[Math.min(rows.length-1,Math.max(0,Number(row.dataset.id)+move[event.key]))].click()
+ const i=Math.min(count-1,Math.max(0,Number(row.dataset.id)+move[event.key]))
+ if(rack){
+  const jump=rack.querySelector('.drawerJump')
+  jump.dataset.id=i
+  jump.click()
+ }else rows[i].click()
  return true
 }
 
-function proofLead(mix,medium,idx,rs){
+function proofLead(mix,medium,idx,rs,scenario=S.case){
  const [,a,l]=mix.map(mixItem),k=l.layout
  const [name,meta,note,obj]=rs[idx]||['No entries','Add an item to your project','']
- const art=rs.length?specimenArt(idx,mix,obj,'',[name,meta].filter(Boolean).join(' · ')):''
+ const art=rs.length?specimenArt(idx,mix,obj,'',[name,meta].filter(Boolean).join(' · '),scenario):''
+ const mount=l.drawer?' data-slot="'+idx+'"':''
+ const number=l.drawer?(rs.length?nightRegister.code(idx):'Empty'):null
+ const source=obj&&l.drawer?'<a href="'+e(obj.url)+'" target="_blank" rel="noopener noreferrer">Museum record ↗</a>':''
  const position=a.edition?' data-ink-position="'+inkPress.sunAt(idx).join(',')+'"':''
- return `<div class="lead"${position}>${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${k==='route'?'Stop':k==='plate'?'Fig.':'№'} ${pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>':''}</div></div>`
+ return `<div class="lead"${position}${mount}>${k==='shell'?'<code>&gt; open '+pad(idx)+'</code>':''}<div class="visual">${art}${a.key==='synth'?dialPanel(idx,rs.length,medium):''}</div><div class="caption" aria-live="polite"><small>${number||(k==='route'?'Stop':k==='plate'?'Fig.':'№')+' '+pad(idx)}</small><strong>${e(name)}</strong><b>${e(meta||'Details pending')}</b><p>${e(note||'')}</p>${obj?'<small>Cleveland Museum of Art · CC0</small>'+source:''}${l.drawer&&rs.length&&medium!=='p'?'<button class="drawerBack">Back to mount ↑</button>':''}</div></div>`
 }
 
-function proof(mix,medium=S.medium,selected=S.selected,p=project()){
+function proof(mix,medium=S.medium,selected=S.selected,p=project(),scenario=S.case){
  const [t,a,l]=mix.map(mixItem),k=l.layout
  const rs=p.records,idx=selected>=0&&selected<rs.length?selected:0
  const vars=Object.entries(tokens(mix)).map(([k,v])=>'--'+k+':'+v).join(';')
  const border=l.program?playbill.crown(l.program):''
  const title=(a.edition?inkPress.imprint(a.edition,idx):diagrams.band(mix))+border+`<div class="proofTitle">${e(p.title)}</div><div class="proofDeck">${e(p.subtitle)}</div>`+border
- const heading=`<div class="pHead"><span>${({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
- const lead=proofLead(mix,medium,idx,rs)
- let rows=`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
+ const heading=`<div class="pHead"><span>${l.drawer?'Collection &nbsp; / &nbsp; Register':({w:'Explore &nbsp; / &nbsp; Index',m:'9:41',p:'Field edition',d:'● ● ● &nbsp; / &nbsp; Library'})[medium]}</span><b>${rs.length?pad(idx):'0'} / ${rs.length}</b></div>`
+ const lead=proofLead(mix,medium,idx,rs,scenario)
+ const mounted=l.drawer&&medium!=='p'
+ let rows=mounted?nightRegister.rack(rs,idx,mix,scenario):`<div class="rows" aria-label="Entry index">${html(rs,([name,meta,note,obj],i)=>{
   let active=i===idx
-  let inner=`${k==='drawer'||k==='blocks'||k==='strips'?specimenArt(i,mix,obj,'mini',[name,meta].filter(Boolean).join(' · ')):''}<span class="num">${k==='shell'?'&gt; ':''}${pad(i)}</span><span class="rName">${e(name)}</span><span class="rMeta">${e(meta||'Details pending')}</span>`
+  let inner=`${!l.drawer&&(k==='drawer'||k==='blocks'||k==='strips')?specimenArt(i,mix,obj,'mini',[name,meta].filter(Boolean).join(' · '),scenario):''}<span class="num">${k==='shell'?'&gt; ':''}${l.drawer?nightRegister.code(i):pad(i)}</span><span class="rName">${e(name)}</span><span class="rMeta">${e(meta||'Details pending')}</span>`
   return medium==='p'?`<div class="entry ${active?'selected':''}">${inner}</div>`:btn('entry',inner,'entry '+(active?'selected':''),i,'','aria-pressed="'+active+'"')
  })}</div>`
- if(rs.length>12){
+ if(!mounted&&rs.length>12){
   const nav=medium==='p'?'':`<div class="registerNav">${btn('entry','First','registerFirst',0,'First record')}<span>${rs.length} records</span>${btn('entry','Last','registerLast',rs.length-1,'Last record')}</div>`
   rows='<div class="registerIndex">'+nav+rows+'</div>'
  }
  const page=(s,n)=>`<div class="page">${s}<div class="folio">${e(p.title)} &nbsp; · &nbsp; ${n}</div></div>`
- let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
- return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}${l.program?' foldedProof':''}" style="${vars}">${body}</div></div>`
+ let body=medium==='p'?page(heading+title+rows,'01')+page('<div class="pHead">Selected entry &nbsp; / &nbsp; '+pad(idx)+'</div>'+lead,'02'):heading+title+'<div class="pBody">'+(mounted||medium==='d'&&['folio','route','console','shell','plate','drawer'].includes(k)?rows+lead:lead+rows)+'</div>'+(medium==='m'?btn('entry','Next entry '+icon('arrow'),'pNext',rs.length?(idx+1)%rs.length:0,'Next entry',rs.length?'':'disabled'):'')
+ return `<div class="viewport m-${medium}"><div class="proof k-${k} layout-${l.key} t-${t.key} s-${skin(a)} material-${a.key}${a.edition?' inkEditionProof':''}${l.program?' foldedProof':''}${l.drawer?' drawerProof':''}"${l.drawer?' data-lining="'+l.drawer.lining.toLowerCase()+'"':''} style="${vars}${l.drawer?';--nearby:'+l.drawer.amount/100:''}">${body}</div></div>`
 }
 function mixDescription(mix){
  const [t,a,l,c]=mix.map(mixItem)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
- const rules=[t.type,material,l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
+ const rules=[t.type,material,l.drawer||l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
 }
@@ -166,11 +184,11 @@ function brief(mix,m=S.medium){
  '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
  ...rules.map((r,i)=>'- '+parts.label(i,mix)+' from '+allName(mix[i])+' - '+r),
- '## Build for '+mediumNames[m],m==='p'&&p.records.length>12?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
+ '## Build for '+mediumNames[m],m==='p'&&(l.drawer||p.records.length>12)?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
  m==='p'?'Check each record number and test a grayscale print.':arrangements[l.layout][1],
  '## Starting values',`Paper ${z.paper} · ink ${z.ink} · accent ${z.accent} · on accent ${z.marked} · secondary ${z.secondary}. Body contrast ${contrast(z.paper,z.ink).toFixed(1)}:1. Recheck against textures and states.`,
  'Display '+({Georgia:'Georgia',Caveat:'Caveat',DM:'DM Sans',Grenze:'Grenze Gotisch',Space:'Space Grotesk',DMMono:'DM Mono',Barlow:'Barlow Condensed',Bodoni:'Bodoni Moda'})[z.display]?.toString()+' / reading '+(z.reading==='DM'?'DM Sans':'Georgia'),
- '## Preserve the supplied copy',...p.records.map((r,i)=>pad(i)+' · '+r.slice(0,3).join(' · ')),
+ '## Preserve the supplied copy',...p.records.map((r,i)=>(l.drawer?nightRegister.code(i):pad(i))+' · '+r.slice(0,3).join(' · ')),
  S.case==='Museum register'?'Work metadata and images from Cleveland Museum of Art (CC0).\n'+specimens.map(w=>w.name+' · '+w.url).join('\n'):S.case!=='Your content'?'The example program is fictional. Replace it with approved project content.':'',
  ...all.filter(g=>g.look).map(g=>'## Look closely · '+g.name+'\n'+g.look+'\n'+g.rule+'\n'+item(g.art.work).name+' · '+item(g.art.work).date+' · Cleveland Museum of Art (CC0)'),
  '## Proof it',l.exercise,...all.filter(g=>g.caution).map(g=>g.caution),m==='m'?'Can someone enlarge the text, read the selected record and return to the list?':media[m].test,

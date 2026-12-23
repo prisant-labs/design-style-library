@@ -279,7 +279,9 @@ const inkPress=(()=>{
  }
  function choose(i,focus){
   S.selected=i;persist()
-  renderCard();renderProject()
+  renderCard()
+  if($('#inkProject .drawerRack'))nightRegister.selectMount($('#inkProject'),i,mix(),medium,project(),S.case,!!focus)
+  else renderProject()
   if(focus)$(focus,$('#inkProject'))?.focus({preventScroll:true})
  }
  function action(button,paint){
@@ -295,4 +297,4 @@ const inkPress=(()=>{
  }
  return {address,tag,sunAt,material,fromPath,imprint,setup,practice,apply,mix,action,refresh,choose,jump,medium:()=>medium}
 })()
-const mixItem=key=>item(key)||inkPress.material(key)||playbill.structure(key)
+const mixItem=key=>item(key)||inkPress.material(key)||playbill.structure(key)||nightRegister.structure(key)

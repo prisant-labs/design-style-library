@@ -30,8 +30,8 @@ function shoreStudy(i,mix,cls,label){
   box(332,10,19,42,paper)+path('M341 14L347 31L341 28L336 31Z',ink)+word('N',341,45,11,ink,'DMMono',600,'middle')
  return '<span class="art botanical '+cls+'"><svg role="img" aria-label="'+e(label)+' · fictional shoreline" viewBox="0 0 360 210">'+water+soundings+ground+mark+key+'</svg></span>'
 }
-function specimenArt(i,mix,object,cls='',title=''){
- if(S.case==='Field survey · 200')return shoreStudy(i,mix,cls,title)
+function specimenArt(i,mix,object,cls='',title='',scenario=S.case){
+ if(scenario==='Field survey · 200')return shoreStudy(i,mix,cls,title)
  if(object)return artView(object,cls)
  const g=mixItem(mix[2]),k=g.layout
 
@@ -53,7 +53,7 @@ function specimenArt(i,mix,object,cls='',title=''){
   })
  }
  let figure=''
- if(S.case==='Your content'){
+ if(scenario==='Your content'){
   // A repeatable visual identity for each record without inserting sample copy.
   const seed=Array.from(title).reduce((n,c)=>(n*31+c.codePointAt(0))%997,13)
   const n=seed%6+5
@@ -64,7 +64,7 @@ function specimenArt(i,mix,object,cls='',title=''){
   else if(k==='plate'||k==='shell'||k==='console')figure=times(n,j=>circ(180,105,8+j*84/n,'none',j%3?F:A,1.3))+times(n,j=>spin(line(180,105,180,18,F,1)+circ(180,38,5,A),j*360/n,180,105))
   else if(k==='route')figure=times(3,j=>{let y=30+j*61;return path(`M70 ${y}h${40+seed%95}l48 48h120`,'none',[F,A,D][j],9)+circ(70,y,6,B,F,3)+circ(158+seed%95,y+48,7,B,F,3)})
   else figure=times(n*2,j=>spin(box(168,12,24,65,j%3?F:D,j%2?12:0),j*180/n+seed,180,105))
- }else if(S.case==='Festival'){
+ }else if(scenario==='Festival'){
   figure=times(27,j=>path('M'+Array.from({length:76},(_,x)=>[x*5,60+j*3+Math.sin(x*.21+i+j*.11)*Math.sin(x*.041)*(10+50*Math.cos(j*.13+i))].join(' ')).join('L'),'none',j<14?ink1:ink2,loud?3:1.2))
  }else if(i===0)figure=moss()
  else if(i===1)figure=stem(175,198,-52,.89,frond(15,ink1))+stem(162,190,53,1.04,frond(16,ink2))+stem(167,189,4,1.05,frond(20,ink1))

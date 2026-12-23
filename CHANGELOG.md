@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Night Archive
+
+- Explore all 601 museum works in 101 drawers. Scan the collection by color, follow palette matches to other drawers, find an accession number and pin a work for the return trip. Open the same mount from a museum record or its public link.
+- Download a printable index of all 601 palettes with credits, hex values and links. Try the same six-place structure on a fictional 200-record field survey or your own project.
+- Carry the Museum After Hours lining and light level into Mixer and the standalone HTML proof. Addresses and labels stay visible. Long grid previews now use arrow keys in both directions and keep the selected mount in view.
+
 ### Folded programs
 
 - Turn the Art Deco study into a folded program. Drag the cover open, edit the title with a live preview, inspect the inner panels and feature one entry on the ticket.

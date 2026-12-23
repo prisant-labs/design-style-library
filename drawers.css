@@ -1,0 +1,83 @@
+.lesson[data-key=cabinet] .studyFoot{display:block}
+.lesson[data-key=cabinet] .lessonSources{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.lesson[data-key=cabinet] .lessonSources :is(h2,small){grid-column:1/-1}
+#nightTitle:focus{outline:none}
+.inside .drawerLink{display:inline-flex;align-items:center;gap:6px;padding:10px 0;text-underline-offset:3px;font-weight:600}
+.colorRail{margin:1em 0 1.3em}
+.colorRail>div:first-child{display:flex;align-items:center;gap:16px;font:500 14px DM,sans-serif}
+.colorRail label{cursor:pointer}
+#railCode{font:13px DMMono,monospace;color:#f3c977}
+.colorRail button{margin-left:auto;min-height:32px;font-size:14px;gap:6px}
+.colorRail button:hover{text-decoration:underline}
+.railTrack{position:relative;height:48px;display:flex;align-items:center;padding:0 8px}
+.railChips{display:flex;flex:1;gap:1px;isolation:isolate;background:#0003;position:relative;height:36px}
+.railChips span{flex:1;min-width:0;display:grid;grid-template-rows:repeat(6,1fr)}
+.railChips:after{content:"";position:absolute;height:100%;top:0;left:var(--position);width:max(1%,9px);box-shadow:0 0 0 1px #241e18,0 0 0 3px #ffedbc,0 0 0 4px #211b13;transform:translateX(-50%)}
+#railScan{appearance:none;position:absolute;cursor:ew-resize;inset:0;width:100%;height:100%;background:transparent;color:transparent;border:0;border-radius:0;margin:0;padding:0;opacity:.001}
+.railTrack:focus-within{outline:2px solid #ffedbc;outline-offset:3px}
+@media(max-width:570px){
+ .colorRail>div:first-child{flex-wrap:wrap;gap:6px;font-size:13px}
+ .colorRail button{font-size:13px}
+ .railChips{gap:0}
+ #railCode{font-size:12px}
+}
+.nightControls,.nightNotes{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.nightControls{margin:15px 0}
+.nightControls>div,.nightControls label{flex:1 1 290px}
+.nightControls label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.nightControls .inkLayers button{white-space:nowrap}
+#nightLight{flex:1;min-width:48px;width:40%;min-height:30px;accent-color:var(--ink);cursor:ew-resize;padding:0;border:none}
+#nightAmount{font:14px DMMono,monospace}
+.lesson .nightNotes p{flex:1 1 290px;font-size:14px;margin:13px 0;color:#55554d}
+#nightDesk{border-radius:10px;overflow:hidden}
+#nightDesk .proof{padding:2.2cqi 3cqi;border:1px solid #725435;box-shadow:inset 0 0 3em #0006;background:radial-gradient(ellipse at 50% 0%,#294239,#101a16 90%);color:#f8ecd4}
+#nightDesk .proof .pHead{border-top:0;padding-top:0;margin-bottom:.7em;letter-spacing:.1em}
+#nightDesk .proof{font-size:clamp(13px,1.35cqi,17px)}
+#nightDesk .drawerRack .entry .mini{aspect-ratio:1.59}
+#nightDesk .drawerRack .entry .drawerSlip{font-size:max(.85em,12px)}
+#nightDesk .drawerFrame{padding:1.3%}
+#nightDesk .drawerFrame .rows .entry{padding:5%}
+@media(min-width:1040px){
+ #nightDesk .proof .pHead{float:right;padding:.7em 0;gap:2em}
+ #nightDesk .proofDeck{clear:both}
+}
+#nightDesk .proofTitle{font:500 clamp(30px,3.5cqi,60px)/1.15 Georgia,serif;letter-spacing:-.05em}
+#nightDesk .proofDeck{margin:.45em 0 1.55em;font-size:clamp(12px,1.15cqi,16px);color:#f2d59e}
+#nightDesk .caption strong{font:500 clamp(22px,2.4cqi,36px)/1.08 Georgia,serif;margin:.46em 0}
+#nightDesk .caption small{font:normal max(12px,.85em) DMMono,monospace;color:inherit;text-transform:none;letter-spacing:0;margin:.4em 0}
+#nightDesk .caption small:first-child{font-weight:600;color:var(--pen);background:var(--slip);margin:0}
+#nightDesk .caption p{font:normal max(14px,.92em)/1.5 DM,sans-serif;letter-spacing:0;margin:.75em 0}
+#nightDesk .caption a{font-size:max(14px,.86em)}
+#nightDesk .drawerMemory span,#nightDesk .drawerResults{font-size:14px}
+#nightDesk .drawerTools{margin-bottom:1em}
+.nightSeed{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:21px 0}
+.nightStripe{flex:1;max-width:750px;min-width:min(500px,100%)}
+.nightStripe .palette{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.nightStripe .color{min-width:0;gap:5px}
+.nightSeed .line{flex-wrap:wrap;gap:8px}
+.nightSeed .bookmark{position:static}
+.nightTrail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0}
+.nightTrail button{display:block;text-align:left;white-space:normal;overflow:hidden;min-width:0}
+.nightTrail .art{border-radius:6px;aspect-ratio:1.85}
+.nightTrail b{display:block;margin:9px 0 4px;font:13px/1.3 DMMono,monospace;color:#834120}
+.nightTrail button>span:last-child{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nightTrail button:hover>span:last-child{text-decoration:underline}
+@media(max-width:700px){
+ .nightTrail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nightStripe .color{font-size:10px}
+ .nightSeed .outline{font-size:13px;padding-inline:10px}
+ .nightTrail button{font-size:14px}
+}
+@media(max-width:400px){
+ .nightStripe .palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nightSeed .outline{font-size:12px;padding-inline:8px}
+}
+#nightDesk .drawerRack .drawerChoice option{color:#141915;background:#fffbf1}
+@media(max-width:800px){
+ .lesson[data-key=cabinet] .lessonSources{display:block}
+ .nightControls,.nightNotes{gap:9px}
+ .lesson .nightNotes p{margin:9px 0 0}
+ #nightDesk .proof{padding:3.8cqi}
+ #nightDesk .proof .pHead{font-size:12px}
+}
+@media(max-width:400px){.nightControls .inkLayers button{font-size:12px}.nightRoom .inkHead .line>*{font-size:12px;padding-inline:8px}}

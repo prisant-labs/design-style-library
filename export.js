@@ -1,5 +1,5 @@
 /* Assemble an independent offline proof with live selection, no library data outside this project. */
-function prototypeRuntime(revealRecord,navigateRecord){
+function prototypeRuntime(revealRecord,navigateRecord,drawerEvent){
  const root=document.getElementById('view')
  const $=s=>root.querySelector(s)
  const preview=document.getElementById('edition')
@@ -42,17 +42,22 @@ function prototypeRuntime(revealRecord,navigateRecord){
      pg.insertBefore(block,pg.querySelector('.folio'))
    })
   }
-  root.querySelectorAll('[data-photo]').forEach(n=>n.src=data.images[n.dataset.photo])
   revealRecord(root)
+  root.querySelectorAll('[data-photo]').forEach(n=>{if(!n.hasAttribute('src'))n.src=data.images[n.dataset.photo]})
  }
  root.onclick=ev=>{
   const b=ev.target.closest('[data-act=entry]')
   if(b&&data.count){
    const kind=b.matches('.pNext')?'.pNext':b.closest('.steps')?'.steps button.lit':'.selected'
+   if($('.drawerRack')){
+    $('.drawerFind').value=''
+    $('.drawerResults').replaceChildren()
+   }
    paint(Number(b.dataset.id));$(kind)?.focus({preventScroll:true})
    revealRecord(root,true)
   }
  }
+ for(const k of ['input','change','keydown','click'])root.addEventListener(k,drawerEvent)
  root.addEventListener('keydown',navigateRecord)
  preview.onchange=()=>paint(selected)
  document.querySelector('#print').onclick=()=>{preview.value='p';paint(selected);window.print()}
@@ -64,22 +69,25 @@ function fetchKit(){
   let script=document.createElement('script')
   script.onload=()=>resolve(window.FORMA_KIT)
   script.onerror=()=>{pendingKit=null;reject(Error('Rebuild with node build.js to create the export kit.'))}
-  script.src='kit.js?v=11'
+  script.src='kit.js?v=12'
   document.head.append(script)
  })
  return pendingKit
 }
-async function exportPrototype(mix,m){
- const kit=await fetchKit(),p=project(),selected=S.selected<p.records.length?S.selected:0
+async function exportPrototype(mix,m,sample=null){
+ const kit=await fetchKit(),p=sample?.p||project(),scenario=sample?.scenario||S.case
+ const selected=sample?.selected??(S.selected<p.records.length?S.selected:0)
+ const drawer=mixItem(mix[2]).drawer
  const states={},images={}
  for(let medium of Object.keys(media)){
   let frame,leads=[]
   for(let i=0;i<Math.max(1,p.records.length);i++){
    const fragment=document.createElement('template')
-   fragment.innerHTML=i?proofLead(mix,medium,i,p.records):proof(mix,medium,i,p)
+   fragment.innerHTML=i?proofLead(mix,medium,i,p.records,scenario):proof(mix,medium,i,p,scenario)
    let root=fragment.content
    let lead=$('.lead',root)
-   for(let node of $$('img',root)){
+   const photos=$$('img',root).concat($$('template',root).flatMap(t=>$$('img',t.content)))
+   for(let node of photos){
     const path=node.getAttribute('src')
     if(kit.images[path]){images[path]=kit.images[path];node.removeAttribute('src');node.dataset.photo=path;node.loading='eager'}
     else{
@@ -94,14 +102,14 @@ async function exportPrototype(mix,m){
   states[medium]={frame,leads}
  }
  // Long indexes have no fixed page count. Print each record once under repeating headings.
- const register=p.records.length>12
+ const register=p.records.length>12||!!drawer&&p.records.length>0
  const ink=tokens(mix)
  const printed=register?`<table class="printRegister" style="--display:${ink.display};--reading:${ink.reading};--accent:${ink.accent}">
- <colgroup><col style="width:12%"><col style="width:46%"><col style="width:42%"></colgroup><thead><tr><th colspan="3">${e(p.title)}<small>${e(p.subtitle)} · ${p.records.length} records</small></th></tr>
- <tr><th scope="col">No.</th><th scope="col">Record</th><th scope="col">Notes</th></tr></thead>
- <tbody>${html(p.records,([name,meta,note],i)=>'<tr><th scope="row">'+pad(i)+'</th><td><strong>'+e(name)+'</strong><small>'+e(meta||'Details pending')+'</small></td><td>'+e(note||'')+'</td></tr>')}</tbody>
+ <colgroup><col style="width:${drawer?21:12}%"><col style="width:${drawer?37:46}%"><col style="width:42%"></colgroup><thead><tr><th colspan="3">${e(p.title)}<small>${e(p.subtitle)} · ${p.records.length} records</small></th></tr>
+ <tr><th scope="col">${drawer?'Drawer':'No.'}</th><th scope="col">Record</th><th scope="col">Notes</th></tr></thead>
+ <tbody>${html(p.records,([name,meta,note],i)=>'<tr><th scope="row">'+(drawer?nightRegister.code(i):pad(i))+'</th><td><strong>'+e(name)+'</strong><small>'+e(meta||'Details pending')+'</small></td><td>'+e(note||'')+'</td></tr>')}</tbody>
  </table>`:''
- const title=e(p.title),payload=JSON.stringify({states,images,selected,register,field:S.case==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
+ const title=e(p.title),payload=JSON.stringify({states,images,selected,register,field:scenario==='Field guide',title:p.title,count:p.records.length}).replaceAll('<','\\u003c')
  const file=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} · Design proof</title>
  <style>${kit.css}
@@ -154,7 +162,7 @@ async function exportPrototype(mix,m){
  .printRegister td:last-child{padding-right:0}
  }
  </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select><button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
- <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · Forma study · ${S.case==='Museum register'?'Cleveland Museum of Art · CC0':S.case==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
- <script id="project" type="application/json">${payload}</script><script>(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()});</script></body></html>`
+ <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · Forma study · ${scenario==='Museum register'?'Cleveland Museum of Art · CC0':scenario==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
+ <script id="project" type="application/json">${payload}</script><script>${syncDrawer.toString()}\n(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()},${drawerEvent.toString()});</script></body></html>`
  download('forma-prototype.html',file,'text/html')
 }

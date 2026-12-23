@@ -68,6 +68,14 @@ The three pilots use [lessons.json](lessons.json). Each key matches one guide. I
 
 Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../lessons.js). The saved SVG uses the same geometry as the study. It includes the active observation and source links in its description. Keep SVG downloads self-contained, with no scripts or remote assets. Run `node build.js`, then cover the controls, exported document, device widths, keyboard use and Mixer transfer in [the browser checks](../tests/lessons.py). A study extends its guide without increasing the collection count.
 
+### Night Archive
+
+[The cabinet renderer](../drawers.js) arranges the museum records in catalog order. A drawer has six fixed addresses, A1 to B3. The final drawer shows empty mounts for unused positions. The color strip takes the largest chroma in OKLab from each sampled palette. Four suggested relatives come from the nearest palettes in different drawers. Color matches are visual observations. The historical and institutional evidence stays on the credited object records.
+
+The [study](../catalog/lessons.json) uses fictional insects. The live museum preview, sample survey and working project each keep their own selection. Only the working project transfers to Mixer. A structure key such as `cabinet~archive~24` records the lining (`velvet`, `archive` or `daylight`) and an integer from 12 through 100. Apply this percentage to neighboring artwork only. Do not include pins, searches or project data in a link. A museum work link can append its public object key to the study settings.
+
+Keep the [shared navigation](../studio.js) and [exported runtime](../export.js) in sync. Instantiate only one six-place drawer at a time. Retain all records, credit and addresses in the standalone outputs. Run [the register checks](../tests/drawers.py) for arrow keys, lighting, focus return, color index links and PDF page count.
+
 ### Folded programs
 
 [The program renderer](../program.js) draws an original cover, ticket and two inner panels from the current project. Each sheet holds six records in reading order. The outside places the ticket on the left. Keep the print file script-free and arrange all its sheets in outside / inside pairs. Mark shortened text in both the preview and print instructions. The deliberate off-axis mistake stays in the teaching plate.

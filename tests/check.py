@@ -50,8 +50,14 @@ def checks():
  museum.close()
  pg.keyboard.press('Escape')
  pg.locator('.entry').nth(2).click()
+ # The two-column cabinet follows the visual row and column.
  pg.keyboard.press('ArrowDown')
+ assert pg.evaluate("S.selected")==4
+ pg.keyboard.press('ArrowUp')
+ assert pg.evaluate("S.selected")==2
+ pg.keyboard.press('ArrowRight')
  assert pg.evaluate("S.selected")==3
+ assert pg.locator('.entry.selected').evaluate("el=>el===document.activeElement")
  nav('explore')
  query(pg.evaluate('presets.fusion'))
  click('recipe','0')
