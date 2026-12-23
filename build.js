@@ -90,6 +90,14 @@ for(const record of load('catalog/vector-studies.json')){
  guides.push({...record,art:{kind:'Original vector study',vector:'assets/vectors/'+key+'.svg',alt:asset.alt}})
  vision[key]=asset.signal
 }
+const profiles=load('catalog/profiles.json')
+const illustrated=guides.filter(g=>!g.look)
+if(Object.keys(profiles).length!==illustrated.length)throw Error('Unexpected profile count')
+for(const g of illustrated){
+ const text=profiles[g.key]
+ if(typeof text!=='string'||text.length<60||text===g.rule)throw Error('Missing visual introduction for '+g.key)
+ g.description=text
+}
 const pairs=load('catalog/pairs.json')
 for(const pair of pairs){
  if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
@@ -147,7 +155,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=5">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=14"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=2"></script>\n':'')+'<script src="directory.js?v=15"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

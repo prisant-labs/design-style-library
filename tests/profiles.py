@@ -1,0 +1,164 @@
+"""Check both profile layouts, private project previews and return navigation."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+import sys
+
+base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else Path.cwd().as_uri()+'/'
+out=Path('_local/verification')
+out.mkdir(parents=True,exist_ok=True)
+notes=json.loads(Path('catalog/profiles.json').read_text('utf8'))
+guides=json.loads(Path('catalog/guides.json').read_text('utf8'))
+assert notes=={g['key']:g['description'] for g in guides if not g.get('look')}
+assert len(set(notes.values()))==len(notes)
+errors=[]
+
+
+def tap(action,value=None):
+    selector='[data-act="'+action+'"]'
+    if value is not None:
+        selector+='[data-id="'+value+'"]'
+    p.locator('#modal '+selector).first.click()
+
+
+def state():
+    return p.evaluate('[S.case,S.selected,S.medium,S.mix,S.locks,S.custom]')
+
+
+def ready():
+    p.wait_for_selector('.pfPage[open] h1')
+    p.evaluate('document.fonts.ready')
+    assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1')
+    assert not errors,errors[:4]
+
+
+def shot(name):
+    ready()
+    p.evaluate("""Promise.all([...modal.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode()}))""")
+    p.evaluate("Promise.all([...document.querySelectorAll('main img')].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>{i.loading='eager';return i.decode()}))")
+    p.mouse.move(0,0)
+    p.screenshot(path=out/('profile-'+name+'.png'))
+
+
+def resize(w,h=880):
+    p.set_viewport_size({'width':w,'height':h})
+    ready()
+
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    try:
+        p=browser.new_page(offline=base.startswith('file:'),viewport={'width':1460,'height':960},reduced_motion='reduce')
+        p.set_default_timeout(22000 if base.startswith('https:') else 9000)
+        p.on('pageerror',lambda err:errors.append(str(err)))
+        p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
+        p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        p.goto(base+'index.html')
+        p.wait_for_selector('.card')
+        before=state()
+        width=p.locator('main').bounding_box()['width']
+        card=p.locator('.cover[data-id=y2k]')
+        card.focus()
+        card.press('Enter')
+        shot('split')
+        assert p.evaluate("profiles.split() && !modal.matches(':modal')")
+        assert p.locator('main').bounding_box()['width']<width-350
+        assert p.locator('.pfStart').bounding_box()['y']<660
+        assert p.locator('.pfIntro h1').inner_text()=='Y2K'
+        p.evaluate('modal.scrollTop=400')
+        assert p.evaluate('scrollY===0 && modal.scrollTop>390')
+        p.evaluate('scrollTo(0,500)')
+        assert p.evaluate('scrollY>480 && modal.scrollTop>390')
+        p.locator('.cover[data-id=natural]').click()
+        ready()
+        assert p.locator('.pfIntro h1').inner_text()=='Natural History Illustration'
+        assert p.evaluate('modal.scrollTop===0')
+        tap('pfView','book')
+        tap('pfSize')
+        shot('full')
+        assert p.evaluate("modal.matches(':modal')")
+        assert p.locator('.pfImage .pfCover').is_visible()
+        tap('pfZoom')
+        p.wait_for_selector('.pfZoomed .pfCover')
+        tap('pfReturn')
+        ready()
+        assert p.locator('.pfImage .pfCover').count()==1
+        tap('pfView','sleeve')
+        assert p.locator('.pfImage .pfDisc').count()==1
+        tap('pfView','original')
+        tap('pfJump','related')
+        related=p.locator('.pfRelated [data-act=pfRelated]')
+        assert len(set(related.evaluate_all('els=>els.map(el=>el.dataset.id)')))==4
+        assert p.locator('.pfRelated').bounding_box()['y']<220
+        relative=related.first.get_attribute('data-id')
+        related.first.click()
+        assert p.evaluate('current')==relative
+        tap('pfPrevious')
+        assert p.evaluate('current')=='natural'
+        assert p.locator('.pfRelated').bounding_box()['y']<220
+        tap('pfJump','play')
+        assert p.locator('.pfPaths').is_visible()
+        tap('pfJump','top')
+        for medium in 'wmdp':
+            tap('pfFormat',medium)
+            assert p.locator('.pfScreen .m-'+medium).count()==1
+            assert p.locator('.pfScreen button').count()==0
+            assert state()==before
+        tap('brief')
+        assert p.input_value('#briefMedium')=='p'
+        tap('pfReturn')
+        assert state()==before
+        tap('audition','natural|0')
+        p.wait_for_selector('#partProof')
+        assert state()==before
+        tap('backPart')
+        assert p.locator('.pfScreen .m-p').count()==1
+        tap('compare')
+        assert p.locator('.pfCompareLink').is_visible()
+        tap('compare')
+        assert not p.locator('.pfCompareLink').is_visible()
+        tap('remix')
+        p.wait_for_selector('#working .m-p')
+        assert state()[3]==['natural']*3
+        p.go_back()
+        ready()
+        assert p.locator('dialog .pfScreen .m-p').count()==1
+        p.keyboard.press('Escape')
+        p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
+        assert p.locator('main').bounding_box()['width']==width
+        p.goto(base+'directory.html#view?set=guides')
+        p.wait_for_selector('.lOpen')
+        p.locator('.lOpen[data-id=y2k]').click()
+        ready()
+        p.fill('#libSearch','history')
+        p.locator('.lOpen[data-id=natural]').click()
+        assert p.locator('.pfIntro h1').inner_text()=='Natural History Illustration'
+        tap('pfFormat','w')
+        for w in [1260,1120,970,680,390,320,1370]:
+            resize(w)
+            p.wait_for_function("()=>profiles.split()===(innerWidth>=1120)")
+            assert p.locator('.pfScreen .m-w').count()==1
+            assert p.locator('.pfStart').bounding_box()['y']<790
+            if w==390:
+                shot('phone')
+        p.keyboard.press('Escape')
+        p.wait_for_selector('dialog[open]',state='hidden')
+        assert p.input_value('#libSearch')=='history'
+        p.goto(base+'index.html#style/y2k')
+        ready()
+        assert p.evaluate("modal.matches(':modal')") and p.url.endswith('#style/y2k')
+        p.evaluate("S.case='Your content';S.custom.title='Private cover example'")
+        tap('pfFormat','d')
+        assert 'Private cover example' in p.locator('.pfScreen').text_content()
+        assert p.evaluate("!JSON.stringify([history.state,location.href]).includes('Private cover example')")
+        tap('pfView','book')
+        assert p.locator('.pfImage svg').count()>0
+        p.keyboard.press('Escape')
+        p.wait_for_selector('#modal',state='hidden')
+        p.goto(base+'index.html#style/sky-shape')
+        ready()
+        assert p.locator('.pfStudios [href="#values/sky-shape"]').count()==1
+        assert not errors,errors[:4]
+        print('Profiles passed for split and full views, examples, four formats, active filters, return, resizing, privacy and Mixer.')
+    finally:
+        browser.close()

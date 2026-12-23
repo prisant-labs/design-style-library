@@ -36,6 +36,11 @@ with sync_playwright() as pw:
         p.locator('dialog a[href="#compose/wood"]').click()
         assert p.locator('.cpCard').first.get_attribute('data-key')=='wood'
         p.go_back()
+        # A shared style link now returns to the full profile before Explore.
+        p.wait_for_selector('dialog[open] .pfIntro')
+        assert p.url.endswith('#style/wood') and p.evaluate('current')=='wood'
+        p.keyboard.press('Escape')
+        p.wait_for_url('**#explore')
         p.wait_for_selector('#query')
         assert p.url.endswith('#explore')
         p.goto(base+'index.html#compose')
@@ -49,7 +54,7 @@ with sync_playwright() as pw:
         shot('platform','#cpPlatform')
         act('cpDim').click()
         assert act('cpDim').get_attribute('aria-pressed')=='true'
-        with p.expect_download() as dl:
+        with p.expect_download(timeout=25000) as dl:
             act('cpScene').click()
         scene=dl.value.path().read_bytes()
         assert [int.from_bytes(scene[i:i+4],'big') for i in (16,20)]==[3000,1640]
@@ -93,7 +98,7 @@ with sync_playwright() as pw:
             assert 'data-trace' not in file and 'Hidden Flora' in file
             assert not re.search(r'<(script|image|foreignObject)\b|\shref=',file)
             if key=='wood':
-                with p.expect_download() as dl:
+                with p.expect_download(timeout=25000) as dl:
                     act('cpPNG').click()
                 png=dl.value.path().read_bytes()
                 assert [int.from_bytes(png[i:i+4],'big') for i in (16,20)]==[2400,3120]

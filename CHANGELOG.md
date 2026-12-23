@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Style profiles
+
+- Added full-page profiles for all 174 guides. Wide screens can browse and filter a smaller grid beside the open profile. Back and Escape return to the results.
+- Wrote 114 visual introductions. Museum guides start with an observation about the source. Each gallery includes a book and a record sleeve design.
+- Moved **Start with** beside the examples. Preview four formats in place, see recommended uses and decide whether to open Mixer, read a brief or try one ingredient.
+- Added links within each profile for reproduction steps, four related directions and creative tools. Follow a related style and return to the comparison you were reading.
+
 ### Value studio
 
 - Added six painting and drawing guides, bringing the library to 174 guides, including 60 museum studies. Follow a sliver of sky under a bridge, a chalk profile, a distant ridge, the edge of a pan, diagonal ink shapes and a figure in a night garden.

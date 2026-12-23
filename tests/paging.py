@@ -61,9 +61,14 @@ with sync_playwright() as pw:
         p.locator('.lOpen').nth(51).scroll_into_view_if_needed()
         p.locator('.flowDock:visible').wait_for()
         capture('dock')
-        p.locator('.lOpen').nth(51).click()
-        p.wait_for_selector('dialog[open]')
+        # The results grid changes width. Keep the selected card at the same
+        # height on screen while open, then restore the original grid on Back.
+        anchor = p.locator('.lOpen').nth(51)
         y = p.evaluate('scrollY')
+        row = anchor.bounding_box()['y']
+        anchor.click()
+        p.wait_for_selector('dialog[open]')
+        assert abs(anchor.bounding_box()['y']-row)<4
         p.go_back()
         p.wait_for_selector('dialog[open]',state='hidden')
         assert abs(p.evaluate('scrollY')-y)<4 and len(keys())==72
@@ -88,6 +93,22 @@ with sync_playwright() as pw:
         assert len(keys())==36
         p.locator('[data-lib=five]').click()
         assert len(keys())==5 and not p.locator('.flowTop').count()
+        # Browse beyond the first batch without undocking the guide. Escape
+        # should preserve the second card, even if the first was at the top.
+        p.set_viewport_size({'width':1120,'height':890})
+        visit('directory.html')
+        p.locator('main .lOpen').first.click()
+        p.wait_for_selector('.pfDock')
+        reveal(72)
+        deeper = p.locator('main .lOpen').nth(53)
+        deeper.click()
+        assert p.locator('.pfIntro h1').inner_text() == p.evaluate('queue[53].name')
+        new_row = deeper.bounding_box()['y']
+        p.keyboard.press('Escape')
+        p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
+        assert deeper.evaluate('c=>c===document.activeElement')
+        assert abs(deeper.bounding_box()['y']-new_row)<4
+        p.set_viewport_size({'width':1370,'height':855})
         visit('wall.html')
         assert switch.is_checked()
         old = keys()

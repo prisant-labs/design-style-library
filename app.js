@@ -30,7 +30,7 @@ function card(g,why=''){
  </article>`
 }
 const grid=(list,why=()=>'',cls='')=>`<div class="grid ${S.small?'compact':''} ${cls}">${html(list,g=>card(g,why(g)))}</div>`
-const search=(placeholder)=>`<div class="search">${icon('search')}<input type="search" id="query" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${page==='explore'&&!modal.open?ib('picture','picture','Find by image'):''}</div>`
+const search=(placeholder)=>`<div class="search">${icon('search')}<input type="search" id="query" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${page==='explore'&&(!modal.open||profiles.split())?ib('picture','picture','Find by image'):''}</div>`
 const sizeButtons=()=>`<div class="seg sizes">${ib('size','grid','Large thumbnails','large',!S.small?'on':'')}${ib('size','compact','Small thumbnails','small',S.small?'on':'')}</div>`
 const pickFilter=k=>`<label class="drop ${filters[k]?'chosen':''}">${e(filters[k]?(k==='Medium'?mediumNames[filters[k]]:cap(filters[k])):k)}${icon('down')}<select data-filter="${k}" aria-label="${k}">${options([['','Any '+k.toLowerCase()],...filterItems[k]],filters[k])}</select></label>`
 function explore(){
@@ -140,13 +140,14 @@ function journey(g,hold=''){
 }
 function show(title,body,cls='',extra=''){
  if($('#status',modal))document.body.append($('#status'))
+ extra=profiles.child(cls)+extra
  modal.className=cls
  modal.innerHTML=`<div class="dialogbar"><h2 id="dialog-title">${e(title)}</h2><div class="line">${extra}${ib('close','close','Close')}</div></div><div class="inside">${body}</div>`
  if(!modal.open){restoring=document.activeElement;modal.showModal()}
  modal.scrollTop=0
  $('[data-act="close"]',modal).focus({preventScroll:true})
 }
-function hide(){if(modal.open)modal.close();current=null;expanded=''}
+function hide(){profiles.leave();paging.beforeClose();if(modal.open)modal.close();current=null;expanded=''}
 modal.addEventListener('close',()=>{
  if(modal.open)return
  current=null;expanded=''
@@ -154,11 +155,12 @@ modal.addEventListener('close',()=>{
  // Native dialogs usually restore focus immediately. The close event is queued
  // and another control may already have focus by the time this listener runs.
  if(restoring?.isConnected&&(document.activeElement===document.body||modal.contains(document.activeElement)))restoring.focus({preventScroll:true})
+ profiles.closed()
  restoring=null
 })
 modal.addEventListener('click',ev=>{if(ev.target===modal){let b=modal.getBoundingClientRect();if(ev.clientX<b.x||ev.clientX>b.right||ev.clientY<b.y||ev.clientY>b.bottom)hide()}})
 
-function showDetail(k){
+function showDetail(k,direct=false){
  if(!item(k)&&research.isTerm(k))return research.deferDetail(k)
  const g=item(k)
  if(!g)return
@@ -185,46 +187,15 @@ function showDetail(k){
   <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+' Use in mixer','black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
   <p>${external(g.url,'Cleveland Museum of Art · '+g.accession)}<br>${e(g.credit)} · CC0</p></div></div>`,'wide',extra);return
  }
- let neighbors=guides.filter(x=>x!==g).sort((a,b)=>distance(g,a)-distance(g,b))
- const close=g.turn||({cabinet:'natural',natural:'field',synth:'tape',map:'topo',news:'ency'})[g.key]
- show(g.family,`<div class="detail"><div>
- ${btn('inspect',artView(g,'feature')+'<span>'+icon('focus')+' Inspect</span>','zoomTarget',k,'Inspect '+g.name)}<div class="between"><small>${g.look?'Cleveland Museum of Art · CC0':g.art.kind+' · original interpretation'}</small>${ib('affinity','search','Find related museum colors',k)}</div>
- ${palette(g.palette)}${g.art.palette?'<small>Design palette · interpreted from the object</small>':''}
- ${diagrams.notes[k]?'<div class="guideBand"><div style="background:'+g.palette[0]+'">'+diagrams.band(getMix(k))+'</div><div class="line">'+btn('saveDiagram',icon('download')+'Diagram SVG','text',k)+btn('saveBand',icon('download')+'Border SVG','text',k)+'<small>Forma · MIT</small></div></div>':''}
- ${g.art.vector?'<a class="vectorDownload" data-vector="'+g.key+'" href="'+g.art.vector+'" download="forma-'+g.key+'.svg">'+icon('download')+' Download editable SVG <small>Forma · MIT</small></a>':''}
- <h3>Follow a connection</h3><div class="pairs">${html([item(close)||neighbors[0],neighbors.at(-1)],(n,i)=>btn('detail',artView(n)+'<span><small>'+(i?'A sharp turn':'Next door')+'</small>'+e(n.name)+'</span>','neighbor',n.key))}</div>
- <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('branch',holdIcon()+' Start a trail','outline',k)}${page!=='atlas'?route('atlas/color/'+k,'Find on Atlas '+icon('arrow'),'text'):''}${btn('affinity','See museum echoes '+icon('arrow'),'text',k)}</div>
- </div><div class="guide">
- <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
- ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
- <p class="leadText">${e(g.rule)}</p>
- ${g.recipeStudy?cutaway.invite(g):''}
- ${g.art.work?pictureFinder.invite(item(g.art.work)):''}
- ${g.values&&page!=='values'?route('values/'+k,'<span><small>Value studio</small>Paint this in three tones</span>'+icon('arrow'),'studyInvite'):''}
- ${g.vessel&&page!=='vessel'?route('vessel/'+k,'<span><small>Vessel studio</small>Shape the profile in 3D</span>'+icon('arrow'),'studyInvite'):''}
- ${g.bindery&&page!=='bindery'?route('bindery/'+k,'<span><small>Bindery</small>Wrap a notebook in this paper</span>'+icon('arrow'),'studyInvite'):''}
- ${page!=='pair'?signals.invite(k):''}
- ${g.poster&&page!=='compose'?route('compose/'+k,'<span><small>Poster Bench</small>'+e(g.poster.title)+' with your own words</span>'+icon('arrow'),'studyInvite'):''}
- ${g.printRoom&&page!=='print-room'?route('print-room/'+k,'<span><small>Print Room</small>Set your own words in six illustrations</span>'+icon('arrow'),'studyInvite'):''}
- ${g.layers&&page!=='layers'?route('layers/'+k,'<span><small>Open layers</small>Take the illustration apart</span>'+icon('arrow'),'studyInvite'):''}
- ${page!=='pair'?pairs.invite(k):''}
- ${g.lesson&&page!=='lesson'?'<a class="studyInvite" href="#lesson/'+g.key+'"><span><small>Interactive study</small>'+e(g.lesson.title)+'</span>'+icon('arrow')+'</a>':''}
- <div class="line actions">${btn('remix',icon('mix')+' Use in mixer','black',k)}${btn('compare',icon('compare')+(S.compare.includes(k)?' Added':' Compare'),'outline',k)}${btn('brief','Get brief','text',k)}</div>
- ${parts.tray(g)}
- <h3>Typography</h3><p>${e(g.type)}</p><h3>Composition · ${layoutNames[g.layout]}</h3><p>${e(arrangements[g.layout][0])}</p>
- <div class="exercise"><h3>Try this</h3>${e(g.exercise)}</div>
- <h3>Watch for</h3><p>${e(g.caution)}</p>
- <h3>Variations</h3><p>${e(g.variants)}</p>
- <h3>Start with</h3><div class="line">${html(g.best,m=>btn('launch',icon(mediumIcons[m])+mediumNames[m],'soft',k+'|'+m))}</div>
- <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.recipeStudy&&r===g.refs[0]||g.poster?.sources.some(s=>s[1]===r.url)||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
- <small>Era and qualities describe this interpretation. Reference links lead to further reading.</small></div></div>`,'wide',extra)
+ profiles.open(g,extra,direct)
 }
 function affinity(k){
  const g=item(k),other=g.image?guides:works
  const src=g.colors||g.palette
- queue=nearestColors(src,other).slice(0,9)
+ const matches=nearestColors(src,other).slice(0,9)
  current=null
- show('Color relatives',`<div class="seed">${artView(g)}<div><h2>${e(g.name)}</h2>${colorBands(src)}</div></div><p>Closest palettes by perceptual color distance. A visual resemblance doesn’t imply a historical link.</p>${grid(queue)}`,'wide echoes')
+ show('Color relatives',`<div class="seed">${artView(g)}<div><h2>${e(g.name)}</h2>${colorBands(src)}</div></div><p>Closest palettes by perceptual color distance. A visual resemblance doesn’t imply a historical link.</p>${grid(matches)}`,'wide echoes')
+ queue=matches
 }
 function getRecipe(id){
  if(id==='mix')return S.mix
@@ -249,7 +220,7 @@ function edit(){
 function showBrief(id){
  current=null
  mixForExport=getRecipe(id)
- const chosenMedium=id==='edition'?inkPress.medium():id==='program'?playbill.medium():id==='register'?nightRegister.medium():S.medium
+ const chosenMedium=profiles.medium(id)||(id==='edition'?inkPress.medium():id==='program'?playbill.medium():id==='register'?nightRegister.medium():S.medium)
  show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select>${btn('edit','Edit content','outline')}</div>
  <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport,chosenMedium))}</textarea>
  <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
@@ -275,6 +246,7 @@ function draw(){
  if(page==='index')showTerms()
 }
 function go(dest){
+ profiles.leave()
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
  if(dest==='values'||dest.startsWith('values/'))return valueStudio.open(dest,true)
  if(dest==='vessel'||dest.startsWith('vessel/'))return pottery.open(dest,true)
@@ -300,7 +272,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(style|lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -312,7 +284,7 @@ function urlChange(){
   pictureFinder.open(id)
   return
  }
- if(paging.restore())return
+ if(profiles.restore()||paging.restore())return
  if(page==='recipe'&&cutaway.resume())return
  if(location.hash==='#content'){content.focus();return}
  if(location.hash==='#tools'||location.hash.startsWith('#tools/'))return toolbox.open(location.hash.slice(1))
@@ -336,6 +308,7 @@ function urlChange(){
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
  if(r==='style'&&research.isTerm(id)){go('index');showDetail(id);return}
+ if(r==='style'&&item(id)?.art)return profiles.direct(id)
  if(r==='style'&&item(id)){go('explore');showDetail(id);return}
  if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
  if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}
@@ -364,7 +337,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,
+ ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,...profiles.actions,
  picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{if(!pictureFinder.inspect(key,button))paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -379,7 +352,8 @@ const actions={
   if(modal.open&&$('#count',modal)){
    $('#count',modal).textContent=S.compare.length+' selected'
    $$('[data-act=compare]',modal).forEach(b=>b.classList.toggle('picked',S.compare.includes(b.dataset.id)))
-  }else if(modal.open&&current===k){
+  }else if(profiles.showing())profiles.compare()
+  else if(modal.open&&current===k){
    const b=$('[data-act=compare]',modal)
    if(b)b.innerHTML=icon('compare')+(S.compare.includes(k)?' Added':' Compare')
   }
@@ -408,6 +382,7 @@ const actions={
  trailCompare:()=>{S.compare=[0,2,4].map(i=>trail.steps[i].key);persist();go('compare')},
  trailRecipe:()=>setMix([0,2,4].map(i=>trail.steps[i].key)),
  affinity,remix:k=>{
+  if(profiles.medium(k))return profiles.launch()
   const {med}=parse(q)
   if(med.length)S.medium=med[0]
   if(k==='cabinet'&&S.case!=='Your content'){S.case='Museum register';S.medium='d';S.selected=0}
@@ -467,7 +442,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
  let t=ev.target
  if(t.id==='query'){
-  if(modal.open){parts.choices(t.value);return}
+  if(modal.open&&!profiles.split()){parts.choices(t.value);return}
   q=t.value;limit=32;shuffled=null
   if(page==='index')showTerms();else results()
  }
@@ -499,12 +474,12 @@ document.addEventListener('keydown',ev=>{
  if(ev.ctrlKey||ev.metaKey){if(ev.key.toLowerCase()==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();if(ev.shiftKey)actions.redo();else actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()
  if(!modal.open&&!ev.altKey&&!ev.isComposing&&ev.key.toLowerCase()==='t'){ev.preventDefault();go('tools');$('#toolSearch').focus();return}
- if(ev.key==='/'&&!modal.open){ev.preventDefault();if(page==='tools'){$('#toolSearch').focus();return}if(page==='atlas'){$('#atlasFind').focus();return}if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
+ if(ev.key==='/'&&(!modal.open||profiles.split())){ev.preventDefault();if(page==='tools'){$('#toolSearch').focus();return}if(page==='atlas'){$('#atlasFind').focus();return}if(page==='library'){library.focusSearch();return}if(!$('#query'))go('explore');$('#query').focus()}
  if(modal.open&&modal.classList.contains('partWindow')){
   if(ev.key==='ArrowLeft')$('[data-act=prevPart]',modal)?.click()
   if(ev.key==='ArrowRight')$('[data-act=nextPart]',modal)?.click()
  }
- if(modal.open&&current){
+ if(modal.open&&current&&(!profiles.split()||modal.contains(ev.target))){
   if(ev.key==='ArrowLeft')step(-1)
   if(ev.key==='ArrowRight')step(1)
   if(ev.key.toLowerCase()==='s')actions.save(current)

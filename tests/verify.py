@@ -25,7 +25,7 @@ def main():
     for script in sorted(ROOT.glob("*.js")):
         run("node", "--check", script.name)
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
-    for name in ("check", "directories", "five", "clues", "ingredients", "drift", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "objects", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "vessels", "finder", "values"):
+    for name in ("check", "directories", "five", "clues", "ingredients", "drift", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "objects", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "vessels", "finder", "values", "profiles"):
         run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
     print(f"Forma checks passed in {time.monotonic() - start:.1f}s.")
 

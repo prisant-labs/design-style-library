@@ -17,6 +17,18 @@ Turn on **Infinite scroll** just above the first results or beside **Show more**
 
 The same setting works in Directory, Moodboard, Explore, the design index, Find by image and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.
 
+## Style profiles
+
+[![Natural History Illustration as a field notebook with the original plate and a record sleeve beside it](tour/profile.png)](https://projects.prisantlabs.com/design-style-library/#style/natural)
+
+Open [Y2K](https://projects.prisantlabs.com/design-style-library/#style/y2k) or [Natural History Illustration](https://projects.prisantlabs.com/design-style-library/#style/natural). Wide screens have a **Side by side** view. Pick another card or scroll through results while keeping the profile open. **Full page** gives the artwork more room. The copy icon shares a public link to the guide.
+
+- **Start with** previews a website, mobile app, desktop app or PDF using the current project. Stars mark suggested formats. Choose **Open … in Mixer** to apply the whole style. Use **View design brief** to read or download directions.
+- **Borrow one part** previews the change before you apply it. Try borrowing only the colors. The type, material and layout stay in place.
+- **Recreate** gives you colors to copy and practical guidance for type, materials and composition. **Related** shows four directions with reasons. **Play** offers exercises and links to relevant tools. A straight arrow takes you to another view. Outside sources open in a new tab.
+
+The book and record sleeve are Forma design concepts. These examples reuse library art and original drawings. They do not add works to the museum collection.
+
 ## Design tools
 
 [Open the visual tool finder](https://projects.prisantlabs.com/design-style-library/#tools) from Explore or any library. Search by what you want to do, then narrow by output. Try **transparent icon**, **brochure** or **night palette**. Use **T** to jump to Tools from the app, **/** to search and **Enter** to open the first match.

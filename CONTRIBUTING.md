@@ -28,6 +28,8 @@ For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.p
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
+For [style profiles](profiles.js), run `python tests/profiles.py` and `python tests/paging.py`. Check the [profile copy](catalog/README.md#style-profiles), the selected gallery card during reflow, Back from Mixer, nested dialogs and resizing in both directions. Check with a long title, a vector guide and a museum study. Shared links include only the public guide key.
+
 For [Value studio](values.js), run `python tests/values.py` and follow the [drawing format](catalog/README.md#value-studio). Check the outlines in Overlay, especially at the edges. Preview a worksheet on both A4 and US Letter. Check that a stroke, a new ground and a cleared page can each be undone. Verify that the grid, reference and trace never appear in the drawing downloads.
 
 For [Find by image](finder.js), run `python tests/finder.py`. Test the chooser, paste, an unreadable file, a transparent area and the Back button. Check the [museum details](catalog/README.md#find-by-image) offline in all four entry pages. Keep filenames, local pixels and image filter text out of URLs, history, requests, storage and saved projects. Use only museum examples for public screenshots.

@@ -508,7 +508,7 @@ const library=(()=>{
   },{once:true})
  }
  function chooseRow(key){
-  if(innerWidth<800){showDetail(key);return}
+  if(innerWidth<800||profiles.split()){showDetail(key);return}
   selected=key
   const old=$('.currentRow')
   old?.classList.remove('currentRow')
@@ -634,7 +634,7 @@ const library=(()=>{
   if(d.open)openGroups.add(d.dataset.group);else openGroups.delete(d.dataset.group)
  },true)
  document.addEventListener('keydown',ev=>{
-  if(page!=='library'||modal.open||!book||!ev.target.matches('.rowName'))return
+  if(page!=='library'||modal.open&&!profiles.split()||!book||!ev.target.matches('.rowName'))return
   if(!['ArrowDown','ArrowUp','ArrowRight'].includes(ev.key))return
   ev.preventDefault()
   if(ev.key==='ArrowRight')return showDetail(ev.target.dataset.value)

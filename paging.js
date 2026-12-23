@@ -2,11 +2,12 @@
    Each owner appends only its next batch. No replacement of focused cards. */
 const paging=(()=>{
  let main,dialog,picture,peek,visit=0
+ const restoration=history.scrollRestoration
  const supported=typeof IntersectionObserver==='function'
  const enabled=()=>supported&&S.infinite===true
  const toggle=()=>'<label class="flowToggle"><input type="checkbox" role="switch" '+(enabled()?'checked':'')+'><i aria-hidden="true"></i>Infinite scroll</label>'
  function active(){
-  const feed=modal.open?dialog:$('#pictureSearch[open]')?picture:main
+  const feed=modal.open&&!profiles.split()?dialog:$('#pictureSearch[open]')?picture:main
   return feed?.end.isConnected?feed:null
  }
  function stop(feed){
@@ -97,17 +98,31 @@ const paging=(()=>{
  // Keep Back local to an inspected card. Only a transient number goes into
  // history. The live grid, unsaved filters and scroll position stay in this tab.
  function inspect(key,button){
-  if(!enabled()||!button||modal.open||!main?.end.isConnected||!main.start.parentElement.contains(button))return
+  if(!button)return
+  const guide=!!item(key)?.art&&(page==='explore'||page==='library')&&content.contains(button)&&!$('#clues')
+  if(!guide&&(!enabled()||!main?.end.isConnected||!main.start.parentElement.contains(button)))return
+  if(modal.open&&!(profiles.split()&&guide&&!history.state?.flowDetail)){
+   if(profiles.split()&&peek&&history.state?.flowDetail===peek.id&&content.contains(button)){
+    peek.key=key;peek.button=button
+   }
+   return
+  }
   const id=++visit
-  peek={id,feed:main,url:location.href,key,top:scrollY}
+  peek={id,url:location.href,key,button,top:scrollY,guide}
   history.replaceState({...history.state,flowAt:id},'')
+  // The gallery can move while a guide is open. Restore the latest row
+  // ourselves on Back instead of letting the browser revisit the first card.
+
+  if(guide)history.scrollRestoration='manual'
   history.pushState({flowDetail:id},'')
+  if(guide)history.scrollRestoration=restoration
  }
  function restore(){
-  if(!peek||peek.url!==location.href||peek.feed!==main||!main?.end.isConnected)return false
+  if(!peek||peek.url!==location.href||!(peek.guide?$('#results,#libList'):main?.end.isConnected))return false
   if(history.state?.flowAt===peek.id){
    hide()
-   window.scrollTo(0,peek.top)
+   align()
+   if(peek.button?.isConnected)peek.button.focus({preventScroll:true})
    return true
   }
   if(history.state?.flowDetail===peek.id){
@@ -126,9 +141,35 @@ const paging=(()=>{
   if(!modal.open){
    stop(dialog);dialog=null
    if(picture?.end.isConnected)sync(picture)
-   if(peek&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]'))history.back()
+   if(peek&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]')){
+    align()
+    history.back()
+   }
   }
   if(main?.end.isConnected)sync(main)
  },true)
- return {mount,inspect,restore}
+ function beforeClose(){
+  if(!profiles.split()||!peek?.guide||![history.state?.flowDetail,history.state?.flowAt].includes(peek.id))return
+  // Anchor a scrolled grid across the change of column width.
+  const visible=el=>{
+   if(!el?.isConnected)return false
+   const r=el.getBoundingClientRect()
+   return r.bottom>0&&r.top<innerHeight&&r.width
+  }
+  const anchor=visible(peek.button)?peek.button:$$('.cover,.lOpen,.rowName',content).find(visible)
+  if(!anchor)return
+  peek.button=anchor
+  peek.row=anchor.getBoundingClientRect().top
+ }
+ function align(){
+  if(peek.row!=null&&peek.button.isConnected){
+   peek.top=Math.max(0,scrollY+peek.button.getBoundingClientRect().top-peek.row)
+   peek.row=null
+  }
+  window.scrollTo(0,peek.top)
+ }
+ function reconnect(card){
+  if(peek&&history.state?.flowDetail===peek.id)peek.button=card
+ }
+ return {mount,inspect,restore,beforeClose,reconnect}
 })()
