@@ -124,7 +124,25 @@ for v in works+guides:
  if v.get('image') or v.get('art',{}).get('work') or v.get('art',{}).get('sheet') or v.get('art',{}).get('vector'):
   signal=built['vision'][v['key']]
   assert [len(signal[k]) for k in ('tone','edge','angle','texture')]==[16,16,6,5]
-assert [t.get('example') for t in built['dictionary']]==[connections.get(t['key']) for t in index]
+assert 'dictionary' not in built
+manifest=built['researchIndex']
+payload=json.loads(Path('terms.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
+assert payload['edition']==manifest['edition'] and manifest['count']==len(index)
+assert manifest['groups']==list(dict.fromkeys(t['group'] for t in index))
+assert all(re.fullmatch(r'aat-[0-9]{9}',t['key']) for t in index)
+expected=[dict(t,example=connections[t['key']]) if t['key'] in connections else t for t in index]
+assert payload['entries']==expected
+fields={'title':'name','technique':'technique','culture':'place'}
+picks=read('index-picks')
+assert len(picks)==6 and manifest['picks']==[connections[k]['work'] for k in picks]
+for work in manifest['picks']:
+ assert asset('assets/index/'+work+'.webp').stat().st_size<80000
+assert len(manifest['links'])==len(connections)
+for t in expected:
+ if 'example' in t:
+  work,field=t['example']['work'],t['example']['field']
+  assert objects[work][fields[field]]
+  assert manifest['links'][work]==dict(key=t['key'],name=t['name'],field=field)
 aliases=[s.lower() for g in guides for s in g['aliases']]
 print('Guides',len(guides),'Aliases',len(aliases),len(set(aliases)),'distinct')
 print('Index',Counter(v['group'] for v in index))

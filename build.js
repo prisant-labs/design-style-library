@@ -85,7 +85,16 @@ const dictionary=load('catalog/lexicon.json')
 const connections=load('catalog/connections.json')
 for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]
 const register=[0,9,47,95,121,168,198,241,285,327,357,395].map(i=>works[i].key)
-const data={guides,works,dictionary,media,register,vision,pairs,diagramLicense:read('LICENSE')}
+const researchIndex={
+ count:dictionary.length,
+ groups:[...new Set(dictionary.map(t=>t.group))],
+ links:Object.fromEntries(dictionary.filter(t=>t.example).map(t=>[t.example.work,{key:t.key,name:t.name,field:t.example.field}])),
+ edition:require('node:crypto').createHash('sha256').update(JSON.stringify(dictionary)).digest('hex').slice(0,12)
+}
+// Classic script for both local files and the hosted edition. Its version follows the records.
+output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
+researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
+const data={guides,works,researchIndex,media,register,vision,pairs,diagramLicense:read('LICENSE')}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))

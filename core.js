@@ -1,6 +1,7 @@
 "use strict"
-const {guides,works,dictionary,media}=LIBRARY
-const byKey=new Map([...guides,...works,...dictionary].map(v=>[v.key,v]))
+const {guides,works,media}=LIBRARY
+const dictionary=[]
+const byKey=new Map([...guides,...works].map(v=>[v.key,v]))
 const item=id=>byKey.get(id)
 const $=(s,scope=document)=>scope.querySelector(s)
 const $$=(s,scope=document)=>Array.from(scope.querySelectorAll(s))
@@ -55,7 +56,10 @@ const mediumNames={w:'Website',m:'Mobile app',d:'Desktop app',p:'PDF'}
 const mediumIcons={w:'website',m:'mobile',d:'desktop',p:'pdf'}
 const vocab=Object.fromEntries(guides.map(g=>[g.key,fmt([g.name,g.family,...g.aliases,...tags(g),...(g.look?[item(g.art.work).place,item(g.art.work).technique]:[]),g.layout,g.font].join(' '))]))
 const workText=w=>fmt([w.name,w.place,w.artist,w.technique,w.family,w.date,w.accession].join(' '))
-const lexText=v=>fmt([v.name,v.group,v.path.join(' '),v.description].join(' '))
+function lexText(v){
+ const w=v.example&&item(v.example.work)
+ return fmt([v.name,v.group,v.path.join(' '),v.description,w?.name,w?.artist,w?.technique,w?.place].join(' '))
+}
 const blobs=new Map(works.map(w=>[w.key,workText(w)]))
 const words=s=>fmt(s).split(' ').filter(Boolean)
 function parse(s){
@@ -92,9 +96,18 @@ function rank(q,filters={}){
 function queryCollection(arr,q){
  const s=fmt(q)
  if(!s)return arr
- if(arr===dictionary&&!blobs.has(arr[0].key))for(const v of arr)blobs.set(v.key,lexText(v))
+ if(arr===dictionary&&arr.length&&!blobs.has(arr[0].key))for(const v of arr)blobs.set(v.key,lexText(v))
  const wt=words(s).filter(t=>t.length>1)
- return arr.filter(i=>wt.length?wt.every(t=>blobs.get(i.key).includes(t)):blobs.get(i.key).includes(s)).sort((a,b)=>Number(fmt(b.name).includes(s))-Number(fmt(a.name).includes(s)))
+ const found=arr.filter(i=>wt.length?wt.every(t=>blobs.get(i.key).includes(t)):blobs.get(i.key).includes(s))
+ // Keep catalog order within each group. Normalize each name just once per search.
+ const buckets=[[],[],[],[]]
+ for(const g of found){
+  const name=fmt(g.name)
+  let i=name.includes(s)?2:3
+  if(arr===dictionary&&name.startsWith(s))i=fmt(g.name.split(' (')[0])===s?0:1
+  buckets[i].push(g)
+ }
+ return buckets.flat()
 }
 function distance(a,b){
  return (a.layout!==b.layout)*4+(a.font!==b.font)*2+(bright(a.palette[0])!==bright(b.palette[0]))*1.5+Math.abs(a.density-b.density)+(a.family!==b.family)*2+(a.era!==b.era)-a.moods.filter(t=>b.moods.includes(t)).length-a.materials.filter(t=>b.materials.includes(t)).length
@@ -109,6 +122,12 @@ function five(origin,hold='',pool=guides){
   seen.push(candidates.shift())
  }
  return [origin,...seen.slice(1).sort((a,b)=>distance(a,origin)-distance(b,origin))]
+}
+// Use small individual cover crops in the grid. The inspector keeps the original art.
+function thumb(g){
+ if(g.image)return artView(g)
+ const alt=g.art.alt||(g.art.work?g.name+' · '+g.look:g.name+' illustration')
+ return '<span class="art" style="background:'+g.palette[0]+'"><img loading="lazy" decoding="async" src="assets/covers/'+g.key+'.webp" alt="'+e(alt)+'"></span>'
 }
 function artView(g,cls=''){
  if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`

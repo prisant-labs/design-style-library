@@ -92,6 +92,14 @@ Filter by **Guide features** to see [the eighteen editable SVGs](https://project
 
 Select a numbered detail for a closer look. Try the deliberate mistake and repair it. Download SVG saves the current illustration with the selected observation and source links in its description. Use in Mixer takes the guide’s structure or material into the chosen medium, replaces that slot and locks it. The other ingredients stay in place. The study sliders affect only the drawing.
 
+## Words in pictures
+
+Start with [a dark hillside reflected in water](https://projects.prisantlabs.com/design-style-library/#style/aat-300053233). Which word in the museum record connects it to the Getty definition? Inspect the print, borrow its colors or copy both sources to a design brief.
+
+The [picture index](https://projects.prisantlabs.com/design-style-library/#index/pictures) pairs 234 terms with 234 works already in the library. Filter by the field that supplied the wording. See matches in [technique descriptions (93)](https://projects.prisantlabs.com/design-style-library/#index/pictures/technique), [titles (90)](https://projects.prisantlabs.com/design-style-library/#index/pictures/title) or [places and periods (51)](https://projects.prisantlabs.com/design-style-library/#index/pictures/culture). Some matches use a singular or a hyphenated spelling. Treat each as a research lead. The museum and Getty make independent cataloging decisions.
+
+Turn **With artwork** off to search the [full index](https://projects.prisantlabs.com/design-style-library/#index). Try a work title such as “Tomb with Sphinxes” or an artist’s name to find linked entries. Share a field with its address or use **Copy public link** on an individual entry. Search text and category choices stay out of those links.
+
 ## Test a design with 200 records
 
 In [Mixer](https://projects.prisantlabs.com/design-style-library/#mixer), choose **Field survey · 200** from the content menu. Select **Last** to visit West spit. Step back with the up arrow and watch the shoreline move. The maps show a fictional survey. Switch between phone, desktop and website to see whether the same caption is still easy to find.

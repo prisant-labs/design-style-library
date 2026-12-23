@@ -19,6 +19,14 @@ The index comprises 1,024 style and school records, 469 image-making entries, 41
 
 The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a term to an object. The guide palette order is ground, text, accent, secondary. The renderer may adjust foreground values for contrast. Museum colors are six clusters from sampled web-image pixels in descending frequency. The edge array estimates row-to-row brightness change in each vertical third of the image. The artwork, its mount and the photographic backdrop all affect those measurements.
 
+## Design index
+
+Keep [the vocabulary](lexicon.json), [the connections](connections.json) and [object records](objects.json) separate. A connection cites one work and one field. Use `technique` for the medium, `title` for the work’s `name` or `culture` for `place`. Check the wording against the museum record. Each work currently has at most one connection. Shared language alone cannot establish the attribution of an object.
+
+The [opening selection](index-picks.json) lists six linked term keys in display order with crop positions. Run `node tools/gallery.cjs --missing` with Sharp for new thumbnails or regenerate covers for crop changes. Check [the previews](../assets/index) against their CC0 sources and retain the credits on the object records.
+
+Run `node build.js` after editing these files. Commit both `data.js` and `terms.js` when changed. The former contains counts, categories, selected works and reverse links. The latter contains the searchable terms with connections and loads on first use. Both carry the same content identifier. Keep both beside the HTML files for local use. Run `python tests/research.py` and verify each match highlights the right words.
+
 ## Add a guide
 
 1. Append one row to [additions.txt](additions.txt) following the header. Give it a new lowercase key made of letters, digits and hyphens, four six-digit hex colors without the hash, an existing font category, and one or more medium letters. Use w for website, m for mobile, d for desktop and p for PDF. Include a credible reference and record any material rights conditions.

@@ -26,6 +26,8 @@ Run `node build.js` after authoring changes. Review the generated diff before st
 
 For guide keys or cover images that change, regenerate the [Atlas](catalog/README.md#atlas) after the covers. Run `python tests/atlas.py` to check map coverage, filters, keyboard and pointer selection, links, paper output, saved guides and Mixer. Review the field sheet in print preview and compare phone and desktop widths.
 
+For [index changes](catalog/README.md#design-index), run `python tests/research.py`. Test a delayed or unavailable `terms.js`, a saved entry after reload, a link in both directions and export of the complete collection. Opening Explore, Atlas or a museum work should not request the full dictionary.
+
 ## Send a change
 
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.

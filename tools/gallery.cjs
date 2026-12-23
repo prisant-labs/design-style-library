@@ -11,6 +11,14 @@ const labels={w:'Web',d:'Desktop',m:'Mobile',p:'Print'}
 const slug=s=>s.toLowerCase().replace(/[&,]/g,'').replaceAll(' ','-')
 async function build(){
  if(covers)fs.mkdirSync('assets/covers',{recursive:true})
+ const picks=require('../catalog/index-picks.json'),links=require('../catalog/connections.json')
+ if(covers)fs.mkdirSync('assets/index',{recursive:true})
+ for(const [key,position] of Object.entries(picks)){
+  const w=works.get(links[key].work),dest='assets/index/'+w.key+'.webp'
+  if(covers&&(!process.argv.includes('--missing')||!fs.existsSync(dest))){
+   await sharp(w.image).resize(384,292,{fit:'cover',position}).webp({quality:81}).toFile(dest)
+  }else if(!fs.existsSync(dest))throw Error('Missing index cover '+dest)
+ }
  const sorted=guides.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'))
  const families=[...new Set(guides.map(g=>g.family))].sort()
  const count=kind=>guides.filter(g=>g.art[kind]).length

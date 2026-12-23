@@ -1,0 +1,89 @@
+.wordWait{padding:40px 0}
+.wordHint{display:flex;width:100%;justify-content:flex-start;gap:14px;text-align:left;margin-bottom:24px;border:1px solid var(--line);border-radius:10px;padding-right:16px}
+.wordHint .art{width:86px;flex:none;border-radius:9px 0 0 9px;align-self:stretch}
+.wordHint .ic{margin-left:auto}
+.wordHint span:not(.art){padding:6px 0;min-width:0}
+.wordHint strong{display:block;overflow-wrap:anywhere;margin-top:3px;font-size:16px;letter-spacing:-.02em}
+.wordHint:hover{background:var(--soft)}
+.wordCard .cover[data-id="aat-300053296"] img,.wordPick[data-id="aat-300053296"] img{object-position:50% 0}
+.wordShelf,.wordFilters{margin-top:32px}
+.wordShelf .text{display:inline-flex;align-items:center;gap:7px}
+.wordStrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);margin:14px 0 22px}
+.wordPick{display:block;text-align:left;font-size:clamp(15px,1.2vw,21px);letter-spacing:-.03em;overflow-wrap:anywhere}
+.wordPick .art{aspect-ratio:1.32;border-radius:10px;margin-bottom:10px}
+.wordPick:hover strong,.wordLink:hover strong,.wordDetail .studyFull:hover strong{color:#b23114}
+.wordPick:hover .art{outline:2px solid var(--ink);outline-offset:2px}
+.wordFilters p{margin-bottom:16px}
+.wordFilters .line{gap:8px}
+.wordFilters button{gap:9px;min-height:40px;padding:0 14px;border-radius:22px}
+.wordFilters button span{font:12px/1 DMMono;opacity:.8}
+.wordCount{margin:10px 0}
+.wordGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(278px,100%),1fr));gap:32px var(--gap)}
+.wordCard .art{aspect-ratio:1.18}
+.wordCard small{display:block;line-height:1.4;margin-top:5px}
+.wordCard .meta{margin-top:10px}
+.wordCard .bookmark{margin:-5px -5px 0 0}
+.wordLink{width:100%;margin:14px 0;padding:12px 17px;border:1px solid var(--line);border-radius:12px;text-align:left;justify-content:space-between;gap:10px}
+.wordLink span{min-width:0}
+.wordLink strong{display:block;overflow-wrap:anywhere;font-size:18px;margin-top:4px;letter-spacing:-.02em}
+.wordLink:hover{border-color:currentColor}
+.wordDetail>div{min-width:0;overflow-wrap:anywhere}
+.wordDetail .studyFull{margin:0;overflow-wrap:anywhere}
+.wordDetail .studyFull .art{aspect-ratio:1.12;max-height:56vh;background:#ebe8e2}
+.wordDetail .studyFull img{object-fit:contain}
+.wordDetail .studyFull strong{font-size:21px;letter-spacing:-.028em}
+.wordDetail .line{gap:8px}
+.wordDetail .soft{padding-block:7px;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.wordSource{margin-top:22px;padding:14px 18px;background:var(--soft);border-radius:10px}
+.wordSource p{font-size:18px;line-height:1.4;font-weight:520;letter-spacing:-.015em;color:var(--ink)}
+.wordSource small{color:#53534c}
+.wordSource mark{background:#ffd090;color:#30251b}
+@media(max-width:940px){
+ .wordStrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .wordPick .art{aspect-ratio:1.6}
+ .wordGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .wordGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+ .wordShelf h2,.wordFilters h2{font-size:21px}
+ .wordShelf,.wordFilters{margin-top:24px}
+ .wordStrip{gap:12px}
+ .wordPick .art{aspect-ratio:1;margin-bottom:5px;border-radius:7px}
+ .wordPick{font-size:14px}
+ .wordFilters button{font-size:13px;min-height:36px;padding:0 11px;gap:6px}
+ .wordCard small{font-size:12px}
+ .wordCard .art{aspect-ratio:1}
+ .wordCard .bookmark{margin:-6px -6px 0 0;width:32px;height:36px}
+ .wordDetail .studyFull .art{aspect-ratio:1.35}
+}
+@media(max-width:420px){
+ .wordCard .meta{display:block}
+ .wordCard{position:relative}
+ .wordCard .bookmark{position:absolute;top:6px;right:6px;margin:0;width:34px;height:34px;background:var(--paper);box-shadow:0 1px 6px #0002}
+ .wordCard .bookmark.saved{background:var(--ink);color:white}
+ .wordStrip{gap:10px}
+ .wordPick{font-size:13px}
+}
+@media(max-width:720px){
+ .tools:has(#refGroup){display:grid;grid-template-columns:auto minmax(0,1fr) 44px}
+ .tools:has(#refGroup) .search{grid-column:1/-1}
+ [data-act=randomTerm] span{display:none}
+ .wordIntro{font-size:14px;margin-bottom:14px}
+ .wordIntro:has(+.tools #illustrated:checked){display:none}
+ .wordFilters .line{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}
+ .wordFilters .line button{justify-content:space-between}
+ .wordFilters p{font-size:13px;line-height:1.35;margin:8px 0 14px}
+ .wordFilters{margin-top:18px}
+ .wordCount p{margin:0}
+ .wordCount{margin:8px 0}
+ .wordPick{align-self:start}
+ .wordCard .name{overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+ .tools #refGroup{width:100%;font-size:13px;padding-inline:6px}
+ .wordHint .art{width:64px}
+ .wordHint{gap:10px;padding-right:10px}
+ .wordHint strong{font-size:14px}
+ dialog:has(.wordDetail) .dialogbar{flex-wrap:wrap;gap:4px}
+ dialog:has(.wordDetail) .dialogbar .line{margin-left:auto}
+}
