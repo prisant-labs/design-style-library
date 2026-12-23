@@ -1,0 +1,69 @@
+.sgLaunch:has(.traceSwitch:only-child){flex:none}
+.sgLaunch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.sgLaunch .black{min-height:44px;border-radius:40px}
+.sgDialog .inside{padding:18px 24px 24px}
+.sgRoom{max-width:1130px;margin:auto}
+.sgPrints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sgPrints figure{margin:0;min-width:0}
+.sgPrints figcaption{margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:4px 10px;font-weight:620;font-size:17px;letter-spacing:-.025em}
+.sgPrints figcaption button{font-size:13px}
+.signalPicture{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:10px}
+.sgBench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,1fr);gap:30px;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.sgBench p{margin:0 0 10px;font-size:16px;line-height:1.4;color:var(--ink)}
+.sgInfo>small,.sgTool>small{display:block;line-height:1.4}
+.sgTimes{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
+.sgTimes label{font-weight:600;display:grid;gap:7px;font-size:13px}
+.sgTimes select,.sgTimes input{font:16px DMMono,monospace;background:#fff}
+.sgTimes select{min-width:70px}
+.sgTimes label:last-child{flex:1 1 145px}
+.sgTimes input{text-transform:uppercase;width:100%}
+.sgBench .line{gap:4px 14px}
+.sgBench .sgActions{margin:15px 0 9px;gap:9px}
+.sgActions .outline{min-height:38px;padding:0 12px}
+.sgActions .text{margin-left:6px}
+.sg-teletext .sgBench{grid-template-columns:auto minmax(0,1fr);max-width:760px;margin-inline:auto}
+.sgGrid{position:relative;display:grid;width:clamp(240px,31dvh,336px);max-width:100%;aspect-ratio:16/15;grid-template-columns:repeat(16,1fr);outline:2px solid #383934;touch-action:none;user-select:none}
+.sgGrid:is(:focus-within,:hover)::after{content:"";position:absolute;width:12.5%;height:20%;top:calc(var(--sg-y,0)*20%);left:calc(var(--sg-x,0)*12.5%);box-shadow:inset 0 0 0 2px #ee5a20;pointer-events:none}
+.sgClockSave{display:flex;align-items:center;margin-top:15px;gap:13px}
+.sgClockSave button{flex:none;padding:0 13px}
+.sgGrid button{touch-action:none;border-right:1px solid #dfdaca;border-bottom:1px solid #dfdaca;background:#fffbef;border-radius:0}
+.sgGrid button:nth-child(2n){border-right-color:#aaa590}
+.sgGrid button:is(:nth-child(n+33):nth-child(-n+48),:nth-child(n+81):nth-child(-n+96),:nth-child(n+129):nth-child(-n+144),:nth-child(n+177):nth-child(-n+192)){border-bottom-color:#aaa590}
+.sgGrid [aria-pressed=true]{background:#19242c;border-color:#263039}
+.sgGrid button:active{transform:none}
+.sgGrid button:hover{box-shadow:inset 0 0 0 2px #ed591d}
+.sgGrid button:focus-visible{outline:3px solid #ff6324;position:relative;z-index:2;outline-offset:-2px}
+.sgActual{display:flex;align-items:center;gap:12px;font:14px DMMono,monospace}
+.sgActual img{image-rendering:pixelated}
+.sgRidge{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.sgRidge label{display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px;border-radius:6px;font:14px DMMono,monospace;padding:6px 0}
+.sgRidge input{touch-action:none;appearance:auto;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;min-height:0;height:116px;width:100%;margin:0;padding:0;accent-color:#1e2634}
+.sgRidge .sgPoint{background:var(--soft)}
+.sgRidge .sgPoint input{accent-color:#c5411b}
+.sgLive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1110px){.sgLaunch{flex:0 1 205px;justify-content:flex-end}}
+@media(min-width:781px) and (max-height:920px){
+ .sgRoom{max-width:min(100%,111dvh)}
+ .sgPrints{max-width:calc(225dvh - 864px);min-width:min(670px,100%);margin:auto}
+ .sg-teletext .sgPrints{max-width:calc(205dvh - 780px)}
+ .sgBench{margin-top:6px;padding-top:12px}
+ .sgBench .sgActions{margin-top:8px}
+}
+@media(max-width:780px){
+ .sgLaunch{flex:auto;justify-content:flex-start;gap:6px}
+ .sgLaunch button{font-size:13px;padding:0 10px;min-height:40px}
+ .sgDialog .inside{padding:12px}
+ .sgPrints{gap:10px}
+ .sgPrints figcaption{display:block;font-size:14px;line-height:1.3;margin-top:7px}
+ .sgPrints figcaption button{display:flex;min-height:34px}
+ .sgBench,.sg-teletext .sgBench{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:5px;padding-top:12px}
+ .sgGrid{width:min(100%,336px,42dvh);margin:auto}
+ .sgBench p{font-size:14px}
+ .sgRidge small{font-size:11px}
+ .sgTimes{gap:8px}
+ .sgTimes label:last-child{min-width:126px}
+ .sgInfo .line{gap:6px 12px}
+ .sgActions .outline{font-size:13px;padding:0 9px}
+ .sg-teletext .sgBench p{font-size:13px}
+ .sgClockSave small{font-size:12px}
+}

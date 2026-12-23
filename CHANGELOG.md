@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Signal systems
+
+- Added six original illustrated guides and three hands-on comparisons. Forma now includes 156 guides, 24 editable vector originals and 21 visual pairs.
+- Draw one mark as a teletext mosaic and a one-bit icon. Change a ferry time on a split-flap board and a seven-segment clock. Draw a ridge as a punched card and a light-pen study.
+- Export new SVGs, a transparent icon, a twelve-point CSV or an offline clock that follows local time. The fictional destination stays out of shared links and Mixer recipes.
+
 ### Poster Bench
 
 - Set the same title on three original posters. Adjust the grid in Swiss Modernism, the frame in Art Nouveau and the foreground in Ukiyo-e. Inspect the geometry, try one ink and repair a deliberate mistake in each study.

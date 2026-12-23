@@ -1030,5 +1030,299 @@
       "description": "A winding river crosses a block grid. Patterned parcels repeat inside a boxed legend. A locator marks the fictional district.",
       "tip": "The title has a fixed column. The three patterns must still identify the parcels when you try Carbon ink."
     }
+  },
+  {
+    "key": "teletext",
+    "name": "Teletext Mosaic",
+    "family": "Signal systems",
+    "layout": "blocks",
+    "font": "mono",
+    "era": "1980s",
+    "density": 3,
+    "moods": [
+      "bright",
+      "graphic",
+      "nostalgic"
+    ],
+    "materials": [
+      "screen",
+      "light"
+    ],
+    "aliases": [
+      "videotext",
+      "teletext graphics",
+      "sixel mosaic",
+      "broadcast graphics",
+      "télétexte"
+    ],
+    "palette": [
+      "#060721",
+      "#fffbdb",
+      "#ffea32",
+      "#29e9eb"
+    ],
+    "best": [
+      "w",
+      "m",
+      "d"
+    ],
+    "rule": "Let text and picture share a square-edged rhythm. In this beacon, the color can change only after a group of two marks across and three down.",
+    "type": "Keep service number, section and page links on a fixed pitch. Use twice the height for a headline and leave a cell between fields.",
+    "materialNote": "Build a night signal from three bright horizontal bands. Leave a dark slot through the tower and repeat its width in the sea.",
+    "exercise": "Draw one diagonal ray. Move it down by one mark, then three. Which move changes the colors along its edge?",
+    "caution": "A change of hue in the middle of a character breaks the rule of this exercise. Move the boundary or redesign the ray.",
+    "variants": "Harbor bulletin / mountain forecast",
+    "refs": [
+      {
+        "name": "Teletext Art · The Teletext Canvas",
+        "url": "https://teletextart.co.uk/kb/the-teletext-canvas",
+        "note": "The introduction describes a page of 40 columns and 24 rows with mosaic characters divided into two by three blocks. This fictional coastal bulletin borrows that subdivision for its picture. The drawing omits the broadcast control codes."
+      }
+    ]
+  },
+  {
+    "key": "one-bit",
+    "name": "One-bit Icon",
+    "family": "Signal systems",
+    "layout": "plate",
+    "font": "grotesk",
+    "era": "1980s",
+    "density": 1,
+    "moods": [
+      "graphic",
+      "playful",
+      "precise"
+    ],
+    "materials": [
+      "paper",
+      "pixels"
+    ],
+    "aliases": [
+      "bitmap icon",
+      "one bit icon",
+      "1-bit graphics",
+      "graph paper icon",
+      "monochrome pictogram"
+    ],
+    "palette": [
+      "#fff2d1",
+      "#171f29",
+      "#f26d32",
+      "#9ab5a2"
+    ],
+    "best": [
+      "m",
+      "d",
+      "w"
+    ],
+    "rule": "Give every square one of two values. Open a channel of empty pixels through a heavy silhouette so the subject survives a reversal.",
+    "type": "Put the word label outside the pixel grid. Use a plain sans serif with wide openings and leave a full line between the symbol and its instructions.",
+    "materialNote": "Draw in solid ink on a pale grid, then swap foreground and ground. Keep the mark square at every enlargement.",
+    "exercise": "Close the slit under the lantern roof. Compare the tiny proof with the large one. Restore just enough light to separate roof and tower.",
+    "caution": "One isolated square can become a speck at actual size. Check the icon on both a light and a dark field before adding detail.",
+    "variants": "Toolbar mark / reversed wayfinding tile",
+    "refs": [
+      {
+        "name": "MoMA · Susan Kare, Graphic icon sketch, 1982–83",
+        "url": "https://www.moma.org/collection/works/188393",
+        "note": "MoMA describes Kare mapping each pixel to a square on graph paper. This new beacon uses an independent 16 by 15 grid so the very same drawing also fits a field of mosaic cells."
+      }
+    ]
+  },
+  {
+    "key": "split-flap",
+    "name": "Split-flap Board",
+    "family": "Signal systems",
+    "layout": "strips",
+    "font": "block",
+    "era": "1990s",
+    "density": 3,
+    "moods": [
+      "industrial",
+      "orderly",
+      "mechanical"
+    ],
+    "materials": [
+      "metal",
+      "plastic"
+    ],
+    "aliases": [
+      "departure board",
+      "split flap display",
+      "Solari board",
+      "flip board",
+      "flap indicator"
+    ],
+    "palette": [
+      "#191e22",
+      "#f4eedc",
+      "#f5ba3c",
+      "#9ab4ae"
+    ],
+    "best": [
+      "w",
+      "d",
+      "p"
+    ],
+    "rule": "Break every character across the same hinge. Group those joints into a single reading line that runs from departure time to destination.",
+    "type": "Set each capital on one tile. Keep the advance fixed when a narrow I follows a broad W. Use a quieter, smaller alphabet above the board.",
+    "materialNote": "Use a short highlight on each upper edge and a dark pin at either end of the seam. Reserve the warm tile for an exception with a word.",
+    "exercise": "Write an eight-letter destination, then replace it with a three-letter one. The departure time and the heading above the last column must stay still.",
+    "caution": "If the seam cuts away too much of a crossbar, a letter can change identity. Try H, E and F on adjacent tiles.",
+    "variants": "Ferry departures / hotel key rack",
+    "refs": [
+      {
+        "name": "MoMA · Solari di Udine, Split Flap Board Flight Information Display System, 1996",
+        "url": "https://www.moma.org/collection/works/91954",
+        "note": "The museum record identifies a flight information display. In this fictional ferry timetable, follow the hinge from a single character into a whole row. The orange status is a separate reading cue."
+      }
+    ]
+  },
+  {
+    "key": "seven-segment",
+    "name": "Seven-segment Display",
+    "family": "Signal systems",
+    "layout": "console",
+    "font": "mono",
+    "era": "1980s",
+    "density": 2,
+    "moods": [
+      "luminous",
+      "precise",
+      "technical"
+    ],
+    "materials": [
+      "light",
+      "plastic"
+    ],
+    "aliases": [
+      "seven segment LED",
+      "7-segment display",
+      "digital clock",
+      "segment numerals",
+      "LED timer"
+    ],
+    "palette": [
+      "#f04d25",
+      "#171420",
+      "#ffe4aa",
+      "#782715"
+    ],
+    "best": [
+      "m",
+      "d",
+      "w"
+    ],
+    "rule": "Keep seven angled bars in fixed positions. Vary which ones are lit. Leave a faint outline of the others to show the space a different digit could occupy.",
+    "type": "Use segments for the four numerals. Set the same time in ordinary figures underneath, with a small label to distinguish hours from minutes.",
+    "materialNote": "Separate the lit cores from the dim red wells. A narrow gap should remain between adjacent bars even at the brightest corner.",
+    "exercise": "Change 08:08 to 11:11. Does the second time hold the same position? Cover the large digits and find the time again.",
+    "caution": "Strong bloom can join a pair of bars and hide the difference between 3 and 9. Widen the joints before increasing brightness.",
+    "variants": "Desk clock / lap timer",
+    "refs": [
+      {
+        "name": "Analog Devices · Quick-Start, Driving 7-Segment Displays with the MAX6954",
+        "url": "https://www.analog.com/en/resources/design-notes/quickstart-driving-7segment-displays-with-the-max6954.html",
+        "note": "Figure 2 labels individual segments and the test mode turns every segment on. Compare the lit 8 with a 1. This clock is an illustration of the digit shapes."
+      }
+    ]
+  },
+  {
+    "key": "punch-card",
+    "name": "Punched-card Typography",
+    "family": "Signal systems",
+    "layout": "columns",
+    "font": "mono",
+    "era": "1960s",
+    "density": 3,
+    "moods": [
+      "archival",
+      "systematic",
+      "tactile"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "punched card",
+      "Hollerith card",
+      "punch card lettering",
+      "matrix type",
+      "keypunch"
+    ],
+    "palette": [
+      "#f7d5a0",
+      "#202c36",
+      "#bd392b",
+      "#30887b"
+    ],
+    "best": [
+      "d",
+      "p",
+      "w"
+    ],
+    "rule": "Give each observation a column. Put a readable digit above a single rectangular opening and line the hole up with a printed row number.",
+    "type": "Draw the top numerals on five dots across and seven down. Keep the narrow row labels solid so the two kinds of number cannot be mistaken for each other.",
+    "materialNote": "Let dark backing show through the slots. Save the printed red for the rules, the index and the cut corner.",
+    "exercise": "Mark a twelve-stop ridge on the card. Cover the top line and recover each digit by following the opening back to its row. Check against the drawing.",
+    "caution": "An empty column looks like missing data. A zero needs a real opening on the zero row.",
+    "variants": "Observation card / numbered stock ticket",
+    "refs": [
+      {
+        "name": "Computer History Museum · IBM 1401 project, Punched Card Typography Explained",
+        "url": "https://ibm1401.computerhistory.org/PunchedCardTypography.html",
+        "note": "Some punches printed a readable line at the top of the card using a five-by-seven dot matrix. This teaching card uses a simplified twelve-column decimal system with invented readings."
+      }
+    ]
+  },
+  {
+    "key": "light-pen",
+    "name": "Light-pen Drawing",
+    "family": "Signal systems",
+    "layout": "stage",
+    "font": "geo",
+    "era": "1960s",
+    "density": 2,
+    "moods": [
+      "technical",
+      "luminous",
+      "spatial"
+    ],
+    "materials": [
+      "screen",
+      "light"
+    ],
+    "aliases": [
+      "light pen",
+      "Sketchpad",
+      "interactive computer graphics",
+      "vector display",
+      "wireframe landscape"
+    ],
+    "palette": [
+      "#12132c",
+      "#b7ffed",
+      "#62d9ff",
+      "#d17eff"
+    ],
+    "best": [
+      "d",
+      "w",
+      "m"
+    ],
+    "rule": "Place a bright handle where a line can change direction. Dim the construction lines behind it and point the stylus at a single joint.",
+    "type": "Put the selected coordinate in a steady corner in aligned digits. Keep labels off the bright line so a steep change cannot run through the type.",
+    "materialNote": "Use a thin luminous edge over a cooler wire mesh. Draw each editable vertex as an open ring so its exact position stays visible.",
+    "exercise": "Move the third point without moving its neighbors. Trace just the two segments that meet it. Use the numbered readout to return it to its starting height.",
+    "caution": "If helpers and handles are equally bright, the adjustable point disappears. Fade the mesh and keep the foreground contour unbroken.",
+    "variants": "Terrain profile / curve editing surface",
+    "refs": [
+      {
+        "name": "Computer History Museum · Ivan Sutherland introduces Sketchpad",
+        "url": "https://www.computerhistory.org/tdih/january/7/",
+        "note": "The museum describes using a light pen to manipulate figures on a screen in 1963. This invented ridge borrows direct control of a point. Its colored mesh and readout are contemporary design choices."
+      }
+    ]
   }
 ]

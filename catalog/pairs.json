@@ -292,5 +292,53 @@
     "recipe": "001",
     "task": "Arrange a cast of twelve. First let the shoulders overlap into one group, then open up the gaps and offset every second row. Which version makes a missing member easier to spot?",
     "diagram": true
+  },
+  {
+    "key": "teletext",
+    "other": "one-bit",
+    "theme": "Pixels",
+    "question": "How small can a beacon get?",
+    "reads": [
+      "Pick out a group of six little blocks. The yellow roof fits into a single horizontal band of these groups. Move the top of the tower up by one square and watch where the color changes.",
+      "Look at the empty row just below the roof. It keeps the lantern distinct from the cap, even in the tiny black proof at the foot of the page."
+    ],
+    "traces": [
+      "M62 57H91V80H62Z M62 80H91V102H62Z M121 80H135V102H121Z",
+      "M59 55H139V65H59Z M199 170H208V179H199Z"
+    ],
+    "recipe": "010",
+    "task": "Build a forecast with an icon and a line of text. Let the page grid set the size of the symbol. Reserve a single clear opening that will survive the smallest version."
+  },
+  {
+    "key": "split-flap",
+    "other": "seven-segment",
+    "theme": "Digits",
+    "question": "What changes at the next minute?",
+    "reads": [
+      "The line through the time continues across the destination. Even a blank tile has the same hinge. Watch which tile has to turn when the minute changes.",
+      "Follow the last digit. An unlit bar is still visible. When a 6 becomes a 7, compare the bars that go dark with those that stay bright."
+    ],
+    "traces": [
+      "M18 74H284 M84 59V91H99V59Z",
+      "M222 68H253L250 97H219Z M219 97H250L247 127H216Z"
+    ],
+    "recipe": "010",
+    "task": "Set up a departures page. Give each time a fixed place, even at 11:11. Use a word alongside the strongest color so people can still spot the active call in grayscale."
+  },
+  {
+    "key": "punch-card",
+    "other": "light-pen",
+    "theme": "Coordinates",
+    "question": "Can you read a ridge through holes?",
+    "reads": [
+      "The sixth digit is an 8. Drop straight down to the slot, then follow that row left. The top line and the cutout record the same observation.",
+      "Find point six under the pen. Follow the pale edge through its neighbors. The slope changes on both sides if you move just that one point."
+    ],
+    "traces": [
+      "M133 39V78H23 M126 74H139V80H126Z",
+      "M103 100L123 69L143 79 M123 69V163"
+    ],
+    "recipe": "101",
+    "task": "Pair a profile with a plain table of readings. Keep the same ordering and labels. Check that a reader can verify the highest point without guessing from the picture."
   }
 ]

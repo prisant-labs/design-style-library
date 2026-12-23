@@ -40,7 +40,7 @@ with sync_playwright() as pw:
   for view in views:
    visit(view)
    shot('v-'+view)
-   assert results()==(703 if view=='wall' else 150)
+   assert results()==(709 if view=='wall' else 156)
    assert not errors,errors
   visit('directory')
   pg.keyboard.press('/')
@@ -69,14 +69,14 @@ with sync_playwright() as pw:
   tap('like','cabinet')
   assert keys()[0]=='cabinet'
   tap('reset')
-  assert results()==150
+  assert results()==156
   tap('savedViews')
   tap('restore','0')
   assert set(keys())==set(k)
   tap('reset')
   tap('source','all')
   tap('switch','Hue|Blue')
-  assert 0<results()<703
+  assert 0<results()<709
   tap('reset')
   tap('source','works')
   assert results()==601

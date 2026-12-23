@@ -1042,5 +1042,353 @@
         43
       ]
     }
+  },
+  "teletext": {
+    "alt": "A mosaic of 108 lit blocks on a five-band grid sits beside a fictional coastal forecast on a dark screen.",
+    "svg": "46dba33b653513b8da9285f47a618c5062384342368f34df8c415cc73b72f035",
+    "cover": "4ddb64f501291960e911dd9f521277be873df3b401dac455ab128887862ef8d0",
+    "signal": {
+      "tone": [
+        1,
+        6,
+        -5,
+        3,
+        2,
+        6,
+        -1,
+        -15,
+        12,
+        16,
+        -6,
+        -14,
+        4,
+        7,
+        -4,
+        -11
+      ],
+      "edge": [
+        8,
+        9,
+        4,
+        7,
+        6,
+        6,
+        10,
+        1,
+        6,
+        6,
+        6,
+        3,
+        7,
+        8,
+        8,
+        4
+      ],
+      "angle": [
+        30,
+        5,
+        13,
+        44,
+        4,
+        4
+      ],
+      "texture": [
+        49,
+        72,
+        30,
+        22,
+        54
+      ]
+    }
+  },
+  "one-bit": {
+    "alt": "A graph paper icon uses 108 dark pixels. A light version appears on black ink and three small proofs test the silhouette.",
+    "svg": "1083ce9fdf3caecba10633121faa1471778071cfba771e65467e522b1849ed3d",
+    "cover": "efdc139d76ee52270f02080ed1775243733219aab2d6378c7355354bfde4dbea",
+    "signal": {
+      "tone": [
+        19,
+        5,
+        8,
+        -1,
+        2,
+        -17,
+        -13,
+        -9,
+        5,
+        -24,
+        7,
+        3,
+        -2,
+        -13,
+        11,
+        18
+      ],
+      "edge": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        8,
+        11,
+        13,
+        5,
+        6,
+        7,
+        5,
+        5,
+        4,
+        6,
+        5
+      ],
+      "angle": [
+        44,
+        3,
+        9,
+        43,
+        1,
+        1
+      ],
+      "texture": [
+        179,
+        93,
+        25,
+        14,
+        40
+      ]
+    }
+  },
+  "split-flap": {
+    "alt": "A ferry departure board with hinged tiles. The top row reads 18:36 to EAST BAY with GO highlighted in amber.",
+    "svg": "eccd730cc79629cae14c50a9912af3a6dbe780d34e474f2fa52db15b4633004b",
+    "cover": "c0730ecfc64f403e5a57736bebbeafb55248823f9d74075f982e932fd7b87e85",
+    "signal": {
+      "tone": [
+        15,
+        16,
+        20,
+        19,
+        -8,
+        -8,
+        -9,
+        2,
+        -3,
+        1,
+        1,
+        -15,
+        -5,
+        -7,
+        -10,
+        -8
+      ],
+      "edge": [
+        8,
+        8,
+        6,
+        6,
+        6,
+        7,
+        6,
+        8,
+        7,
+        9,
+        9,
+        3,
+        5,
+        5,
+        4,
+        4
+      ],
+      "angle": [
+        31,
+        8,
+        8,
+        45,
+        3,
+        5
+      ],
+      "texture": [
+        80,
+        60,
+        35,
+        34,
+        31
+      ]
+    }
+  },
+  "seven-segment": {
+    "alt": "A cream desk clock on vermilion. Seven bright bars per numeral can light up to show 18:36. A small printed time repeats the display.",
+    "svg": "23ca95ed69c0bdf011424771e5227e42b03f5ae0b4984fab299864e19397d037",
+    "cover": "11ee8f977de9236e38a656036642975f671da884385be4827ace52bd31b1a4bc",
+    "signal": {
+      "tone": [
+        22,
+        23,
+        20,
+        19,
+        -15,
+        -17,
+        -21,
+        -6,
+        -9,
+        -14,
+        -16,
+        -2,
+        8,
+        2,
+        2,
+        4
+      ],
+      "edge": [
+        5,
+        7,
+        7,
+        5,
+        6,
+        8,
+        6,
+        9,
+        7,
+        8,
+        8,
+        9,
+        5,
+        3,
+        2,
+        5
+      ],
+      "angle": [
+        34,
+        8,
+        6,
+        48,
+        2,
+        2
+      ],
+      "texture": [
+        89,
+        52,
+        19,
+        19,
+        107
+      ]
+    }
+  },
+  "punch-card": {
+    "alt": "A clipped card with a line of dot-matrix figures and one open slot per column. The heights from left to right are 2, 3, 6, 4, 5, 8, 7, 4, 2, 3, 5, 1.",
+    "svg": "d799436bf521b9c3f50bf665b22f664c7fbd2616e96bcb2922d525de46ce5b1e",
+    "cover": "4b62755e516d22a1143e5c43d3df6214eb701a1eda731cb58557ac82bbecdd48",
+    "signal": {
+      "tone": [
+        -15,
+        -9,
+        -2,
+        -13,
+        5,
+        17,
+        19,
+        7,
+        5,
+        19,
+        18,
+        5,
+        -21,
+        -13,
+        -9,
+        -12
+      ],
+      "edge": [
+        6,
+        9,
+        4,
+        5,
+        6,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        7,
+        8,
+        9,
+        7
+      ],
+      "angle": [
+        28,
+        5,
+        10,
+        51,
+        3,
+        3
+      ],
+      "texture": [
+        174,
+        53,
+        23,
+        28,
+        88
+      ]
+    }
+  },
+  "light-pen": {
+    "alt": "A stylus points to vertex 6 of a luminous ridge at height 8. The twelve heights are 2, 3, 6, 4, 5, 8, 7, 4, 2, 3, 5, 1.",
+    "svg": "00437acdcaf9e2ae04dfe9267108b3682959c090c14e7d132d02d61e3f88ebc7",
+    "cover": "a9691941a6375215c013b8000415db70d07d5110eb237e8533189d7fcb024d07",
+    "signal": {
+      "tone": [
+        -6,
+        -11,
+        -10,
+        -9,
+        -9,
+        26,
+        22,
+        -6,
+        3,
+        17,
+        35,
+        3,
+        -14,
+        -11,
+        -12,
+        -18
+      ],
+      "edge": [
+        7,
+        3,
+        3,
+        5,
+        4,
+        12,
+        9,
+        4,
+        6,
+        5,
+        14,
+        9,
+        5,
+        6,
+        6,
+        3
+      ],
+      "angle": [
+        27,
+        18,
+        13,
+        27,
+        7,
+        8
+      ],
+      "texture": [
+        44,
+        29,
+        12,
+        12,
+        48
+      ]
+    }
   }
 }

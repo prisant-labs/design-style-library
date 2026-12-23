@@ -90,7 +90,7 @@ const pairs=(()=>{
    ${navigation()}
    <div class="pairHead"><div><h1>${e(active.question)}</h1>
     ${active.diagram?'<p>Move either slider to reveal the structure of both pictures.</p>':''}</div>
-    ${btn('traces','<span></span>Trace the lines','traceSwitch','','','aria-pressed="false" aria-controls="pairArt"')}
+    <div class="sgLaunch">${signals.launch(active.key)}${btn('traces','<span></span>Trace the lines','traceSwitch','','','aria-pressed="false" aria-controls="pairArt"')}</div>
    </div>
    <div class="pairStage" id="pairArt">${html(studies,picture)}</div>
    <div class="pairLab">
@@ -116,6 +116,14 @@ const pairs=(()=>{
   revealRecord($('[data-proof="pair"]'))
   content.focus({preventScroll:true})
   window.scrollTo(0,0)
+  if(position==='edit'&&signals.enabled(active.key)){
+   $('[data-act=openSignal]',content).focus({preventScroll:true})
+   signals.open(active.key)
+   const before=location.hash
+   modal.addEventListener('close',()=>{
+    if(page==='pair'&&location.hash===before)history.replaceState({},'',address())
+   },{once:true})
+  }
   return true
  }
 
