@@ -12,6 +12,7 @@ Open [Forma](../index.html) directly. The app and its browser storage work local
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
+| [posters.json](posters.json) | An adjustable poster composition attached to an existing guide | 3 |
 | [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
@@ -67,6 +68,14 @@ A link like [the screen without its flowers](../index.html#layers/rinpa/101) sho
 The three pilots use [lessons.json](lessons.json). Each key matches one guide. Include an accessible description of the illustration, three presets, a labeled slider with minimum, maximum and initial value, three details with percentage coordinates, a deliberate error and its repair, source links with specific observations and a transfer to each of the four media. Use role 1 for material and color or 2 for structure. Keep original artwork separate from documented examples. A citation links to the source and grants no permission to copy its artwork.
 
 Add a renderer in [plates.js](../plates.js) and controls in [lessons.js](../lessons.js). The saved SVG uses the same geometry as the study. It includes the active observation and source links in its description. Keep SVG downloads self-contained, with no scripts or remote assets. Run `node build.js`, then cover the controls, exported document, device widths, keyboard use and Mixer transfer in [the browser checks](../tests/lessons.py). A study extends its guide without increasing the collection count.
+
+### Poster Bench
+
+The three [poster records](posters.json) extend existing guides without changing their covers or counts. Each pairs an original illustration with a structural decision, a scale with named endpoints, a trace, a failure and repair, a new application and observations linked to sources. The sources inform the studies. No artwork from them is embedded. The project’s MIT license accompanies the drawings. The existing Print Room uses a different set of fixed illustrations.
+
+Keep the order of [composition.js](../composition.js) settings stable. A [settings link](../index.html#compose/wood/1-52-62/color/trace) starts with the guide to show first. Its three values always give the zero-based grid column, inward bend and foreground adjustment in that order. Use `color` or `mono`, then optionally `trace`, `platform` or `night`. The last two can append a guide key for a closer view. Leave project copy, draft lettering and test errors out of links.
+
+The screen, editable SVG, raster export, station scene and printable sheets use the same geometry. Keep all SVG identifiers unique within the combined scene. Use portable fonts and test the longest words on each layout. Check foreground silhouettes against the lettering, the caption against the frame and the long axis against the grid. One ink is a tonal study. Low light is a visual approximation. Neither predicts a specific printer or installation.
 
 ### Night Archive
 

@@ -27,6 +27,11 @@
   "variants": "Swiss poster / text-only timetable",
   "refs": [
    {
+    "name": "Letterform Archive · Legacies of Swiss Style",
+    "url": "https://letterformarchive.org/news/legacies-of-swiss-style-tyografische-monatsblatter/",
+    "note": "Emil Ruder’s January 1961 issue of Typografische Monatsblätter explored Univers. Look for the contrast between an orderly grid and the unequal areas reserved for different sizes of type."
+   },
+   {
     "name": "Swiss Style · When Design",
     "url": "https://whendesign.art/swiss-style",
     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
@@ -54,6 +59,29 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
    "panel": 1
+  },
+  "poster": {
+   "title": "Move the spine",
+   "description": "Heavy type shares an axis with a fan of asymmetric leaves.",
+   "control": "Grid column",
+   "maximum": 4,
+   "initial": 1,
+   "ends": [
+    "Flush left",
+    "Halfway"
+   ],
+   "test": "Follow the left edge of the title down through the leaves to the caption. Moving this one axis changes the size of the type and the balance of the two halves.",
+   "trace": "Eight equal columns. The solid line joins the two blocks of type to the hinge of the fan.",
+   "mistake": "The caption slipped half a column. It looks nearly aligned, so your eye keeps trying to correct it.",
+   "repair": "Return the small line to the headline axis. Check the alignment in one ink.",
+   "application": "On a schedule, give times a fixed column. Pin the event name and room to the same second edge even when one wraps.",
+   "sources": [
+    [
+     "Letterform Archive · Legacies of Swiss Style",
+     "https://letterformarchive.org/news/legacies-of-swiss-style-tyografische-monatsblatter/",
+     "Emil Ruder’s January 1961 issue of Typografische Monatsblätter explored Univers. Look for the contrast between an orderly grid and the unequal areas reserved for different sizes of type."
+    ]
+   ]
   }
  },
  {
@@ -82,9 +110,14 @@
   "variants": "Harbor landscape / night print",
   "refs": [
    {
-    "name": "The Met · woodblock prints",
+    "name": "Van Gogh Museum · Inspiration from Japan",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/inspiration-from-japan",
+    "note": "The museum discusses enlarged foreground objects and abrupt cuts at the edge of Japanese prints. Look at the scale of the tree in the plum orchard example after Hiroshige."
+   },
+   {
+    "name": "The Metropolitan Museum of Art · Woodblock Prints in the Ukiyo-e Style",
     "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style",
-    "note": "Study a printing process and actual objects before trying a landscape composition."
+    "note": "Edo-period prints included actors, city life and landscapes. Production involved a publisher, designer, carver and printer. This exercise studies distance in a landscape, one small part of that tradition."
    },
    {
     "name": "Letterform Archive",
@@ -110,6 +143,34 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
    "panel": 2
+  },
+  "poster": {
+   "title": "Crop the foreground",
+   "description": "Dark reeds rise close to the viewer. Beyond them a small sail crosses a band of water under hills and a round sun.",
+   "control": "Near scale",
+   "maximum": 100,
+   "initial": 62,
+   "ends": [
+    "Distant bank",
+    "At the water"
+   ],
+   "test": "Follow the sail, then bring the reeds closer. The boat stays the same size. A blade cut by the edge of the paper makes the space between them easier to feel.",
+   "trace": "The arc follows a single foreground reed. The horizon and the ring around the sail stay fixed.",
+   "mistake": "One reed crosses the sail. A small dark mark flattens the distance between the two planes.",
+   "repair": "Open a gap around the sail. Let the near silhouette break the frame somewhere else.",
+   "application": "On a book cover, pin the distant subject before cropping the near edge. Repeat the crop on the spine with the type outside the picture.",
+   "sources": [
+    [
+     "Van Gogh Museum · Inspiration from Japan",
+     "https://www.vangoghmuseum.nl/en/art-and-stories/stories/inspiration-from-japan",
+     "The museum discusses enlarged foreground objects and abrupt cuts at the edge of Japanese prints. Look at the scale of the tree in the plum orchard example after Hiroshige."
+    ],
+    [
+     "The Metropolitan Museum of Art · Woodblock Prints in the Ukiyo-e Style",
+     "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style",
+     "Edo-period prints included actors, city life and landscapes. Production involved a publisher, designer, carver and printer. This exercise studies distance in a landscape, one small part of that tradition."
+    ]
+   ]
   }
  },
  {
@@ -696,6 +757,11 @@
   "variants": "Botanical border / flowing silhouette",
   "refs": [
    {
+    "name": "The Metropolitan Museum of Art · Art Nouveau",
+    "url": "https://www.metmuseum.org/essays/art-nouveau",
+    "note": "From the 1880s to the First World War, Art Nouveau crossed the graphic and applied arts. The Met traces its whiplash curves in part to studies of plants and marine life."
+   },
+   {
     "name": "Art Nouveau · When Design",
     "url": "https://whendesign.art/art-nouveau",
     "note": "Inspect the movement’s design vocabulary and compare it with dated artifacts. This atlas credits AI imagery."
@@ -724,6 +790,29 @@
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
    "panel": 1
+  },
+  "poster": {
+   "title": "Grow a frame",
+   "description": "Two curling stems, poppies and a halo enclose a light serif title.",
+   "control": "Inward bend",
+   "maximum": 100,
+   "initial": 52,
+   "ends": [
+    "Wide opening",
+    "Close embrace"
+   ],
+   "test": "Watch the waist of the two stems. The lettering shrinks as they close. Find the tightest bend that still gives the longest line room to breathe.",
+   "trace": "The dashed box marks the space left for type. Follow the two curves as they turn back toward the flowers.",
+   "mistake": "The frame grew after the words were set. The new stems cut across the reading area.",
+   "repair": "Recalculate the space between the stems first. Fit the words inside that opening.",
+   "application": "For a bilingual invitation, test the longer title before drawing the border. Keep a clear central panel when the design becomes a phone screen.",
+   "sources": [
+    [
+     "The Metropolitan Museum of Art · Art Nouveau",
+     "https://www.metmuseum.org/essays/art-nouveau",
+     "From the 1880s to the First World War, Art Nouveau crossed the graphic and applied arts. The Met traces its whiplash curves in part to studies of plants and marine life."
+    ]
+   ]
   }
  },
  {

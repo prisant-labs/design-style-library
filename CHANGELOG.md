@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Poster Bench
+
+- Set the same title on three original posters. Adjust the grid in Swiss Modernism, the frame in Art Nouveau and the foreground in Ukiyo-e. Inspect the geometry, try one ink and repair a deliberate mistake in each study.
+- Compare the posters on an illustrated station wall, view them up close in low light or download the scene. Save individual SVGs and PNGs or print a four-page folio. Share settings without the lettering.
+- Find these three guides under **Poster Bench** in the library filters. Each includes a source observation and a suggestion for applying the composition elsewhere.
+
 ### Night Archive
 
 - Explore all 601 museum works in 101 drawers. Scan the collection by color, follow palette matches to other drawers, find an accession number and pin a work for the return trip. Open the same mount from a museum record or its public link.

@@ -185,6 +185,7 @@ function showDetail(k){
  <h1>${e(g.name)}</h1><div class="line">${tags(g).map(t=>btn('tag',e(t),'tag',t)).join('')}</div>
  ${g.look?'<div class="observation"><small>LOOK CLOSELY · '+e(item(g.art.work).date)+'</small><p>'+e(g.look)+'</p>'+btn('inspect',icon('focus')+' Magnify detail','text',k)+' · '+btn('detail','Object record','text',g.art.work)+'</div>':''}
  <p class="leadText">${e(g.rule)}</p>
+ ${g.poster&&page!=='compose'?route('compose/'+k,'<span><small>Poster Bench</small>'+e(g.poster.title)+' with your own words</span>'+icon('arrow'),'studyInvite'):''}
  ${g.printRoom&&page!=='print-room'?route('print-room/'+k,'<span><small>Print Room</small>Set your own words in six illustrations</span>'+icon('arrow'),'studyInvite'):''}
  ${g.layers&&page!=='layers'?route('layers/'+k,'<span><small>Open layers</small>Take the illustration apart</span>'+icon('arrow'),'studyInvite'):''}
  ${page!=='pair'?pairs.invite(k):''}
@@ -196,7 +197,7 @@ function showDetail(k){
  <h3>Watch for</h3><p>${e(g.caution)}</p>
  <h3>Variations</h3><p>${e(g.variants)}</p>
  <h3>Start with</h3><div class="line">${html(g.best,m=>btn('launch',icon(mediumIcons[m])+mediumNames[m],'soft',k+'|'+m))}</div>
- <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
+ <h3>Reference paths</h3>${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.poster?.sources.some(s=>s[1]===r.url)||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}
  <small>Era and qualities describe this interpretation. Reference links lead to further reading.</small></div></div>`,'wide',extra)
 }
 function affinity(k){
@@ -259,6 +260,7 @@ function go(dest){
   dest='index'
  }
  if(dest==='atlas'||dest.startsWith('atlas/'))return atlas.open(dest,true)
+ if(dest==='compose'||dest.startsWith('compose/'))return posterBench.open(dest,true)
  if(dest==='print-room'||dest.startsWith('print-room/'))return printRoom.open(dest.split('/')[1],true)
  if(dest.startsWith('layers/')&&layers.open(dest.split('/')[1],dest.split('/')[2],true))return
  if(dest.startsWith('pair/')&&pairs.open(dest.slice(5),null,true))return
@@ -267,7 +269,7 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|recipe|atlas|index)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(lesson|pair|layers|print-room|compose|recipe|atlas|index)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -278,6 +280,7 @@ function urlChange(){
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
  if(r==='recipe')return parts.openCard(location.hash.slice(8))
  if(r==='atlas')return atlas.open(location.hash.slice(1))
+ if(r==='compose')return posterBench.open(location.hash.slice(1))
  if(r==='print-room')return printRoom.open(id)
  if(r==='layers'&&layers.open(id,to))return
  if(r==='pair'&&pairs.open(id,to,false,mode))return
@@ -314,7 +317,7 @@ const actions={
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
- ...driftActions,...pairs.actions,...layers.actions,...printRoom.actions,...atlas.actions,...research.actions,...parts.actions,
+ ...driftActions,...pairs.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,
  picture:visualSearch,close:hide,detail:showDetail,next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]

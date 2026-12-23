@@ -81,6 +81,14 @@ for(const [key,lesson] of Object.entries(load('catalog/lessons.json'))){
  const refs=lesson.sources.map(([name,url,note])=>({name,url,note}))
  guide.refs=[...refs,...guide.refs.filter(r=>!refs.some(s=>r.url===s.url))]
 }
+for(const [key,poster] of Object.entries(load('catalog/posters.json'))){
+ const guide=guides.find(g=>g.key===key)
+ if(!guide||!poster.sources.length||poster.ends.length!==2||!Number.isInteger(poster.initial)||
+    !Number.isInteger(poster.maximum)||poster.initial<=0||poster.initial>=poster.maximum)throw Error('Invalid poster '+key)
+ guide.poster=poster
+ const refs=poster.sources.map(([name,url,note])=>({name,url,note}))
+ guide.refs=[...refs,...guide.refs.filter(r=>!refs.some(s=>r.url===s.url))]
+}
 const dictionary=load('catalog/lexicon.json')
 const connections=load('catalog/connections.json')
 for(const t of dictionary)if(connections[t.key])t.example=connections[t.key]
@@ -110,7 +118,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js"></script>\n':'')+'<script src="directory.js?v=9"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js"></script>\n':'')+'<script src="directory.js?v=10"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

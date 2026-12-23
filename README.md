@@ -46,6 +46,16 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 
 Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
+## Poster Bench
+
+[Put your title on three posters](https://projects.prisantlabs.com/design-style-library/#compose). Slide the Swiss grid to the right, pull two stems into the Art Nouveau frame or enlarge the reeds in the Ukiyo-e landscape study. **Trace** reveals the geometry. **One ink** takes away the color cues. Open a poster to make a deliberate mistake, repair it and see where the idea came from.
+
+[![Three interpretations of Hidden Flora on a tiled station wall](tour/composition.png)](https://projects.prisantlabs.com/design-style-library/#compose/platform)
+
+- [Stand across the platform](https://projects.prisantlabs.com/design-style-library/#compose/platform). Decide which title you can read first. Walk up to one print and try **Low light**. [View the landscape at night](https://projects.prisantlabs.com/design-style-library/#compose/swiss-style/1-52-62/color/night/wood). This is an illustration for comparing scale. Test legibility again at the intended size.
+- **Use project** copies the title and subtitle into this tab. Edit either field without changing the project. A blank title uses *Hidden Flora*. A blank caption removes that line. The limits are 36 and 56 characters. Shorten a line if you see a small type warning.
+- **Study & save** offers an editable SVG with sources or a 2400 × 3120 PNG. **Save scene** captures the current platform view. **Save folio** downloads an offline HTML contact sheet and three comparison sheets to print on A4 landscape. Files contain your words. Links carry display settings only. Trace marks and the mistakes stay in the app.
+
 ## Night Archive
 
 [Open the museum drawers](https://projects.prisantlabs.com/design-style-library/#lesson/cabinet/velvet/43). The strip across the top shows all 601 works in order, six per drawer. Each square represents the most chromatic of the work’s six sampled colors. Drag along the strip or press **Surprise me**. Pin one work, then follow a palette to another drawer. The pin lasts for the current preview. Use the bookmark to keep the work on this device.

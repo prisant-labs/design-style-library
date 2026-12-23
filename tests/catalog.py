@@ -92,6 +92,15 @@ for p in pairs:
  assert len(p['reads'])==len(p['traces'])==2 and all(p['reads']) and p['question'] and p['task']
  assert all(re.fullmatch('[MLCSQTHVZ0-9 .,-]+',d) for d in p['traces'])
  assert re.fullmatch('[01]{3}',p['recipe']) and len(set(p['recipe']))==2
+posters=read('posters')
+assert {g['key']:g['poster'] for g in guides if 'poster' in g}==posters
+assert set(posters)=={'swiss-style','art-nouveau','wood'}
+for key,row in posters.items():
+ assert all(row[k].strip() for k in ('title','description','control','test','trace','mistake','repair','application'))
+ refs=next(g['refs'] for g in guides if g['key']==key)
+ for title,url,note in row['sources']:
+  assert title and note and urlparse(url).scheme=='https'
+  assert refs.count(dict(name=title,url=url,note=note))==1
 lessons=read('lessons')
 assert {g['key']:g['lesson'] for g in guides if 'lesson' in g}==lessons
 for key,l in lessons.items():
