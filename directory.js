@@ -57,6 +57,7 @@ const library=(()=>{
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
+ let five=false,picks=[],held=[],undoRelax=null
  const openGroups=new Set(['Medium','Mood','Hue','Kind'])
  const expandedValues=new Set()
  const checked=(k,value)=>state.facets[k]?.includes(value)
@@ -67,6 +68,11 @@ const library=(()=>{
  function read(input=location.hash.slice(6)){
   const v=new URLSearchParams(input)
   state=originals()
+  five=view==='directory'&&v.get('five')==='1'
+  const requested=k=>uniq((v.get(k)||'').split(',').filter(id=>measurements.has(item(id)))).slice(0,5)
+  picks=five?requested('picks'):[]
+  held=five?requested('held').filter(id=>picks.includes(id)):[]
+  undoRelax=null
   state.source=pick(sourceNames,v.get('set'),state.source)
   state.group=pick(groups,v.get('group'),'alpha')
   state.sort=pick(sorts,v.get('sort'),'featured')
@@ -85,11 +91,19 @@ const library=(()=>{
  function encode(){
   const v=new URLSearchParams()
   v.set('set',state.source)
+  if(five){
+   v.set('five','1')
+   // Never disclose IDs inferred from a reader's saved or recent items.
+   if(!state.saved&&!state.unseen){
+    if(picks.length)v.set('picks',picks.join(','))
+    if(held.length)v.set('held',held.join(','))
+   }
+  }
   for(const [k,list] of Object.entries(state.facets))for(const value of list)v.append(k,value)
   for(const [k,val] of Object.entries({q:state.text,omit:state.omit,group:state.group==='alpha'?'':state.group,sort:state.sort==='featured'?'':state.sort,near:state.near,focus:state.focus,seed:state.seed,saved:+state.saved,unseen:+state.unseen,allMoods:+state.allMoods}))if(val)v.set(k,val)
   return v.toString()
  }
- const active=()=>dimensions()||state.text||state.near||state.focus||state.sort!=='featured'||state.source!==originals().source||state.group!=='alpha'
+ const active=()=>five||dimensions()||state.text||state.near||state.focus||state.sort!=='featured'||state.source!==originals().source||state.group!=='alpha'
  const fragment=()=>'#view?'+encode()
  function header(){
   $('#bar').innerHTML='<a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Forma</a>'+
@@ -139,9 +153,10 @@ const library=(()=>{
   })
   const fields=Object.keys(state.facets)
   const found=neutral.filter(g=>fields.every(k=>satisfies(g,k)))
-  const counts={}
+  const counts={},alternatives={}
   for(const k of facets()){
    const available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
+   if(five&&found.length<5&&state.facets[k])alternatives[k]=available.filter(g=>!satisfies(g,k))
    counts[k]=new Map()
    for(const g of available)for(const val of (measurements.get(g)[k]||[])){
     if(k==='Mood'&&state.allMoods&&!checked(k,val)&&!satisfies(g,k))continue
@@ -161,7 +176,7 @@ const library=(()=>{
    list=scoreImages(item(state.focus),found,'balance').map(v=>v.g)
   }else if(order[state.sort])list.sort(order[state.sort])
   else if(query)list.sort((a,b)=>Number(fmt(b.name).includes(query))-Number(fmt(a.name).includes(query)))
-  return {counts,list}
+  return {counts,list,alternatives}
  }
  const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
  const cover=(g,alt='')=>'<img loading="lazy" decoding="async" alt="'+e(alt)+'" src="'+(g.image?g.image:'assets/covers/'+g.key+'.webp')+'">'
@@ -217,6 +232,7 @@ const library=(()=>{
     </div>
     <div class="lByline">${btn('detail',title,'lItemTitle',g.key)}${saveButton(g.key)}</div>
     <div class="lSub"><span>${e(sub(g))}</span>${swatches(g)}</div>
+    ${five?decision(g,i):''}
    </article>`
  }
  function pin(g,i){
@@ -263,22 +279,96 @@ const library=(()=>{
   return `<div class="jumpBar">${html(jumps,k=>command('jump',e(k),'',k,'Go to '+k,map.has(k)?'':'disabled'))}</div>
   <div class="lShelf"><div class="lRows">${html(keys,k=>'<section data-shelf="'+e(k)+'"><h2>'+e(k)+'<small>'+map.get(k).length+'</small></h2>'+html(map.get(k),renderRow)+'</section>')}</div>${preview(item(selected))}</div>`
  }
+ // Build a small, replayable set from the actual filtered records. Keep the
+ // caller's ordering for ties so a chosen color or similarity still matters.
+ function chooseFive({replace='',again=false}={}){
+  const allowed=new Set(matches.map(g=>g.key))
+  const available=picks.filter(key=>allowed.has(key))
+  held=held.filter(key=>available.includes(key))
+  const slots=Array.from({length:Math.min(5,matches.length)},(_,i)=>{
+   const key=available[i]
+   return (again&&!held.includes(key))||key===replace?null:item(key)
+  })
+  const used=new Set(slots.filter(Boolean))
+  const pool=(again||replace?shuffle(matches):matches).filter(g=>g.key!==replace&&!used.has(g))
+  const different=(g,field)=>![...used].some(other=>field(other)===field(g))
+  function score(g){
+   const fresh=again&&!available.includes(g.key)
+   return (fresh?32:0)+(different(g,x=>x.family)?16:0)+
+    (different(g,x=>x.layout||x.place)?4:0)+
+    (different(g,x=>measurements.get(x).Hue[0])?2:0)+
+    (different(g,x=>measurements.get(x).Light[0])?1:0)
+  }
+  for(let i=0;i<slots.length;i++){
+   if(slots[i])continue
+   let best=-1,index=0
+   for(let j=0;j<pool.length;j++){
+    const value=score(pool[j])
+    if(value>best){best=value;index=j}
+   }
+   slots[i]=pool.splice(index,1)[0]
+   used.add(slots[i])
+  }
+  picks=slots.map(g=>g.key)
+  return slots
+ }
+ function decision(g,i){
+  const fixed=held.includes(g.key)
+  const note=g.image?[g.place,g.technique].filter(Boolean).join(' · '):g.rule
+  return '<p class="fiveNote">'+e(note)+'</p><div class="fiveControls">'+
+   command('keep',icon(fixed?'lock':'unlock')+(fixed?'Kept':'Keep'),'fiveKeep',g.key,
+    (fixed?'Release ':'Keep ')+g.name,'aria-pressed="'+fixed+'"')+
+   (matches.length>5&&!fixed?command('swap',icon('shuffle')+'Swap','',i,'Replace '+g.name):'')+
+   (g.image?'':command('like','Similar '+icon('arrow'),'',g.key,'Find similar to '+g.name))+'</div>'
+ }
+ function adjustment(alternatives){
+  if(undoRelax)return '<div class="fiveOffer">Added '+e(undoRelax.value)+'. Other filters are unchanged. '+command('undoRelax','Undo','text')+'</div>'
+  if(matches.length>=5)return ''
+  // Only suggest adding one alternative. Never remove an exclusion or silently
+  // weaken a requirement. Facet counts already honor every other group.
+  for(const k of ['Density','Era','Material','Type','Family','Medium','Process','Kind','Region','When']){
+   if(!alternatives[k]?.length)continue
+   const candidates=choices[k].filter(v=>!checked(k,v))
+   if(k==='Density'){
+    const distance=v=>Math.min(...state.facets[k].map(s=>Math.abs(choices[k].indexOf(s)-choices[k].indexOf(v))))
+    candidates.sort((a,b)=>distance(a)-distance(b))
+   }
+   for(const value of candidates){
+    const extra=alternatives[k].filter(g=>measurements.get(g)[k].includes(value))
+    if(!extra.length)continue
+    const what=extra.length===1?e(extra[0].name):extra.length+' more options'
+    return '<div class="fiveOffer">Broaden '+e(bullets[k].toLowerCase())+' to add '+what+'. '+
+     command('relax','Include '+e(value),'text',k+'|'+value)+'</div>'
+   }
+  }
+  return ''
+ }
+ function fiveIntro(list,alternatives){
+  const n=list.length
+  const families=new Set(list.map(g=>g.family)).size
+  const title=n===5?'Five directions':n===1?'One match':n+' matches'
+  const line=n===5?families+' '+(families===1?'family':'families')+(matches.length>5?' · Keep a favorite and change the rest.':' · All matches shown.'):'All your filters are still in place.'
+  return '<div class="fiveHead"><div role="status"><h2>'+title+'</h2><p>'+line+'</p></div><div class="fiveButtons">'+
+   (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+'Save set','outline'):n?'<small>Set saved</small>':'')+
+   (matches.length>5&&held.length<5?command('again',icon('shuffle')+(held.length?'Replace rest':'Another five'),'black'):'')+
+   '</div></div>'+adjustment(alternatives)
+ }
  const resultCount=()=>number(matches.length)+' '+(matches.length===1?'result':'results')
- function showList(){
-  const list=book?matches:matches.slice(0,limit)
+ function showList(alternatives){
+  const list=five?chooseFive():book?matches:matches.slice(0,limit)
   queue=list
   let body
   if(list.length===0)body='<div class="empty"><h2>No results with this combination</h2><p>Try dropping a filter or exploring the research index.</p><div class="line">'+command('reset','Reset filters','black')+'<a href="index.html#index" class="outline">Open index</a></div></div>'
   else if(book)body=bookHTML(list)
   else{
-   body=wall?wallHTML(list):'<div class="lGrid '+(size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
-   if(matches.length>limit)body+='<div class="load">'+command('more','Show more '+icon('plus'),'outline')+number(limit)+' of '+number(matches.length)+'</div>'
+   body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
+   if(!five&&matches.length>limit)body+='<div class="load">'+command('more','Show more '+icon('plus'),'outline')+number(limit)+' of '+number(matches.length)+'</div>'
   }
-  $('#libList').innerHTML=body
+  $('#libList').innerHTML=(five?fiveIntro(list,alternatives):'')+body
  }
  const groupSwitch=()=>'<div class="lSources">'+html(Object.entries(groups),([key,name])=>command('group',name,!state.near&&!state.focus&&state.group===key?'chosenSource':'',key,'','aria-pressed="'+(!state.near&&!state.focus&&state.group===key)+'"'))+'</div>'
  function refresh({resetScroll=false}={}){
-  const {list,counts}=filtered()
+  const {list,counts,alternatives}=filtered()
   matches=list
   $('#lAmount').textContent=resultCount()
   const prior=$('#libFacets')?.scrollTop||0
@@ -300,18 +390,24 @@ const library=(()=>{
   }
   if($('#drawerApply'))$('#drawerApply').textContent='Show '+resultCount()
   if($('#libSearch').value!==state.text)$('#libSearch').value=state.text
+  if(view==='directory'){
+   const btn=$('[data-lib=five]')
+   btn.setAttribute('aria-pressed',String(five))
+   btn.innerHTML=five?icon('grid')+'All results':icon('shuffle')+'Find five'
+  }
   $('#libButtons').innerHTML=sources()+(wall?colorRow():book?groupSwitch():strip())
   $('#libTools').innerHTML=`<div class="lSummary">${facetsButton()}<span role="status">${resultCount()}</span></div>
    <div class="lToolsRight">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
-   ${book?'':sortBox()+sizeBox()}${toolRow()}</div>`
+   ${book?'':sortBox()+(five?'':sizeBox())}${toolRow()}</div>`
   $('#libTags').innerHTML=chipsHTML()
-  showList()
+  showList(alternatives)
   sync()
   if(resetScroll){window.scrollTo(0,0)}
  }
  function draw(){
   document.title=pages[view]+' · Forma'
-  content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${searchBar()}</div>
+  const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('five','Find five','findFive')+'</div>':searchBar()
+  content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${search}</div>
    <div id="libButtons"></div>
    <div class="libBody">${view==='directory'?'<aside id="libFacets" aria-label="Filter the collection"></aside>':''}
     <section class="libResults" aria-label="Browse results">
@@ -321,7 +417,7 @@ const library=(()=>{
   refresh()
  }
  function updateMarks(){
-  if(state.saved||state.unseen)refresh()
+  if(five||state.saved||state.unseen)refresh()
  }
  function toggle(arg){
   const [k,val]=arg.split('|')
@@ -382,6 +478,34 @@ const library=(()=>{
  function change(resetScroll=false){
   limit=36;selected='';refresh({resetScroll})
  }
+ function restartFive(){
+  picks=[];held=[];undoRelax=null
+ }
+ function updateFive(action,value){
+  let target=action
+  if(action==='five'){
+   five=!five
+   restartFive()
+  }else if(action==='again')chooseFive({again:true})
+  else if(action==='keep')held=held.includes(value)?held.filter(id=>id!==value):[...held,value]
+  else if(action==='swap')chooseFive({replace:picks[+value]})
+  else if(action==='saveFive'){
+   S.saved=uniq([...picks,...S.saved]);persist();header()
+   target='five'
+  }else if(action==='relax'){
+   undoRelax={value:value.split('|')[1],arg:value,picks,held}
+   toggle(value)
+   target='undoRelax'
+  }else if(action==='undoRelax'&&undoRelax){
+   toggle(undoRelax.arg)
+   picks=undoRelax.picks;held=undoRelax.held;undoRelax=null
+   target='relax'
+  }
+  change(action==='five')
+  const controls=$$('[data-lib="'+target+'"]')
+  const next=controls.find(b=>b.dataset.value===value)||controls[0]||$('[data-lib=five]')
+  next?.focus({preventScroll:true})
+ }
  const actionsLib={
   switch:toggle,source,group:k=>{noSort();state.group=k},labels:()=>{labels=!labels},size:k=>{size=+k},
   reset:()=>{const group=state.group,source=state.source;state={...originals(),source,group}},
@@ -400,9 +524,10 @@ const library=(()=>{
   const {lib:action,value}=button.dataset
   if(action==='open')return filterSheet()
   if(action==='savedViews')return shelves()
+  if(['five','again','keep','swap','saveFive','relax','undoRelax'].includes(action))return updateFive(action,value)
   if(action==='forget'){S.searches.splice(+value,1);persist();return shelves()}
   if(action==='copy')return copy('https://projects.prisantlabs.com/design-style-library/'+view+'.html'+fragment())
-  if(action==='random')return matches.length?showDetail(sample(matches).key):toast('Clear a filter to see results')
+  if(action==='random')return matches.length?showDetail(sample(five?queue:matches).key):toast('Clear a filter to see results')
   if(action==='select')return chooseRow(value)
   if(action==='jump'){
    const section=$$('[data-shelf]').find(n=>n.dataset.shelf===value)
@@ -418,6 +543,8 @@ const library=(()=>{
    return
   }
   if(Object.hasOwn(actionsLib,action)){
+   if(action!=='expandGroup')restartFive()
+   if(action==='like'||action==='reset')five=false
    actionsLib[action](value)
    if(action==='expandGroup')return refresh()
    change(!modal.open)
@@ -432,6 +559,7 @@ const library=(()=>{
   else if(el.hasAttribute('data-near')){noSort();state.near=el.value}
   else if(el.id==='libSort')arrange(el.value)
   else return
+  restartFive()
   change(!modal.open)
   if(el.id==='libSort')$('#libSort').focus({preventScroll:true})
  })
@@ -441,6 +569,7 @@ const library=(()=>{
   if(el.id==='libSearch')state.text=el.value
   else if(el.id==='lOmit')state.omit=el.value
   else return
+  restartFive()
   change()
  })
  document.addEventListener('toggle',ev=>{

@@ -1,9 +1,17 @@
 /* Compiles portable records to a classic script so a double-click works offline. */
 const fs = require("node:fs")
-const read = file=>fs.readFileSync(file,"utf8")
+const read = file=>fs.readFileSync(file,"utf8").replace(/\r\n/g,'\n')
+const check=process.argv.includes('--check')
+function output(file,contents){
+ if(!check)return fs.writeFileSync(file,contents)
+ if(!fs.existsSync(file)||read(file)!==contents){
+  console.error('Out of date: '+file+'. Run node build.js and review the generated changes.')
+  process.exitCode=1
+ }
+}
 const load = file=>JSON.parse(read(file))
 const lines = file=>read('catalog/'+file+'.txt').trim().split(/\r?\n/).filter(s=>s&&!s.startsWith('#')).map(s=>s.split('|'))
-const save=(file,data)=>fs.writeFileSync('catalog/'+file+'.json',JSON.stringify(data,null,1)+'\n')
+const save=(file,data)=>output('catalog/'+file+'.json',JSON.stringify(data,null,1)+'\n')
 const {styles,media}=load('catalog/base.json')
 for(const [key,name,family,hex,font,best,aliases,rule,caution,variants,ref,url] of lines('additions')){
  styles.push({key,name,family,palette:hex.split(' ').map(c=>'#'+c),font,best,aliases,rule,caution,variants,refs:[{name:ref,url}],type:styles.find(s=>s.font===font).type})
@@ -58,15 +66,15 @@ const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
 const notices=[...new Set([...read('forma.css').matchAll(/assets\/type\/(\w+)\.woff2/g)].map(m=>m[1]))].map(n=>read('assets/type/'+n+'.txt')).join('\n\n')
 const exportCSS=css+'\n/* Font notices\n'+notices.replaceAll('*/','* /')+'\n*/'
-fs.writeFileSync('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images})+';\n')
+output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images})+';\n')
 save('guides',guides)
 save('media',media)
-fs.writeFileSync('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
+output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
 for(const [view,label] of Object.entries({directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'})){
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
-  .replace('</head>','<link rel="stylesheet" href="directory.css">\n</head>')
-  .replace('<script src="app.js','<script src="directory.js"></script>\n<script src="app.js')
- fs.writeFileSync(view+'.html',shell)
+  .replace('</head>','<link rel="stylesheet" href="directory.css?v=3">\n</head>')
+  .replace('<script src="app.js','<script src="directory.js?v=3"></script>\n<script src="app.js')
+ output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

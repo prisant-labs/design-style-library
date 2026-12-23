@@ -1,0 +1,23 @@
+# Contributing to Forma
+
+Use the [catalog guide](catalog/README.md) for illustrations, interpretation, source records, reuse terms and measurements. Include an observable decision and a practical exercise with each new guide. Link to specific sources wherever possible.
+
+## Local checks
+
+The static site has no runtime installation step. The checks use Node.js 22, Python 3.12 and Playwright’s Chromium. From the repository root run
+
+```sh
+python -m pip install -r tests/requirements.txt
+python -m playwright install --only-shell chromium
+python tests/verify.py
+```
+
+The verifier checks generated files without replacing them, checks script syntax, validates catalog relationships and runs browser tests for offline navigation, filters, comparison, local visual search, exports and printing. It writes test output under the ignored verification folder. On Linux the Playwright installer may also need its system dependencies.
+
+Run `node build.js` after authoring changes. Review the generated diff before staging it. Content or artwork changes may also require the cover and measurement steps in the catalog guide. Avoid changing expected counts without reconciling the underlying records.
+
+## Send a change
+
+Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.
+
+The verification workflow uses a read-only token and runs on pull requests and updates to the site branch. The separate Pages deployment publishes that branch. Check the proposed revision before merging. After publication, open the affected URLs signed out and test the behavior on the live site. A failed check after publication does not roll back Pages. Revert the specific change with a reviewed correction if recovery is needed.

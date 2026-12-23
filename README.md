@@ -15,6 +15,14 @@ Switch views to carry your filters along. Values in one group are alternatives u
 
 ![Drift connects a swan illustration to Y2K through three images.](tour/bridge.png)
 
+## Try Find five
+
+[Explore five directions](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&five=1) in Directory. Set a few filters, keep a favorite, and swap a single picture or replace the rest. The shortlist favors variety in family, layout, hue and light. The selected sort order breaks ties on the first pass.
+
+Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
+
+Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+
 ## Run it offline
 
 Extract the ZIP and open `browse.html` in a modern browser. It runs locally with no server, account, key or package installation. Keep the files together when moving it. Open `index.html` for the design tools or see [the catalog and authoring guide](catalog/README.md).
@@ -36,6 +44,8 @@ Selections and project copy are stored in this browser on this device. Browser r
 [Hidden Flora working prototype](examples/field-guide.html) · [Printable pocket guide](output/pdf/hidden-flora.pdf) · [Design brief](examples/example.md) · [Project JSON](examples/example.json) · [Night Archive working prototype](examples/night-archive.html)
 
 ### Build and verify
+
+See [contributing](CONTRIBUTING.md) for the full check suite and [the changelog](CHANGELOG.md) for recent improvements.
 
 `node build.js` also builds the three library entry pages. See [cover generation](catalog/README.md#guide-covers) after artwork changes. Run `python tests/directories.py` for the library views, filters and responsive layouts.
 

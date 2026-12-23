@@ -290,3 +290,53 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .libTitle h1{font-size:30px}
  .pinTitle .lItemTitle{font-size:12px}
 }
+
+/* Directory shortlist */
+.fiveSearch,.fiveHead,.fiveButtons,.fiveOffer,.fiveControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fiveSearch{width:min(54%,760px);flex-wrap:nowrap}
+.fiveSearch .lSearch{max-width:none}
+.findFive{background:var(--ink);color:white;min-height:46px;border-radius:9px;padding:0 18px;gap:8px;font-size:15px;white-space:nowrap;flex:none}
+.findFive .ic{color:#ff835b}
+.findFive:hover{background:#393735}
+.findFive[aria-pressed=true]{background:#f2f1ec;color:var(--ink)}
+.findFive[aria-pressed=true] .ic{color:#b83412}
+.fiveHead{justify-content:space-between;margin:0 0 18px;border-top:1px solid var(--lborder);padding:19px 0 0}
+.fiveHead h2{font-size:clamp(25px,2.25vw,36px);line-height:1.12;letter-spacing:-.055em}
+.fiveHead p{color:var(--lmuted);font-size:15px;margin:5px 0 0}
+.fiveButtons button{min-height:40px;padding:0 14px;gap:8px;border-radius:8px}
+.fiveOffer{padding:12px 15px;background:#fff1de;color:#592300;border-radius:8px;margin-bottom:18px;font-size:15px;gap:5px 10px}
+.fiveOffer button{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#9c3014}
+.fiveList .listing{display:flex;flex-direction:column}
+.fiveList .lByline{align-items:flex-start}
+.fiveList .lItemTitle{font-size:clamp(18px,1.4vw,23px)}
+.fiveList .fiveNote{margin:12px 0 15px;font-size:15px;line-height:1.46;letter-spacing:-.01em;color:#454540}
+.fiveControls{margin-top:auto;border-top:1px solid var(--lborder);padding-top:8px;gap:6px}
+.fiveControls button{font-size:14px;min-height:34px;gap:6px;border-radius:6px;padding:0 8px}
+.fiveControls button:hover{background:#f5f4f1}
+.fiveControls .ic{width:16px}
+.fiveControls .fiveKeep{background:#f5f4f1}
+.fiveControls .fiveKeep[aria-pressed=true]{color:#942f11;background:#ffe4d5}
+.fiveControls [data-lib=like]{margin-left:auto}
+@media(min-width:1200px){
+ .lGrid.fiveList{grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 22px}
+ .fiveList .listing{grid-column:span 2}
+ .fiveList .listing:nth-child(-n+2){grid-column:span 3}
+ .fiveList .listing:nth-child(-n+2) .lOpen{aspect-ratio:1.85}
+ .fiveList:has(.listing:nth-child(4):last-child) .listing{grid-column:span 3}
+ .fiveList:has(.listing:nth-child(3):last-child) .listing{grid-column:span 2}
+}
+@media(max-width:730px){
+ .fiveSearch{width:100%;gap:7px}
+ .findFive{min-height:44px;padding:0 12px;font-size:14px}
+ .fiveSearch .lSearch{gap:4px;padding:0 7px}
+ .fiveSearch kbd{display:none}
+ .fiveSearch .lSearch input{font-size:14px}
+ .fiveList .lSub{flex-direction:row;align-items:center}
+ .fiveList .lSub>span{min-width:0}
+}
+@media(max-width:610px){
+ #libList .fiveList{grid-template-columns:minmax(0,1fr);gap:28px}
+ .fiveList .lItemTitle{font-size:20px}
+ .fiveHead p{font-size:14px}
+}
+@media(max-width:420px){.findFive .ic,.fiveSearch .lSearch>.ic{display:none}.fiveButtons button{padding:0 10px;font-size:13px}}
