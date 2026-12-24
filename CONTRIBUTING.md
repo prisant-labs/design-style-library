@@ -16,6 +16,8 @@ Run `python tests/storage.py` for changes to saving and bookmarks. Verify a work
 
 Run `python tests/portable_saves.py` for backup, storage, saved search filters or import changes. It uses synthetic data in fresh offline contexts, two intercepted origins and a direct HTML copy. Check malformed files, older collection exports, the exact default field list, optional text, stale keys, collisions, storage failures and undo. Keep backups out of source control.
 
+Run `python tests/five.py` and `python tests/five_brief.py` for Find five. Check the same excerpt on every sketch, one shared palette, a swap of the palette source, the three Compare slots and keyboard reset. Try a private project, a single match and no matches.
+
 Run `python tests/saved_compare.py` for Saved and Compare. Save five guides, select three in a different order and replace one. Check that all previews show the same title and that Back restores the original bookmark order. Test with a mix of guides, museum works and index entries.
 
 Run `python tests/objects.py` for museum comparisons. Follow [the catalog instructions](catalog/README.md#museum-comparisons) for paired records and SVGs. Check both sliders, the trace alignment, the photo credit and the exported border in a second palette.
@@ -39,6 +41,8 @@ For [Signal systems](catalog/README.md#signal-systems), edit the shared renderer
 For [Poster Bench](catalog/README.md#poster-bench) run `python tests/composition.py`. Review all three posters at both slider limits. Check the near and far platform views, trace marks and one-ink proofs. Inspect the four pages in `_local/verification/composition.pdf`. Verify that a fresh browser opens settings links without the sender’s words.
 
 For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.py`. Check a museum link, a dimly lit selection and a partial drawer. Inspect both `_local/verification/drawer-index.pdf` and `_local/verification/drawer-register.pdf`. Keep catalog order and project order separate.
+
+For cover loading, run `python tests/grid_covers.py`. Check initial requests, keyboard jumps to the last card, quick search changes, printing and fallback without an observer.
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 

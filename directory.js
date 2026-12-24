@@ -77,6 +77,7 @@ const library=(()=>{
   return {resumeClues:$('#clues')?threeClues.bookmark():null,limit,selected,picks:picks.slice(),held:held.slice(),sidebar:$('#libFacets')?.scrollTop||0}
  }
  function read(input=location.hash.slice(6),prior){
+  if(trial&&input!==encode())trial=null
   const v=new URLSearchParams(input)
   state=originals()
   clueRequest=view==='directory'?v.get('clues'):null
@@ -386,9 +387,100 @@ const library=(()=>{
   picks=slots.map(g=>g.key)
   return slots
  }
- function decision(g,i){
+ // Keep these two choices in memory, out of links, saved searches and history.
+ let trial=null
+ function briefChoices(){
+  return uniq(['Field guide','Festival',S.case]).filter(k=>Object.hasOwn(cases,k)&&
+   (k!=='Your content'||['title','subtitle','list'].every(f=>typeof S.custom?.[f]==='string'))).map(k=>[k,k==='Your content'?'My project · private':k+(k===S.case?' · current':'')])
+ }
+ function briefData(){
+  if(!briefChoices().some(([k])=>k===trial.source))trial.source='Field guide'
+  const p=cases[trial.source]||project()
+  return {title:p.title,subtitle:p.subtitle,rows:p.records.slice(0,3).map(([name])=>name||'Untitled entry')}
+ }
+ const briefTokens=g=>tokens([...getMix(g.key),trial.palette])
+ function briefStatus(){
+  if(queue.length===1)return trial.palette?'Locked to '+item(trial.palette).name+'. Widen the list to compare layouts.':
+   'One match in its own colors. Lock its palette before widening the list.'
+  const variants=queue.map(g=>{
+   const t=briefTokens(g)
+   return [g.layout,t.display,t.reading,t.paper,t.ink,t.accent,t.secondary].join('|')
+  })
+  const status=trial.palette?'Locked to '+item(trial.palette).name+'. Same copy and colors. Compare type and layout.':
+   'Same copy, each style’s own colors. Lock a palette to compare type and layout.'
+  return status+(uniq(variants).length<queue.length?' Some sketches match. Open the guides to compare their materials.':'')
+ }
+ function briefText(p){
+  return '<strong dir="auto">'+e(p.title)+'</strong> <span dir="auto">'+e(p.subtitle)+'</span>'+
+   (p.rows.length?'<ol>'+html(p.rows,row=>'<li dir="auto">'+e(row)+'</li>')+'</ol>':'<p>No entries yet.</p>')
+ }
+ const finalists=()=>route('compare','Compare ('+S.compare.length+'/3) '+icon('arrow'),'text')
+ function briefTools(list,p){
+  const colors=[['','Own colors'],...uniq([...list.map(g=>g.key),trial.palette].filter(Boolean)).map(k=>[k,'Lock to '+item(k).name])]
+  const projectName=S.case==='Your content'?'your private project':'your current project'
+  return '<section id="fiveTrial" aria-label="Shared brief">'+
+   '<div class="fiveInputs"><label>Brief<select id="fiveCopy">'+options(briefChoices(),trial.source)+'</select></label>'+
+   '<label>Palette<select id="fivePalette" aria-describedby="fiveStatus">'+options(colors,trial.palette)+'</select></label>'+
+   '<details><summary>Read excerpt</summary><div id="fiveText">'+briefText(p)+'</div></details></div>'+
+   '<p role="status" id="fiveStatus">'+e(briefStatus())+'</p>'+
+   '<div class="fiveHandoff">'+(S.compare.length?finalists():'Choose up to three finalists.')+
+   ' <span>Compare opens '+projectName+' in each style’s own colors.</span></div></section>'
+ }
+ // Keep the picture and the excerpt constant. Only their placement, type
+ // and (unless locked) palette change. Full words are available above.
+ function briefSketch(g,p){
+  const t=briefTokens(g)
+  const vars='--fp:'+t.paper+';--fi:'+t.ink+';--fa:'+t.accent+';--fs:'+t.secondary+';--fd:'+t.display+';--fr:'+t.reading
+  return '<span class="fiveSketch" aria-hidden="true" data-layout="'+g.layout+'" style="'+vars+'">'+
+   '<span class="fiveWords"><strong dir="auto">'+e(p.title)+'</strong><span dir="auto">'+e(p.subtitle)+'</span></span>'+
+   '<span class="fiveImage"><svg viewBox="0 0 200 106" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+   '<path fill="var(--fp)" d="M0 0h200v106H0z"/><circle fill="var(--fa)" cx="109" cy="47" r="39"/>'+
+   '<path fill="var(--fs)" d="M0 47Q47 34 109 70Q157 33 200 30V106H0Z"/>'+
+   '<path fill="var(--fi)" d="M0 26Q37 45 82 64T200 76V106H0Z"/>'+
+   '<path fill="var(--fp)" d="M125 59Q184 65 109 81Q44 94 121 106H48Q12 94 98 79Q174 65 125 59Z"/>'+
+   '<path fill="none" stroke="var(--fi)" stroke-width="2.2" d="M47 28q7 0 10 6q2-7 14-9M70 18q6 0 8 4q3-5 10-5"/></svg></span>'+
+   '<span class="fiveRows">'+html(p.rows,(row,i)=>'<span><b>0'+(i+1)+'</b><span dir="auto">'+e(row)+'</span></span>')+'</span></span>'
+ }
+ const briefNotes={
+  panorama:'The picture spans the page. The index runs along its bottom edge.',
+  folio:'Numbers stay in the margin beside a title and picture.',
+  strips:'Three frames break a single scene into a sequence.',
+  seal:'A round picture balances a centered title.',
+  drawer:'Each entry gets the same amount of space in its own tray.',
+  poster:'The headline sets the scale. The index starts on the same edge.',
+  route:'A line connects the numbers so the eye can follow the stops.',
+  columns:'Rules divide the headline, picture and index.',
+  frame:'The double border holds the title and entries together.',
+  blocks:'A reversed title block anchors the smaller bands below.',
+  plate:'The numbers sit beside the picture. The caption sits below.',
+  gallery:'Space around the picture separates it from the index.',
+  stage:'The picture fills the top. The title waits below it.',
+  shell:'A repeated prompt marks the start of each line.',
+  console:'The first key reverses color beside a separate display.'
+ }
+ function briefCard(g,i,p){
+  const chosen=S.compare.includes(g.key)
+  const mark=command('finalist',icon(chosen?'check':'plus')+(chosen?'Selected':'Compare'),'fivePick',g.key,
+   (chosen?'Selected for Compare · ':'Compare ')+g.name,'aria-pressed="'+chosen+'"')
+  const sketch=briefSketch(g,p)
+  const label=(worked(g)?'See five examples of ':'Open ')+g.name+' · '+layoutNames[g.layout]
+  return '<article class="listing"><div class="lPicture">'+
+   (applicationLink(g,'lOpen',sketch)||btn('detail',sketch,'lOpen',g.key,label))+'</div>'+
+   '<div class="lByline">'+btn('detail',e(g.name),'lItemTitle',g.key)+saveButton(g.key)+'</div>'+
+   '<div class="lSub"><span>'+e(layoutNames[g.layout])+'</span>'+mark+'</div>'+decision(g,i,p)+'</article>'
+ }
+ function changeBrief(el){
+  if(el.id==='fiveCopy')trial.source=el.value
+  else trial.palette=el.value
+  const p=briefData()
+  // Preserve the native select and its keyboard position across each change.
+  $('#fiveStatus').textContent=briefStatus()
+  $('#fiveText').innerHTML=briefText(p)
+  $('.fiveList').innerHTML=html(queue,(g,i)=>briefCard(g,i,p))
+ }
+ function decision(g,i,excerpt){
   const fixed=held.includes(g.key)
-  const note=g.image?[g.place,g.technique].filter(Boolean).join(' · '):g.rule
+  const note=excerpt?(excerpt.rows.length?briefNotes[g.layout]:'This project has no entries yet.'):g.image?[g.place,g.technique].filter(Boolean).join(' · '):g.rule
   return '<p class="fiveNote">'+e(note)+'</p><div class="fiveControls">'+
    command('keep',icon(fixed?'lock':'unlock')+(fixed?'Kept':'Keep'),'fiveKeep',g.key,
     (fixed?'Release ':'Keep ')+g.name,'aria-pressed="'+fixed+'"')+
@@ -428,20 +520,25 @@ const library=(()=>{
    (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+saveLabel,'outline'):n?'<small data-set-state tabindex="-1">'+(visitOnly?'Set added · This visit only':'Set saved')+'</small>'+
     route('saved',(list.some(g=>g.art)?'Choose up to three to compare':'Open Saved')+' '+icon('arrow'),'text'):'')+
    (matches.length>5&&held.length<5?command('again',icon('shuffle')+(held.length?'Replace rest':'Another five'),'black'):'')+
+   (n&&state.source==='guides'?command('brief',icon(trial?'close':'grid')+(trial?'Reset preview':'Try one brief'),'fiveTry'):'')+
    '</div></div>'+adjustment(alternatives)
  }
  const resultCount=()=>number(matches.length)+' '+(matches.length===1?'result':'results')
  function showList(alternatives,hints=''){
   const list=five?chooseFive():book?matches:matches.slice(0,limit)
   queue=list
+  if(!five||!list.length||state.source!=='guides')trial=null
+  const excerpt=trial?briefData():null
   let body
   if(list.length===0)body=searchEmpty(command('reset','Reset filters','outline'),!!(dimensions()||state.omit),state.source==='guides',!!state.facets.Discipline)
   else if(book)body=bookHTML(list)
   else{
-   body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
+   if(trial)body=briefTools(list,excerpt)+'<div class="lGrid fiveList isBrief">'+html(list,(g,i)=>briefCard(g,i,excerpt))+'</div>'+
+    '<div class="fiveReturn">'+command('toBrief','Back to brief','text')+(S.compare.length?finalists():'')+'</div>'
+   else body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
   }
   const host=$('#libList')
-  host.innerHTML=(five?fiveIntro(list,alternatives):'')+hints+body
+  paging.paintGrid(host,(five?fiveIntro(list,alternatives):'')+hints+body)
   if(book||five)return
   const grid=$(wall?'.pinGrid':'.lGrid',host)
   paging.mount(host,grid,matches.length,list.length,36,command('more','Show more '+icon('plus'),'outline'),(from,to)=>{
@@ -659,6 +756,26 @@ const library=(()=>{
    content.classList.toggle('withOptions',viewOptions)
    return
   }
+  if(action==='toBrief'){
+   $('#fiveCopy').focus()
+   $('#fiveTrial').scrollIntoView({block:'center'})
+   return
+  }
+  if(action==='brief'){
+   trial=trial?null:{source:'Field guide',palette:''}
+   refresh()
+   const target=$(trial?'#fiveCopy':'[data-lib=brief]')
+   target?.focus({preventScroll:true})
+   target?.scrollIntoView({block:'nearest'})
+   return
+  }
+  if(action==='finalist'){
+   actions.compare(value,button)
+   const target=$$('[data-lib=finalist]').find(b=>b.dataset.value===value)
+   target?.focus({preventScroll:true})
+   target?.scrollIntoView({block:'nearest'})
+   return
+  }
   if(action==='clues')return enterClues('1',true)
   if(action==='open')return filterSheet()
   if(action==='savedViews')return shelves()
@@ -691,6 +808,7 @@ const library=(()=>{
  document.addEventListener('change',ev=>{
   if(page!=='library')return
   const el=ev.target
+  if(trial&&['fiveCopy','fivePalette'].includes(el.id))return changeBrief(el)
   if(el.dataset.check)toggle(el.dataset.check)
   else if(el.dataset.flag)state[el.dataset.flag]=el.checked
   else if(el.hasAttribute('data-near')){noSort();state.near=el.value}

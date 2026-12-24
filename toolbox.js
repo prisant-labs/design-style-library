@@ -44,7 +44,7 @@ const toolbox=(()=>{
    tool('print-room','Make','Print Room','Put your words on a print','#print-room/rotulo','rotulo planisphere apothecary','SVG PNG HTML Print',
     'lettering headline title label sign poster type star chart map artwork edit text stamp set',series('printRoom','print-room')),
    tool('five','Discover','Find five','Shortlist five styles','directory.html#view?set=guides&five=1','art-deco wood concrete riso googie','',
-    'different directions ideas inspiration compare styles filters 5 keep replace search recommendations'),
+    'different directions ideas inspiration compare styles filters 5 keep replace search recommendations shared brief lock palette copy layout'),
    tool('clock','Make','Signal systems','Make a working ferry clock',signal('split-flap'),'seven-segment split-flap','SVG HTML',
     'time display digits schedule board destination departure live offline timetable digital mechanical'),
    tool('diagrams','Study','Object diagrams','Trace a museum object','#pair/lotto','lotto millefleurs','SVG',

@@ -25,7 +25,7 @@ const orientation=(()=>{
   clues:['Find a style when words get in the way.','Choose the pictures that feel closest. Refine the matches by isolating a quality such as texture.'],
   layers:['Find the shapes that hold a drawing together.','Hide the top layers until the picture stops reading. Bring one back and save just the visible shapes.'],
   'print-room':['See your own headline in an illustrated design.','Choose a print, replace the sample text and check the lettering at full size before downloading.'],
-  five:['Build a shortlist with real variety.','Start from a filtered list. Keep the strongest directions, replace the rest and compare your choices.'],
+  five:['Build a shortlist with real variety.','Filter Styles and choose Try one brief. Lock a palette to compare layouts, then take up to three finalists into Compare.'],
   clock:['Try type that needs to work while it changes.','Set a destination and time. Check the changing digits and save a working HTML clock.'],
   diagrams:['See the geometry beneath two museum objects.','Drag a divider to reveal both drawings. Follow one repeated shape and save the diagram.'],
   program:['Test whether a folded piece reads in order.','Enter the event details, follow the panels from cover to running order and print a folding proof.'],

@@ -43,6 +43,8 @@ The library layouts keep their shared filters. Grid explains which settings it c
 
 ### Infinite scroll
 
+Explore and Directory request the nearest cover pictures first. More appear as you scroll or move keyboard focus through the list. This works whether you turn on continuous loading or use **Show more**.
+
 To pass a long list by keyboard, Tab to **Skip to end of results**. Press Enter to reach **Show more**, the lower scrolling switch or the final count. Tab again to continue past the results.
 
 Applying a style focuses the Mixer heading. Browser Back returns to Apply in the guide. Escape returns to the style or row you opened.
@@ -129,6 +131,12 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 ## Try Find five
 
 [Explore five directions](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&five=1) in Directory. Set a few filters, keep a favorite, and swap a single picture or replace the rest. The shortlist favors variety in family, layout, hue and light. The selected sort order breaks ties on the first pass.
+
+With **Styles** selected, choose **Try one brief**. Every sketch shows the same title, subtitle and up to three entry names. Start with the field guide, try the festival or select your current project. **Read excerpt** shows the full text used in the sketches. Project notes and record details stay out of the preview.
+
+Change **Palette** to **Lock to** a style. The colors stay in place even if you swap that guide. Compare the type, picture and index. Some styles share a layout and type. Open the guides for material differences. Return to **Own colors** to unlock or **Reset preview** to bring back the original pictures. Your shortlist and comparison choices stay in place.
+
+Choose **Compare** under up to three sketches, then open the comparison count. Compare uses the current project with each style’s own colors. Preview choices stay in this tab and clear on reload. Shared links and saved searches leave them out.
 
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 

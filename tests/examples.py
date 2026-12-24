@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import time
 import subprocess
 from playwright.sync_api import sync_playwright
 
@@ -260,7 +261,11 @@ with sync_playwright() as pw:
             p.locator('.pfExamples[data-picture=loading]').wait_for()
             assert section.locator('img').is_hidden() and section.locator('.pfPictureState').is_visible()
             assert section.locator('.pfPictureFrame').bounding_box()==rect
-            assert pending, 'Expected to hold the new picture'
+            # The DOM can show the loading frame before Chromium reports the request.
+            deadline=time.monotonic()+8
+            while not pending and time.monotonic()<deadline:
+                p.wait_for_timeout(20)
+            assert len(pending)==1, 'Expected one held repair request'
             session.send('Fetch.failRequest',{'requestId':pending.pop(0),'errorReason':'Failed'})
             retry=section.locator('[data-act=pfRetryImage]')
             retry.wait_for()

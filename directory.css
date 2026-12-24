@@ -388,3 +388,100 @@ button.libMore{display:none}
 .lOpen[data-application]{aspect-ratio:3/2}
 .lOpen[data-application] img{object-fit:contain}
 .lOpen[data-application]:hover img{transform:none}
+
+/* A temporary set of equal-size layout sketches inside Find five. */
+.fiveButtons .fiveTry{background:#fff1e7;color:#93300e}
+.fiveButtons .fiveTry:hover{background:#ffe4d5}
+#fiveTrial{background:#f6f5f1;border-radius:10px;padding:14px 18px;margin:0 0 20px;font-size:14px}
+.fiveInputs,.fiveInputs label,.fiveHandoff{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.fiveInputs label{font-weight:660;gap:8px}
+.fiveInputs select{background:white;min-height:40px;border-radius:7px;width:min(230px,100%)}
+#fiveCopy{width:min(185px,100%)}
+.fiveInputs summary{cursor:pointer;font-weight:550;padding:8px 0}
+.fiveInputs details[open]{flex-basis:100%;overflow-wrap:anywhere}
+#fiveText{border-left:2px solid #eb5623;padding:6px 12px}
+#fiveText strong{margin-right:.5em}
+#fiveText ol{margin:.25em 0 0;padding-left:1.3em}
+#fiveStatus{color:inherit;max-width:none;margin:8px 0 0}
+.fiveHandoff{gap:0 8px;color:#585853;margin-top:3px}
+.fiveReturn{display:flex;justify-content:space-between;margin-top:18px;padding-top:8px;border-top:1px solid var(--lborder)}
+.fiveHandoff a,.fiveReturn a{color:#94300c;font-weight:680}
+#libList .fiveList.isBrief{gap:24px 18px;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr))}
+#libList .isBrief .listing{grid-column:auto}
+#libList .isBrief .lOpen{aspect-ratio:1.54;container-type:inline-size;box-shadow:0 0 0 1px #16161622}
+.isBrief .lByline .ib{margin-right:0}
+.isBrief .fivePick{gap:4px;min-height:35px;background:#f5f4f1;border-radius:7px;padding:0 10px}
+.isBrief .fivePick:hover,.isBrief .fivePick[aria-pressed=true]{color:#942f11;background:#ffe4d5}
+.isBrief .fivePick svg{width:15px}
+.isBrief .fiveNote{font-size:14px;margin:7px 0 12px}
+@media(max-width:730px){
+ #fiveTrial{padding:12px;margin-bottom:14px}
+ .fiveInputs{gap:4px}
+ .fiveInputs label{display:grid;grid-template-columns:55px minmax(0,1fr);flex-basis:100%}
+ .fiveInputs select,#fiveCopy{width:100%;font-size:16px}
+ #fiveStatus{margin:0}
+ .fiveHandoff{font-size:13px;margin-top:6px}
+}
+.fiveSketch{position:absolute;inset:0;display:grid;background:var(--fp);color:var(--fi);font:4.3cqi/1.2 var(--fr),sans-serif;letter-spacing:-.015em;text-align:left;gap:3cqi;padding:5cqi;grid-template:"t t" auto "i r" minmax(0,1fr)/1fr 1fr}
+.fiveSketch *{min-width:0;min-height:0}
+.fiveWords{grid-area:t;align-self:center}
+.fiveWords>*,.fiveRows>span>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fiveWords strong{font:700 10.2cqi/1.15 var(--fd),sans-serif;padding-block:.14em;margin-block:-.14em;letter-spacing:-.03em}
+.fiveWords>span{margin-top:1.2cqi;font-size:4cqi}
+.fiveSketch:is([data-layout=stage],[data-layout=seal],[data-layout=folio]) .fiveWords>span{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
+.fiveImage{grid-area:i;overflow:hidden}
+.fiveImage svg{width:100%;height:100%;display:block}
+.fiveRows{grid-area:r;display:flex;flex-direction:column;justify-content:center;gap:1.9cqi}
+.fiveRows>span{display:flex;align-items:center;gap:2cqi}
+.fiveRows b{font:3.4cqi/1.1 DMMono,monospace;flex:none}
+.fiveSketch[data-layout=frame]{inset:3.4cqi;outline:1px solid var(--fa);outline-offset:-1.4cqi;box-shadow:0 0 0 6cqi var(--fp);border:.7cqi solid var(--fa);text-align:center}
+.fiveSketch[data-layout=frame] .fiveImage{clip-path:polygon(0 20%,10% 20%,10% 10%,25% 10%,25% 0,75% 0,75% 10%,90% 10%,90% 20%,100% 20%,100% 100%,0 100%)}
+.fiveSketch[data-layout=stage]{padding:0;grid-template:"i i" 1fr "t r" 31cqi/55% 45%;column-gap:0}
+.fiveSketch[data-layout=stage] .fiveWords{padding:0 2.2cqi 4cqi 4cqi}
+.fiveSketch[data-layout=stage] .fiveWords strong{font-size:6.2cqi}
+.fiveSketch[data-layout=stage] .fiveRows{padding:0 4cqi 4cqi 0}
+.fiveSketch[data-layout=route]{grid-template:"t t" auto "r i" 1fr/1fr 1fr}
+.fiveSketch[data-layout=route] .fiveImage{border-radius:100% 100% 0 0}
+.fiveSketch[data-layout=route] .fiveRows{position:relative}
+.fiveSketch[data-layout=route] .fiveRows:before{content:"";position:absolute;left:3.3cqi;top:20%;bottom:20%;width:1.4cqi;background:var(--fa)}
+.fiveSketch[data-layout=route] b{position:relative;border:.7cqi solid var(--fa);width:8cqi;line-height:6.6cqi;text-align:center;background:var(--fp);border-radius:50%}
+.fiveSketch[data-layout=console]{grid-template:"t t" auto "r i" 1fr/1fr 1fr;border-block:2cqi solid var(--fs);padding:4cqi}
+.fiveSketch[data-layout=console] .fiveImage{border:1cqi solid var(--fi);border-radius:4cqi}
+.fiveSketch[data-layout=console] .fiveRows>span{border:1px solid currentColor;padding:1.1cqi}
+.fiveSketch[data-layout=console] .fiveRows>span:first-child{color:var(--fp);background:var(--fi)}
+.fiveSketch[data-layout=seal]{grid-template:"i t" auto "i r" 1fr/42% 1fr;text-align:center;align-content:center;place-items:center;padding:7cqi 4cqi}
+.fiveSketch[data-layout=seal] .fiveImage{width:94%;aspect-ratio:1;border-radius:50%;outline:1px solid var(--fi);outline-offset:1.4cqi}
+.fiveSketch[data-layout=seal] .fiveWords{max-width:100%}
+.fiveSketch[data-layout=seal] .fiveWords strong{font-size:6.3cqi}
+.fiveSketch[data-layout=seal] .fiveRows{max-width:100%}
+.fiveSketch[data-layout=panorama]{padding:0;grid-template:"t" auto "i" 1fr "r" 12cqi/1fr;gap:1cqi}
+.fiveSketch[data-layout=panorama] .fiveWords{padding:3cqi 4cqi 1cqi}
+.fiveSketch:is([data-layout=panorama],[data-layout=drawer],[data-layout=gallery],[data-layout=strips]) .fiveRows{flex-direction:row;align-items:center;justify-content:space-evenly;font-size:3.9cqi}
+.fiveSketch:is([data-layout=panorama],[data-layout=drawer],[data-layout=gallery],[data-layout=strips]) .fiveRows>span{gap:1cqi}
+.fiveSketch[data-layout=folio]{grid-template:"r t" auto "r i" 1fr/39% 1fr}
+.fiveSketch[data-layout=folio] .fiveRows{border-right:1px solid currentColor;gap:4cqi;padding-right:1.3cqi;font-size:3.8cqi}
+.fiveSketch[data-layout=folio] .fiveWords strong{font-size:6.5cqi}
+.fiveSketch[data-layout=strips]{grid-template:"t" auto "i" 1fr "r" auto/1fr}
+.fiveSketch[data-layout=strips] .fiveImage{clip-path:polygon(0 0,32% 0,32% 100%,34% 100%,34% 0,66% 0,66% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
+.fiveSketch[data-layout=drawer]{grid-template:"t" auto "i" 1fr "r" auto/1fr;border-top:2cqi solid var(--fs)}
+.fiveSketch[data-layout=drawer] .fiveRows>span{display:grid;justify-items:center;border:1px solid currentColor;padding:1.6cqi .7cqi;font-size:3.7cqi;flex:1}
+.fiveSketch[data-layout=drawer] .fiveRows>span>span{max-width:100%}
+.fiveSketch[data-layout=poster]{grid-template:"t t" auto "r i" 1fr/1fr 1fr}
+.fiveSketch[data-layout=poster] .fiveWords strong{font-size:12.4cqi;letter-spacing:-.06em}
+.fiveSketch[data-layout=poster] .fiveWords{border-bottom:1.3cqi solid var(--fa);padding-bottom:2cqi}
+.fiveSketch[data-layout=columns]{border-top:1.2cqi solid var(--fi);grid-template:"t t" auto "i r" 1fr/1fr 1fr}
+.fiveSketch[data-layout=columns] .fiveWords{padding-bottom:2cqi;border-bottom:1px solid var(--fi)}
+.fiveSketch[data-layout=columns] .fiveRows>span{border-bottom:1px solid var(--fi);padding-bottom:1.4cqi}
+.fiveSketch[data-layout=blocks]{gap:2cqi;padding:2cqi}
+.fiveSketch[data-layout=blocks] .fiveWords{color:var(--fp);background:var(--fi);padding:3cqi}
+.fiveSketch[data-layout=blocks] .fiveRows>span{padding:1.3cqi;border-left:4cqi solid var(--fa)}
+.fiveSketch[data-layout=plate]{grid-template:"i r" 1fr "t t" auto/1fr 1fr;text-align:center}
+.fiveSketch[data-layout=plate] .fiveImage{border-radius:50%;width:80%;height:96%;align-self:center;justify-self:center}
+.fiveSketch[data-layout=plate] b{border-bottom:1px solid currentColor}
+.fiveSketch[data-layout=gallery]{grid-template:"i" minmax(0,1fr) "t" auto "r" auto/1fr;text-align:center}
+.fiveSketch[data-layout=gallery] .fiveImage{margin-inline:13cqi}
+.fiveSketch[data-layout=gallery] .fiveWords strong{font-size:7cqi}
+.fiveSketch[data-layout=shell]{grid-template:"t t" auto "r i" 1fr/1fr 1fr;font-family:DMMono,monospace}
+.fiveSketch[data-layout=shell] .fiveImage{align-self:center;height:75%;border-block:1px dashed currentColor}
+.fiveSketch[data-layout=shell] .fiveRows{font-size:3.8cqi;gap:4cqi}
+.fiveSketch[data-layout=shell] b:before{content:"> "}

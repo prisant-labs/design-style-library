@@ -6,6 +6,43 @@ const paging=(()=>{
  const supported=typeof IntersectionObserver==='function'
  const enabled=()=>supported&&S.infinite===true
  const toggle=()=>'<label class="flowToggle"><input type="checkbox" role="switch" '+(enabled()?'checked':'')+'><i aria-hidden="true"></i>Infinite scroll</label>'
+ // Native lazy loading can fetch an entire page of covers on the first screen.
+ // Only defer cover images in the initial Explore and Directory grids.
+ const reveal=img=>{
+  if(!img?.dataset.coverSrc)return
+  img.src=img.dataset.coverSrc
+  delete img.dataset.coverSrc
+ }
+ const coverObservers=new WeakMap()
+ function paintGrid(host,markup){
+  coverObservers.get(host)?.disconnect()
+  coverObservers.delete(host)
+  if(!supported||!markup.includes('assets/covers/')){
+   host.innerHTML=markup
+   return
+  }
+  const template=document.createElement('template')
+  template.innerHTML=markup
+  const images=[...template.content.querySelectorAll('.card .cover img[src^="assets/covers/"],.lGrid .lOpen img[src^="assets/covers/"]')].slice(12)
+  for(const img of images){
+   img.dataset.coverSrc=img.getAttribute('src')
+   img.removeAttribute('src')
+  }
+  host.replaceChildren(template.content)
+  if(!images.length)return
+  const watch=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    if(isIntersecting||!target.isConnected)watch.unobserve(target)
+    if(isIntersecting&&target.isConnected)reveal(target)
+   }
+  },{rootMargin:'360px 0px'})
+  coverObservers.set(host,watch)
+  for(const img of images)watch.observe(img)
+ }
+ window.addEventListener('beforeprint',()=>{
+  for(const img of document.querySelectorAll('img[data-cover-src]')){img.loading='eager';reveal(img)}
+ })
+ document.addEventListener('focusin',ev=>reveal(ev.target.closest?.('.cover,.lOpen')?.querySelector('img[data-cover-src]')))
  function active(){
   const feed=modal.open&&!profiles.split()?dialog:$('#pictureSearch[open]')?picture:main
   return feed?.end.isConnected?feed:null
@@ -195,5 +232,5 @@ const paging=(()=>{
  function reconnect(card){
   if(peek&&history.state?.flowDetail===peek.id)peek.button=card
  }
- return {mount,inspect,restore,beforeClose,reconnect}
+ return {paintGrid,mount,inspect,restore,beforeClose,reconnect}
 })()

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Try one brief across five styles
+
+- Choose **Try one brief** on a Styles shortlist in Find five. Compare the same words and picture across layouts, lock a palette and take up to three finalists to Compare.
+- **Reset preview** brings back the original pictures. Preview choices stay out of shared links and saved searches.
+- Explore and Directory defer more of the offscreen covers. Keyboard focus and printing can request them directly.
+
 ### Choose a second comparison
 
 - **Compare one change** includes 16 more two-state drawings. Try moving a clock off its axis or changing one detail in a seed diagram. In guides with multiple comparisons, switch drawings and return to the side you last viewed. The selected gallery picture stays in place.

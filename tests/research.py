@@ -48,7 +48,16 @@ with sync_playwright() as pw:
         p=visit()
         p.wait_for_selector('#results .cover')
         assert p.evaluate("!('dictionary' in LIBRARY) && !dictionary.length")
-        assert p.locator('#results .cover img').evaluate_all('a=>a.every(i=>i.src.includes("/assets/covers/"))')
+        # Deferred cards must still point to the matching thumbnail, never a full sheet.
+        p.wait_for_function("""()=>[...document.querySelectorAll('#results .cover img')].every(i=>{
+            const r=i.getBoundingClientRect()
+            return r.top>=innerHeight || (i.complete && i.naturalWidth>0)
+        })""")
+        assert p.locator('#results .cover img').evaluate_all("""images=>images.length>0 && images.every(i=>{
+            const key=i.closest('.cover').dataset.id
+            const path=i.getAttribute('src') || i.dataset.coverSrc
+            return path==='assets/covers/'+key+'.webp'
+        })""")
         assert not p.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/terms.js')||r.name.includes('/assets/plates/'))")
         photograph(p,'home')
         p.locator('#results .cover[data-id=natural]').click()

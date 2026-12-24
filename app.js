@@ -225,7 +225,7 @@ function results(){
  queue=arr.slice(0,limit)
  const host=$('#results')
  const selected=filters.Discipline?btn('clearDiscipline',e(filters.Discipline)+' · pilot ('+number(arr.length)+') '+icon('close'),'text','','Remove '+filters.Discipline+' and keep other filters'):''
- host.innerHTML=resultBar(arr.length,searchOn,g)+selected+note+hints+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
+ paging.paintGrid(host,resultBar(arr.length,searchOn,g)+selected+note+hints+banner+research.suggest(q)+(arr.length?grid(queue,explain):none))
  const cards=$('.grid',host)
  addPages(host,cards,arr,rows=>cards.insertAdjacentHTML('beforeend',html(rows,g=>card(g,explain(g)))))
 }
