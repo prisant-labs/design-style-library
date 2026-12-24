@@ -151,7 +151,12 @@ def verify_link_set(discipline):
         const box=i.getBoundingClientRect()
         return getComputedStyle(i).objectFit==='contain' && (!box.width || Math.abs(box.width / box.height - 1.5)<.03)
     })"""), discipline
-    if discipline == 'Graphics' and not p.url.split('#')[0].endswith('catalog.html'):
+    if discipline == 'Graphics' and p.url.split('#')[0].endswith('catalog.html'):
+        row = p.locator('.rowName[data-value="op-art"]')
+        assert 'Pattern hidden' in row.get_attribute('aria-label')
+        assert 'Pattern hidden' in row.inner_text()
+        assert not row.locator('img').count()
+    elif discipline == 'Graphics':
         ticket = link('op-art')
         assert ticket.locator('img').count() == 0
         assert 'Pattern hidden' in ticket.inner_text()
@@ -187,6 +192,17 @@ def run():
     # Replacing the Moodboard feed can cancel its still-pending lazy artwork.
     p.on('requestfailed', lambda req: errors.append((req.url.rsplit('/', 1)[-1], req.failure))
          if req.failure != 'net::ERR_ABORTED' else None)
+    # A compact row and the larger preview must both respect a description-first application.
+    requests = []
+    def observe(req):
+        if '/assets/examples/op-art/' in req.url:
+            requests.append(req.url)
+    p.on('request', observe)
+    visit('catalog', '#view?set=guides&Discipline=Graphics&q=Op+Art')
+    row = p.locator('.rowName[data-value="op-art"]')
+    row.focus()
+    assert not row.locator('img').count() and not requests, requests
+    p.remove_listener('request', observe)
     visit('index')
     assert p.evaluate('LIBRARY.disciplines') == groups
     assert p.evaluate('applications.size') == len(samples)

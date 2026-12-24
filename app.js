@@ -125,10 +125,13 @@ function applicationFor(g){
 }
 // A normal link can be copied or opened in another tab. Unmodified activation
 // uses the same in-tab return path as other gallery pictures.
+function hiddenApplication(g,a=applicationFor(g)){
+ return !!a?.example&&descriptionFirst.has(g.key)
+}
 function applicationLink(g,cls,body){
  const a=applicationFor(g)
  if(!a)return ''
- const guarded=a.example&&descriptionFirst.has(g.key)
+ const guarded=hiddenApplication(g,a)
  const label=e('Open '+g.name+' · '+a.discipline+' pilot. '+a.note+(guarded?' Pattern hidden. Open to read the description.':''))
  const picture=guarded?'<span class="applicationNotice">Pattern hidden<br>Read description</span>':
   '<img loading="lazy" decoding="async" alt="" src="'+a.path+'">'

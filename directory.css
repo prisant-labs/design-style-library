@@ -181,6 +181,7 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
 .rowName{display:grid;grid-template-columns:72px minmax(0,1.7fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(8px,1.2vw,20px);padding:11px 6px;flex:1;text-align:left}
 .rowName img{width:72px;height:49px;object-fit:cover;border-radius:2px}
 .rowName span{font-size:16px;line-height:1.28;font-weight:640;letter-spacing:-.035em;overflow-wrap:anywhere}
+.rowName .rowReadFirst{display:grid;place-items:center;align-content:center;min-height:45px;padding:4px;background:var(--soft);border-radius:2px;font-size:13px;letter-spacing:0;line-height:1.25;text-align:center}
 .rowName small{letter-spacing:-.01em;font-weight:440;overflow-wrap:anywhere}
 .rowName small:last-child{font:12px DMMono,monospace}
 .lRow .ic{width:17px}
@@ -262,7 +263,7 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .pinGrid{gap:7px}.pin{margin-bottom:7px}
  .pin .lOpen{aspect-ratio:min(var(--ratio),1.12)}
  .rowName{grid-template-columns:66px 1fr;gap:3px 12px;padding:10px 4px}
- .rowName img{grid-row:1/3}
+ .rowName img,.rowName .rowReadFirst{grid-row:1/3}
  .rowName span{font-size:16px}
  .lRow .ib{width:30px}
  .lGroup .lCheck{min-height:36px}

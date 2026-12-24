@@ -248,7 +248,9 @@ const library=(()=>{
  const openLabel=g=>e((worked(g)?'See five examples of ':'Open ')+g.name)
  const cover=(g,alt='')=>{
   const study=example(g)
-  const src=applicationFor(g)?.path||study?.path||g.image||'assets/covers/'+g.key+'.webp'
+  const application=applicationFor(g)
+  if(hiddenApplication(g,application))return '<span class="rowReadFirst">Pattern hidden</span>'
+  const src=application?.path||study?.path||g.image||'assets/covers/'+g.key+'.webp'
   return '<img loading="lazy" decoding="async" alt="'+e(study?.name||alt)+'" src="'+src+'">'
  }
  const command=(action,text,cls='',arg='',label='',attrs='')=>'<button class="'+cls+'" data-lib="'+action+'" data-value="'+e(arg)+'" '+(label?'aria-label="'+e(label)+'" title="'+e(label)+'"':'')+' '+attrs+'>'+text+'</button>'
@@ -350,7 +352,7 @@ const library=(()=>{
   if(!queue.includes(item(selected)))selected=queue[0].key
   const jumps=state.group==='alpha'&&!state.near&&!state.focus?uniq([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...keys]):keys
   const renderRow=g=>`<div class="lRow${g.key===selected?' currentRow':''}">
-    ${command('select',cover(g)+'<span>'+e(g.name)+'</span><small>'+e(g.family)+'</small><small>'+e(label(g))+'</small>','rowName',g.key,'Preview '+g.name,'aria-pressed="'+(g.key===selected)+'"')}
+    ${command('select',cover(g)+'<span>'+e(g.name)+'</span><small>'+e(g.family)+'</small><small>'+e(label(g))+'</small>','rowName',g.key,'Preview '+g.name+(hiddenApplication(g)?' · Pattern hidden':''),'aria-pressed="'+(g.key===selected)+'"')}
     ${saveButton(g.key)}${applicationLink(g,'ib',icon('out'))||ib('detail','out','Open '+g.name,g.key)}</div>`
   return `<div class="jumpBar">${html(jumps,k=>command('jump',e(k),'',k,'Go to '+k,map.has(k)?'':'disabled'))}</div>
   <div class="lShelf"><div class="lRows">${html(keys,k=>'<section data-shelf="'+e(k)+'"><h2>'+e(k)+'<small>'+map.get(k).length+'</small></h2>'+html(map.get(k),renderRow)+'</section>')}</div>${preview(item(selected))}</div>`
