@@ -15,7 +15,7 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 | [![Filter sidebar and illustrated style cards](tour/directory.png)](https://projects.prisantlabs.com/design-style-library/directory.html) | [![Image wall with color filters](tour/wall.png)](https://projects.prisantlabs.com/design-style-library/wall.html) | [![Alphabetical list with an open preview](tour/catalog.png)](https://projects.prisantlabs.com/design-style-library/catalog.html) |
 | Combine filters and exclude terms. Try [dense desktop layouts without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Density=Dense&omit=neon). | Find similar images, shuffle the board or start with [midnight blue](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=all&near=%23123465). | Read a design rule alongside each picture. Browse [by era](https://projects.prisantlabs.com/design-style-library/catalog.html#view?set=guides&group=era) with the arrow keys. |
 
-Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 745 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
+Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 745 distinct pictures. Try **Night Rain at Karasaki** to find the museum print or **Rain Screen** to find its study. Each can match a search. Source totals overlap because a single picture can belong to both groups. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
 ### Find a discipline
 
@@ -31,7 +31,7 @@ A spelling suggestion changes your search only when you choose it. Try **Art Dec
 
 ### From search to the first result
 
-In Explore, Directory, Moodboard, Catalog and the design index, press **↓** in the search field to focus the first result. You can also press **Tab** and choose **Skip to results**. If nothing matches, the shortcut takes you to a way to reset or broaden your search. Press **/** from a result to return to search.
+In Explore, Directory, Moodboard, Catalog and the design index, press **↓** in the search field to focus the first result. You can also press **Tab** and choose **Skip to results**. When a guide search has no matches, the shortcut leads to a spelling correction, project or illustrated term if available. **Search the index** keeps your words. Press **/** from a result to return to search.
 
 Choose **Go further** in Explore to make a five-stop trail. When fewer than five guides match, stay with the current results or deliberately widen the pool. If changing density alone is enough, you can keep the other requirements. **Back** restores your search, filters and position in the results. **Forward** reopens the same five stops. These recent visits stay in page memory and clear on reload.
 

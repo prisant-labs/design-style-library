@@ -158,18 +158,24 @@ const library=(()=>{
   if(state.source==='guides')return guideOrder
   if(state.source==='works')return orderedWorks
   const interleaved=guides.flatMap((g,i)=>[g,...orderedWorks.slice(i*5,i*5+5)])
-  const ids=new Set()
-  const want=state.facets.Source
-  const candidates=uniq([...wallStart.map(item).filter(Boolean),...interleaved,...all])
-  if(want||state.saved) candidates.sort((a,b)=>{
-   const relevant=g=>(!state.saved||saved(g.key))&&(!want||satisfies(g,'Source'))
-   return Number(relevant(b))-Number(relevant(a))
-  })
-  return candidates.filter(g=>{
-   const key=g.art?.work||g.key
-   if(ids.has(key))return false
-   ids.add(key);return true
-  })
+  return uniq([...wallStart.map(item).filter(Boolean),...interleaved,...all])
+ }
+ const pictureKey=g=>g.art?.work||g.key
+ // A study and its museum source can match different titles, makers and filters.
+ // Choose between eligible records only. A tie keeps the original browsing order.
+ function distinctPictures(records,query){
+  const rank=g=>{
+   if(g.key===state.focus)return 3
+   if(!query)return 0
+   const name=fmt(g.name)
+   return name===query?2:Number(name.includes(query))
+  }
+  const pictures=new Map()
+  for(const g of records){
+   const key=pictureKey(g),prior=pictures.get(key)
+   if(!prior||rank(g)>rank(prior))pictures.set(key,g)
+  }
+  return [...pictures.values()]
  }
  function satisfies(g,k){
   const values=measurements.get(g)[k]||[]
@@ -194,10 +200,11 @@ const library=(()=>{
   })
   const fields=Object.keys(state.facets)
   const fits=g=>permitted(g)&&fields.every(k=>satisfies(g,k))
-  const found=neutral.filter(fits)
+  const eligible=neutral.filter(fits)
+  const found=state.source==='all'?distinctPictures(eligible,query):eligible
   const counts={},alternatives={}
   for(const k of facets()){
-   let available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
+   let available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):eligible
    // All images deduplicates guides against works. Count the same guide pool
    // the visitor will enter when choosing a discipline, even on Moodboard.
    if(k==='Discipline'&&state.source==='all'){
@@ -205,8 +212,15 @@ const library=(()=>{
    }
    if(five&&found.length<5&&state.facets[k])alternatives[k]=available.filter(g=>!satisfies(g,k))
    counts[k]=new Map()
+   // A picture can be eligible under two sources but counts once per value.
+   const seen=state.source==='all'?new Set():null
    for(const g of available)for(const val of (measurements.get(g)[k]||[])){
     if(k==='Mood'&&state.allMoods&&!checked(k,val)&&!satisfies(g,k))continue
+    if(seen){
+     const id=pictureKey(g)+'|'+val
+     if(seen.has(id))continue
+     seen.add(id)
+    }
     counts[k].set(val,1+(counts[k].get(val)||0))
    }
   }
@@ -254,6 +268,7 @@ const library=(()=>{
    <div class="lFlags">${flag('saved','Saved only')}${flag('unseen','Hide recently viewed')}</div>
    ${html(facets(),k=>`<details class="lGroup" data-group="${k}" ${openGroups.has(k)?'open':''}><summary>${bullets[k]}${state.facets[k]?'<b>'+state.facets[k].length+'</b>':''}${icon('down')}</summary>
     ${k==='Discipline'?'<small>'+e(disciplineScope)+(state.source==='all'?' Selecting one switches to Styles.':'')+'</small>':''}
+    ${k==='Source'&&state.source==='all'?'<small>A study and its museum source share one picture in All images.</small>':''}
     ${k==='Hue'?colorRow()+'<small>Includes any palette swatch</small>':facetItems(k,counts[k])}
     </details>`)}
    <div class="lWithout"><label for="lOmit">Exclude words</label><input id="lOmit" maxlength="120" value="${e(state.omit)}" placeholder="Neon, metal, …"></div>

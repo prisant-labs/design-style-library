@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Find both titles for one picture
+
+- Search **All images** for a study, its museum title or the maker. A shared picture appears once. Its study and source can both count toward their own filters.
+- When a guide search comes up empty, use **↓** or **Skip to results** to reach a spelling correction, project, illustrated term or index search.
+
 ### Read a space or a symbol
 
 - Try **Five examples** for nine more guides, including Topographic, Isotype Picture Chart and Liminal Spaces. Follow a contour across a map, check what a repeated sign counts or compare the light under five doors.

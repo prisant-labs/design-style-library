@@ -8,6 +8,8 @@ Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL t
 
 Run `python tests/search.py` after changes to guide search. Check every title and compare the result counts and first page for the paired queries in Explore and Directory. Verify corrections, exclusion filters, project suggestions, index lookup and keyboard access offline.
 
+Run `python tests/result_paths.py` to check both titles for every picture shared by a study and a museum work. Check totals and filters, then use **↓** and **Skip to results** for a picture-index term, a spelling suggestion and a direct guide match.
+
 Run `python tests/storage.py` for changes to saving and bookmarks. Verify a working browser and a blocked write, bookmark focus after a filtered redraw, failure recovery, collection download contents, reload, and protection of unreadable data. A collection export omits project text, studio drafts and searches.
 
 Run `python tests/portable_saves.py` for backup, storage, saved search filters or import changes. It uses synthetic data in fresh offline contexts, two intercepted origins and a direct HTML copy. Check malformed files, older collection exports, the exact default field list, optional text, stale keys, collisions, storage failures and undo. Keep backups out of source control.

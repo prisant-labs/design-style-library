@@ -138,7 +138,9 @@ function firstResult(){
  const list=$('#results,#libList,#indexRows',content)
  if(!list)return
  const target=$('.card .cover,.lOpen,.rowName,.term .name,.wordCard .cover',list)||
-  $('.fiveOffer button,.empty button,.wordWait button',list)
+  $('.fiveOffer button,.spelling button,.projectSuggestion a,.wordHint,.matchCounts summary,[data-act=recipe]',list)||
+  ($('#query,#libSearch',content)?.value.trim()&&$('.searchEmpty [data-act=lookup]',list))||
+  $('.empty button,.wordWait button',list)
  if(!target)return
  target.scrollIntoView({block:'center'})
  target.focus({preventScroll:true})
