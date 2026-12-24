@@ -285,6 +285,14 @@ In Mixer, choose a part to browse samples. Compare your own title in the availab
 
 Use **View & share recipe card** to send just the ingredient keys. Your project text, brief, locks and saved collection stay on your device. **Save mix** stores the combination and lock settings here. Earlier three-part saves still use the material’s colors. If a source is unavailable, pick a replacement or fill the missing parts with defaults. Save the repaired copy separately.
 
+## Ingredient shelf
+
+Open **Pin to ingredient shelf** below **Borrow one part** in a guide, or choose directly in **Saved → Ingredient shelf**. Try a Risograph palette, the Newspaper type pair and the Transit Atlas page shape. Shape controls layout and spacing. Each slot follows one guide in this edition. A pin is independent of a bookmark or a saved mix.
+
+**Change** or **Remove** affects one slot. **Undo** can recover the last replaced or removed guide until another shelf edit or reload. **Try alone** previews a single ingredient on your current mix. With all three pinned, **Preview recipe** uses the same Newspaper surface so you can judge one change at a time. Switch that material in Mixer.
+
+**Copy link** shares the four ingredient keys. **Recipe & credits** downloads a text file with the link, offline path, design choices and source credits. Both leave out your project text, search terms and current mix. A recipe preview uses the project on the device that opens it.
+
 ## Open layers
 
 [Hide the wisteria](https://projects.prisantlabs.com/design-style-library/#layers/rinpa/101) and turn on **Compare original**. Drag across the drawing or use the slider’s arrow keys. Watch how much of the moon appears between the flowers. Press **Solo** beside a layer to study it on its own ground. **Reset** brings back all three layers.
@@ -373,6 +381,8 @@ Extract the ZIP and open `browse.html` in a modern browser. It runs locally with
 ### Back up or restore Saved
 
 Open **Saved → Back up or restore** in the same browser, profile and copy of Forma where you saved your work. Choose **Download backup** to keep your saved items, mixes and locks in `forma-backup.json`. Display settings cover thumbnail size, preview medium and infinite scroll. You can turn them off.
+
+The **Ingredient shelf** option is unchecked by default on backup and restore. Include it to write a version 2 file for an edition with the shelf. This saves available guide keys and looks up their credits when restored. Empty slots can be filled. Local pins take priority. Without pins, Forma writes version 1 as before. **Export collection** excludes pins.
 
 Choose individual **searches** only if you want their names, filters and typed words in the file. **Project text** is a separate choice for the title, subtitle, records and brief saved through **Edit content**. Both choices start off. Anyone with the file can read it. It leaves out browsing history, reference photos, artwork, Compare, the current Mixer recipe, studio drafts and unsaved edits. Save an important mix, brief or studio output separately before leaving.
 

@@ -2,6 +2,8 @@
 // Local JSON only. Read public keys from a legacy collection, never render its embedded records.
 const portableSaves=(()=>{
  const format='forma-backup',version=1,limit=8*1024*1024
+ // Version 1 remains the default. Only opted-in pins require version 2.
+ const shelf=parts.shelf
  const fields=['title','subtitle','list','brief']
  const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
  const shape=(x,keys)=>object(x)&&Object.keys(x).every(k=>keys.includes(k))
@@ -21,8 +23,10 @@ const portableSaves=(()=>{
   const legacy=!Object.hasOwn(data,'format')&&!Object.hasOwn(data,'version')
   if(legacy)check(shape(data,['saved','mixes','sourceKeys','locks']),'Choose a Forma backup or collection. A project file cannot restore Saved.')
   else{
-   check(data.format===format&&data.version===version,'This backup format or version is unsupported. Open it in the version of Forma that created it.')
-   check(shape(data,['format','version','saved','mixes','locks','preferences','searches','project']))
+   const withPins=data.version===2&&Object.hasOwn(data,'shelf')
+   check(data.format===format&&(data.version===version||withPins),'This backup format or version is unsupported. Open it in the version of Forma that created it.')
+   check(shape(data,['format','version','saved','mixes','locks','preferences','searches','project',...(withPins?['shelf']:[])]))
+   if(withPins)check(shelf.validPins(data.shelf)&&Object.keys(data.shelf).length>0)
    if('preferences' in data)check(prefsOK(data.preferences))
    if('project' in data)check(projectOK(data.project)&&data.project.title.trim())
    if('searches' in data)check(list(data.searches,250)&&data.searches.every(v=>
@@ -46,7 +50,7 @@ const portableSaves=(()=>{
   const locks=legacy&&!('locks' in data)?sources.map(m=>m.map(()=>false)):data.locks
   check(list(locks,1000)&&locks.length===sources.length&&locks.every((row,i)=>
    Array.isArray(row)&&row.length===sources[i].length&&row.every(v=>typeof v==='boolean')))
-  return {legacy,saved,mixes:sources,locks,preferences:data.preferences,searches:data.searches||[],project:data.project}
+  return {legacy,version:data.version,shelf:data.shelf,saved,mixes:sources,locks,preferences:data.preferences,searches:data.searches||[],project:data.project}
  }
  let filters
  async function options(){
@@ -120,12 +124,22 @@ const portableSaves=(()=>{
    else if(names.has(v.name))skipped.push((names.get(v.name)===v.params?'Duplicate search':'Search name in use')+' · '+v.name)
    else{names.set(v.name,v.params);searches.push(v)}
   }
+  const pins={}
+  if(data.shelf){
+   check(shelf.readable(),'This browser has an unfamiliar shelf format. Try a fresh profile.')
+   for(const [role,id] of Object.entries(data.shelf)){
+    const g=shelf.guide(id),existing=shelf.pins()[role]
+    if(!g)skipped.push('Unavailable guide · '+shelf.names[role]+' · '+id)
+    else if(existing)skipped.push((existing===id?'Already pinned':'Kept local pin')+' · '+shelf.names[role]+' · '+g.name)
+    else pins[role]=id
+   }
+  }
   let {preferences,project}=data
   if(project&&hasText(S.custom)){project=null;skipped.push('Kept your existing project text')}
   if(preferences&&preferences.small===S.small&&preferences.medium===S.medium&&preferences.infinite===(S.infinite===true)){
    preferences=null
   }
-  return {saved,mixes,locks,searches,skipped,preferences,project}
+  return {saved,mixes,locks,searches,skipped,preferences,project,shelf:Object.keys(pins).length?pins:null}
  }
 
  // A restore changes one storage key, then mirrors that change into this tab.
@@ -163,6 +177,7 @@ const portableSaves=(()=>{
    next.mixLocks=S.mixLocks.concat(data.locks)
   }
   if(choices.searches)next.searches=(S.searches||[]).concat(choices.searches)
+  if(choices.shelf)next.shelf={...shelf.pins(),...choices.shelf}
   if(choices.project)next.custom=choices.project
   if(choices.preferences)Object.assign(next,choices.preferences)
   check(Object.keys(next).length,'Choose something to restore.')
@@ -192,6 +207,7 @@ const portableSaves=(()=>{
  function summary(data,choices){
   return [count(data.saved.length,'item'),count(data.mixes.length,'mix','mixes'),
    choices.searches&&count(choices.searches.length,'search','searches'),
+   choices.shelf&&count(Object.keys(choices.shelf).length,'shelf pin'),
    choices.preferences&&'display settings',choices.project&&'project text'].filter(Boolean).join(' · ')
  }
  function panel(title,body){
@@ -223,6 +239,10 @@ const portableSaves=(()=>{
   const options=[]
   if(preferences)options.push(`<label><input type="checkbox" name="preferences" ${importing?'':'checked'}>
    <span>Display settings<small>${importing?'Change '+e(describe(S))+' to ':''}${e(describe(preferences))}</small></span></label>`)
+  if(data.shelf)options.push(`<label><input type="checkbox" name="shelf"><span>Ingredient shelf
+   <small>${e(Object.entries(data.shelf).map(([role,id])=>shelf.names[role]+' · '+shelf.guide(id).name).join(' / '))}</small>
+   <small>${importing?'Fill empty slots only.':'Creates a version 2 backup. Restore in an edition with a shelf.'}
+   Only guide keys travel. Forma looks up the credits locally.</small></span></label>`)
   if(project)options.push(`<label><input type="checkbox" name="project"><span>Project text
    <small>Includes your title, subtitle, records and brief. These can be private.</small></span></label>
    <details class="portablePrivate"><summary>Inspect project text</summary>${html(fields,(k,i)=>'<h4>'+['Title','Subtitle','Records','Brief'][i]+'</h4><pre>'+e(project[k]||'Empty')+'</pre>')}</details>`)
@@ -237,6 +257,7 @@ const portableSaves=(()=>{
   const searches=$$('input[name="search"]:checked',el).map(box=>data.searches[+box.value])
   if(searches.length)choices.searches=searches
   if($('input[name="preferences"]:checked',el))choices.preferences=data.preferences
+  if($('input[name="shelf"]:checked',el))choices.shelf=data.shelf
   if($('input[name="project"]:checked',el))choices.project=data.project
   return choices
  }
@@ -248,8 +269,8 @@ const portableSaves=(()=>{
  }
  function preview(file,entry){
   const before=snapshot(),data=plan(entry)
-  const empty=!data.saved.length&&!data.mixes.length&&!data.searches.length&&!data.preferences&&!data.project
-  const el=panel('Review restore',`<small><bdi>${e(file.name)}</bdi> · ${entry.legacy?'Collection JSON · only keys and locks':'Forma backup · version 1'}</small>
+  const empty=!data.saved.length&&!data.mixes.length&&!data.searches.length&&!data.preferences&&!data.project&&!data.shelf
+  const el=panel('Review restore',`<small><bdi>${e(file.name)}</bdi> · ${entry.legacy?'Collection JSON · only keys and locks':'Forma backup · version '+entry.version}</small>
    <h3>${empty?'Nothing new to restore':'Add to this browser'}</h3>
    <p>Keep local order and locks. Skip duplicates and unavailable sources.${entry.project&&!data.project?' Your existing project text stays in place.':''}</p>
    ${included(data)}
@@ -269,6 +290,7 @@ const portableSaves=(()=>{
  function save(data,el){
   try{
    const file={format,version,saved:data.saved,mixes:data.mixes,locks:data.locks,...selection(data,el)}
+   if(file.shelf)file.version=2
    decode(file)
    const encoded=JSON.stringify(file,null,2)
    check(new Blob([encoded]).size<=limit,'The backup exceeds 8 MiB. Leave out optional text or searches and try again.')
@@ -280,6 +302,8 @@ const portableSaves=(()=>{
  function open(){
   const data={saved:S.saved,mixes:S.mixes,locks:S.mixLocks,preferences:{small:S.small,medium:S.medium,infinite:S.infinite===true},
    searches:Array.isArray(S.searches)?S.searches:[]}
+  const available=Object.entries(shelf.pins()).filter(([,key])=>shelf.guide(key))
+  if(available.length)data.shelf=Object.fromEntries(available)
   if(hasText(S.custom))data.project=Object.fromEntries(fields.map(k=>[k,S.custom[k]??'']))
   const el=panel('Back up or restore',`<section class="portableRead">
    <div><h3>Restore from file</h3><p>Review a Forma backup or collection here before making changes. JSON up to 8 MiB.</p></div>
@@ -290,6 +314,7 @@ const portableSaves=(()=>{
    <p>Includes all saved items and mixes. Anyone with the file can read it.</p>
    ${included(data)}
    ${extras(data,false)}
+   ${!shelf.readable()||available.length!==Object.keys(shelf.pins()).length?'<p class="portableBlocked">Unavailable or unreadable shelf pins stay out of this file.</p>':''}
    <p>Leaves out history, photos, Compare, the current Mixer setup, studio drafts and unsaved edits. Artwork stays in Forma.</p>
    <div class="portableActions"><button data-confirm class="black">${icon('download')}Download backup</button>
    <small role="status"></small></div>`)

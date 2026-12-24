@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Keep an ingredient shelf
+
+- Pin a palette, a type pair and a page shape from different guides. Revisit them in **Saved** to change one part or share a recipe with credits and no project text.
+- Include pins in a version 2 backup by choice. Earlier backups still work. Restore can fill empty slots and offers **Undo restore**.
+
 ### Try a palette from one museum work
 
 - Open [Length of silk velvet ikat](index.html#style/cma-164667) or [Warp Ikat](index.html#style/ikat). Compare dark and light backgrounds on your project. Lock one palette in Mixer and keep the other ingredients.

@@ -48,6 +48,8 @@ Run `python tests/museum_palette.py` for the [silk velvet study](index.html#styl
 
 Run `python tests/drift.py` and `python tests/resemblance.py` for visual matching. Keep the six guide pairs attached to existing covers. Review the actual shapes, check list positions against the active filter and keep claims about documented influence separate. Verify that **Ignore color** can score without a palette, that **View pictures in gray** only changes the preview and that a featureless frame offers recovery.
 
+Run `python tests/shelf.py` when changing guide pins or recipe sharing. Test with missing guides and blocked writes. Include the opt-in version 2 restore and the default version 1 backup.
+
 For cover loading, run `python tests/grid_covers.py`. Check initial requests, keyboard jumps to the last card, quick search changes, printing and fallback without an observer.
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.

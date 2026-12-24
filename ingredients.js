@@ -514,5 +514,178 @@ const parts=(()=>{
    assign(1,key,false);persist();go('mixer')
   }
  }
- return {actions,textile,colorReading,assign,card,openCard,recipe:()=>shared.slice(),choose,choices,credits,dock,editor,history,label,missing,paletteKey,pick,record,recovery,saved,sourceName,tray,update}
+
+ // Pins follow a guide's current interpretation, independent of bookmarks or the working mix.
+ // This shelf accepts guides only. No museum object IDs, custom editions or user content.
+ const shelf=(()=>{
+  const slots=['palette','typography','structure']
+  const names={palette:'Palette',typography:'Type pair',structure:'Shape'}
+  const samples={palette:'riso',typography:'news',structure:'map'}
+  const guide=key=>item(key)?.art?item(key):null
+  const validPins=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([role,key])=>
+   slots.includes(role)&&typeof key==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(key))
+  const readable=()=>!Object.hasOwn(S,'shelf')||validPins(S.shelf)
+  const pins=()=>validPins(S.shelf)?S.shelf:{}
+  const entries=()=>Object.entries(pins())
+  let lastPin
+  const count=()=>entries().filter(([,k])=>guide(k)).length
+  const surface='news'
+  const mix=()=>{
+   const p=pins()
+   return count()===3&&guide(surface)?[p.typography,surface,p.structure,p.palette]:null
+  }
+  const warning='<p class="pinWarning">This shelf uses an unfamiliar format. Open it in the edition that saved it. Other saved items remain available.</p>'
+  function describe(g,role){
+   if(role==='structure')return layoutNames[g.layout]+' · '+cap(den[g.density])
+   if(role==='palette')return applied(g).colors.map(s=>s.toUpperCase()).join(' ')
+   const t=tokens(getMix(g.key))
+   return t.display===t.reading?fonts[t.display]+' for both':fonts[t.display]+' / '+fonts[t.reading]
+  }
+  function sample(g,role){
+   let detail=''
+   if(role==='typography'){
+    const t=tokens(getMix(g.key))
+    detail=`<span class="pinPair" style="font-family:${t.display}">Orchard <span style="font-family:${t.reading}">Field notes</span></span>`
+   }
+   return '<span class="pinSample" aria-hidden="true">'+swatch(g,roles.indexOf(role))+detail+'</span>'
+  }
+  function source(g,role){
+   const r=record([g.key,g.key,g.key,g.key])[roles.indexOf(role)]
+   const work=g.art.work&&item(g.art.work)
+   return work?`<details class="pinSource"><summary>Artwork credit · CC0</summary>
+    <p>Forma interpretation based on ${e(r.credit)}</p>${external(r.url,'Museum record')}</details>`:
+    '<small class="pinCredit">'+e(r.credit)+'</small>'
+  }
+  function profile(g){
+   return `<details class="pinProfile"><summary>Pin to ingredient shelf <span>${count()} / 3</span></summary>
+    ${!readable()?warning:`<p>Keep one of each in Saved. Your Mixer stays as it is.</p>
+    ${html(slots,role=>{
+     const old=pins()[role],prev=guide(old),same=old===g.key,action=same?'Unpin':old?'Replace':'Pin'
+     const hint=same?'On your shelf':old?'Replaces '+(prev?.name||'unavailable guide'):''
+     return `<div class="pinLine">${sample(g,role)}
+      <div><b>${names[role]}</b><small>${e(describe(g,role))}</small>
+      ${hint?'<small class="pinHint">'+e(hint)+'</small>':''}</div>
+      ${btn('pinGuide',action,same?'soft':'outline',role+'|'+g.key,
+       action+' '+names[role].toLowerCase()+(old&&!same?' from '+(prev?.name||'unavailable guide')+' with '+g.name:' from '+g.name))}</div>`
+    })}`}
+    <div class="pinFoot">${btn('openShelf','Open shelf in Saved '+icon('arrow'),'text')}
+    ${visitOnly?'<small>This visit only. Include shelf pins in your backup.</small>':''}</div></details>`
+  }
+  function tile(role){
+   const k=pins()[role],g=guide(k),name=names[role],change=k?'Change':'Choose'
+   return `<article class="pinTile" data-slot="${role}" aria-label="${name}">
+    <div class="pinTop"><h3>${name}</h3>
+    ${k?btn('dropPin','Remove','text',role,'Remove '+name.toLowerCase()+' from shelf'):''}</div>
+    ${g?`<div class="pinPortrait">${sample(g,role)}<div>
+     ${btn('detail',e(g.name),'text',k,'Open '+g.name+' guide')}<small>${e(describe(g,role))}</small></div></div>
+     ${source(g,role)}`:`<p>${k?'Guide unavailable · '+e(k):({palette:'Choose paper, ink and two accents.',typography:'Choose display and reading faces.',structure:'Choose a layout and its spacing.'})[role]}</p>`}
+    <div class="pinFoot">
+     ${btn('choosePin',change,'outline',role,change+' '+name.toLowerCase(),'aria-haspopup="dialog"')}
+     ${g&&!missing(S.mix)?btn('audition','Try alone','text',k+'|'+roles.indexOf(role),'Try alone · '+name.toLowerCase()+' on your current mix','aria-haspopup="dialog"'):''}
+     ${lastPin?.role===role&&lastPin.after===S.shelf?btn('undoPin','Undo','text',role,'Undo · restore '+guide(lastPin.previous).name+' '+name.toLowerCase()):''}
+    </div></article>`
+  }
+  function credits(){
+   const m=mix()
+   if(!m)return
+   const lines=['Forma · Ingredient shelf',publicLink(fragment(m)),
+    'Offline · open index.html'+fragment(m)+' in a copy of Forma.','']
+   for(const r of record(m)){
+    const material=r.role==='material',g=guide(r.key)
+    lines.push((material?'Fixed surface':names[r.role])+' · '+r.name)
+    if(!material)lines.push(describe(g,r.role))
+    lines.push((g.art.work?'Forma interpretation · source artwork · ':'')+r.credit,r.url,'')
+   }
+   download('forma-recipe.txt',lines.join('\n'))
+  }
+  function board(open=!!entries().length||!readable()){
+   const ready=mix()
+   return `<details id="pinShelf" ${open?'open':''}><summary>Ingredient shelf <span>${count()} / 3</span></summary>
+    ${!readable()?warning:`${visitOnly?'<p class="pinWarning">This visit only. Include shelf pins in your backup.</p>':''}
+     ${ready?`<div class="pinReady"><p>${btn('previewShelf','Preview recipe '+icon('arrow'),'black')}
+       ${btn('copyShelf',icon('copy')+' Copy link','outline','','Copy link to recipe')}</p>
+       <p>Fixed surface · ${e(guide(surface).name)} by Forma. Change it in Mixer.<br>The link shares ingredient keys only. Project text stays here.</p>
+       ${btn('shelfCredits',icon('download')+' Recipe &amp; credits','text','','Recipe & credits · download text file')}</div>`:
+       '<p>Combine guides here or pin inside a guide. Fill all three slots to preview or share a recipe.</p>'}
+     <div class="pinGrid">${html(slots,tile)}</div>`}
+   </details>`
+  }
+  function store(role,key,undo=false){
+   if(!readable()||!slots.includes(role)||key&&!guide(key))return
+   // Do not replace another tab's newer state while the shelf has been sitting open.
+   if(!visitOnly){
+    try{
+     if(localStorage.getItem('forma.v1')!==storedCollection){
+      toast('Saved changed elsewhere. Reload before editing the shelf.')
+      return
+     }
+    }catch{storageUnreadable=visitOnly=true}
+   }
+   const previous=pins()[role]
+   const next={...pins()}
+   if(key)next[role]=key
+   else delete next[role]
+   if(Object.keys(next).length)S.shelf=next
+   else delete S.shelf
+   lastPin=!undo&&guide(previous)?{role,previous,after:S.shelf}:null
+   persist()
+   const boardNode=$('#pinShelf',content)
+   if(boardNode){
+    const place=restoring?.closest('[data-slot]')?.dataset.slot||role
+    const active=restoring?.dataset.act
+    boardNode.outerHTML=board(true)
+    const tileNode=$('#pinShelf [data-slot="'+place+'"]',content)
+    const target=$(active==='detail'?'[data-act=detail]':'[data-act=choosePin]',tileNode)||$('[data-act=choosePin]',tileNode)
+    if(modal.open)restoring=target
+    else target.focus()
+   }
+   const message=names[role]+(key?' pinned · '+guide(key).name:' removed from shelf')
+   saveFeedback(message,message)
+  }
+  function pinGuide(id,b){
+   const [role,key]=id.split('|')
+   const node=b.closest('.pinProfile')
+   if(!node||!guide(key)||!readable())return
+   store(role,pins()[role]===key?null:key)
+   node.outerHTML=profile(guide(key))
+   const panel=$('.pinProfile',modal)
+   panel.open=true
+   $('[data-id="'+id+'"]',panel).focus()
+  }
+  function choose(role){
+   if(!slots.includes(role)||!readable())return
+   const previous=guide(pins()[role]),name=names[role].toLowerCase()
+   const list=[...guides].sort((a,b)=>a.name.localeCompare(b.name))
+   show('Choose '+name,`<div class="pinPicker">
+    <label for="pinSelect">Choose a guide</label>
+    <select id="pinSelect">${options(list.map(g=>[g.key,g.name]),previous?.key||samples[role])}</select>
+    <div id="pinPreview" aria-live="polite"></div>
+    <p>${previous?'On your shelf · '+e(previous.name)+'. ':''}Only the ${name} pin will change.</p>
+    <div class="pinFoot">${btn('savePin','Pin '+name,'black',role)}${btn('close','Cancel','outline')}</div></div>`,'pinChoice')
+   const select=$('#pinSelect',modal)
+   select.onchange=()=>{
+    const g=guide(select.value)
+    $('#pinPreview',modal).innerHTML=`<div class="pinPortrait">${sample(g,role)}<div>
+     <strong>${e(g.name)}</strong><small>${e(describe(g,role))}</small></div></div>${source(g,role)}`
+    $('[data-act=savePin]',modal).disabled=g===previous
+   }
+   select.onchange()
+   select.focus()
+  }
+  Object.assign(actions,{
+   pinGuide,choosePin:choose,dropPin:role=>store(role,null),shelfCredits:credits,
+   undoPin:role=>{if(lastPin?.role===role&&lastPin.after===S.shelf)store(role,lastPin.previous,true)},
+   savePin:role=>{const key=$('#pinSelect',modal).value;hide();store(role,key)},
+   openShelf:()=>{
+    go('saved')
+    const panel=$('#pinShelf',content)
+    panel.open=true
+    $('summary',panel).focus()
+   },
+   previewShelf:()=>{const m=mix();if(m)openCard(m.join(','),true)},
+   copyShelf:()=>{const m=mix();if(m)copy(publicLink(fragment(m)))}
+  })
+  return {profile,board,names,validPins,readable,guide,pins}
+ })()
+ return {actions,textile,colorReading,assign,card,openCard,recipe:()=>shared.slice(),choose,choices,credits,dock,editor,history,label,missing,paletteKey,pick,record,recovery,saved,sourceName,tray,update,shelf}
 })()

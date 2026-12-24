@@ -586,6 +586,7 @@ const profiles=(()=>{
      ${exampleSet(k)?control('Jump','See five examples '+icon('down'),'examples','pfSpecial'):''}
      ${starts(g)}${side?spotlight(g):''}
      ${parts.tray(g)}
+     ${parts.shelf.profile(g)}
      <div class="pfCompare">${btn('compare',compareLabel(g),'text',k)}${'<a href="#compare" class="text pfCompareLink" '+(S.compare.length?'':'hidden')+'>Open Compare '+icon('arrow')+'</a>'}</div>
     </div>
    </div>

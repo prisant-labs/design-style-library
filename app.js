@@ -313,7 +313,8 @@ function savedPage(){
  const canExport=!pending&&(list.length||S.mixes.length)
  queue=list
  return `<div class="title"><h1>Saved</h1>${btn('portable','Back up or restore','outline','','','aria-haspopup="dialog"')}</div>
- ${canExport?'<div class="collectionExport">'+btn('backup',icon('download')+'Export collection','text','','','aria-describedby="collectionInfo"')+'<p id="collectionInfo">JSON with full catalog records, mixes and locks. No project text.</p></div>':''}
+ ${canExport?'<div class="collectionExport">'+btn('backup',icon('download')+'Export collection','text','','','aria-describedby="collectionInfo"')+'<p id="collectionInfo">JSON with full catalog records, mixes and locks. Excludes shelf pins and project text.</p></div>':''}
+ ${parts.shelf.board()}
  ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,parts.saved):''}
  ${savedVisuals(list.filter(g=>!g.group))}
  ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}

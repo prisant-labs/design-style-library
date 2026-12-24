@@ -39,3 +39,71 @@
  .portableOptions{padding:12px 12px 2px}
  .portableActions small{flex-basis:100%}
 }
+
+/* One independent choice per slot in Saved. Share the Mixer swatches. */
+#pinShelf,.pinProfile,.pinPicker{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#pinShelf summary,.pinProfile summary,.pinPicker summary{cursor:pointer;min-height:44px;padding-block:11px}
+#pinShelf>summary,.pinProfile>summary{font-size:18px;font-weight:630;letter-spacing:-.035em}
+#pinShelf>summary span,.pinProfile>summary span{font-weight:540;font-size:13px;letter-spacing:normal;color:#6d361f;background:#f7e9df;border-radius:5px;padding:3px 8px;margin-left:5px;white-space:nowrap}
+.pinProfile{border-bottom:1px solid var(--line);padding-bottom:4px}
+.pinProfile>summary{font-size:16px}
+.pinProfile>p,#pinShelf>p,.pinPicker>p{margin:2px 0 12px}
+.pinLine,.pinPortrait,.pinFoot,.pinTop,.pinReady,.pinReady>p:first-child{display:flex;align-items:center;gap:12px}
+.pinLine{border-top:1px solid var(--line);padding:10px 0}
+.pinLine>div,.pinPortrait>div{min-width:0;flex:1}
+.pinProfile details,.pinProfile :is(button,summary),#pinShelf :is(button,summary),.pinPicker :is(button,summary){scroll-margin-block:82px 16px}
+.pinLine small,.pinPortrait small,.pinCredit{display:block;line-height:1.4;color:#56564f}
+.pinLine .pinHint{color:#863516}
+.pinFoot,.pinTop,.pinReady,.pinReady>p:first-child{flex-wrap:wrap}
+.pinTop{justify-content:space-between}
+.pinFoot{gap:12px}
+.pinFoot .text,.pinTop .text,.pinPortrait .text,.pinSource summary,.pinSource a{min-height:42px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.pinTop .text,.pinSource summary,.pinSource a{font-size:13px}
+.pinTop .text,.pinSource summary{color:#53534e}
+.pinLine .outline,.pinLine .soft{padding-inline:10px}
+.pinSample{flex:none}
+.pinProfile .pinSample>*{width:44px;height:42px}
+.pinPortrait .pinSample>*{width:72px;height:58px}
+.pinPortrait .partType{font-size:31px}
+.pinPortrait .partLayout{padding:12px 14px}
+#pinShelf{border-block:1px solid var(--line);margin:12px 0 26px;padding:2px 0}
+#pinShelf[open]+.empty{display:none}
+#pinShelf>summary{font-size:21px;padding-block:14px}
+.pinGrid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;align-items:start}
+.pinTile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px 16px;display:flex;flex-direction:column;min-height:100%}
+.pinTop{min-height:42px}
+.pinPortrait{margin:6px 0 12px}
+.pinPortrait .text{font-size:16px;font-weight:625;line-height:1.2;padding:6px 0}
+.pinTile .pinFoot{margin-top:auto;padding-top:14px}
+.pinReady{margin:6px 0 20px;gap:8px 24px}
+.pinReady .text{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.pinPair{display:none}
+@media(min-width:901px){
+ .pinTile .pinPortrait{display:block}
+ .pinTile .pinSample,.pinTile .pinSample>*{width:100%;height:84px}
+ .pinTile .partBands{outline:1px solid #0002;outline-offset:-1px}
+ .pinTile .partType{display:none}
+ .pinTile .pinPair{display:flex;background:var(--ink);color:var(--paper);font-size:clamp(23px,2vw,36px);gap:4px;line-height:1;border-radius:6px;align-items:center;justify-content:center;flex-direction:column}
+ .pinPair>span{font-size:15px;line-height:1.25}
+ .pinTile .partLayout{padding:18px 26px}
+}
+.pinReady>p{font-size:14px;margin:0}
+.pinChoice .inside{padding:24px}
+.pinPicker label{display:block;font-weight:600;margin-bottom:5px}
+.pinPicker select{width:100%;max-width:100%}
+#pinPreview{background:var(--soft);padding:14px;border-radius:10px;margin:14px 0}
+#pinPreview .pinPortrait{margin-top:0}
+.pinWarning{color:#853113}
+@media(max-width:900px){
+ .pinGrid{grid-template-columns:1fr}
+ .pinTile{padding:8px 14px 12px}
+ .pinTile .pinFoot{padding-top:8px}
+ .pinPortrait{margin:4px 0 8px}
+ .pinProfile .pinLine{gap:8px}
+ .pinLine{font-size:14px}
+ .pinReady{margin-bottom:10px;gap:6px}
+ .pinReady>p:first-child{gap:8px}
+ .pinReady>p:first-child button{font-size:13px;padding-inline:10px;min-height:44px}
+ .pinReady>p{font-size:13px}
+ .pinChoice .inside{padding:16px}
+}
