@@ -272,6 +272,7 @@ def from_work(browser):
 def filtered_and_fallbacks(browser):
     p = tab(browser,390)
     try:
+        p.goto(APP+'#saved')
         p.goto(APP+'#explore')
         press(p, 'section','works')
         p.locator('#query').fill('velvet ikat')
@@ -299,6 +300,9 @@ def filtered_and_fallbacks(browser):
         p.locator('[data-id="cma-164667"][data-act=detail]:focus').wait_for()
         assert p.url.endswith('#explore') and p.locator('#query').input_value() == 'velvet ikat'
         assert 'velvet' not in p.evaluate('JSON.stringify(history.state)').lower()
+        assert p.evaluate('!modal.open')
+        p.go_back()
+        p.wait_for_url(APP+'#saved')
         p.goto(APP+'#style/ikat/example-invalid')
         p.locator('.pfPage').wait_for()
         assert p.url.endswith('#style/ikat')
@@ -322,6 +326,32 @@ def filtered_and_fallbacks(browser):
         p.locator('.mixRepair').wait_for()
         assert state(p)[0] == ['news','missing-source','map']
         assert not p.locator('.textileLab').count()
+    finally:
+        p.context.close()
+
+
+def directory_work(browser):
+    p = tab(browser,390)
+    try:
+        directory = (ROOT/'directory.html').as_uri()
+        p.goto(directory+'#saved')
+        p.goto(directory+'#view?set=works&q=velvet+ikat')
+        row = '.lOpen[data-id="cma-164667"]'
+        p.locator(row).first.press('Enter')
+        p.locator('.observation button').press('Enter')
+        press(p,'audition','ikat|3')
+        press(p,'usePart')
+        p.locator('#working').wait_for()
+        p.go_back()
+        p.locator('.pfPage').wait_for()
+        p.go_back()
+        p.locator('.detail h1').wait_for()
+        p.keyboard.press('Escape')
+        p.wait_for_function('()=>!!history.state?.flowAt && !modal.open')
+        p.locator(row+':focus').wait_for()
+        assert p.input_value('#libSearch') == 'velvet ikat'
+        p.go_back()
+        p.wait_for_url(directory+'#saved')
     finally:
         p.context.close()
 
@@ -356,6 +386,7 @@ with sync_playwright() as pw:
         print('PASS • work, light ground, blocked storage, narrow display and portable HTML')
         filtered_and_fallbacks(browser)
         print('PASS • filtered search restoration, missing photo, invalid example, empty project and damaged mix')
+        directory_work(browser)
         filtered_directory(browser)
         print('PASS • filtered Directory, selected example and card focus')
         assert not ERRORS, ERRORS

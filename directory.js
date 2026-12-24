@@ -259,7 +259,8 @@ const library=(()=>{
  const searchBar=()=>`<div class="search lSearch">${icon('search')}<input type="search" id="libSearch" aria-keyshortcuts="ArrowDown" autocomplete="off" maxlength="160" spellcheck="false" aria-label="Search the collection" placeholder="Search styles, moods, materials…" value="${e(state.text)}"><kbd>/</kbd>${jumpResults}${ib('picture','picture','Find by image')}</div>`
  const anyFilter=()=>dimensions()||state.text||state.near||state.focus
  let viewOptions=false
- const toolRow=()=>mini('copy','copy','Copy link to this view')+mini('savedViews','book','Save or open a search')+mini('random','dice','Open a random result')
+ const linkScope=()=>state.text||state.omit?'<span id="viewScope">The address and copied links include search words and exclusions.</span>':''
+ const toolRow=()=>command('copy',icon('copy'),'ib','','Copy link to this view',linkScope()?'aria-describedby="viewScope"':'')+mini('savedViews','book','Save or open a search')+mini('random','dice','Open a random result')
  const colorRow=()=>'<div class="lColors">'+html(Object.entries(shades),([shade,hex])=>command('switch','<i style="background:'+hex+'"></i>',checked('Hue',shade)?'marked':'','Hue|'+shade,shade,'aria-pressed="'+!!checked('Hue',shade)+'"'))+'<label title="Sort by a custom color" class="rainbow"><input aria-label="Sort by closest color" type="color" value="'+(state.near||'#fd542e')+'" data-near></label></div>'
  const facetsButton=()=>command('open',icon('filters')+' Filters'+(dimensions()?' ('+dimensions()+')':''),'outline showFacets')
  const sortBox=()=>'<select id="libSort" aria-label="Sort results">'+options([...((state.near||state.focus)?[['match','Closest first']]:[]),...Object.entries(sorts)],state.near||state.focus?'match':state.sort)+'</select>'
@@ -291,7 +292,7 @@ const library=(()=>{
  function chipsHTML(){
   const chip=(key,label)=>command('remove',e(label)+icon('close'),'lChip',key,'Remove '+label)
   const pilot=state.facets.Discipline?.length===1?' · pilot ('+number(matches.length)+')':' · pilot'
-  return '<div class="lChips">'+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v+(k==='Discipline'?pilot:''))))+
+  return '<div class="lChips">'+linkScope()+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v+(k==='Discipline'?pilot:''))))+
    (state.omit?chip('omit','Without '+state.omit):'')+(state.near?chip('near','Closest to '+state.near):'')+
    (state.focus?chip('focus','Like '+item(state.focus).name):'')+(state.saved?chip('saved','Saved'):'')+(state.unseen?chip('unseen','Unseen'):'')+
    (state.allMoods?chip('allMoods','All moods'):'')+(anyFilter()?command('reset','Clear all','lClear'):'')+'</div>'
@@ -601,7 +602,7 @@ const library=(()=>{
  }
  function enterClues(request,navigate){
   threeClues.open({pool:filtered().list,source:sourceNames[state.source],request,navigate,lead:navigate?null:clueLead,params:encode(),
-   privateView:state.saved||state.unseen,describe:g=>measurements.get(g),exit:exitClues})
+   privateView:state.saved||state.unseen,scope:linkScope(),describe:g=>measurements.get(g),exit:exitClues})
  }
  function exitClues(){
   draw()
@@ -669,7 +670,7 @@ const library=(()=>{
  }
  function chooseRow(key){
   if(innerWidth<800||profiles.split()){
-   if(item(key)?.art)paging.inspect(key,$('.rowName[data-value="'+key+'"]'))
+   paging.inspect(key,$('.rowName[data-value="'+key+'"]'))
    showDetail(key);return
   }
   selected=key
@@ -834,9 +835,15 @@ const library=(()=>{
  },true)
  document.addEventListener('keydown',ev=>{
   if(page!=='library'||modal.open&&!profiles.split()||!book||!ev.target.matches('.rowName'))return
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.isComposing)return
   if(!['ArrowDown','ArrowUp','ArrowRight'].includes(ev.key))return
   ev.preventDefault()
-  if(ev.key==='ArrowRight')return showDetail(ev.target.dataset.value)
+  if(ev.key==='ArrowRight'){
+   // The dialog also listens for ArrowRight. Open this row without advancing twice.
+   ev.stopImmediatePropagation()
+   paging.inspect(ev.target.dataset.value,ev.target)
+   return showDetail(ev.target.dataset.value)
+  }
   const rows=$$('.rowName')
   const next=rows[rows.indexOf(ev.target)+(ev.key==='ArrowDown'?1:-1)]
   if(next){next.focus();if(innerWidth>=800)chooseRow(next.dataset.value)}

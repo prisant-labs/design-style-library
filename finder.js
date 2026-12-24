@@ -171,10 +171,12 @@ const pictureFinder=(()=>{
  panel.addEventListener('cancel',ev=>{ev.preventDefault();if(picking)sampling(false);else close()})
  window.addEventListener('pagehide',release)
 
- function open(id){
+ function open(id,resume=false){
   if(!panel.open)originDetail=modal.open&&current&&example(id)?{key:current,top:modal.scrollTop}:null
   hide()
   forget()
+  // A reloaded example already owns an entry. Give it a fresh tab-local ID.
+  if(resume&&example(id))visit=performance.timeOrigin+'-'+(++serial)
   if(visit)history.replaceState({picVisit:visit},'','#picture')
   showPanel(bar(false)+'<div class="picWelcome">'+
    command('choose',icon('plus')+'<strong>Drop or paste a picture</strong><span>Choose a file · PNG, JPEG or WebP</span>','dropImage')+

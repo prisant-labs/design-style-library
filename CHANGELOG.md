@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Return to a picture or a filtered list
+
+- Open a museum record or index term from a shared link and reload to keep it open. Back returns to where you started. A built-in image search can also survive reload without adding an extra stop.
+- Return to short filtered results after a tool visit. In Catalog, Right Arrow opens the selected row and advances only on the next press.
+
+### Check what you share
+
+- The brief explains which downloads keep all project records and flags project notes carried into example content.
+- Directory, Moodboard, Catalog and Three clues show when links include search words or exclusions.
+
 ### Keep an ingredient shelf
 
 - Pin a palette, a type pair and a page shape from different guides. Revisit them in **Saved** to change one part or share a recipe with credits and no project text.

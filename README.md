@@ -75,7 +75,7 @@ Open [Y2K](https://projects.prisantlabs.com/design-style-library/#style/y2k) or 
 - Compare [a missing reading with zero](https://projects.prisantlabs.com/design-style-library/#style/weather-station/example-repair), [a library stamp across two rows](https://projects.prisantlabs.com/design-style-library/#style/library-checkout/example-miss) or [a bag hidden by a basket](https://projects.prisantlabs.com/design-style-library/#style/shaker-peg-rail/example-miss). Switch between the last two pictures to see what moves.
 - Step back from [a path made of dots](https://projects.prisantlabs.com/design-style-library/#style/pointillism/example-miss), then choose **Repair**. Compare where the gold goes on [a gray urn](https://projects.prisantlabs.com/design-style-library/#style/grisaille-gold/example-miss) or find the missing label in [a simulated radar display](https://projects.prisantlabs.com/design-style-library/#style/radar/example-miss).
 - Compare [the eaves of a Prairie School reading room](https://projects.prisantlabs.com/design-style-library/#style/prairie/example-repair) with its earlier elevation, see what holds a [paper stencil](https://projects.prisantlabs.com/design-style-library/#style/katagami/example-repair) together or try the [Op Art ticket](https://projects.prisantlabs.com/design-style-library/#style/op-art/example-miss). Its five examples begin with descriptions. **Show pattern** reveals the stripes for this set. A shared link or reload starts with the description again.
-- In the brief, **Edit content** changes only this export. You can switch formats and return to manual text edits until you close the dialog. If you update the content again, confirm before rebuilding edited formats. Markdown and JSON include the brief text. Working HTML contains the project title, subtitle and records, without the brief notes. To keep edits in your project, open the style in Mixer first and edit there.
+- In the brief, **Edit content** changes only this export. You can switch formats and return to manual text edits until you close the dialog. If you update the content again, confirm before rebuilding edited formats. Copy brief and Markdown use only the current text. JSON also includes the full project title, subtitle and records. Working HTML uses these project fields without the brief notes. Use **Edit content** to remove private details from the project fields before sharing. Review brief notes even when you switch to example content. To keep edits in your project, open the style in Mixer first and edit there.
 - **Borrow one part** previews the change before you apply it. Try borrowing only the colors. The type, material and layout stay in place.
 - **Recreate** gives you colors to copy and practical guidance for type, materials and composition. **Related** shows four directions with reasons. **Play** offers exercises and links to relevant tools. A straight arrow takes you to another view. Outside sources open in a new tab.
 
@@ -144,6 +144,8 @@ Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/desig
 **Save five styles** bookmarks the individual guides. New picks go above existing bookmarks, which keep their order. Follow **Choose up to three to compare** to open [Saved](https://projects.prisantlabs.com/design-style-library/#saved). Select **Compare** on each guide you want to try. The numbered slots show the order of the previews. With three selected, use **Replace…** on another guide and choose the slot to change. Your saved items keep their order.
 
 Open [Compare](https://projects.prisantlabs.com/design-style-library/#compare) to preview the same project in each style. Use **Edit content** to try your own title across all three. **Choose from Saved** returns to your collection. Comparison choices stay in this browser and are omitted from collection downloads.
+
+In Directory, Moodboard and Catalog, the address and copied links include search words and exclusions. Clear those fields before sharing if they are private.
 
 In Find five, copy the view link to share the order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
@@ -411,6 +413,12 @@ The launch files are prebuilt. Run `node build.js` after changing guide records,
 ### Limits
 
 These previews model hierarchy, layout, material and selection. They use fifteen composition systems. Generated art can contain illustrative lettering or numbers. Check reference records and rights before reuse. A custom project gets generated abstract artwork. Borrowing a museum palette applies its colors to the current content. Very long lists can span extra printed pages, so proof pagination and accessibility for production. The reference index uses shared catalog language. Check the original work before claiming a historical relationship.
+
+## Before sharing a file
+
+Check the visible pages and the document properties of a PDF. Printing a working project from the browser can put its title in the PDF metadata. Turn off browser headers and footers if the local file path should stay private.
+
+Some standalone PNG and SVG files contain just the artwork. When sharing an image based on a museum work, keep the source record and rights information with it. In **Saved → Ingredient shelf**, **Recipe & credits** downloads a separate text file for a complete shelf.
 
 ## Contribute and reuse
 

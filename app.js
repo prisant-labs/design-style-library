@@ -447,6 +447,10 @@ modal.addEventListener('close',()=>{
 modal.addEventListener('click',ev=>{if(ev.target===modal){let b=modal.getBoundingClientRect();if(ev.clientX<b.x||ev.clientX>b.right||ev.clientY<b.y||ev.clientY>b.bottom)hide()}})
 
 function showDetail(k,direct=false){
+ // Linked terms and works may point to each other inside the same dialog.
+ if(location.hash.startsWith('#style/')&&!paging.atRecord()&&location.hash!=='#style/'+k&&(item(k)?.image||research.isTerm(k))&&!$('#pictureSearch[open]')){
+  history.replaceState(history.state,'','#style/'+k)
+ }
  if(!item(k)&&research.isTerm(k))return research.deferDetail(k)
  const g=item(k)
  if(!g)return
@@ -519,10 +523,10 @@ function showBrief(id){
  mixForExport=getRecipe(id).slice()
  show('Design brief',`<section id="briefPanel">
  <div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select><button class="outline" data-act="edit" id="editBrief">Edit content</button></div>
- <p class="briefNote" id="briefHint">Each format keeps its own text until you close this brief. Mixer stays unchanged.</p>
- <textarea id="brief" aria-label="Design brief" aria-describedby="briefHint" rows="13"></textarea>
- <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>
- <p class="briefNote">Copy, Markdown and JSON include the text above. Working HTML uses the project content without brief notes.</p>
+ <p class="briefNote" id="briefHint"><b id="briefCarry" hidden>Project notes carry over to examples. </b>Each format keeps its own text until you close this brief. Mixer stays unchanged.</p>
+ <textarea id="brief" aria-label="Design brief" aria-describedby="briefHint briefScope" rows="13"></textarea>
+ <p class="briefNote" id="briefScope">Copy brief and Markdown use only the text above. JSON also keeps the title, subtitle and all records. Working HTML uses those fields without brief notes. Change them in <b>Edit content</b>.</p>
+ <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline','','','aria-describedby="briefScope"')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline','','','aria-describedby="briefScope"')}</div>
  </section><div id="briefEditor" hidden></div>`,'export')
  const panel=$('#briefPanel'),editor=$('#briefEditor'),body=$('#brief'),picker=$('#briefMedium'),editButton=$('#editBrief')
  panel.draft=draft
@@ -532,6 +536,7 @@ function showBrief(id){
   else edits.set(medium,body.value)
  }
  function render(){
+  $('#briefCarry').hidden=draft.scenario==='Your content'||!String(draft.notes??'').trim()
   body.value=edits.get(medium)??generated()
   body.scrollTop=0
  }
@@ -600,7 +605,7 @@ function draw(){
  if(page==='explore')results()
  if(page==='index')showTerms()
 }
-function go(dest){
+function go(dest,{reading=false,record}={}){
  profiles.leave()
  if(dest==='tools'||dest.startsWith('tools/'))return toolbox.open(dest,true)
  if(dest==='values'||dest.startsWith('values/'))return valueStudio.open(dest,true)
@@ -628,16 +633,18 @@ function go(dest){
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(style|lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState'](nextState,'','#'+target)
+ // Following a control adds a stop. Reading a URL can only normalize its own entry.
+ const hash=record?'#style/'+record:'#'+target
+ if(location.hash!==hash)history[reading?'replaceState':'pushState'](nextState,'',hash)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
  if(pictureFinder.restore())return
  if(/^#picture(?:\/|$)/.test(location.hash)){
-  const id=location.hash.split('/')[1]
+  const id=location.hash.split('/')[1],resume=!!history.state?.picVisit
   history.replaceState({},'','#explore')
   go('explore')
-  pictureFinder.open(id)
+  pictureFinder.open(id,resume)
   return
  }
  if(profiles.restore()||paging.restore()||restoreTrailSource()||restoreGrid())return
@@ -655,6 +662,7 @@ function urlChange(){
   hide();page='library';library.read();draw();return
  }
  const [r,id,to,mode,scope]=location.hash.slice(1).split('/')
+ const read=(dest,record)=>go(dest,{reading:true,record})
  if(r==='values')return valueStudio.open(location.hash.slice(1))
  if(r==='vessel')return pottery.open(location.hash.slice(1))
  if(r==='room')return readingRoom.open(location.hash.slice(1))
@@ -667,11 +675,11 @@ function urlChange(){
  if(r==='pair'&&pairs.open(id,to,false,mode))return
  if(r==='lesson'&&item(id)?.lesson){lessons.open(id,false,inkPress.fromPath(location.hash.slice(1))||playbill.fromPath(location.hash.slice(1))||nightRegister.fromPath(location.hash.slice(1)));return}
  if(r==='drift'){driftRoute(item(id)&&!item(id).group?id:'swan',to,Object.hasOwn(lensNames,mode)?mode:'balance',scope,false);return}
- if(r==='studies'){go('explore');actions.section('studies');return}
- if(r==='index')return go(location.hash.slice(1))
- if(r==='style'&&research.isTerm(id)){go('index');showDetail(id);return}
+ if(r==='studies'){read('explore');actions.section('studies');return}
+ if(r==='index')return read(location.hash.slice(1))
+ if(r==='style'&&research.isTerm(id)){read('index',id);showDetail(id);return}
  if(r==='style'&&(item(id)?.art||parts.textile(id)))return profiles.direct(id,to)
- if(r==='style'&&item(id)){go('explore');showDetail(id);return}
+ if(r==='style'&&item(id)){read('explore',id);showDetail(id);return}
  if(r==='style'){
   // Replace the stale address so Back reaches the referring page.
   history.replaceState({},'','#explore')
@@ -679,11 +687,11 @@ function urlChange(){
   orientation.missingGuide()
   return
  }
- if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
- if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}
- if(r==='trail'&&editorial[+id]){actions.curated(id);return}
+ if(r==='search'&&Object.hasOwn(presets,id)){read('explore');reset(presets[id]);return}
+ if(r==='mix'&&id==='instrument'){history.replaceState({},'','#mixer');S.case='Field guide';actions.recipe('0');return}
+ if(r==='trail'&&editorial[+id]){history.replaceState({},'','#trails');actions.curated(id);return}
  if(r==='trails')trail=trailVisits.get(history.state?.trailVisit)?.path||null
- go(['mixer','compare','trails','saved'].includes(r)?r:'explore')
+ read(['mixer','compare','trails','saved'].includes(r)?r:'explore')
 }
 window.addEventListener('popstate',urlChange)
 function reset(v=''){q=v;filters={};limit=32;section='guides';shuffled=null;refGroup='';illustrated=false;if(page==='index')research.sync();draw()}

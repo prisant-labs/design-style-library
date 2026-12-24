@@ -176,8 +176,8 @@ const threeClues=(()=>{
   const count=matches.length
   const title=count===1?'One picture to explore':['','','Two','Three','Four','Five'][count]+' pictures to explore'
   return `<div class="clueIntro"><div><h1 tabindex="-1">${title}</h1>
-    <p>${active().length} of 3 clues used. Change one to see how the pictures shift.</p></div>
-    <div class="line">${context.privateView?'<small>Private filter · replay unavailable</small>':action('share',icon('copy')+' Copy link','outline','title="Includes search terms, filters and chosen pictures. Project text stays here."')}
+    <p>${active().length} of 3 clues used. Change one to see how the pictures shift.</p>${context.privateView?'':context.scope}</div>
+    <div class="line">${context.privateView?'<small>Private filter · replay unavailable</small>':action('share',icon('copy')+' Copy link','outline','title="Includes search terms, filters and chosen pictures. Project text stays here."'+(context.scope?' aria-describedby="viewScope"':''))}
     ${action('restart',icon('shuffle')+' Start over','outline')}
     ${action('save',icon('book')+' Save '+(count===1?'match':'all'),'black')}</div></div>
     ${sources()}<div class="clueMatches">${html(matches,result)}</div>

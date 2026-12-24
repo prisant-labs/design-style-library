@@ -761,8 +761,8 @@ const profiles=(()=>{
   const id=location.hash.split('/')[1]
   if(location.hash.startsWith('#style/')&&parts.textile(id)&&(history.state?.textileReturn||history.state?.gridVisit)){
    history.back()
-  }else if(location.hash.startsWith('#style/')&&(item(id)?.art||parts.textile(id))&&page==='explore'){
-   history.replaceState({},'','#explore')
+  }else if(location.hash.startsWith('#style/')&&(page==='explore'||page==='index')&&!paging.atRecord()&&!$('#pictureSearch[open]')){
+   history.replaceState({},'','#'+page)
   }
   parent=null;key=null;focusCard=null;reference=null;previous.length=0
  }

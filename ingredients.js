@@ -146,7 +146,9 @@ const parts=(()=>{
  }
  function visitTextile(key){
   if(!textile(key))return
-  if(current===textileKey&&location.hash!=='#style/'+textileKey)window.history.pushState(workVisit(textileKey),'','#style/'+textileKey)
+  if(current===textileKey&&location.hash!=='#style/'+textileKey&&!paging.linkWork(textileKey)){
+   window.history.pushState(workVisit(textileKey),'','#style/'+textileKey)
+  }
   if(location.hash!=='#style/'+key)window.history.pushState(page==='mixer'?{textileReturn:true}:{},'','#style/'+key)
   showDetail(key)
  }

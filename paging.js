@@ -157,7 +157,9 @@ const paging=(()=>{
  function inspect(key,button){
   if(!button)return
   const guide=!!item(key)?.art&&(page==='explore'||page==='library')&&content.contains(button)&&!$('#clues')
-  if(!guide&&(!enabled()||!main?.end.isConnected||!main.start.parentElement.contains(button)))return
+  // Short result lists and manual paging need a return step too.
+  const results=button.closest('#results,#libList,#indexRows')
+  if(!guide&&!results&&(!enabled()||!main?.end.isConnected||!main.start.parentElement.contains(button)))return
   if(modal.open&&!(profiles.split()&&guide&&!history.state?.flowDetail)){
    if(profiles.split()&&peek&&history.state?.flowDetail===peek.id&&content.contains(button)){
     peek.key=key;peek.button=button
@@ -165,7 +167,11 @@ const paging=(()=>{
    return
   }
   const id=++visit
-  peek={id,url:location.href,key,button,top:scrollY,guide}
+  peek={id,url:location.href,key,button,top:scrollY,guide,results}
+  if(!guide&&results){
+   peek.source={page,q,filters:{...filters},limit,section,filterOpen,shuffled,refGroup}
+   if(page==='library')peek.source.library=library.position()
+  }
   history.replaceState({...history.state,flowAt:id},'')
   // The gallery can move while a guide is open. Restore the latest row
   // ourselves on Back instead of letting the browser revisit the first card.
@@ -174,8 +180,42 @@ const paging=(()=>{
   history.pushState({flowDetail:id},'')
   if(guide)history.scrollRestoration=restoration
  }
+ // When a work leads into its guide, the work already has a history entry.
+ // Reuse it so Escape returns directly to the result that opened the work.
+ function linkWork(key){
+  if(!peek?.source||peek.key!==key||history.state?.flowDetail!==peek.id)return false
+  if(peek.source.page==='explore'&&location.hash==='#explore'){
+   history.replaceState(history.state,'','#style/'+key)
+   peek.recordUrl=location.href
+  }
+  return true
+ }
+ function atRecord(){
+  return !!peek&&history.state?.flowDetail===peek.id&&
+   (peek.url===location.href||peek.recordUrl===location.href)
+ }
  function restore(){
-  if(!peek||peek.url!==location.href||!(peek.guide?$('#results,#libList'):main?.end.isConnected))return false
+  if(!peek||peek.url!==location.href&&!atRecord())return false
+  // A tool replaced the results behind the record. Rebuild its list in this tab.
+  if(peek.source&&!peek.results.isConnected&&history.state?.flowDetail===peek.id){
+   const prior=peek.source
+   hide()
+   page=prior.page
+   if(page==='library')library.read(undefined,prior.library)
+   if(page==='index')research.read(location.hash.slice(1))
+   q=prior.q;filters={...prior.filters};limit=prior.limit;section=prior.section
+   filterOpen=prior.filterOpen;shuffled=prior.shuffled;refGroup=prior.refGroup
+   draw()
+   const host=document.getElementById(peek.results.id)
+   if(!host)return false
+   const matches=$$('[data-act=detail],[data-lib=select]',host).filter(b=>(b.dataset.id||b.dataset.value)===peek.key)
+   peek.button=matches.find(b=>b.className===peek.button?.className)||matches[0]||$('#query,#libSearch')
+   peek.results=host
+   if(prior.library&&$('#libFacets'))$('#libFacets').scrollTop=prior.library.sidebar
+   window.scrollTo(0,peek.top)
+  }
+  const list=peek.guide?$('#results,#libList'):peek.results||main?.end
+  if(!list?.isConnected)return false
   if(history.state?.flowAt===peek.id){
    peek.returning=false
    hide()
@@ -201,7 +241,7 @@ const paging=(()=>{
    if(picture?.end.isConnected)sync(picture)
    // Switching from the dock to a modal queues a close event. A rapid
    // dismissal can deliver both events before the browser traverses history.
-   if(peek&&!peek.returning&&peek.url===location.href&&history.state?.flowDetail===peek.id&&!$('#pictureSearch[open]')){
+   if(atRecord()&&!peek.returning&&!$('#pictureSearch[open]')){
     peek.returning=true
     align()
     history.back()
@@ -232,5 +272,5 @@ const paging=(()=>{
  function reconnect(card){
   if(peek&&history.state?.flowDetail===peek.id)peek.button=card
  }
- return {paintGrid,mount,inspect,restore,beforeClose,reconnect}
+ return {paintGrid,mount,inspect,linkWork,atRecord,restore,beforeClose,reconnect}
 })()
