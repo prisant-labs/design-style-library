@@ -6,7 +6,11 @@ Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL t
 
 ## Local checks
 
+Run `python tests/search.py` after changes to guide search. Check every title and compare the result counts and first page for the paired queries in Explore and Directory. Verify corrections, exclusion filters, project suggestions, index lookup and keyboard access offline.
+
 Run `python tests/storage.py` for changes to saving and bookmarks. Verify a working browser and a blocked write, bookmark focus after a filtered redraw, failure recovery, collection download contents, reload, and protection of unreadable data. A collection export omits project text, studio drafts and searches.
+
+Run `python tests/saved_compare.py` for Saved and Compare. Save five guides, select three in a different order and replace one. Check that all previews show the same title and that Back restores the original bookmark order. Test with a mix of guides, museum works and index entries.
 
 Run `python tests/objects.py` for museum comparisons. Follow [the catalog instructions](catalog/README.md#museum-comparisons) for paired records and SVGs. Check both sliders, the trace alignment, the photo credit and the exported border in a second palette.
 

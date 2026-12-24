@@ -37,6 +37,35 @@ const orientation=(()=>{
   drift:['Reach an unexpected style by visual association.','Start from a picture or choose two endpoints. Follow the intermediate images to find a new direction.'],
   index:['Check the meaning of a design term.','Look up a material or technique. Try an illustrated term to see an example and follow the vocabulary source.']
  }
+ // Match only known stops. A tour link carries the stop, never personal input.
+ const source=new URLSearchParams(location.search).get('tour')
+ const stop=[
+  ['explore','Explore'],['drift','Drift'],['studies','Object studies'],['trails','Trails'],
+  ['compare','Compare'],['mixer','Mixer'],['index','Index'],['vessel','Vessel studio'],
+  ['values','Value studio'],['profiles','Style profiles'],['media','Across media'],
+  ['atlas','Atlas'],['libraries','Libraries'],['tools','Tools']
+ ].find(([id])=>id===source)
+ const back=stop?'<a class="wayBack" href="tour.html#'+stop[0]+'">← Back to the tour · '+stop[1]+'</a>':''
+ const examples='<div class="wayExamples" role="navigation" aria-label="Illustrated tour examples">'+
+  '<b>Try a tour example</b><a href="tour.html#atlas">Print an Atlas field sheet</a>'+
+  '<a href="tour.html#libraries">Filter a shortlist</a><a href="tour.html#tools">Edit a poster</a></div>'
+ function missingGuide(){
+  const note=document.createElement('div')
+  note.className='wayNotice'
+  note.tabIndex=-1
+  note.setAttribute('role','group')
+  note.setAttribute('aria-labelledby','guideNotice')
+  note.innerHTML='<span id="guideNotice"><b>We couldn’t find that guide.</b> Try a style name, mood or material.</span>'+
+   '<button type="button" class="black">Search styles</button><a href="#index" class="outline">Open the index</a>'
+  document.getElementById('content').prepend(note)
+  note.querySelector('button').onclick=()=>{
+   note.remove()
+   const field=document.getElementById('query')
+   field.focus()
+   field.select()
+  }
+  note.focus()
+ }
  function render(page){
   const key=location.hash.split('/')[1]
   const special={cabinet:'night','art-deco':'program',riso:'inks',teletext:'icon','punch-card':'ridge','split-flap':'clock'}
@@ -45,13 +74,13 @@ const orientation=(()=>{
   const root=document.getElementById('orientation')
   const here=views.find(v=>v[0]===page)
   const hint=here?.[2]||tools[page]?.[0]||(page==='tools'?'Start with a project or search for what you want to make.':'')
-  if(!hint){root.replaceChildren();return}
+  if(!hint){root.dataset.page='';root.innerHTML=back;return}
   if(root.dataset.page===page&&root.firstElementChild)return
   root.dataset.page=page
   const chooser=!!here||page==='tools'
   const label=chooser?'Which view?':'How to use this tool'
-  root.innerHTML='<details class="way"><summary><span>'+hint+'</span><b>'+label+'</b></summary><div></div></details>'
-  const details=root.firstElementChild
+  root.innerHTML=back+'<details class="way"><summary><span>'+hint+'</span><b>'+label+'</b></summary><div></div></details>'
+  const details=root.querySelector('details')
   details.ontoggle=()=>{
    const box=details.lastElementChild
    if(!details.open){box.replaceChildren();return}
@@ -63,8 +92,8 @@ const orientation=(()=>{
     const body='<span class="wayStrip">'+strip+'</span><span><strong>'+name+(page===key?' · Here':' ↗')+'</strong><b>'+question+'</b>'+tip+'</span>'
     return page===key?'<div aria-current="page">'+body+'</div>':'<a href="'+href+'">'+body+'</a>'
    })
-   box.innerHTML='<div class="wayList">'+entries.join('')+'</div>'
+   box.innerHTML=examples+'<div class="wayList">'+entries.join('')+'</div>'
   }
  }
- return {render,tools}
+ return {render,tools,missingGuide}
 })()

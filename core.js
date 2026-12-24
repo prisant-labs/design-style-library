@@ -67,32 +67,84 @@ function parse(s){
  const q=fmt(s.replace(/(?:\b(?:without|avoid|exclude|no|minus|not)\s+|(?:^|\s)-)([\w-]+)/gi,(_,w)=>{neg.push(...words(w));return ' '}))
  const med=Object.keys(mediumNames).filter((m,i)=>new RegExp('\\b'+['(web|website)','(mobile|phone)','desktop','(pdf|printed|printable)'][i]+'\\b').test(q))
  const skip='a i it the and or of to as in me my on that this something like more is little love into for an extremely feels feel with app want after how at would become what old mobile phone desktop pdf printed website information design style web materials organization typography'.split(' ')
- const terms=uniq(words(q).filter(t=>!skip.includes(t)))
+ const terms=uniq(words(q).filter(t=>!skip.includes(t)&&!(t==='mode'&&/^(dark|light) mode$/.test(q))))
  return {q,neg,med,terms}
 }
-function rank(q,filters={}){
- const {q:clean,neg,med,terms}=parse(q)
+// The same guide and picture fields drive Explore, library searches and facets.
+const namedTypes={grotesk:'Grotesque',serif:'Display serif',book:'Book serif',caps:'Capitals',block:'Condensed',hand:'Handwritten',mono:'Monospace',geo:'Geometric',round:'Rounded'}
+const swatchName=c=>{
+ const [r,g,b]=rgb(c).map(v=>v/255)
+ const hi=Math.max(r,g,b),lo=Math.min(r,g,b),v=hi-lo
+ if(hi<.17)return 'Black'
+ if(v<.09||v/hi<.16)return hi>.82?'White':hi<.33?'Black':'Gray'
+ const hue=60*((hi===r?(g-b)/v:hi===g?2+(b-r)/v:4+(r-g)/v)+6)%360
+ return hue<15||hue>=345?'Red':hue<47&&hi<.72?'Brown':hue<42?'Orange':hue<70?'Yellow':hue<157?'Green':hue<189?'Teal':hue<255?'Blue':hue<296?'Purple':'Pink'
+}
+function searchFields(g){
+ const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
+ const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}
+ if(!g.image){
+  Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+ }
+ return map
+}
+let guideIndex
+function guideRecord(g){
+ const fields=words([vocab[g.key],...Object.values(searchFields(g)).flat()].join(' '))
+ return {g,fields,bank:fields.concat(words(g.look||'')),name:fmt(g.name),labels:g.aliases.map(fmt),list:tags(g)}
+}
+// Only offer a nearby spelling. Applying it is always a separate action.
+function nearTitle(a,b){
+ if(a.length<4||Math.abs(a.length-b.length)>1)return false
+ if(a.length>b.length)[a,b]=[b,a]
+ let i=0
+ while(i<a.length&&a[i]===b[i])i++
+ if(a.length!==b.length)return a.slice(i)===b.slice(i+1)
+ return a.slice(i+1)===b.slice(i+1)||
+  (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+}
+function guideSearch(text,filters={}){
+ guideIndex??=guides.map(guideRecord)
+ const {q:clean,neg,med,terms}=parse(text)
  const excluded=neg.concat(filters.Exclude?words(filters.Exclude):[])
- let found=[]
- for(const g of guides){
-  let bank=vocab[g.key],list=tags(g),name=fmt(g.name),score=0,hits=[]
-  if(excluded.some(t=>bank.split(' ').includes(t)||bank.split(' ').includes(aliases[t])))continue
-  if(!Object.entries(filters).every(([k,v])=>!v||k==='Exclude'||(k==='Medium'?g.best.includes(v):k==='Family'?g.family===v:list.includes(v))))continue
-  for(let t of terms){
-   let key=bank.includes(t)?t:aliases[t]||t
-   if(bank.includes(key)){
+ // A project term must occur in catalog fields. A description of the
+ // interiors of two shapes does not make a study an interiors guide.
+ const project=toolbox.projectFor(clean)
+ const wanted=(project||(!med.length&&!terms.length))?words(clean):terms
+ const matches=[],related=[],corrections=[]
+ const test=Object.entries(filters).filter(([k,v])=>v&&k!=='Exclude')
+ const compare=(a,b)=>b.score-a.score
+ for(const {g,name,bank,fields,labels,list} of guideIndex){
+  if(excluded.some(t=>bank.includes(t)||bank.includes(aliases[t])))continue
+  if(!test.every(([k,v])=>k==='Medium'?g.best.includes(v):k==='Family'?g.family===v:list.includes(v)))continue
+  const exact=!!clean&&name===clean,alias=!!clean&&labels.includes(clean)
+  if(!exact&&!alias&&med.some(m=>!g.best.includes(m)))continue
+  const hits=[],missing=[]
+  let score=exact?1000:alias?500:clean&&name.includes(clean)?40:0
+  if(exact||alias)hits.push(exact?g.name:g.aliases[labels.indexOf(clean)])
+  else if(clean){
+   const scope=project?fields:bank
+   const nameWords=name.split(' ')
+   for(const t of wanted){
+    // A short piece such as the final "e" in Ukiyo-e must be a word.
+    const key=scope.includes(t)?t:scope.includes(aliases[t])?aliases[t]:t.length>=3&&scope.some(w=>w.startsWith(t))?t:''
+    if(!key){missing.push(t);continue}
     hits.push(key)
-    score+=name.split(' ').includes(key)?7:list.includes(key)?5:bank.split(' ').includes(key)?4:2
+    score+=nameWords.includes(key)?7:list.includes(key)?5:bank.includes(key)?4:2
    }
   }
-  if(clean&&name.includes(clean)){score+=40;hits.unshift(g.name)}
-  if(terms.length&&!score)continue
-  if(clean&&terms.length===0&&!med.length&&!score)continue
-  for(let m of med)if(g.best.includes(m)){score+=2;hits.push(mediumNames[m])}
-  found.push({g,score,hits:uniq(hits)})
+  hits.push(...med.map(m=>mediumNames[m]))
+  const row={g,score,hits:uniq(hits),exact,alias}
+  if(!missing.length)matches.push(row)
+  else if(!neg.length&&nearTitle(clean,name))corrections.push(g)
+  else if(!project&&missing.length===1&&wanted.length>=3)related.push({...row,missing:missing[0]})
  }
- return found.sort((a,b)=>b.score-a.score)
+ matches.sort(compare)
+ // An exact title gets its own result. Other hits stay out of counts and shortlists.
+ if(clean&&guideIndex.some(r=>r.name===clean))related.unshift(...matches.splice(matches[0]?.exact?1:0))
+ return {matches,related:related.sort(compare),corrections}
 }
+const rank=(text,filters)=>guideSearch(text,filters).matches
 function queryCollection(arr,q){
  const s=fmt(q)
  if(!s)return arr

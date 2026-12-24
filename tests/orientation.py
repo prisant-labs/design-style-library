@@ -29,6 +29,89 @@ def save(kind):
     return d.suggested_filename, d.path().read_bytes()
 
 
+def check_tour():
+    # Every stop must work directly, without the chooser or a previous visit.
+    stops = 'explore drift studies trails compare mixer index vessel values profiles media atlas libraries tools'.split()
+    p.set_viewport_size({'width':360,'height':800})
+    for stop in stops:
+        p.goto('about:blank')
+        p.goto(base+'tour.html#'+stop)
+        assert p.locator('section').evaluate_all('nodes=>nodes.map(node=>node.id)') == stops
+        assert p.locator('#stops a').evaluate_all('nodes=>nodes.map(node=>node.hash.slice(1))') == stops
+        p.evaluate('document.fonts.ready')
+        target = p.locator('section:target')
+        assert target.locator('h2').evaluate('el=>el.getBoundingClientRect().bottom>0 && el.getBoundingClientRect().top<innerHeight'),stop
+        assert target.locator(f'a[href*="?tour={stop}"]').count()>=2,stop
+        target.locator('img').evaluate_all('imgs=>Promise.all(imgs.map(i=>i.decode()))')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),stop
+        target.locator('a[href="#stops"]').press('Enter')
+        p.wait_for_selector('#stops:target')
+        p.locator(f'#stops a[href="#{stop}"]').press('Enter')
+        p.wait_for_selector(f'#{stop}:target')
+
+    # Check the actual work and both browser directions for each new task.
+    for stop,chooser,control in [
+        ('atlas','index.html#atlas','[data-act=atlasSheet]'),
+        ('libraries','browse.html','.fiveList'),
+        ('tools','index.html#tools','#cpTitle')
+    ]:
+        p.goto(base+chooser)
+        p.locator('.way summary').press('Enter')
+        p.locator(f'.wayExamples a[href="tour.html#{stop}"]').press('Enter')
+        section = p.locator(f'section#{stop}:target')
+        section.wait_for()
+        assert section.evaluate('el=>el===document.activeElement')
+        p.keyboard.press('Tab')
+        assert section.locator('div>a').first.evaluate('el=>el===document.activeElement')
+        p.keyboard.press('Enter')
+        p.wait_for_selector(control)
+        p.go_back()
+        section.wait_for()
+        p.go_forward()
+        p.wait_for_selector(control)
+        if stop=='atlas':
+            p.locator(control).first.press('Enter')
+            p.wait_for_selector('.atPaper')
+            assert p.locator('.atPaper img').count()==5
+            p.wait_for_selector('dialog [data-act=print]:enabled')
+            p.keyboard.press('Escape')
+        elif stop=='libraries':
+            assert p.evaluate("queue.length===5 && queue.every(g=>g.best.includes('d') && g.density===3 && !g.moods.includes('neon'))")
+            p.locator('.fiveList [data-lib=keep]').first.press('Enter')
+            assert p.locator('.fiveList [data-lib=keep][aria-pressed=true]').count()==1
+        else:
+            p.fill('#cpTitle','A private poster')
+            assert p.locator('.cpCard').count()==3 and 'private' not in p.url
+        p.locator(f'.wayBack[href="tour.html#{stop}"]').press('Enter')
+        section.wait_for()
+        assert section.evaluate('el=>el===document.activeElement')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        shot('tour-'+stop)
+
+    p.goto(base+'tour.html#profiles')
+    p.goto(base+'index.html?tour=__proto__#style/no-longer-listed')
+    p.wait_for_selector('.wayNotice')
+    assert p.url.endswith('#explore') and not p.locator('.wayBack').count()
+    assert 'no-longer-listed' not in p.inner_text('body')
+    p.locator('.wayNotice button').press('Enter')
+    assert p.evaluate('document.activeElement.id')=='query'
+    assert not p.locator('.wayNotice').count()
+    p.fill('#query','quiet')
+    p.wait_for_selector('#results .card')
+    p.go_back()
+    p.wait_for_selector('#profiles:target')
+    p.go_forward()
+    p.wait_for_selector('#query')
+    assert p.url.endswith('#explore')
+    p.goto(base+'index.html#style/__proto__')
+    p.locator('.wayNotice a[href="#index"]').press('Enter')
+    p.wait_for_selector('#indexRows')
+    p.goto(base+'index.html#style/natural')
+    p.wait_for_selector('dialog.pfPage[open]')
+    assert not p.locator('.wayNotice').count()
+    p.set_viewport_size({'width':1360,'height':940})
+
+
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     try:
@@ -36,11 +119,13 @@ with sync_playwright() as pw:
         p.set_default_timeout(25000 if remote else 8000)
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.on('response', lambda r: errors.append((r.url,r.status)) if r.status>=400 else None)
+        check_tour()
         for dest in ['explore','atlas','drift','trails','mixer','index','library']:
             p.goto(base+('browse.html' if dest=='library' else 'index.html#'+dest))
             p.locator('.way summary').press('Enter')
             p.wait_for_selector('.wayList')
             assert p.locator('.wayList a').count()==7
+            assert p.locator('.wayExamples a').count()==3
             assert dest in p.inner_text('.wayList [aria-current] strong').lower().replace('libraries','library')
             p.evaluate('Promise.all([...document.querySelectorAll(".wayList img")].map(i=>i.decode()))')
             if dest=='explore':
@@ -107,6 +192,6 @@ with sync_playwright() as pw:
             p.keyboard.press('Escape')
         assert 'polyline' not in p.evaluate('JSON.stringify([location.href,history.state,localStorage,sessionStorage])')
         assert not errors,errors[:3]
-        print('View chooser, 24 tool explanations, six comparisons, sketch and study downloads passed.')
+        print('Fourteen tour stops, task returns, guide recovery, view chooser, 24 tool explanations, six comparisons, sketch and study downloads passed.')
     finally:
         b.close()

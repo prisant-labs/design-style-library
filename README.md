@@ -4,6 +4,8 @@
 
 **New here?** Open [Explore](https://projects.prisantlabs.com/design-style-library/#explore) and choose **Which view?** to compare ways in. In [Tools](https://projects.prisantlabs.com/design-style-library/#tools), expand **How it works** before choosing an editor. For a longer introduction, follow the [illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html).
 
+The [14-stop tour](https://projects.prisantlabs.com/design-style-library/tour.html#stops) lets you start with a task. [Print an Atlas field sheet](https://projects.prisantlabs.com/design-style-library/tour.html#atlas), [filter a shortlist](https://projects.prisantlabs.com/design-style-library/tour.html#libraries) or [edit a poster](https://projects.prisantlabs.com/design-style-library/tour.html#tools). App links from the tour include the stop name so **Back to the tour** returns you to that example. Close any open dialog to reach the link.
+
 **Working on Forma?** Read the [architecture map](ARCHITECTURE.md), [catalog authoring guide](catalog/README.md), [contributor checks](CONTRIBUTING.md) or [agent checklist](AGENTS.md).
 
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 174 illustrated guides, including 60 close studies of museum objects and 30 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
@@ -14,6 +16,12 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 | Combine filters and exclude terms. Try [dense desktop layouts without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Density=Dense&omit=neon). | Find similar images, shuffle the board or start with [midnight blue](https://projects.prisantlabs.com/design-style-library/wall.html#view?set=all&near=%23123465). | Read a design rule alongside each picture. Browse [by era](https://projects.prisantlabs.com/design-style-library/catalog.html#view?set=guides&group=era) with the arrow keys. |
 
 Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 715 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
+
+### Search for a guide
+
+Explore and Directory use the same guide search. Try **Ukiyo-e**, **teal** or **quiet dense desktop app no neon**. An exact title returns one result. Other searches look for all the meaningful words and any requested format. A matching alias gets priority. Open **related guides** to see alternatives and any missing terms. They stay separate from the result count and Find five.
+
+A spelling suggestion changes your search only when you choose it. Try **Art Decco**. A task like **furniture** can suggest Reading room even when no guide matches. **Search the index** carries the words into the design index.
 
 ### From search to the first result
 
@@ -104,7 +112,11 @@ Copy link includes search terms, filters, clues and the selected match. The reci
 
 Try [a quiet, dense desktop without neon](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Medium=Desktop+app&Mood=Quiet&Density=Dense&omit=neon&five=1). When fewer than five images qualify, the list stays short. If an alternative is available, you can broaden one filter and undo the change.
 
-Save set bookmarks the individual picks. Copy the view link to share their order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
+**Save five styles** bookmarks the individual guides. New picks go above existing bookmarks, which keep their order. Follow **Choose up to three to compare** to open [Saved](https://projects.prisantlabs.com/design-style-library/#saved). Select **Compare** on each guide you want to try. The numbered slots show the order of the previews. With three selected, use **Replace…** on another guide and choose the slot to change. Your saved items keep their order.
+
+Open [Compare](https://projects.prisantlabs.com/design-style-library/#compare) to preview the same project in each style. Use **Edit content** to try your own title across all three. **Choose from Saved** returns to your collection. Comparison choices stay in this browser and are omitted from collection downloads.
+
+In Find five, copy the view link to share the order and kept items. Changing filters starts a new selection. Links using Saved only or Hide recently viewed omit item IDs and use the reader’s own collection.
 
 ## Value studio
 

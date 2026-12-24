@@ -10,6 +10,8 @@ const filterItems={
  Family:opt(uniq(guides.map(g=>g.family)))
 }
 const saved=k=>S.saved.includes(k)
+// Old comparison slots can refer to missing guides. Never reorder the saved collection.
+S.compare=uniq(S.compare.filter(k=>item(k)?.art)).slice(0,3)
 const bookmarkLabel=k=>(saved(k)?'Unsave ':'Save ')+allName(k)
 const saveButton=k=>ib('save','book',bookmarkLabel(k),k,'bookmark'+(saved(k)?' saved':''),saved(k))
 const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compare.includes(k)?'Remove from comparison · ':'Compare ')+allName(k),k,'cmp')
@@ -45,13 +47,14 @@ function header(){
  '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${toolbox.launch()}${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
-function card(g,why=''){
+function card(g,why='',inCollection=false){
  const w=g.image,k=g.key
  return `<article class="card">
  <button data-act="detail" data-id="${k}" class="cover" aria-label="Open ${e(g.name)}">${thumb(g)}</button>
- ${!w?cmpButton(k):''}
+ ${!w&&!inCollection?cmpButton(k):''}
  <div class="meta"><div>${btn('detail',e(g.name),'name',k)}
  <div class="desc">${e(why||(w?g.family+' · '+g.date:g.family))}</div></div>${saveButton(k)}</div>
+ ${inCollection&&g.art?savedChoice(g):''}
  </article>`
 }
 const grid=(list,why=()=>'',cls='')=>`<div class="grid ${S.small?'compact':''} ${cls}">${html(list,g=>card(g,why(g)))}</div>`
@@ -82,33 +85,59 @@ function explore(){
  <div class="line"><span>Try a brief</span>${btn('preset','Museum after hours','soft','cabinet')}${btn('preset','Newspaper × synth × transit','soft','fusion')}</div></div>`:''}
  <div id="results"></div>`
 }
-function resultBar(n,isSearch){
- return `<div class="resultline"><div class="switch">${html([['guides','Style guides'],['studies','Object studies'],['works','Museum works']],([k,title])=>btn('section',title+' <span>'+number(k===section?n:k==='works'?queryCollection(works,q).length:rank(q,filters).filter(r=>k==='guides'||r.g.look).length)+'</span>',section===k?'active':'',k))}</div>
+function resultBar(n,isSearch,ranked){
+ return `<div class="resultline"><div class="switch">${html([['guides','Style guides'],['studies','Object studies'],['works','Museum works']],([k,title])=>btn('section',title+' <span>'+number(k===section?n:k==='works'?queryCollection(works,q).length:ranked.filter(r=>k==='guides'||r.g.look).length)+'</span>',section===k?'active':'',k))}</div>
  ${isSearch?btn('reset','Clear all '+icon('close'),'text'):btn('shuffle',icon('shuffle')+'Shuffle','text')}</div>`
 }
 const highlights=[1,207,347,150,308,370,255,269,95,355,208,146,384,191,137,101,16,314,373,8,216,396,242,278,156,124,246,71,337,147,171,111,39,67].map(i=>works[i]).filter(Boolean)
 const orderedWorks=uniq([...highlights,...works])
 let illustrated=false,shuffled=null
+function guideHints(text,search,fits=()=>true){
+ if(!fmt(text))return ''
+ const matches=search.matches.filter(r=>fits(r.g))
+ const other=search.related.filter(r=>fits(r.g))
+ const offer=matches.length?[]:search.corrections.filter(fits).slice(0,3)
+ const count=matches.length
+ let extra=''
+ if(offer.length)extra='<div class="match spelling" role="status"><strong>Did you mean…</strong><div class="line">'+
+  html(offer,g=>btn('correctSearch',e(g.name),'outline',g.key))+'</div></div>'
+ else if(other.length||count){
+  const description=matches[0]?.exact?'1 exact title':number(count)+(count===1?' full match':' full matches')
+  const onward=page==='explore'&&matches[0]?.exact?btn('branch','Go further '+icon('trail'),'text',matches[0].g.key):''
+  const more=other.length?'<details><summary>'+number(other.length)+(other.length===1?' related guide':' related guides')+'</summary>'+
+   html(other,({g,missing})=>'<div>'+btn('detail',e(g.name),'text',g.key)+
+    '<small>'+e(missing?'Missing “'+missing+'”':'Also matches these words')+'</small></div>')+'</details>':''
+  extra='<div class="matchCounts"><span role="status">'+description+'</span>'+more+onward+'</div>'
+ }
+ return extra+toolbox.suggestProject(text)
+}
+function searchEmpty(clear,limited,guidesOnly){
+ return '<div class="empty searchEmpty"><h2 role="status">'+(guidesOnly?'No matching guides':'No matches here')+'</h2><p>'+
+  (limited?'A filter may be narrowing your search.':'Try fewer words, or look up the term in the design index.')+
+  '</p><div class="line">'+clear+btn('lookup','Search the index','black')+'</div></div>'
+}
 function results(){
  const searchOn=!!q||Object.values(filters).some(Boolean)
- const g=rank(q,filters), hits=new Map(g.map(({g,hits})=>[g.key,hits]))
+ const search=guideSearch(q,filters)
+ const g=search.matches, hits=new Map(g.map(({g,hits})=>[g.key,hits]))
  let arr=section==='works'?queryCollection(orderedWorks,q):g.filter(x=>section==='guides'||x.g.look).map(x=>x.g)
  if(shuffled)arr.sort((a,b)=>shuffled.get(a.key)-shuffled.get(b.key))
  const parsed=parse(q)
  let banner=''
  const recipe=/synth/i.test(q)&&/newspaper|newsprint/i.test(q)&&/transit|metro/i.test(q)
  if(recipe&&section==='guides')banner=`<div class="match"><b>Newspaper × Analog Synthesizer × Transit Atlas</b>${btn('recipe','Try this mix '+icon('arrow'),'black','0')}</div>`
- else if(arr.length&&section!=='works'&&searchOn)banner=`<div class="match"><span><b>${e(arr[0].name)}</b> · ${e([...hits.get(arr[0].key),...Object.values(filters).filter(Boolean).map(v=>mediumNames[v]||v)].slice(0,6).join(' · ')||'Closest match')}${parsed.neg.length?' · excluding '+e(parsed.neg.join(', ')):''}</span>${btn('branch','Go further '+icon('trail'),'outline',arr[0].key)}</div>`
- let none=`<div class="empty"><h2>No matches here</h2><p>${Object.values(filters).some(Boolean)?'Relax the filters or try just one quality.':'Try a material, such as brass, or explore the historical index.'}</p><div class="line">${btn('reset','Reset search','black')}${btn('preset','Try quiet + uncanny','outline','quiet')}${btn('lookup','Search the index','outline')}</div></div>`
+ else if(arr.length&&section!=='works'&&searchOn&&!(section==='guides'&&g[0]?.exact))banner=`<div class="match"><span><b>${e(arr[0].name)}</b> · ${e([...hits.get(arr[0].key),...Object.values(filters).filter(Boolean).map(v=>mediumNames[v]||v)].slice(0,6).join(' · ')||'Closest match')}${parsed.neg.length?' · excluding '+e(parsed.neg.join(', ')):''}</span>${btn('branch','Go further '+icon('trail'),'outline',arr[0].key)}</div>`
+ const none=searchEmpty(btn('reset','Reset search','outline'),Object.values(filters).some(Boolean),section==='guides')
+ const hints=section==='guides'?guideHints(q,search):''
  let note=section==='works'?'<p class="intro">Cleveland Museum of Art · Pick a work to inspect it, borrow a palette or follow its visual relatives in Drift.</p>':''
  if(section==='studies')note='<p class="intro">A selection from the guides. Open a study to magnify a detail in the original work and see what you could borrow.</p>'
  const explain=a=>{
   const h=hits.get(a.key)
-  return h?.length&&q?'Matched '+h.slice(0,3).join(' · '):''
+  return h?.length&&q&&h[0]!==a.name?'Matched '+h.slice(0,3).join(' · '):''
  }
  queue=arr.slice(0,limit)
  const host=$('#results')
- host.innerHTML=resultBar(arr.length,searchOn)+note+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
+ host.innerHTML=resultBar(arr.length,searchOn,g)+note+hints+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
  const cards=$('.grid',host)
  addPages(host,cards,arr,rows=>cards.insertAdjacentHTML('beforeend',html(rows,g=>card(g,explain(g)))))
 }
@@ -129,13 +158,64 @@ function indexPage(){
  <div class="tools">${search('Try herringbone, woodcut or a name…',true)}<label class="only"><input type="checkbox" id="illustrated" ${illustrated?'checked':''}> With artwork</label><select id="refGroup" aria-label="Index group">${options([['','All categories'],...opt(LIBRARY.researchIndex.groups)],refGroup)}</select>${btn('randomTerm',icon('dice')+'<span>Random term</span>','outline','','Random term')}</div><div id="indexRows"></div>`
 }
 const showTerms=research.render
+function savedChoice(g){
+ const index=S.compare.indexOf(g.key)
+ const replacing=index<0&&S.compare.length===3
+ const text=index>=0?icon('check')+(index+1)+' · Selected':replacing?'Replace…':icon('plus')+' Compare'
+ const label=(index>=0?(index+1)+' · Selected. Remove '+g.name+' from comparison':replacing?'Replace a style with '+g.name:'Compare '+g.name)
+ return btn('savedPick',text,'savedPick',g.key,label,replacing?'aria-haspopup="dialog"':'aria-pressed="'+(index>=0)+'"')
+}
+function savedVisuals(list){
+ if(!list.length)return ''
+ if(!list.some(g=>g.art))return '<h2>Visuals</h2>'+grid(list)
+ const slots=html([0,1,2],i=>{
+  const g=item(S.compare[i])
+  const rank='<b>'+(i+1)+'</b>'
+  if(!g)return '<span aria-hidden="true">'+rank+'</span>'
+  return btn('savedPick',rank+thumb(g)+'<span>'+e(g.name)+'</span>'+icon('close'),'',g.key,'Remove '+g.name+' from comparison, position '+(i+1))
+ })
+ const view=icon('compare')+' Compare'
+ return `<section class="savedVisuals" aria-labelledby="savedHeading">
+  <div class="savedChooser">
+   <div><h2 id="savedHeading">Choose up to three styles</h2><small role="status">${S.compare.length} of 3 selected</small></div>
+   <div class="savedSlots" role="group" aria-label="Comparison order">${slots}</div>
+   ${S.compare.length?route('compare',view,'black'):'<button class="black" disabled>'+view+'</button>'}
+  </div>
+  <div class="grid ${S.small?'compact':''}">${html(list,g=>card(g,'',true))}</div>
+ </section>`
+}
+function focusSaved(k,slot=-1){
+ const slots=$$('.savedSlots button',content)
+ const next=slots[Math.min(slot,slots.length-1)]||$('.savedPick[data-id="'+k+'"]',content)||$('.savedPick',content)
+ next?.focus({preventScroll:true})
+ next?.scrollIntoView({block:'nearest'})
+}
+function savedPick(k,button){
+ const slot=button.closest('.savedSlots')?S.compare.indexOf(k):-1
+ if(S.compare.length===3&&!S.compare.includes(k)){
+  const choices=html(S.compare,(id,i)=>btn('replaceCompared','<b>'+(i+1)+'</b>'+thumb(item(id))+e(allName(id)),'outline',k+'|'+id))
+  return show('Replace a style','<p>Which style should <strong>'+e(allName(k))+'</strong> replace in Compare? Your saved items stay in order.</p>'+choices,'savedSwap')
+ }
+ actions.compare(k,button)
+ focusSaved(k,slot)
+}
+function replaceCompared(value){
+ const [key,old]=value.split('|'),index=S.compare.indexOf(old)
+ if(index<0||!saved(key)||!item(key)?.art||S.compare.includes(key))return
+ S.compare[index]=key
+ hide()
+ refreshMarks(key)
+ focusSaved(key)
+}
 function savedPage(){
  const pending=!dictionary.length&&S.saved.some(research.isTerm)
- let list=S.saved.map(item).filter(Boolean)
+ const list=S.saved.map(item).filter(Boolean)
+ const canExport=!pending&&(list.length||S.mixes.length)
  queue=list
- return `<div class="title"><h1>Saved</h1>${!pending&&(list.length||S.mixes.length)?btn('backup',icon('download')+'Export collection','outline'):''}</div>
+ return `<div class="title"><h1>Saved</h1>${canExport?btn('backup',icon('download')+'Export collection','outline','','','aria-describedby="collectionInfo"'):''}</div>
+ ${canExport?'<p id="collectionInfo">Collection JSON includes saved items, mixes and locks. Download a separate brief for project text.</p>':''}
  ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,parts.saved):''}
- ${list.some(g=>!g.group)?'<h2>Visuals</h2>'+grid(list.filter(g=>!g.group)):''}
+ ${savedVisuals(list.filter(g=>!g.group))}
  ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}
  ${pending?research.wait():''}
  ${!pending&&!list.length&&!S.mixes.length?'<div class="empty">'+icon('book')+`<h2>Start a collection</h2><p>Bookmark a style, a museum work or an index entry. ${visitOnly?'Your picks last for this visit only.':'Your picks stay in this browser.'}</p>`+route('explore','Explore styles','black')+'</div>':''}
@@ -452,6 +532,13 @@ function urlChange(){
  if(r==='style'&&research.isTerm(id)){go('index');showDetail(id);return}
  if(r==='style'&&item(id)?.art)return profiles.direct(id,to)
  if(r==='style'&&item(id)){go('explore');showDetail(id);return}
+ if(r==='style'){
+  // Replace the stale address so Back reaches the referring page.
+  history.replaceState({},'','#explore')
+  go('explore')
+  orientation.missingGuide()
+  return
+ }
  if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
  if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}
  if(r==='trail'&&editorial[+id]){actions.curated(id);return}
@@ -503,8 +590,8 @@ const actions={
   refreshMarks(k)
   saveFeedback(saved(k)?'Saved to your collection':'Removed from saved',saved(k)?'Added to collection':'Removed from collection')
  },
- color:copy,
- compare:k=>{
+ color:copy,savedPick,replaceCompared,
+ compare:(k,button)=>{
   if(S.compare.includes(k))S.compare=S.compare.filter(v=>v!==k)
   else if(S.compare.length<3)S.compare.push(k)
   else{toast('Three styles selected. Remove one in Compare first.');return}
@@ -517,7 +604,7 @@ const actions={
    const b=$('[data-act=compare]',modal)
    if(b)b.innerHTML=icon('compare')+(S.compare.includes(k)?' Added':' Compare')
   }
-  toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
+  if(button?.dataset.act!=='savedPick')toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
  backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
  firstResult,reset:()=>reset(),
@@ -527,7 +614,13 @@ const actions={
  filters:()=>{filterOpen=!filterOpen;draw()},
 
  shuffle:()=>{shuffled=new Map(shuffle([...guides,...works]).map((g,i)=>[g.key,i]));results()},
- lookup:()=>{let prev=q;go('index');reset(prev)},
+ lookup:()=>{const prev=page==='library'?$('#libSearch').value:q;go('index');reset(prev);$('#query').focus()},
+ correctSearch:key=>{
+  const field=$(page==='library'?'#libSearch':'#query')
+  field.value=item(key).name
+  field.dispatchEvent(new Event('input',{bubbles:true}))
+  field.focus()
+ },
  randomWork:()=>showDetail(sample(queryCollection(works,q))?.key||sample(works).key),
 
  copyTerm:k=>copy(research.note(item(k))),

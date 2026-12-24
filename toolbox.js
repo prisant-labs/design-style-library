@@ -412,5 +412,22 @@ const toolbox=(()=>{
   header()
   frame(shelf)
  }
- return {launch,open,origin,resume}
+ // Suggest an existing project for a specific task, without treating it as a guide.
+ function projectFor(query){
+  const phrases={graphic:['graphic design','poster','posters','poster design'],
+   interiors:['interiors','interior','interior design','furniture','furniture design'],
+   objects:['physical object','physical objects','product design','industrial design'],
+   painting:['painting','paintings']}
+  const term=fmt(query)
+  return projects.find(p=>phrases[p.id]?.includes(term))
+ }
+ function suggestProject(query){
+  const project=projectFor(query)
+  if(!project)return ''
+  tools??=catalog()
+  const studio=tools.find(t=>t.id===projectTools(project)[0])
+  return '<div class="match projectSuggestion"><span>Try a tool · <strong>'+studio.name+'</strong></span>'+
+   route('tools/project/'+project.id,studio.title+' '+icon('arrow'),'outline')+'</div>'
+ }
+ return {launch,open,origin,resume,projectFor,suggestProject}
 })()

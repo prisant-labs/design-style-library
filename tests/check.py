@@ -28,6 +28,10 @@ def checks():
  assert pg.evaluate("rank(q).every(x=>!tags(x.g).includes('neon'))")
  report['cabinet']=pg.locator('.card .name').all_inner_texts()[:5]
  shot('after-hours')
+ # The complete brief has one full match. Exercise profile navigation on two.
+ assert count('.card')==1 and count('.matchCounts details')==1
+ query('quiet uncanny dense')
+ assert count('.card')==2
  click('detail','cabinet')
  pg.keyboard.press('ArrowRight')
  assert pg.evaluate("current")!='cabinet'

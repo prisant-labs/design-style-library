@@ -241,6 +241,7 @@ function comparison(){
  const list=S.compare.length?S.compare:['swiss-style','cabinet','map']
  return `<div class="title"><h1>Compare</h1>${btn('choose',icon('plus')+' Choose styles','black')}</div>
  ${!S.compare.length?'<p class="intro">A sample comparison. Choose up to three styles, then select a record to follow it across all three.</p>':''}
+ ${S.saved.some(k=>item(k)?.art)?'<div class="line compareSaved">'+route('saved',icon('back')+' Choose from Saved','text')+'</div>':''}
  ${controls(true)}
  <div class="comparison" style="--n:${list.length}">${html(list,(key,i)=>{
  const g=item(key)

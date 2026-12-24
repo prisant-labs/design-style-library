@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Fourteen stops on the illustrated tour
+
+- Link directly to any tour stop and return to it from the app. Choose **Which view?** to try an Atlas field sheet, a filtered shortlist or an editable poster.
+- A link to a missing guide now offers search and the design index.
+
+### Find a guide by name or task
+
+- Explore and Directory now agree on guide searches. Exact titles stand alone. Related guides stay separate from full matches and Find five.
+- Choose a spelling suggestion, start a project such as coloring a room, or carry an unanswered query into the design index.
+
 ### Style examples
 
 - A profile separates previewing a format from applying it in Mixer. On phones the preview labels and the explanation of what changes use larger type.
@@ -15,6 +25,7 @@
 ### Keeping your collection
 
 - A persistent **This visit only** notice explains when browser storage fails. Export saved items and mixes before leaving, and keep project briefs separately.
+- Saved now shows three numbered comparison slots. Pick guides in any order and replace a finalist while keeping your bookmarks and project content intact.
 - Bookmark controls retain keyboard focus after saving. Find five announces whether a set was saved or will last just for this visit.
 
 ### Customize a brief without changing Mixer

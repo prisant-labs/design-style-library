@@ -99,6 +99,11 @@ main{min-height:80vh;padding-bottom:70px}
 .resultline .text{color:#55554f}
 .resultline .text:hover,.switch button:hover{color:#bb3415}
 .match{background:#f1eee5;margin-bottom:20px;border-radius:10px;padding:10px 14px;flex-wrap:wrap}
+.matchCounts{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px;font-size:14px}
+.matchCounts summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;line-height:2}
+.matchCounts button,.projectSuggestion a{white-space:normal;text-align:left}
+.matchCounts small{display:block;color:var(--muted);margin-bottom:6px;overflow-wrap:anywhere}
+.empty.searchEmpty{padding:24px 12px}
 .intro{margin:0 0 22px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px var(--gap)}
 .grid.compact{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -238,6 +243,45 @@ textarea{padding:12px;resize:vertical;min-height:60px}
 .export #edit .briefConfirm{display:flex;align-items:flex-start;gap:9px;padding:12px;background:#fff1db;border-radius:8px}
 .export #edit .briefConfirm input{width:18px;height:18px;margin:2px 0;flex:none}
 .export #edit small{margin-top:2px}
+/* The selected order belongs to Compare and stays independent of bookmark order. */
+#collectionInfo{font-size:14px;max-width:none;margin:-10px 0 22px}
+.savedChooser{position:sticky;top:0;z-index:3;background:var(--paper);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;border-block:1px solid var(--line);padding:14px 0;margin:24px 0}
+.savedChooser h2{font-size:20px}
+.savedChooser small{display:block;margin-top:4px}
+.savedSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.savedSlots>span,.savedSlots button{display:flex;align-items:center;min-height:48px;border:1px dashed #b9b9b4;border-radius:8px;padding:6px 10px;gap:8px}
+.savedSlots button{background:white;border-style:solid;border-color:var(--line);justify-content:flex-start;text-align:left}
+.savedSlots b,.savedSwap b{font:13px DMMono;color:var(--muted)}
+.savedSlots .art,.savedSwap .art{width:50px;border-radius:4px;flex:none}
+.savedSlots button>span:not(.art){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.15;font-size:13px}
+.savedSlots .ic{width:14px;margin-left:auto}
+.savedVisuals .card{display:flex;flex-direction:column}
+.savedVisuals .meta{margin-bottom:12px}
+.savedVisuals .grid button{scroll-margin:120px 0 75px}
+.savedPick{min-height:44px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);margin-top:auto}
+.savedPick:hover,.savedSlots button:hover{border-color:var(--ink)}
+.savedPick[aria-pressed=true]{background:#f4efe3;color:#702e1a;border-color:#b86c50}
+.savedSwap .inside{display:grid;gap:10px}
+.savedSwap p{margin:0 0 4px}
+.savedSwap .outline{padding:9px 12px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.savedSwap .art{width:64px}
+.compareSaved{margin:-12px 0 16px}
+.compareSaved .text{color:#943014}
+@media(max-width:1180px){
+ .savedChooser{grid-template-columns:1fr auto;gap:10px;padding:12px 0;margin:18px 0}
+ .savedSlots{grid-column:1/-1;grid-row:2}
+ .savedVisuals .grid button{scroll-margin-top:152px}
+}
+@media(max-width:620px){
+ .savedChooser h2{font-size:17px}
+ .savedSlots{gap:6px}
+ .savedSlots button>span:not(.art){display:none}
+ .savedSlots>span,.savedSlots button{padding:5px 7px;gap:5px;min-height:44px}
+ .savedSlots .art{width:clamp(38px,12vw,54px)}
+ .savedPick{font-size:13px;gap:5px}
+ #collectionInfo{font-size:13px}
+}
+@media(max-height:520px){.savedChooser{position:static}.savedVisuals .grid button{scroll-margin-top:10px}}
 .comparison{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
 .comparison article{min-width:0}
 .comparison .between{gap:6px;margin-bottom:12px;flex-wrap:nowrap}
@@ -366,3 +410,5 @@ footer span{width:100%}
 }
 @media(max-width:365px){.title h1{font-size:25px}.title .black{padding:0 8px}.switch{gap:8px}.switch span{display:none}.logo{font-size:21px}header .actions .ic{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.match:is(.spelling,.projectSuggestion){justify-content:flex-start;gap:8px 16px}

@@ -4,7 +4,6 @@ const library=(()=>{
  const view=document.documentElement.dataset.library,wall=view==='wall',book=view==='catalog'
  const views={directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
  const pages={directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'}
- const namedTypes={grotesk:'Grotesque',serif:'Display serif',book:'Book serif',caps:'Capitals',block:'Condensed',hand:'Handwritten',mono:'Monospace',geo:'Geometric',round:'Rounded'}
  const eraOrder=['Ancient','Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
  const groups={alpha:'A–Z',era:'Era',family:'Family'}
@@ -15,23 +14,12 @@ const library=(()=>{
  const workFacets=['Hue','Kind','Region','When','Process','Light','Contrast','Detail']
  const methods=['woodblock','woodcut','etching','engraving','lithograph','ink','watercolor','gold','albumen','silk','cotton','velvet','linen','porcelain','enamel','silver','bronze','lacquer','embroidery','glaze']
  const palettes=new Map()
- const swatchName=c=>{
-  const [r,g,b]=rgb(c).map(v=>v/255)
-  const hi=Math.max(r,g,b),lo=Math.min(r,g,b),v=hi-lo
-  if(hi<.17)return 'Black'
-  if(v<.09||v/hi<.16)return hi>.82?'White':hi<.33?'Black':'Gray'
-  const hue=60*((hi===r?(g-b)/v:hi===g?2+(b-r)/v:4+(r-g)/v)+6)%360
-  return hue<15||hue>=345?'Red':hue<47&&hi<.72?'Brown':hue<42?'Orange':hue<70?'Yellow':hue<157?'Green':hue<189?'Teal':hue<255?'Blue':hue<296?'Purple':'Pink'
- }
  const timeOf=w=>w.year<0?'Before 1 CE':w.year<1000?'1–999':w.year<1500?'1000–1499':Math.floor(w.year/100)*100+'s'
  const measurements=new Map(),bank=new Map(),all=[...guides,...works]
  for(const g of all){
-  const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
-  const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}
+  const map=searchFields(g)
   if(g.image){
    Object.assign(map,{Kind:[g.family],Region:[g.place.split(/[,·(]/)[0].trim()||'Unspecified'],When:[timeOf(g)],Process:methods.filter(m=>g.technique.toLowerCase().includes(m)).map(cap)})
-  }else{
-   Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
   }
   measurements.set(g,map)
   bank.set(g,fmt([g.name,...Object.values(map).flat(),g.image?workText(g):vocab[g.key],g.look||''].join(' ')))
@@ -169,14 +157,20 @@ const library=(()=>{
  function filtered(){
   const excluded=words(state.omit).concat(parse(state.text).neg)
   const query=parse(state.text).q, keys=words(query).filter(w=>!['and','or','the','a','of','with','for'].includes(w))
+  const source=state.source==='guides'
+  const search=source&&guideSearch(state.text,{Exclude:state.omit})
+  const orderByGuide=source&&new Map(search.matches.map(({g},i)=>[g,i]))
+  const permitted=g=>(!state.saved||saved(g.key))&&(!state.unseen||!S.history.includes(g.key))
   const neutral=stream().filter(g=>{
+   if(!permitted(g))return false
+   if(source)return orderByGuide.has(g)
    const txt=bank.get(g)
-   if(state.saved&&!saved(g.key)||state.unseen&&S.history.includes(g.key))return false
    if(excluded.some(w=>txt.split(' ').includes(w)))return false
    return keys.every(w=>txt.includes(w)||(aliases[w]&&txt.includes(aliases[w])))
   })
   const fields=Object.keys(state.facets)
-  const found=neutral.filter(g=>fields.every(k=>satisfies(g,k)))
+  const fits=g=>permitted(g)&&fields.every(k=>satisfies(g,k))
+  const found=neutral.filter(fits)
   const counts={},alternatives={}
   for(const k of facets()){
    const available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
@@ -199,8 +193,10 @@ const library=(()=>{
   }else if(state.focus){
    list=scoreImages(item(state.focus),found,'balance').map(v=>v.g)
   }else if(order[state.sort])list.sort(order[state.sort])
+  else if(query&&source)list.sort((a,b)=>orderByGuide.get(a)-orderByGuide.get(b))
   else if(query)list.sort((a,b)=>Number(fmt(b.name).includes(query))-Number(fmt(a.name).includes(query)))
-  return {counts,list,alternatives}
+  const hints=source&&query&&view==='directory'&&(!five||!list.length)?guideHints(state.text,search,fits):''
+  return {counts,list,alternatives,hints}
  }
  const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
  const example=g=>checked('Features','3D examples')&&profiles.example(g)
@@ -376,25 +372,27 @@ const library=(()=>{
   const n=list.length
   const families=new Set(list.map(g=>g.family)).size
   const title=n===5?'Five directions':n===1?'One match':n+' matches'
+  const saveLabel=n===5&&list.every(g=>g.art)?'Save five styles':'Save '+n+(n===1?' item':' items')
   const line=n===5?families+' '+(families===1?'family':'families')+(matches.length>5?' · Keep a favorite and change the rest.':' · All matches shown.'):'All your filters are still in place.'
   return '<div class="fiveHead"><div role="status"><h2>'+title+'</h2><p>'+line+'</p></div><div class="fiveButtons">'+
    (n===5&&list.every(g=>!g.image)?route('atlas/color/'+list[0].key+'/'+list.map(g=>g.key).join(','),icon('trail')+'Map five','outline'):'')+
-   (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+'Save set','outline'):n?'<small data-set-state tabindex="-1">'+(visitOnly?'Set added · This visit only':'Set saved')+'</small>':'')+
+   (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+saveLabel,'outline'):n?'<small data-set-state tabindex="-1">'+(visitOnly?'Set added · This visit only':'Set saved')+'</small>'+
+    route('saved',(list.some(g=>g.art)?'Choose up to three to compare':'Open Saved')+' '+icon('arrow'),'text'):'')+
    (matches.length>5&&held.length<5?command('again',icon('shuffle')+(held.length?'Replace rest':'Another five'),'black'):'')+
    '</div></div>'+adjustment(alternatives)
  }
  const resultCount=()=>number(matches.length)+' '+(matches.length===1?'result':'results')
- function showList(alternatives){
+ function showList(alternatives,hints=''){
   const list=five?chooseFive():book?matches:matches.slice(0,limit)
   queue=list
   let body
-  if(list.length===0)body='<div class="empty"><h2>No results with this combination</h2><p>Try dropping a filter or exploring the research index.</p><div class="line">'+command('reset','Reset filters','black')+'<a href="index.html#index" class="outline">Open index</a></div></div>'
+  if(list.length===0)body=searchEmpty(command('reset','Reset filters','outline'),!!(dimensions()||state.omit),state.source==='guides')
   else if(book)body=bookHTML(list)
   else{
    body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
   }
   const host=$('#libList')
-  host.innerHTML=(five?fiveIntro(list,alternatives):'')+body
+  host.innerHTML=(five?fiveIntro(list,alternatives):'')+hints+body
   if(book||five)return
   const grid=$(wall?'.pinGrid':'.lGrid',host)
   paging.mount(host,grid,matches.length,list.length,36,command('more','Show more '+icon('plus'),'outline'),(from,to)=>{
@@ -410,7 +408,7 @@ const library=(()=>{
  }
  const groupSwitch=()=>'<div class="lSources">'+html(Object.entries(groups),([key,name])=>command('group',name,!state.near&&!state.focus&&state.group===key?'chosenSource':'',key,'','aria-pressed="'+(!state.near&&!state.focus&&state.group===key)+'"'))+'</div>'
  function refresh({resetScroll=false}={}){
-  const {list,counts,alternatives}=filtered()
+  const {list,counts,alternatives,hints}=filtered()
   matches=list
   $('#lAmount').textContent=resultCount()
   const prior=$('#libFacets')?.scrollTop||0
@@ -442,7 +440,7 @@ const library=(()=>{
    <div class="lToolsRight">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
    ${book?'':sortBox()+(five?'':sizeBox())}${toolRow()}</div>`
   $('#libTags').innerHTML=chipsHTML()
-  showList(alternatives)
+  showList(alternatives,hints)
   sync()
   if(resetScroll){window.scrollTo(0,0)}
  }
@@ -556,7 +554,7 @@ const library=(()=>{
   else if(action==='keep')held=held.includes(value)?held.filter(id=>id!==value):[...held,value]
   else if(action==='swap')chooseFive({replace:picks[+value]})
   else if(action==='saveFive'){
-   S.saved=uniq([...picks,...S.saved]);persist();header()
+   S.saved=[...picks.filter(k=>!saved(k)),...S.saved];persist();header()
    target='five'
   }else if(action==='relax'){
    undoRelax={value:value.split('|')[1],arg:value,picks,held}

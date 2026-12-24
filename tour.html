@@ -21,27 +21,156 @@ section h2{font-size:clamp(32px,3.4vw,52px);line-height:1.03;letter-spacing:-.06
 section p{font-size:17px;line-height:1.56;margin:20px 0}
 section>a{width:57%;max-height:530px;overflow:hidden;border-radius:12px;box-shadow:0 4px 22px #211a0b12;outline:1px solid #19160015;transition:transform .3s}
 section>a:hover{transform:translateY(-5px)}
-section:nth-child(odd)>a{order:-1}
+section:nth-of-type(even)>a{order:-1}
 section>a img{display:block;width:100%;height:auto}
 section small,.hero small{font:12px DMMono;display:block;letter-spacing:.025em;text-transform:uppercase;margin-bottom:21px}
-section div a{margin:6px 14px 6px 0;border-bottom:1px solid;font-size:15px}
+section div a{min-height:28px;margin:6px 14px 6px 0;border-bottom:1px solid;font-size:15px}
 footer{margin-top:20px}
-@media(max-width:760px){.hero,section{display:grid;gap:28px;padding:30px 0}.hero>div,section>a,.hero>img{width:100%}.hero>img{aspect-ratio:1.5}section:nth-child(odd)>a{order:0}.logo{font-size:24px}section p{font-size:16px}}
+@media(max-width:760px){.hero,section{display:grid;gap:28px;padding:30px 0}.hero>div,section>a,.hero>img{width:100%}.hero>img{aspect-ratio:1.5}section:nth-of-type(even)>a{order:0}.logo{font-size:24px}section p{font-size:16px}}
+.pickStop{margin:10px 0 10px 18px;text-decoration:underline;text-underline-offset:4px}
+#stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 18px;padding:10px 0 40px}
+#stops a{justify-content:flex-start;min-height:44px;border-top:1px solid #d2d0ca}
+#stops span{font:12px DMMono;color:#8c3417}
+#stops a:hover,.allStops:hover{color:#963211}
+#stops,section{scroll-margin-top:12px}
+section:target small{color:#963211;font-weight:bold}
+section .allStops{display:flex;width:fit-content;margin:18px 0 0;font-size:14px;color:#55534c}
+.routeCards{display:grid;align-items:stretch;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:55% 1fr;aspect-ratio:1.55;background:#fff;padding:5px;gap:5px}
+.routeCards span{position:relative;grid-column:span 2;min-height:0;overflow:hidden;border-radius:6px}
+.routeCards span:nth-child(-n+2){grid-column:span 3}
+.routeCards img{height:100%;object-fit:cover}
+.routeCards b{position:absolute;bottom:6px;left:6px;border-radius:50%;padding:6px;background:white;color:#222;font:12px DMMono}
+@media(max-width:760px){
+ #stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:0 0 30px}
+ #stops a{font-size:13px}
+ .pickStop{margin:14px 10px 0 0}
+ .routeCards{padding:3px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){section>a:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="32">Forma</a><a class="outline" href="index.html">Open the library ↗</a></div></header>
 <main class="wrap">
-<div class="hero"><div><small>An illustrated tour · 11 stops</small><h1>Start with<br>a <em>feeling.</em></h1><p>A drawer of beetles, a synth dial, the way a newspaper folds. Pick one detail and see where it leads.</p><a class="black" href="index.html#trail/0">Walk the night trail →</a></div><img alt="Four original design studies of a synthesizer, a newspaper, a map and an insect drawer" src="assets/plates/4.webp"></div>
-<section><div><small>01 &nbsp; / &nbsp; Explore</small><h2>Search without a style name.</h2><p>Try “quiet, uncanny, dense, no neon.” The bold line shows why the first match surfaced. In Filters, choose a medium, material or era. Keep an exclusion when you want to rule something out.</p><p>Open the rain print. Switch from <b>Rain</b> to <b>Boat</b> and watch how the textures change. Choose <b>Why?</b> to compare the direction of the lines.</p><a href="index.html#picture/rain">Follow the rain ↗</a><a href="index.html#search/cabinet">Run the museum brief ↗</a></div><a href="index.html#search/cabinet"><img src="tour/after-hours.png" alt="The museum query returns an insect drawer, a lithograph, a contour map and an empty hallway."></a></section>
-<section><div><small>02 &nbsp; / &nbsp; Drift</small><h2>From swan to chrome.</h2><p>What belongs halfway between a turn-of-the-century bird illustration and the glossy curves of Y2K? Switch from color to composition. You’ll walk through different pictures each time you change what matters.</p><p>Try the mix to take the first picture’s type, the middle palette and the final structure into your project. Copy the link to share the route.</p><a href="index.html#drift/swan/y2k/balance/all">Build a bridge ↗</a><a href="index.html#drift/ikat//grain/all">Follow a woven texture ↗</a></div><a href="index.html#drift/swan/y2k/balance/all"><img src="tour/bridge.png" alt="Five actual pictures bridge a dark swan and a polished silver form."></a></section>
-<section><div><small>03 &nbsp; / &nbsp; Object studies</small><h2>Look through the rain.</h2><p>In Hiroshige’s woodblock print, pale streaks hold the night sky and shore together. Magnify the detail, then read the exercise and try a modern interpretation of the same idea.</p><p>Each of the 60 studies opens onto a museum record with its original title, materials and credit.</p><a href="index.html#style/night-rain">Inspect the rain ↗</a><a href="index.html#studies">All object studies ↗</a><a href="index.html#pair/glass-trail/010/52">Turn glass into a drawing ↗</a></div><a href="index.html#style/night-rain"><img src="tour/study.png" alt="A woodblock print and a design exercise on layering over two planes."></a></section>
-<section><div><small>04 &nbsp; / &nbsp; Trails</small><h2>Trade one detail at a time.</h2><p>Follow the light from a specimen plate to a cyanotype, through a museum at closing time and into a radar room. Choose <b>Branch here</b> under any image. Keep “quiet” and see how much else can change.</p><a href="index.html#trail/0">When the lights go out ↗</a><a href="index.html#trails">See all trails ↗</a></div><a href="index.html#trail/0"><img src="tour/trail.png" alt="A five-stop trail connecting historical illustration to Mission Control"></a></section>
-<section><div><small>05 &nbsp; / &nbsp; Compare</small><h2>Make the pictures do a job.</h2><p>Choose two or three directions. Select Painted fern and watch it move through all of them. Now choose <b>Museum register</b> and try tracking a long title across desktop and mobile. A bookmark saves a discovery in this browser.</p><a href="index.html#compare">Try the comparison ↗</a></div><a href="index.html#compare"><img src="tour/compare.png" alt="One field guide shown as a Swiss poster, museum drawers and transit stops"></a></section>
-<section><div><small>06 &nbsp; / &nbsp; Mixer</small><h2>Put a newspaper on a synthesizer.</h2><p>The masthead comes from a newspaper. The dial and keys borrow from an analog synth. Tap Painted fern on the transit line. Watch the second key light up and the needle swing. Choose <b>Make a route ticket</b> to print your stop on a bookmark.</p><p>Lock an ingredient and shuffle the others. Use <b>Edit content</b> to enter your project. <b>Export</b> gives you an editable brief, project JSON and a standalone HTML prototype.</p><a href="index.html#recipe/news,synth,map">Take it apart ↗</a><a href="index.html#mix/instrument">Make this mix ↗</a><a href="examples/field-guide.html">Open the working example ↗</a><a href="examples/route-ticket.svg">See the ticket ↗</a><a href="output/pdf/hidden-flora.pdf">Read the pocket guide ↗</a></div><a href="index.html#mix/instrument"><img src="tour/instrument.png" alt="Hidden Flora with a blackletter masthead, six connected stops and glowing instrument key"></a></section>
-<section><div><small>07 &nbsp; / &nbsp; Index</small><h2>Find the object behind a word.</h2><p>Check <b>With artwork</b> and look up “aquatint.” Read the Getty note, inspect the related museum object, then take its colors into the mixer. Each link shows which record field suggested the connection.</p><p>Use <b>Add to project brief</b> to carry the reference and its source into an export.</p><a href="index.html#index">Look up a term ↗</a><a href="catalog/README.md">Read the catalog notes ↗</a></div><a href="index.html#index"><img src="tour/index.png" alt="Terms from the design index and linked objects"></a></section>
-<section><div><small>08 &nbsp; / &nbsp; Vessel studio</small><h2>How tall does it feel?</h2><p>Slide the height of this blue bottle down to 120 mm. Compare it to the stack of books. Switch to <b>Form</b> to widen the body and see how the ribs catch the light.</p><a href="index.html#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale">Try it on the shelf ↗</a><a href="index.html#tools/vessel">Choose another form ↗</a></div><a href="index.html#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale"><img src="tour/vessel.png" alt="Blue fluted bottle in an arched recess beside books and a brass rule."></a></section>
-<section><div><small>09 &nbsp; / &nbsp; Value studio</small><h2>How much sky do you need?</h2><p>Choose <b>Light</b> to see the shape of the sky. Step back to the second pass and see which openings disappear. Try <b>Paint</b> to put them back yourself.</p><a href="index.html#values/sky-shape/study/3">Study the bridge ↗</a><a href="index.html#values/chalk-profile/overlay/3">Reveal a portrait ↗</a></div><a href="index.html#values/sky-shape/study/3"><img src="tour/values.png" alt="The sky between the trees above a bridge repeats in smaller shapes below it."></a></section>
-<section><div><small>10 &nbsp; / &nbsp; Style profiles</small><h2>From specimen to sleeve.</h2><p>See how a drawing changes on a book or a record cover. Preview a PDF under <b>Start with</b>, then try borrowing just the colors. You can compare the change before you keep it.</p><a href="index.html#style/natural">Explore a natural history plate ↗</a><a href="index.html#style/y2k">Try liquid chrome ↗</a></div><a href="index.html#style/natural"><img src="tour/profile.png" alt="A natural history guide with a fern on a clothbound book."></a></section>
-<section><div><small>11 &nbsp; / &nbsp; Across media</small><h2>Turn an orbit into a radio.</h2><p>Trace the chrome rim and find its curve twice more. Switch to gray, inspect the drawing or take the dial with you as an editable SVG.</p><a href="index.html#style/y2k/radio">Inspect the pocket radio ↗</a><a href="index.html#style/art-deco/sconce">Change the metal ↗</a><a href="index.html#style/natural/fabric">Follow the fern ↗</a></div><a href="index.html#style/y2k/radio"><img src="assets/transfers/radio.webp" width="1440" height="960" loading="lazy" alt="A translucent blue Forma radio concept with a chrome wheel."></a></section>
+<div class="hero"><div><small>An illustrated tour · 14 stops</small><h1>Start with<br>a <em>feeling.</em></h1><p>A drawer of beetles, a synth dial, the way a newspaper folds. Pick one detail and see where it leads.</p><a class="black" href="index.html?tour=trails#trail/0">Walk the night trail →</a><a class="pickStop" href="#stops">Choose a stop ↓</a></div><img alt="Four original design studies of a synthesizer, a newspaper, a map and an insect drawer" src="assets/plates/4.webp"></div>
+<div id="stops" role="navigation" aria-label="Tour stops" tabindex="-1">
+<a href="#explore"><span>01</span>Explore</a>
+<a href="#drift"><span>02</span>Drift</a>
+<a href="#studies"><span>03</span>Object studies</a>
+<a href="#trails"><span>04</span>Trails</a>
+<a href="#compare"><span>05</span>Compare</a>
+<a href="#mixer"><span>06</span>Mixer</a>
+<a href="#index"><span>07</span>Index</a>
+<a href="#vessel"><span>08</span>Vessel studio</a>
+<a href="#values"><span>09</span>Value studio</a>
+<a href="#profiles"><span>10</span>Style profiles</a>
+<a href="#media"><span>11</span>Across media</a>
+<a href="#atlas"><span>12</span>Atlas</a>
+<a href="#libraries"><span>13</span>Libraries</a>
+<a href="#tools"><span>14</span>Tools</a>
+</div>
+<section id="explore" tabindex="-1"><div>
+<small>01 &nbsp; / &nbsp; Explore</small><h2>Search without a style name.</h2>
+<p>Try “quiet, uncanny, dense, no neon.” The bold line shows why the first match surfaced. In Filters, choose a medium, material or era. Keep an exclusion when you want to rule something out.</p>
+<p>Open the rain print. Switch from <b>Rain</b> to <b>Boat</b> and watch how the textures change. Choose <b>Why?</b> to compare the direction of the lines.</p>
+<a href="index.html?tour=explore#picture/rain">Follow the rain ↗</a><a href="index.html?tour=explore#search/cabinet">Run the museum brief ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=explore#search/cabinet"><img src="tour/after-hours.png" width="1440" height="1024" alt="The museum query returns an insect drawer, a lithograph, a contour map and an empty hallway."></a></section>
+<section id="drift" tabindex="-1"><div>
+<small>02 &nbsp; / &nbsp; Drift</small><h2>From swan to chrome.</h2>
+<p>What belongs halfway between a turn-of-the-century bird illustration and the glossy curves of Y2K? Switch from color to composition. You’ll walk through different pictures each time you change what matters.</p>
+<p>Try the mix to take the first picture’s type, the middle palette and the final structure into your project. Copy the link to share the route.</p>
+<a href="index.html?tour=drift#drift/swan/y2k/balance/all">Build a bridge ↗</a><a href="index.html?tour=drift#drift/ikat//grain/all">Follow a woven texture ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=drift#drift/swan/y2k/balance/all"><img src="tour/bridge.png" loading="lazy" width="1376" height="962" alt="Five actual pictures bridge a dark swan and a polished silver form."></a></section>
+<section id="studies" tabindex="-1"><div>
+<small>03 &nbsp; / &nbsp; Object studies</small><h2>Look through the rain.</h2>
+<p>In Hiroshige’s woodblock print, pale streaks hold the night sky and shore together. Magnify the detail, then read the exercise and try a modern interpretation of the same idea.</p>
+<p>Each of the 60 studies opens onto a museum record with its original title, materials and credit.</p>
+<a href="index.html?tour=studies#style/night-rain">Inspect the rain ↗</a><a href="index.html?tour=studies#studies">All object studies ↗</a><a href="index.html?tour=studies#pair/glass-trail/010/52">Turn glass into a drawing ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=studies#style/night-rain"><img src="tour/study.png" loading="lazy" width="1376" height="962" alt="A woodblock print and a design exercise on layering over two planes."></a></section>
+<section id="trails" tabindex="-1"><div>
+<small>04 &nbsp; / &nbsp; Trails</small><h2>Trade one detail at a time.</h2>
+<p>Follow the light from a specimen plate to a cyanotype, through a museum at closing time and into a radar room. Choose <b>Branch here</b> under any image. Keep “quiet” and see how much else can change.</p>
+<a href="index.html?tour=trails#trail/0">When the lights go out ↗</a><a href="index.html?tour=trails#trails">See all trails ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=trails#trail/0"><img src="tour/trail.png" loading="lazy" width="1440" height="1024" alt="A five-stop trail connecting historical illustration to Mission Control"></a></section>
+<section id="compare" tabindex="-1"><div>
+<small>05 &nbsp; / &nbsp; Compare</small><h2>Make the pictures do a job.</h2>
+<p>Choose two or three directions. Select Painted fern and watch it move through all of them. Now choose <b>Museum register</b> and try tracking a long title across desktop and mobile. A bookmark saves a discovery in this browser.</p>
+<a href="index.html?tour=compare#compare">Try the comparison ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=compare#compare"><img src="tour/compare.png" loading="lazy" width="1440" height="1024" alt="One field guide shown as a Swiss poster, museum drawers and transit stops"></a></section>
+<section id="mixer" tabindex="-1"><div>
+<small>06 &nbsp; / &nbsp; Mixer</small><h2>Put a newspaper on a synthesizer.</h2>
+<p>The masthead comes from a newspaper. The dial and keys borrow from an analog synth. Tap Painted fern on the transit line. Watch the second key light up and the needle swing. Choose <b>Make a route ticket</b> to print your stop on a bookmark.</p>
+<p>Lock an ingredient and shuffle the others. Use <b>Edit content</b> to enter your project. <b>Export</b> gives you an editable brief, project JSON and a standalone HTML prototype.</p>
+<a href="index.html?tour=mixer#recipe/news,synth,map">Take it apart ↗</a><a href="index.html?tour=mixer#mix/instrument">Make this mix ↗</a><a href="examples/field-guide.html">Open the working example ↗</a><a href="examples/route-ticket.svg">See the ticket ↗</a><a href="output/pdf/hidden-flora.pdf">Read the pocket guide ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=mixer#mix/instrument"><img src="tour/instrument.png" loading="lazy" width="1440" height="1024" alt="Hidden Flora with a blackletter masthead, six connected stops and glowing instrument key"></a></section>
+<section id="index" tabindex="-1"><div>
+<small>07 &nbsp; / &nbsp; Index</small><h2>Find the object behind a word.</h2>
+<p>Check <b>With artwork</b> and look up “aquatint.” Read the Getty note, inspect the related museum object, then take its colors into the mixer. Each link shows which record field suggested the connection.</p>
+<p>Use <b>Add to project brief</b> to carry the reference and its source into an export.</p>
+<a href="index.html?tour=index#index">Look up a term ↗</a><a href="catalog/README.md">Read the catalog notes ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=index#index"><img src="tour/index.png" loading="lazy" width="1440" height="1024" alt="Terms from the design index and linked objects"></a></section>
+<section id="vessel" tabindex="-1"><div>
+<small>08 &nbsp; / &nbsp; Vessel studio</small><h2>How tall does it feel?</h2>
+<p>Slide the height of this blue bottle down to 120 mm. Compare it to the stack of books. Switch to <b>Form</b> to widen the body and see how the ribs catch the light.</p>
+<a href="index.html?tour=vessel#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale">Try it on the shelf ↗</a><a href="index.html?tour=vessel#tools/vessel">Choose another form ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=vessel#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale"><img src="tour/vessel.png" loading="lazy" width="691" height="553" alt="Blue fluted bottle in an arched recess beside books and a brass rule."></a></section>
+<section id="values" tabindex="-1"><div>
+<small>09 &nbsp; / &nbsp; Value studio</small><h2>How much sky do you need?</h2>
+<p>Choose <b>Light</b> to see the shape of the sky. Step back to the second pass and see which openings disappear. Try <b>Paint</b> to put them back yourself.</p>
+<a href="index.html?tour=values#values/sky-shape/study/3">Study the bridge ↗</a><a href="index.html?tour=values#values/chalk-profile/overlay/3">Reveal a portrait ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=values#values/sky-shape/study/3"><img src="tour/values.png" loading="lazy" width="1285" height="492" alt="The sky between the trees above a bridge repeats in smaller shapes below it."></a></section>
+<section id="profiles" tabindex="-1"><div>
+<small>10 &nbsp; / &nbsp; Style profiles</small><h2>From specimen to sleeve.</h2>
+<p>See how a drawing changes on a book or a record cover. Preview a PDF under <b>Start with</b>, then try borrowing just the colors. You can compare the change before you keep it.</p>
+<a href="index.html?tour=profiles#style/natural">Explore a natural history plate ↗</a><a href="index.html?tour=profiles#style/y2k">Try liquid chrome ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=profiles#style/natural"><img src="tour/profile.png" loading="lazy" width="1460" height="960" alt="A natural history guide with a fern on a clothbound book."></a></section>
+<section id="media" tabindex="-1"><div>
+<small>11 &nbsp; / &nbsp; Across media</small><h2>Turn an orbit into a radio.</h2>
+<p>Trace the chrome rim and find its curve twice more. Switch to gray, inspect the drawing or take the dial with you as an editable SVG.</p>
+<a href="index.html?tour=media#style/y2k/radio">Inspect the pocket radio ↗</a><a href="index.html?tour=media#style/art-deco/sconce">Change the metal ↗</a><a href="index.html?tour=media#style/natural/fabric">Follow the fern ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=media#style/y2k/radio"><img src="assets/transfers/radio.webp" width="1440" height="960" loading="lazy" alt="A translucent blue Forma radio concept with a chrome wheel."></a></section>
+<section id="atlas" tabindex="-1"><div>
+<small>12 &nbsp; / &nbsp; Atlas</small><h2>From a bakery sign to a star chart.</h2>
+<p>Follow the five numbered stops on the color map. Where does the warm lettering of the sign give way to the cool geometry of the night sky?</p>
+<p>Choose <b>Field sheet</b> to see the five pictures with their color codes. Use <b>Print / PDF</b> to keep the path on one page.</p>
+<a href="index.html?tour=atlas#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere">Open the five-stop path ↗</a><a href="index.html?tour=atlas#atlas">Start a new path ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a class="routeCards" href="index.html?tour=atlas#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere" aria-label="Follow five illustrated stops from the painted bakery sign to a star chart">
+<span><img loading="lazy" src="assets/covers/rotulo.webp" alt=""><b>01</b></span>
+<span><img loading="lazy" src="assets/covers/streamline.webp" alt=""><b>02</b></span>
+<span><img loading="lazy" src="assets/covers/wood.webp" alt=""><b>03</b></span>
+<span><img loading="lazy" src="assets/covers/millefleurs.webp" alt=""><b>04</b></span>
+<span><img loading="lazy" src="assets/covers/planisphere.webp" alt=""><b>05</b></span>
+</a></section>
+<section id="libraries" tabindex="-1"><div>
+<small>13 &nbsp; / &nbsp; Libraries</small><h2>Pick five for a desktop app.</h2>
+<p>Start in Directory with dense layouts and no neon. Compare the orderly rows of a specimen plate with the knobs and switches of a synthesizer.</p>
+<p>Choose <b>Keep</b> on a favorite, then <b>Replace rest</b> to try four more. Your filters stay in place.</p>
+<a href="directory.html?tour=libraries#view?set=guides&amp;five=1&amp;picks=natural,synth,acanthus-cut,collage,punch-card&amp;Medium=Desktop+app&amp;Density=Dense&amp;omit=neon">Try the filtered shortlist ↗</a><a href="browse.html?tour=libraries">Choose a library view ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a class="routeCards" href="directory.html?tour=libraries#view?set=guides&amp;five=1&amp;picks=natural,synth,acanthus-cut,collage,punch-card&amp;Medium=Desktop+app&amp;Density=Dense&amp;omit=neon" aria-label="Open a shortlist of five dense designs including natural history illustration and an analog synthesizer">
+<span><img loading="lazy" src="assets/covers/natural.webp" alt=""></span>
+<span><img loading="lazy" src="assets/covers/synth.webp" alt=""></span>
+<span><img loading="lazy" src="assets/covers/acanthus-cut.webp" alt=""></span>
+<span><img loading="lazy" src="assets/covers/collage.webp" alt=""></span>
+<span><img loading="lazy" src="assets/covers/punch-card.webp" alt=""></span>
+</a></section>
+<section id="tools" tabindex="-1"><div>
+<small>14 &nbsp; / &nbsp; Tools</small><h2>Read your poster from the train.</h2>
+<p>Replace the title in Poster Bench. Watch the same words fit a Swiss grid, a floral frame and a landscape.</p>
+<p>Choose <b>Platform test</b> to see all three posters across the tracks. Which title can you read first?</p>
+<a href="index.html?tour=tools#compose">Edit the three posters ↗</a><a href="index.html?tour=tools#tools">Browse all tools ↗</a>
+<a class="allStops" href="#stops">↑ All 14 stops</a></div>
+<a href="index.html?tour=tools#compose"><img src="tour/composition.png" width="1129" height="618" loading="lazy" alt="Three Hidden Flora posters on a tiled station wall show a red leaf, a floral frame and a blue lake."></a></section>
 </main><footer class="wrap"><span>Forma · Local edition</span><a href="index.html">Return to the library ↗</a><a href="examples/night-archive.html">Open the night register ↗</a></footer></body></html>

@@ -110,6 +110,7 @@ def brief_flow(w):
     ready()
     assert state()==before
     p.keyboard.press('Escape')
+    p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
     assert p.input_value('#libSearch')=='Swiss'
     p.goto(base+'index.html#style/cabinet')
     ready()
