@@ -262,6 +262,7 @@ def run():
             'seven-segment', 'gothic-chair', 'bentwood-seating', 'tubular-seating',
             'bottle-form', 'low-jar', 'trumpet-mouth', 'pedestal-form', 'fluted-body', 'stem-cup',
             'marquetry', 'cloisonne', 'leaded-lampshade', 'repousse-granulation',
+            'concertina-panorama',
         })
         visit(view, library_url(Discipline='Interiors', Features='Five examples'))
         check_results({
@@ -279,7 +280,7 @@ def run():
             'vienna-secession', 'rubric',
         })
         visit(view, library_url(Discipline='Painting', Features='Five examples'))
-        check_results({'pointillism', 'grisaille-gold', 'rinpa', 'sky-shape', 'lost-edge', 'night-reserve'})
+        check_results({'pointillism', 'grisaille-gold', 'rinpa', 'sky-shape', 'lost-edge', 'night-reserve', 'collage'})
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
         check_results({'y2k', 'natural', 'art-deco'})
         visit(view, library_url(Discipline='Painting', Features='Value studio'))

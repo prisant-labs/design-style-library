@@ -111,7 +111,7 @@ with sync_playwright() as pw:
         for key,group in groups.items():
             prefix=base+'index.html#style/'+key+'/example-'
             p.goto(prefix+'anchor')
-            if key in ('op-art','nonpareil','combed-paste','gen','ribbed-glass'):
+            if key in ('op-art','nonpareil','combed-paste','gen','ribbed-glass','lace','chevron','desktop-patterns','psychedelic-posters','light-pen','vaporwave','synthwave'):
                 p.locator('.pfExamples[data-active=anchor]').wait_for()
                 reveal=p.locator('[data-act=pfPattern]')
                 assert p.locator('.pfExampleArt').is_hidden()
@@ -137,7 +137,7 @@ with sync_playwright() as pw:
             assert p.evaluate('window.lastCopy')==public+key+'/example-repair'
             assert project()==before
             assert p.evaluate("!JSON.stringify([history.state,location.href]).includes('Private title')")
-            if key in ('op-art','nonpareil','combed-paste','gen','ribbed-glass'):
+            if key in ('op-art','nonpareil','combed-paste','gen','ribbed-glass','lace','chevron','desktop-patterns','psychedelic-posters','light-pen','vaporwave','synthwave'):
                 reveal.press('Space')
                 assert p.locator('.pfExampleArt').is_hidden()
                 assert p.locator('.pfPatternAlt').inner_text()==entry['alt']

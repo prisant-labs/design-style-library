@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Compare a stroke, a fold or a stitch
+
+- Explore five examples each in 24 more guides. Try a chalk portrait beside a deep night scene, compare two ways of laying out a folding book or follow a change in a woven pattern.
+- Closely spaced stripes, grids and high-contrast repeats in selected sets start with a description. The option to reveal each pattern lasts for that visit to the set.
+
 ### Read a mark from a print to a screen
 
 - Explore 150 new examples across 30 guides. Compare the spacing of dots in a stipple study, follow the grain inside a marquetry bird or read the action behind a drawing of two people passing flowers.

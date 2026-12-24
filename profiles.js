@@ -217,7 +217,7 @@ const profiles=(()=>{
  function exampleArt(g){
   const image='<img class="pfExampleArt" width="900" height="600" loading="lazy" decoding="async" alt="">'
   const frame='<div class="pfPictureFrame">'+image+'<div class="pfPictureState" role="status"></div></div>'
-  if(!['op-art','nonpareil','combed-paste','gen','ribbed-glass'].includes(g.key))return frame
+  if(!['op-art','nonpareil','combed-paste','gen','ribbed-glass','lace','chevron','desktop-patterns','psychedelic-posters','light-pen','vaporwave','synthwave'].includes(g.key))return frame
   return '<div class="pfOptical"><div class="pfOpticalBar"><span>High-contrast stripes</span>'+
    control('Pattern','Show pattern','','outline','aria-expanded="false" aria-controls="pfPattern"')+
    '</div><div id="pfPattern" class="pfOpticalFrame">'+frame+'<div class="pfPatternAlt"></div></div></div>'
