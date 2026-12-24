@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Read every swatch
+
+- Titles and captions sit below each thumbnail in strip layouts such as Warp Ikat. Unselected cards keep a readable background in guide previews, Mixer and newly exported HTML.
+
 ### Find both titles for one picture
 
 - Search **All images** for a study, its museum title or the maker. A shared picture appears once. Its study and source can both count toward their own filters.

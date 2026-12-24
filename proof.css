@@ -29,14 +29,11 @@
 .k-folio .entry.selected{color:var(--ink);background:var(--tint);box-shadow:inset .35em 0 var(--accent)}
 .k-folio .caption strong{font-family:var(--display)}
 .k-strips .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);padding:.65em;border-block:.38em dotted var(--paper)}
-.k-strips .entry{border:none;background:var(--paper);display:block;padding:.55em}
-.k-strips .entry.selected{background:var(--accent)}
-.k-strips .mini{width:100%;aspect-ratio:1.5;margin-bottom:.5em}
-.k-strips .rMeta{display:block;max-width:none;margin-top:.4em}
+.k-strips .mini{aspect-ratio:1.5;margin-bottom:.5em}
+.k-strips .rMeta{display:block;margin-top:.4em}
 .k-strips .num{margin-right:.45em}
 .m-m .k-folio .lead{display:block}
 .m-m .k-strips .rows,.m-d .k-strips .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
-.m-d .k-strips .rMeta{max-width:none}
 @container(max-width:510px){.m-d .k-strips .rows{grid-template-columns:1fr}.m-d .k-panorama .lead{display:block}}
 @media print{.k-strips .rows{display:block;background:transparent}.k-strips .entry{display:flex}.k-strips .mini{width:12%}}
 /* These illustrations can lend type, material or layout independently. */
@@ -403,10 +400,10 @@
 @media screen{
  .proof .registerIndex .rows{overflow:auto;max-height:min(44svh,36em);scrollbar-gutter:stable;column-count:auto;padding:.3em}
  .k-blocks .registerIndex .entry.selected{grid-area:auto;outline:2px solid var(--ink);outline-offset:-2px}
- .k-strips .registerIndex .entry{display:block;background:var(--paper)}
- .k-strips .registerIndex .entry.selected{background:var(--accent)}
- .k-strips .registerIndex .mini{width:100%}
- .k-strips .registerIndex .rMeta{max-width:none}
+ .k-strips .entry{display:block;background:var(--paper);border:0;padding:.55em}
+ .k-strips .entry:focus-visible{outline-color:currentColor;outline-offset:-3px}
+ .k-strips .mini{width:100%}
+ .k-strips .entry .rMeta{max-width:none}
  .proof .registerIndex .entry{overflow-wrap:anywhere}
  .proof .registerIndex .entry:focus-visible{outline-offset:-2px}
  .m-d .proof .registerIndex .rows{max-height:min(60svh,43em)}
