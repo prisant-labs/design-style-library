@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Find 15 more uses through Discipline
+
+- A discipline result with dense gallery artwork now links to the description. Open the guide and choose **Show pattern** to see it.
+- Look inside the conservatory, follow the form of a kettle handle or see how a rain chart distinguishes zero from missing data. Each label opens the picture behind it.
+- The four filters now cover 112 guides. Clearing the discipline also includes the 92 guides without an illustrated use assigned.
+
 ### Follow one design decision in every guide
 
 - All 204 guides now have five teaching pictures apiece. The last 135 examples show how to place a name on a wall, carry a branch across a book fold or fit ornament to the curve of a vessel.

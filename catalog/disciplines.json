@@ -187,6 +187,30 @@
       "key": "punch-card",
       "note": "Each printed digit heads a narrow column. The dark slot below it lands on the matching row.",
       "title": "Survey card"
+    },
+    {
+      "key": "weather-station",
+      "example": "variation",
+      "title": "Rain log",
+      "note": "At 10, a ring marks zero rain. At 12, stripes and the words No data replace a bar."
+    },
+    {
+      "key": "manual",
+      "example": "anchor",
+      "title": "Card stand diagram",
+      "note": "The numbered parts on the left match the two steps on the right. A red arrow points to the slot."
+    },
+    {
+      "key": "data",
+      "example": "anchor",
+      "title": "Toy count chart",
+      "note": "The rows start together. Three blue kites extend past the last of the four red boats."
+    },
+    {
+      "key": "one-bit",
+      "example": "variation",
+      "title": "Trail sign",
+      "note": "The fox fills the dark square. The strip below pairs Fox Trail with a right arrow."
     }
   ],
   "Interiors": [
@@ -269,6 +293,24 @@
       "example": "anchor",
       "note": "Door frames and floor tiles lead to the far window past a moon filling one doorway.",
       "title": "Moonlit doorway"
+    },
+    {
+      "key": "victorian-conservatory",
+      "example": "variation",
+      "title": "Garden aisle",
+      "note": "Pots flank the aisle. Floor tiles and arches narrow toward the same bright opening."
+    },
+    {
+      "key": "horror",
+      "example": "anchor",
+      "title": "Waiting room",
+      "note": "Three chairs line the wall under a clock without hands. A doorway opens to their right."
+    },
+    {
+      "key": "saas",
+      "example": "anchor",
+      "title": "Print wall preview",
+      "note": "In the wall preview, the smallest frame hangs above a tall plant. Books fit below the landscape."
     }
   ],
   "Physical objects": [
@@ -462,6 +504,36 @@
       "key": "concertina-panorama",
       "note": "The riverbanks cross the folded pages. The lighthouse stands clear of the first crease.",
       "title": "Folding book"
+    },
+    {
+      "key": "sketch",
+      "example": "anchor",
+      "title": "Kettle handle",
+      "note": "The yellow handle rises above the blue trial arc, leaving more space over the lid."
+    },
+    {
+      "key": "truck",
+      "example": "transfer",
+      "title": "Toolbox panel",
+      "note": "The mountain view fits below both latches. A strip of flowers runs between them."
+    },
+    {
+      "key": "barkcloth",
+      "example": "transfer",
+      "title": "Folding screen",
+      "note": "Trace one row of triangles across three panels. It changes angle at each pair of hinges."
+    },
+    {
+      "key": "boteh",
+      "example": "variation",
+      "title": "Pleated fan",
+      "note": "One curl sits at each end of the fan. Pale diamonds link them across the pleats."
+    },
+    {
+      "key": "iznik",
+      "example": "transfer",
+      "title": "Hanging sign",
+      "note": "A flower fills the curved top of the sign. Leaves run down each side below the loops."
     }
   ],
   "Painting": [
@@ -524,6 +596,24 @@
       "key": "pointillism",
       "note": "Pale dots form a winding path between rows of violet. Trace it back to the red roof.",
       "title": "Dotted landscape"
+    },
+    {
+      "key": "wash-distance",
+      "example": "anchor",
+      "title": "Digital wash study",
+      "note": "The far ridge fades into the sky. A dark sail crosses pale water. A pale sail meets trees."
+    },
+    {
+      "key": "lighthouse",
+      "example": "anchor",
+      "title": "Digital coast study",
+      "note": "Cool blue sides meet white walls. Crisp roof edges cut into the soft blue of the sky."
+    },
+    {
+      "key": "ink-diagonal",
+      "example": "variation",
+      "title": "Digital ink study",
+      "note": "Dark strokes lean up to the right. Pale slits repeat that angle in the reeds below the dragonfly."
     }
   ]
 }

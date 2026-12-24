@@ -2,7 +2,7 @@
 
 Use the [catalog guide](catalog/README.md) for illustrations, interpretation, source records, reuse terms and measurements. Include an observable decision and a practical exercise with each new guide. Link to specific sources wherever possible.
 
-Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL to a file download. For navigation and in-app guidance, update [orientation.js](orientation.js) and run `python tests/orientation.py`. Check the standalone library chooser, in-app navigation, all tool cards and the Value studio comparison download.
+Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL to a file download. For navigation and in-app guidance, update [orientation.js](orientation.js) and run `python tests/orientation.py`. Run `python tests/guidance.py` after changing the tool registry, tour, chooser, README or illustrated examples. It checks tool help, counts and local destinations, including published links resolved against the offline edition. Check the standalone library chooser, in-app navigation, all tool cards and the Value studio comparison download.
 
 ## Local checks
 

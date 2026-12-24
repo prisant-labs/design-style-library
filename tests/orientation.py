@@ -59,7 +59,7 @@ def check_tour():
         p.locator('.way summary').press('Enter')
         p.locator(f'.wayExamples a[href="tour.html#{stop}"]').press('Enter')
         section = p.locator(f'section#{stop}:target')
-        section.wait_for()
+        p.wait_for_selector(f'section#{stop}:target:focus')
         assert section.evaluate('el=>el===document.activeElement')
         p.keyboard.press('Tab')
         assert section.locator('div>a').first.evaluate('el=>el===document.activeElement')
@@ -83,7 +83,7 @@ def check_tour():
             p.fill('#cpTitle','A private poster')
             assert p.locator('.cpCard').count()==3 and 'private' not in p.url
         p.locator(f'.wayBack[href="tour.html#{stop}"]').press('Enter')
-        section.wait_for()
+        p.wait_for_selector(f'section#{stop}:target:focus')
         assert section.evaluate('el=>el===document.activeElement')
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         shot('tour-'+stop)
@@ -138,7 +138,8 @@ with sync_playwright() as pw:
         p.locator('.wayList a[href="index.html#explore"]').click()
         p.locator('#bar .tkLaunch').click()
         p.wait_for_selector('.tkHelp')
-        assert p.locator('.tkHelp').count()==p.locator('.tkGo').count()==24
+        total = p.evaluate('Object.keys(orientation.tools).length')
+        assert total >= 24 and p.locator('.tkHelp').count()==p.locator('.tkGo').count()==total
         for summary in p.locator('.tkHelp summary').all():
             summary.press('Enter')
             assert p.locator('.tkHelp[open] p').is_visible()
@@ -192,6 +193,6 @@ with sync_playwright() as pw:
             p.keyboard.press('Escape')
         assert 'polyline' not in p.evaluate('JSON.stringify([location.href,history.state,localStorage,sessionStorage])')
         assert not errors,errors[:3]
-        print('Fourteen tour stops, task returns, guide recovery, view chooser, 24 tool explanations, six comparisons, sketch and study downloads passed.')
+        print(f'Fourteen tour stops, task returns, guide recovery, view chooser, {total} tool explanations, six comparisons, sketch and study downloads passed.')
     finally:
         b.close()

@@ -128,8 +128,10 @@ function applicationFor(g){
 function applicationLink(g,cls,body){
  const a=applicationFor(g)
  if(!a)return ''
- const label=e('Open '+g.name+' · '+a.discipline+' pilot. '+a.note)
- const picture='<img loading="lazy" decoding="async" alt="" src="'+a.path+'">'
+ const guarded=a.example&&descriptionFirst.has(g.key)
+ const label=e('Open '+g.name+' · '+a.discipline+' pilot. '+a.note+(guarded?' Pattern hidden. Open to read the description.':''))
+ const picture=guarded?'<span class="applicationNotice">Pattern hidden<br>Read description</span>':
+  '<img loading="lazy" decoding="async" alt="" src="'+a.path+'">'
  return `<a class="${cls}" href="${a.href}" data-application="${e(a.discipline)}" data-act="detail" data-id="${g.key}" aria-label="${label}" title="${label}">${body||(cls==='cover'?'<span class="art">'+picture+'</span>':picture)}</a>`
 }
 function card(g,why='',inCollection=false){

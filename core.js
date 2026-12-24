@@ -84,6 +84,8 @@ const workedView='directory.html#view?set=guides&Features=Five+examples'
 // A guide can have several illustrated uses. Each entry points to a specific
 // public picture. Omission means unknown, including other uses of the guide.
 const disciplines=Object.keys(LIBRARY.disciplines)
+// Use the same choice for linked applications and the full gallery.
+const descriptionFirst=new Set(LIBRARY.exampleTextFirst)
 const applications=new Map()
 for(const [discipline,records] of Object.entries(LIBRARY.disciplines)){
  for(const {key,title,note,example,scene} of records){

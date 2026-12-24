@@ -17,11 +17,13 @@ expected = {
         'geological-section', 'chicha', 'rotulo', 'planisphere', 'apothecary', 'gis-layout',
         'exploded-axonometric', 'wood-type-broadside', 'library-checkout', 'nautical-chart',
         'ghana-cinema', 'matchbox-label', 'vienna-secession', 'rubric', 'punch-card',
+        'weather-station', 'manual', 'data', 'one-bit',
     },
     'Interiors': {
         'liminal', 'ma', 'organic', 'space', 'bauhaus',
         'iso', 'de-stijl', 'metabolism', 'architectural-cutaway', 'shaker-peg-rail',
         'conversation-pit', 'atomic', 'arcade', 'museum', 'surrealism',
+        'victorian-conservatory', 'horror', 'saas',
     },
     'Physical objects': {
         'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
@@ -30,28 +32,31 @@ expected = {
         'red-figure', 'bottle-form', 'low-jar', 'trumpet-mouth', 'pedestal-form', 'stem-cup',
         'natural', 'wood', 'ikat', 'googie', 'solar', 'art-deco', 'prairie', 'split-flap',
         'craft', 'memphis', 'cyano', 'katagami', 'seven-segment', 'concertina-panorama',
+        'sketch', 'truck', 'barkcloth', 'boteh', 'iznik',
     },
     'Painting': {
         'sky-shape', 'lost-edge', 'night-reserve', 'bamboo', 'pith',
         'album', 'procession', 'colorfield', 'collage', 'rinpa', 'grisaille-gold', 'pointillism',
+        'wash-distance', 'lighthouse', 'ink-diagonal',
     },
 }
 # Positives and unclassified controls all qualify for the same mood and medium.
 # Establish this independently before checking the discipline intersection.
 cross_checks = (
     ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'stipple', 'rinpa'),
-    ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'lighthouse', 'iso'),
+    ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'trestle', 'iso'),
     ('Physical objects', 'ornate', 'p', 'PDF', {
-        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain',
-    }, 'iznik', 'art-deco'),
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck',
+    }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
-    }, 'weather-station', 'blue'),
+        'weather-station', 'manual',
+    }, 'light-pen', 'weather-station'),
 )
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 97
+assert len(samples) == sum(map(len, expected.values())) == 112
 assert samples['iso'].get('example') == 'variation'
 assert samples['blue'].get('example') == 'anchor'
 assert samples['art-deco'].get('scene') == 'sconce'
@@ -119,14 +124,23 @@ def verify_evidence(key):
     assert not errors, errors
 
 
-def verify_link_set(discipline):
+def all_pages(discipline):
     if p.locator('#query').count() and len(expected[discipline]) > 32:
         # Exercise the second page of a filtered result before checking all links.
         more = p.locator('[data-act=more]:visible')
         assert len(keys()) == 32
         more.press('Enter')
         p.wait_for_function('expected=>queue.length===expected', arg=len(expected[discipline]))
+    elif len(keys()) < len(expected[discipline]):
+        # Directory and Moodboard show 36 cards. Catalog can show the entire list.
+        assert len(keys()) == 36
+        p.locator('[data-lib=more]:visible').press('Enter')
+        p.wait_for_function('expected=>queue.length===expected', arg=len(expected[discipline]))
     check_results(expected[discipline])
+
+
+def verify_link_set(discipline):
+    all_pages(discipline)
     records = p.locator('a[data-application]').evaluate_all("""nodes=>nodes.map(a=>[
         a.dataset.id,a.dataset.application,a.getAttribute('href'),a.getAttribute('aria-label'),
         a.querySelector('img')?.getAttribute('src')
@@ -137,6 +151,11 @@ def verify_link_set(discipline):
         const box=i.getBoundingClientRect()
         return getComputedStyle(i).objectFit==='contain' && (!box.width || Math.abs(box.width / box.height - 1.5)<.03)
     })"""), discipline
+    if discipline == 'Graphics' and not p.url.split('#')[0].endswith('catalog.html'):
+        ticket = link('op-art')
+        assert ticket.locator('img').count() == 0
+        assert 'Pattern hidden' in ticket.inner_text()
+        assert 'Read description' in ticket.inner_text()
     for key, label, target, alt, picture in records:
         assert label == discipline and target == href(key) and samples[key]['note'] in alt
         if picture:  # Catalog rows can also have an icon link.
@@ -257,13 +276,13 @@ def run():
             check_results(positives)
         # Every illustrated use now has its own five-picture study.
         # The hand-selected records above are independent of gallery metadata.
-        for discipline, selected in expected.items():
+        for discipline in expected:
             visit(view, library_url(Discipline=discipline, Features='Five examples'))
-            check_results(selected)
+            all_pages(discipline)
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
         check_results({'y2k', 'natural', 'art-deco'})
         visit(view, library_url(Discipline='Painting', Features='Value studio'))
-        check_results({'sky-shape', 'lost-edge', 'night-reserve'})
+        check_results({'sky-shape', 'lost-edge', 'night-reserve', 'wash-distance', 'ink-diagonal'})
         visit(view, library_url(Discipline='Interiors', Mood='Quiet', Medium='PDF', omit='organic'))
         check_results({'ma', 'museum'})
         p.fill('#libSearch', 'Organic modern')

@@ -96,7 +96,7 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto((root/'tour.html').as_uri())
         page.locator('.hero a[href="#projects"]').press('Enter')
-        page.wait_for_selector('#projects:target')
+        page.wait_for_selector('#projects:target:focus')
         page.locator('#projects img').evaluate_all('imgs=>Promise.all(imgs.map(i=>i.decode()))')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         cards = page.locator('#projects article')
@@ -118,7 +118,7 @@ with sync_playwright() as pw:
             assert page.url.endswith(hash_)
             follow(key, filename)
             page.locator('.wayBack[href="tour.html#projects"]').press('Enter')
-            page.wait_for_selector('#projects:target')
+            page.wait_for_selector('#projects:target:focus')
             assert page.evaluate('document.activeElement.id') == 'projects'
         assert not errors, errors
         print('Four walkthroughs passed. Matching README links, keyboard starts, downloads, credits and return paths.')

@@ -119,6 +119,9 @@ const roles=['anchor','variation','transfer','miss','repair']
 const hasText=value=>typeof value==='string'&&value.trim().length
 if(!examples||typeof examples!=='object'||Array.isArray(examples))throw Error('Expected a map of guide examples')
 // Teaching notes belong to individual examples, never to the museum catalog.
+const exampleTextFirst=load('catalog/example-text-first.json')
+if(!Array.isArray(exampleTextFirst)||exampleTextFirst.length!==new Set(exampleTextFirst).size||
+   exampleTextFirst.some(key=>typeof key!=='string'||!Object.hasOwn(examples,key)))throw Error('Expected unique guide keys in example-text-first.json')
 const studyNotes=load('catalog/example-details.json')
 const exactFields=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&
  Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k))
@@ -235,7 +238,7 @@ const researchIndex={
 // Classic script for both local files and the hosted edition. Its version follows the records.
 output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
 researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
-const data={guides,works,researchIndex,media,register,vision,pairs,examples:exampleIndex,disciplines,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
+const data={guides,works,researchIndex,media,register,vision,pairs,examples:exampleIndex,exampleTextFirst,disciplines,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
 // A brief can be requested before the profile notes load. Keep only missing source citations.
 data.briefReading={}
 for(const [key,{evidence}] of Object.entries(studyNotes)){
