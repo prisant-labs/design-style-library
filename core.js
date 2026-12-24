@@ -81,18 +81,33 @@ const swatchName=c=>{
  return hue<15||hue>=345?'Red':hue<47&&hi<.72?'Brown':hue<42?'Orange':hue<70?'Yellow':hue<157?'Green':hue<189?'Teal':hue<255?'Blue':hue<296?'Purple':'Pink'
 }
 const workedView='directory.html#view?set=guides&Features=Five+examples'
+// A guide can have several illustrated uses. Each entry points to a specific
+// public picture. Omission means unknown, including other uses of the guide.
+const disciplines=Object.keys(LIBRARY.disciplines)
+const applications=new Map()
+for(const [discipline,records] of Object.entries(LIBRARY.disciplines)){
+ for(const {key,title,note,example,scene} of records){
+  const path=example?'assets/examples/'+key+'/'+example+'.webp':scene?'assets/transfers/'+scene+'.webp':'assets/covers/'+key+'.webp'
+  const href='#style/'+key+(example?'/example-'+example:scene?'/'+scene:'')
+  if(!applications.has(key))applications.set(key,[])
+  applications.get(key).push({discipline,title,note,example,scene,path,href})
+ }
+}
+const disciplineScope='Pilot · '+applications.size+' of '+guides.length+' guides tagged by discipline. Unmarked guides may also fit.'
 function searchFields(g){
  const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
  const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}
  if(!g.image){
+  map.Discipline=(applications.get(g.key)||[]).map(a=>a.discipline)
   Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',LIBRARY.examples?.[g.key]?'Five examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
  }
  return map
 }
 let guideIndex
 function guideRecord(g){
- const fields=words([vocab[g.key],...Object.values(searchFields(g)).flat()].join(' '))
- return {g,fields,bank:fields.concat(words(g.look||'')),name:fmt(g.name),labels:g.aliases.map(fmt),list:tags(g)}
+ const facets=searchFields(g)
+ const fields=words([vocab[g.key],...Object.values(facets).flat()].join(' '))
+ return {g,fields,facets,bank:fields.concat(words(g.look||'')),name:fmt(g.name),labels:g.aliases.map(fmt),list:tags(g)}
 }
 // Only offer a nearby spelling. Applying it is always a separate action.
 function nearTitle(a,b){
@@ -115,9 +130,12 @@ function guideSearch(text,filters={}){
  const matches=[],related=[],corrections=[]
  const test=Object.entries(filters).filter(([k,v])=>v&&k!=='Exclude')
  const compare=(a,b)=>b.score-a.score
- for(const {g,name,bank,fields,labels,list} of guideIndex){
+ for(const {g,name,bank,fields,facets,labels,list} of guideIndex){
   if(excluded.some(t=>bank.includes(t)||bank.includes(aliases[t])))continue
-  if(!test.every(([k,v])=>k==='Medium'?g.best.includes(v):k==='Family'?g.family===v:list.includes(v)))continue
+  if(!test.every(([k,v])=>{
+   if(k==='Discipline'||k==='Features')return facets[k].includes(v)
+   return k==='Medium'?g.best.includes(v):k==='Family'?g.family===v:list.includes(v)
+  }))continue
   const exact=!!clean&&name===clean,alias=!!clean&&labels.includes(clean)
   if(!exact&&!alias&&med.some(m=>!g.best.includes(m)))continue
   const hits=[],missing=[]

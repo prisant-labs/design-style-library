@@ -7,9 +7,9 @@ const library=(()=>{
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
  const groups={alpha:'A–Z',era:'Era',family:'Family'}
  const shades={Red:'#dc3a32',Orange:'#f58235',Yellow:'#efc953',Green:'#4d9a63',Teal:'#1baca4',Blue:'#356bc9',Purple:'#8350ba',Pink:'#ef7ca8',Brown:'#845036',Black:'#1a1b1d',Gray:'#9b9c9e',White:'#faf9f3'}
- const bullets={Features:'Guide features',Medium:'Best for',Hue:'Color',Mood:'Mood',Density:'Density',Family:'Family',Era:'Era',Material:'Material',Type:'Typography',Composition:'Composition',Source:'Source',Light:'Brightness',Contrast:'Contrast',Detail:'Detail',Kind:'Object type',Region:'Place or culture',When:'Object date',Process:'Technique'}
- const universal=['Hue','Light','Contrast','Detail','Source']
- const guideFacets=['Medium','Hue','Mood','Density','Era','Family','Features','Type','Material','Composition','Light','Contrast','Detail','Source']
+ const bullets={Discipline:'Discipline · pilot',Features:'Guide features',Medium:'Best for',Hue:'Color',Mood:'Mood',Density:'Density',Family:'Family',Era:'Era',Material:'Material',Type:'Typography',Composition:'Composition',Source:'Source',Light:'Brightness',Contrast:'Contrast',Detail:'Detail',Kind:'Object type',Region:'Place or culture',When:'Object date',Process:'Technique'}
+ const universal=['Discipline','Hue','Light','Contrast','Detail','Source']
+ const guideFacets=['Medium','Discipline','Hue','Mood','Density','Era','Family','Features','Type','Material','Composition','Light','Contrast','Detail','Source']
  const workFacets=['Hue','Kind','Region','When','Process','Light','Contrast','Detail']
  const methods=['woodblock','woodcut','etching','engraving','lithograph','ink','watercolor','gold','albumen','silk','cotton','velvet','linen','porcelain','enamel','silver','bronze','lacquer','embroidery','glaze']
  const palettes=new Map()
@@ -85,6 +85,7 @@ const library=(()=>{
   held=five?requested('held').filter(id=>picks.includes(id)):[]
   undoRelax=null
   state.source=pick(sourceNames,v.get('set'),state.source)
+  if(state.source==='all'&&v.getAll('Discipline').some(s=>choices.Discipline.includes(s)))state.source='guides'
   state.group=pick(groups,v.get('group'),'alpha')
   state.sort=pick(sorts,v.get('sort'),'featured')
   state.text=(v.get('q')||'').slice(0,160)
@@ -193,7 +194,12 @@ const library=(()=>{
   const found=neutral.filter(fits)
   const counts={},alternatives={}
   for(const k of facets()){
-   const available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
+   let available=state.facets[k]?neutral.filter(g=>fields.every(d=>d===k||satisfies(g,d))):found
+   // All images deduplicates guides against works. Count the same guide pool
+   // the visitor will enter when choosing a discipline, even on Moodboard.
+   if(k==='Discipline'&&state.source==='all'){
+    available=guideSearch(state.text,{Exclude:state.omit}).matches.map(r=>r.g).filter(fits)
+   }
    if(five&&found.length<5&&state.facets[k])alternatives[k]=available.filter(g=>!satisfies(g,k))
    counts[k]=new Map()
    for(const g of available)for(const val of (measurements.get(g)[k]||[])){
@@ -218,13 +224,13 @@ const library=(()=>{
   const hints=source&&query&&view==='directory'&&(!five||!list.length)?guideHints(state.text,search,fits):''
   return {counts,list,alternatives,hints}
  }
- const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
+ const sub=g=>applicationFor(g)?.title||(g.image?[g.family,g.date]:[g.family,g.era]).join(' · ')
  const example=g=>checked('Features','3D examples')&&profiles.example(g)
  const worked=g=>g&&checked('Features','Five examples')&&LIBRARY.examples?.[g.key]&&!example(g)
  const openLabel=g=>e((worked(g)?'See five examples of ':'Open ')+g.name)
  const cover=(g,alt='')=>{
   const study=example(g)
-  const src=study?.path||g.image||'assets/covers/'+g.key+'.webp'
+  const src=applicationFor(g)?.path||study?.path||g.image||'assets/covers/'+g.key+'.webp'
   return '<img loading="lazy" decoding="async" alt="'+e(study?.name||alt)+'" src="'+src+'">'
  }
  const command=(action,text,cls='',arg='',label='',attrs='')=>'<button class="'+cls+'" data-lib="'+action+'" data-value="'+e(arg)+'" '+(label?'aria-label="'+e(label)+'" title="'+e(label)+'"':'')+' '+attrs+'>'+text+'</button>'
@@ -244,6 +250,7 @@ const library=(()=>{
   return `<div class="lFacetHead between"><h2>Filters</h2>${command('reset','Reset all','text')}</div>
    <div class="lFlags">${flag('saved','Saved only')}${flag('unseen','Hide recently viewed')}</div>
    ${html(facets(),k=>`<details class="lGroup" data-group="${k}" ${openGroups.has(k)?'open':''}><summary>${bullets[k]}${state.facets[k]?'<b>'+state.facets[k].length+'</b>':''}${icon('down')}</summary>
+    ${k==='Discipline'?'<small>'+e(disciplineScope)+(state.source==='all'?' Selecting one switches to Styles.':'')+'</small>':''}
     ${k==='Hue'?colorRow()+'<small>Includes any palette swatch</small>':facetItems(k,counts[k])}
     </details>`)}
    <div class="lWithout"><label for="lOmit">Exclude words</label><input id="lOmit" maxlength="120" value="${e(state.omit)}" placeholder="Neon, metal, …"></div>
@@ -255,7 +262,7 @@ const library=(()=>{
  function facetItems(k,counts){
   const limit=k==='Mood'?8:6
   const values=choices[k].slice()
-  if(!['Era','Medium','Density','When'].includes(k))values.sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0))
+  if(!['Era','Medium','Density','When','Discipline'].includes(k))values.sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0))
   const slice=expandedValues.has(k)?values:values.filter((v,i)=>i<limit||checked(k,v))
   if(expandedValues.has(k)&&values.length>10)values.sort((a,b)=>a.localeCompare(b))
   return (k==='Mood'?flag('allMoods','Require every mood'):'')+
@@ -264,7 +271,8 @@ const library=(()=>{
  }
  function chipsHTML(){
   const chip=(key,label)=>command('remove',e(label)+icon('close'),'lChip',key,'Remove '+label)
-  return '<div class="lChips">'+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v)))+
+  const pilot=state.facets.Discipline?.length===1?' · pilot ('+number(matches.length)+')':' · pilot'
+  return '<div class="lChips">'+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v+(k==='Discipline'?pilot:''))))+
    (state.omit?chip('omit','Without '+state.omit):'')+(state.near?chip('near','Closest to '+state.near):'')+
    (state.focus?chip('focus','Like '+item(state.focus).name):'')+(state.saved?chip('saved','Saved'):'')+(state.unseen?chip('unseen','Unseen'):'')+
    (state.allMoods?chip('allMoods','All moods'):'')+(anyFilter()?command('reset','Clear all','lClear'):'')+'</div>'
@@ -275,7 +283,7 @@ const library=(()=>{
  function tile(g,i){
   const title=e(g.name)
   return `<article class="listing">
-    <div class="lPicture"><button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
+    <div class="lPicture">${applicationLink(g,'lOpen')||`<button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>`}
      <div class="lOverlay">${mini('like','drift','Find similar images',g.key)}${g.image?'':cmpButton(g.key)}</div>
     </div>
     <div class="lByline">${btn('detail',title,'lItemTitle',g.key)}${saveButton(g.key)}</div>
@@ -287,7 +295,7 @@ const library=(()=>{
   const ratios=[.84,1.22,1.08,.74,1.38,.96,1.36,.88,1.12,.79]
   const ratio=g.key==='swiss-style'?1.5:ratios[(i*3+Math.floor(i/6))%ratios.length]
   return `<article class="pin" style="--ratio:${ratio}">
-   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
+   ${applicationLink(g,'lOpen')||`<button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>`}
    <div class="pinActions">${mini('like','drift','Find similar images',g.key)}${saveButton(g.key)}</div>
    <div class="pinTitle">${btn('detail',e(g.name),'lItemTitle',g.key)}${swatches(g)}</div></article>`
  }
@@ -301,9 +309,9 @@ const library=(()=>{
  const alpha=g=>fmt(g.name).charAt(0).toUpperCase()||'#'
  const groupKey=g=>state.near||state.focus?'Closest first':state.group==='era'?(g.image?timeOf(g):g.era):state.group==='family'?g.family:alpha(g)
  const preview=g=>{
-  const info=g.image?[g.artist||g.place,g.technique].join(' · '):g.rule
+  const info=g.image?[g.artist||g.place,g.technique].join(' · '):applicationFor(g)?.note||g.rule
   return `<aside class="lSpecimen" aria-label="Selected entry">
-   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
+   ${applicationLink(g,'lOpen')||`<button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>`}
    <div class="specText"><div class="between"><small>${e(sub(g))}</small>${saveButton(g.key)}</div>
    <h2>${e(g.name)}</h2><p>${e(info)}</p>${swatches(g)}
    <div class="line">${btn('detail',g.image?'View work':'Read guide','black',g.key)}
@@ -323,7 +331,7 @@ const library=(()=>{
   const jumps=state.group==='alpha'&&!state.near&&!state.focus?uniq([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...keys]):keys
   const renderRow=g=>`<div class="lRow${g.key===selected?' currentRow':''}">
     ${command('select',cover(g)+'<span>'+e(g.name)+'</span><small>'+e(g.family)+'</small><small>'+e(label(g))+'</small>','rowName',g.key,'Preview '+g.name,'aria-pressed="'+(g.key===selected)+'"')}
-    ${saveButton(g.key)}${ib('detail','out','Open '+g.name,g.key)}</div>`
+    ${saveButton(g.key)}${applicationLink(g,'ib',icon('out'))||ib('detail','out','Open '+g.name,g.key)}</div>`
   return `<div class="jumpBar">${html(jumps,k=>command('jump',e(k),'',k,'Go to '+k,map.has(k)?'':'disabled'))}</div>
   <div class="lShelf"><div class="lRows">${html(keys,k=>'<section data-shelf="'+e(k)+'"><h2>'+e(k)+'<small>'+map.get(k).length+'</small></h2>'+html(map.get(k),renderRow)+'</section>')}</div>${preview(item(selected))}</div>`
  }
@@ -409,7 +417,7 @@ const library=(()=>{
   const list=five?chooseFive():book?matches:matches.slice(0,limit)
   queue=list
   let body
-  if(list.length===0)body=searchEmpty(command('reset','Reset filters','outline'),!!(dimensions()||state.omit),state.source==='guides')
+  if(list.length===0)body=searchEmpty(command('reset','Reset filters','outline'),!!(dimensions()||state.omit),state.source==='guides',!!state.facets.Discipline)
   else if(book)body=bookHTML(list)
   else{
    body=wall?wallHTML(list):'<div class="lGrid '+(five?'fiveList':size?'smallTiles':'')+'">'+html(list,tile)+'</div>'
@@ -513,6 +521,7 @@ const library=(()=>{
  function toggle(arg){
   const [k,val]=arg.split('|')
   if(!facets().includes(k)||!choices[k].includes(val))return
+  if(k==='Discipline'&&state.source==='all')source('guides')
   let values=state.facets[k]||[]
   values=values.includes(val)?values.filter(x=>x!==val):[...values,val]
   if(!values.length)delete state.facets[k];else state.facets[k]=values
@@ -539,7 +548,10 @@ const library=(()=>{
   },{once:true})
  }
  function chooseRow(key){
-  if(innerWidth<800||profiles.split()){showDetail(key);return}
+  if(innerWidth<800||profiles.split()){
+   if(applicationFor(item(key)))paging.inspect(key,$('.rowName[data-value="'+key+'"]'))
+   showDetail(key);return
+  }
   selected=key
   const old=$('.currentRow')
   old?.classList.remove('currentRow')
@@ -646,7 +658,11 @@ const library=(()=>{
    actionsLib[action](value)
    if(action==='expandGroup')return refresh()
    change(!modal.open)
-   if(!modal.open&&ev.detail===0)$$('[data-lib="'+action+'"]').find(b=>b.dataset.value===value)?.focus({preventScroll:true})
+   if(!modal.open&&ev.detail===0){
+    const next=$$('[data-lib="'+action+'"]').find(b=>b.dataset.value===value)
+    const fallback=action==='remove'?$('#libSearch'):null
+    ;(next||fallback)?.focus({preventScroll:true})
+   }
   }
  })
  document.addEventListener('change',ev=>{
@@ -689,5 +705,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {toGrid,read,draw,example,worked,updateMarks,focusSearch,position,toolLinks}
+ return {toGrid,read,draw,example,worked,disciplines:()=>state.facets.Discipline||[],updateMarks,focusSearch,position,toolLinks}
 })()

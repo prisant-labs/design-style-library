@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Find a discipline
+
+- The **Discipline** pilot in Filters links to five illustrated applications each for graphics, interiors, physical objects and painting. Combine it with search, mood, output medium or guide features. The pilot covers 20 guides. Other uses remain unclassified.
+
 ### More examples, smaller initial catalog
 
 - Explore 45 new interpretations. Follow a headline from a newspaper to a phone, a rising canopy from a diner to a radio or an oversized branch from a landscape to a folding fan.

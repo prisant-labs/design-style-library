@@ -16,6 +16,7 @@ Forma is a static browser application. The checked-in HTML, classic scripts, sty
 | --- | --- | --- |
 | Navigation copy, view comparison or tool instructions | [orientation.js](orientation.js), [orientation.css](orientation.css), [browse.html](browse.html) | [View and tool guidance](tests/orientation.py) |
 | Tool search, goal filters or project presets | [toolbox.js](toolbox.js), [preview capture](tools/project-previews.py) | [Tools](tests/tools.py), [projects](tests/projects.py) |
+| Illustrated discipline labels and links | [Applications](catalog/disciplines.json), [build](build.js), [search](core.js), [Explore](app.js), [libraries](directory.js), [profiles](profiles.js) | [Pilot](tests/disciplines.py), [search](tests/search.py), [handoff](tests/layouts.py) |
 | Gallery filters or paging | [directory.js](directory.js), [paging.js](paging.js) | [Libraries](tests/directories.py), [return and scroll](tests/paging.py) |
 | Map, image routes or reference matching | [atlas.js](atlas.js), [drift.js](drift.js), [finder.js](finder.js) | [Atlas](tests/atlas.py), [Drift](tests/drift.py), [image matching](tests/finder.py) |
 | Five examples inside a profile | [Example records](catalog/examples.json), [profiles.js](profiles.js), [profiles.css](profiles.css) | [Example gallery](tests/examples.py), [catalog](tests/catalog.py) |

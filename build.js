@@ -124,6 +124,27 @@ for(const [key,set] of Object.entries(examples)){
  const record=JSON.stringify({key,version,...set})
  output('assets/examples/'+key+'/notes.js','window.FORMA_NOTES?.('+record+');\n')
 }
+// Each discipline is an editorial selection of specific, inspectable applications.
+// Never infer a label from a guide's output media, family or free text.
+const disciplines=load('catalog/disciplines.json')
+const labels=['Graphics','Interiors','Physical objects','Painting']
+if(!disciplines||Object.keys(disciplines).length!==labels.length)throw Error('Invalid discipline list')
+for(const label of labels){
+ const applications=disciplines[label],seen=new Set()
+ if(!Array.isArray(applications)||!applications.length)throw Error('Missing discipline '+label)
+ for(const application of applications){
+  const {key,title,note,example,scene}=application||{}
+  const guide=guides.find(g=>g.key===key)
+  if(!guide||seen.has(key)||!hasText(title)||!hasText(note)||Object.keys(application).some(k=>!['key','title','note','example','scene'].includes(k))||
+     ('example' in application&&(!roles.includes(example)||!examples[key]||'scene' in application))||
+     ('scene' in application&&(!hasText(scene)||!/^[a-z0-9-]+$/.test(scene)))){
+   throw Error('Invalid illustrated application in '+label+' for '+key)
+  }
+  seen.add(key)
+  const path=example?'assets/examples/'+key+'/'+example+'.webp':scene?'assets/transfers/'+scene+'.webp':'assets/covers/'+key+'.webp'
+  if(!fs.existsSync(path))throw Error('Missing discipline picture '+path)
+ }
+}
 const pairs=load('catalog/pairs.json')
 for(const pair of pairs){
  if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
@@ -165,7 +186,7 @@ const researchIndex={
 // Classic script for both local files and the hosted edition. Its version follows the records.
 output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
 researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
-const data={guides,works,researchIndex,media,register,vision,pairs,examples:exampleIndex,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
+const data={guides,works,researchIndex,media,register,vision,pairs,examples:exampleIndex,disciplines,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
@@ -182,7 +203,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=7">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=3"></script>\n':'')+'<script src="directory.js?v=21"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=3"></script>\n':'')+'<script src="directory.js?v=22"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

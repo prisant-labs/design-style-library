@@ -1,0 +1,238 @@
+"""Hand-picked positive and negative controls for the illustrated discipline pilot."""
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlsplit
+import json
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
+expected = {
+    'Graphics': {'swiss-style', 'riso', 'map', 'sachplakat', 'luggage-label'},
+    'Interiors': {'liminal', 'ma', 'organic', 'space', 'bauhaus'},
+    'Physical objects': {'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k'},
+    'Painting': {'sky-shape', 'lost-edge', 'night-reserve', 'bamboo', 'pith'},
+}
+assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
+assert all(len(rows) == 5 for rows in groups.values())
+samples = {a['key']: a for rows in groups.values() for a in rows}
+errors = []
+
+
+def href(key):
+    record = samples[key]
+    target = 'example-' + record['example'] if 'example' in record else record.get('scene')
+    return '#style/' + key + ('/' + target if target else '')
+
+
+def visit(view, fragment=''):
+    p.goto('about:blank')
+    p.goto((root / (view + '.html')).as_uri() + fragment)
+    p.locator('#query,#libSearch').first.wait_for()
+    p.evaluate('document.fonts.ready')
+
+
+def library_url(**filters):
+    return '#view?' + urlencode({'set': 'guides', **filters}, doseq=True)
+
+
+def keys():
+    return set(p.evaluate('queue.map(g=>g.key)'))
+
+
+def check_results(values):
+    got = keys()
+    assert got == values, (got, values)
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    assert not errors, errors
+
+
+def filter_grid(name, value):
+    p.locator(f'.filterwell [data-filter="{name}"]').select_option(value)
+
+
+def link(key):
+    return p.locator(f'a[data-application][data-id="{key}"]:visible').first
+
+
+def verify_evidence(key):
+    record = samples[key]
+    if 'example' in record:
+        selector = '.pfExamples[data-active="' + record['example'] + '"] .pfExampleArt[src]'
+        assert p.locator(selector).get_attribute('src') == 'assets/examples/' + key + '/' + record['example'] + '.webp'
+        assert p.locator('.pfExampleChoices [aria-pressed=true]').get_attribute('data-id') == record['example']
+    else:
+        selector = '.pfShowcase .pfImage img'
+        if 'scene' in record:
+            assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == record['scene']
+        else:
+            assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == 'original'
+    p.locator(selector).first.evaluate('el=>el.decode()')
+    assert p.evaluate('current') == key
+    assert not errors, errors
+
+
+def verify_link_set(discipline):
+    check_results(expected[discipline])
+    records = p.locator('a[data-application]').evaluate_all("""nodes=>nodes.map(a=>[
+        a.dataset.id,a.dataset.application,a.getAttribute('href'),a.getAttribute('aria-label')
+    ])""")
+    assert {row[0] for row in records} == expected[discipline]
+    for key, label, target, alt in records:
+        assert label == discipline and target == href(key) and samples[key]['note'] in alt
+    assert 'pilot (5)' in p.inner_text('#libTags' if p.locator('#libTags').count() else '[data-act=clearDiscipline]')
+
+
+def inspect_and_return(key):
+    url = p.url
+    link(key).press('Enter')
+    verify_evidence(key)
+    p.go_back()
+    p.wait_for_function('!document.querySelector("#modal[open]")')
+    assert p.url == url
+    assert p.evaluate('document.activeElement.dataset.id') == key
+    p.go_forward()
+    verify_evidence(key)
+    p.go_back()
+    p.wait_for_function('!document.querySelector("#modal[open]")')
+    assert p.url == url
+
+
+def run():
+    p.set_default_timeout(8000)
+    p.on('pageerror', lambda exc: errors.append(str(exc)))
+    # Replacing the Moodboard feed can cancel its still-pending lazy artwork.
+    p.on('requestfailed', lambda req: errors.append((req.url.rsplit('/', 1)[-1], req.failure))
+         if req.failure != 'net::ERR_ABORTED' else None)
+    visit('index')
+    assert p.evaluate('LIBRARY.disciplines') == groups
+    assert p.evaluate('applications.size') == 20
+    assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length===guides.length-20')
+    assert p.evaluate("searchFields(item('prairie')).Discipline.length===0")
+    assert p.evaluate("searchFields(item('art-deco')).Discipline.length===0")
+    assert p.evaluate("!('Discipline' in searchFields(works[0]))")
+    p.locator('button[data-act=filters]').press('Enter')
+    for discipline in groups:
+        filter_grid('Discipline', discipline)
+        verify_link_set(discipline)
+    filter_grid('Discipline', 'Physical objects')
+    filter_grid('Features', '3D examples')
+    check_results({'y2k'})
+    assert 'pilot (1)' in p.inner_text('[data-act=clearDiscipline]')
+    inspect_and_return('y2k')
+    filter_grid('Features', '')
+    filter_grid('Discipline', 'Interiors')
+    inspect_and_return('bauhaus')
+    filter_grid('Mood', 'quiet')
+    filter_grid('Medium', 'p')
+    check_results({'ma', 'organic'})
+    p.fill('#neg', 'organic')
+    check_results({'ma'})
+    p.fill('#query', 'Organic modern')
+    check_results(set())
+    assert 'pilot' in p.inner_text('.searchEmpty')
+    p.fill('#neg', '')
+    p.locator('[data-act=clearDiscipline]').press('Enter')
+    assert p.evaluate("document.activeElement.id==='query'&&filters.Medium==='p'&&filters.Mood==='quiet'")
+    assert p.input_value('#query') == 'Organic modern'
+    check_results({'organic'})
+
+    for view in ('directory', 'wall', 'catalog'):
+        # The default Moodboard contains both guides and works. Its counts must
+        # include every eligible guide, even if the source work appears first.
+        visit(view)
+        p.locator('[data-lib=open]:visible').first.press('Enter')
+        panel = p.locator('#modal details[data-group=Discipline]')
+        if not panel.evaluate('n=>n.open'):
+            panel.locator('summary').press('Enter')
+        assert panel.locator('.lCheck small').all_text_contents() == ['5'] * 4
+        panel.locator('[data-check="Discipline|Interiors"]').press('Space')
+        assert p.evaluate("document.activeElement.dataset.check==='Discipline|Interiors'")
+        p.locator('#drawerApply').press('Enter')
+        verify_link_set('Interiors')
+        assert 'set=guides' in p.url and 'Discipline=Interiors' in p.url
+        inspect_and_return('bauhaus')
+        for discipline in groups:
+            visit(view, library_url(Discipline=discipline))
+            verify_link_set(discipline)
+        visit(view, library_url(Discipline='Physical objects', Features='Five examples'))
+        check_results({'concrete', 'art-nouveau', 'streamline', 'y2k'})
+        visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
+        check_results({'y2k'})
+        visit(view, library_url(Discipline='Painting', Features='Value studio'))
+        check_results({'sky-shape', 'lost-edge', 'night-reserve'})
+        visit(view, library_url(Discipline='Interiors', Mood='Quiet', Medium='PDF', omit='organic'))
+        check_results({'ma'})
+        p.fill('#libSearch', 'Organic modern')
+        check_results(set())
+        assert 'pilot' in p.inner_text('.searchEmpty')
+        p.locator('.searchEmpty [data-lib=reset]').press('Enter')
+        assert 'Discipline=' not in p.url and p.input_value('#libSearch') == ''
+        visit(view, library_url(Discipline='Bad label', q='Art Deco'))
+        check_results({'art-deco'})
+        assert 'Discipline=' not in p.url
+        visit(view, library_url(set='works', Discipline='Graphics'))
+        assert p.evaluate('queue.length>0&&queue.every(g=>g.image)')
+        assert 'Discipline=' not in p.url
+
+    # Pasted links name an actual gallery role, 3D view or guide source.
+    for key in samples:
+        visit('index', href(key))
+        verify_evidence(key)
+
+    # Handoff preserves single facets and requires confirmation before moving
+    # private Grid terms to a shareable library URL.
+    visit('index')
+    p.locator('[data-act=filters]').press('Enter')
+    filter_grid('Discipline', 'Physical objects')
+    filter_grid('Features', 'Five examples')
+    p.fill('#query', 'Streamline')
+    check_results({'streamline'})
+    assert 'Streamline' not in p.url
+    p.locator('[data-layout=directory]').press('Enter')
+    assert 'Streamline' not in p.url
+    p.get_by_role('link', name='Keep my search').press('Enter')
+    p.locator('#libSearch').wait_for()
+    for view in ('directory', 'wall', 'catalog'):
+        if view != 'directory':
+            p.locator(f'[data-view-link="{view}"]').press('Enter')
+            p.wait_for_url('**/' + view + '.html#**')
+        fields = parse_qs(urlsplit(p.url).fragment.split('?', 1)[1])
+        assert fields['Features'] == ['Five examples'] and fields['Discipline'] == ['Physical objects']
+        assert fields['q'] == ['Streamline']
+        check_results({'streamline'})
+    p.reload()
+    check_results({'streamline'})
+    p.locator('[data-layout=explore]').press('Enter')
+    p.locator('#query').wait_for()
+    assert p.input_value('#query') == 'Streamline'
+    assert p.evaluate("filters.Features==='Five examples'&&filters.Discipline==='Physical objects'")
+    assert 'Streamline' not in p.evaluate('location.href+JSON.stringify(history.state)')
+    p.go_back()
+    p.locator('#libSearch').wait_for()
+    check_results({'streamline'})
+    p.go_forward()
+    p.locator('#query').wait_for()
+    check_results({'streamline'})
+
+    # Multi-select is a union within a library facet, never a silent first choice in Grid.
+    p.set_viewport_size({'width': 1440, 'height': 1024})
+    visit('directory', library_url(Discipline=['Interiors', 'Painting']))
+    check_results(expected['Interiors'] | expected['Painting'])
+    inspect_and_return('organic')
+    p.locator('[data-layout=explore]').press('Enter')
+    assert 'discipline' in p.locator('#modal .reading').inner_text().lower()
+    p.keyboard.press('Escape')
+    check_results(expected['Interiors'] | expected['Painting'])
+    p.locator('[data-lib=remove][data-value="Discipline|Painting"]').press('Enter')
+    check_results(expected['Interiors'])
+    assert p.evaluate("document.activeElement.id==='libSearch'")
+    print('Illustrated discipline pilot passed offline in all four views.')
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    try:
+        p = browser.new_page(offline=True, viewport={'width': 320, 'height': 850}, reduced_motion='reduce')
+        run()
+    finally:
+        browser.close()

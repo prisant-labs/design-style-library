@@ -42,6 +42,14 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 [profiles.js](../profiles.js) assembles the gallery and suggested connections. Use a separate motif for the book where one exists. Use the original image for the sleeve. Check the spine, title length and correct source crop at large and small sizes. A studio link should say what the visitor can do there.
 
+### Illustrated discipline pilot
+
+[disciplines.json](disciplines.json) lists five illustrated uses each for Graphics, Interiors, Physical objects and Painting. Each record has a guide `key`, a short picture `title` for small cards and a `note` describing what to notice. Check the actual picture before adding a use. A reference to a room, a material or a manufacturing process in the text alone does not qualify. An absent label means unknown. Keep the guide's preferred output formats in `best`.
+
+Each application opens the guide artwork or museum source by default. For a different picture, set either `example` to a role from [examples.json](examples.json) or `scene` to a named 3D view from [profiles.js](../profiles.js) with the same WebP basename. Keep each guide once per discipline. Reuse the picture's existing credit. This selection adds no new works.
+
+The 20 guides in the pilot have illustrated applications. All other guides remain unclassified. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
+
 ### Five examples in a profile
 
 Each entry in [examples.json](examples.json) belongs to an existing guide key. Start with a short, visible design choice in `rule`. Include the set’s `credit` and `rights`. The `examples` array contains five records in this order.

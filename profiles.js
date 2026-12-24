@@ -163,7 +163,8 @@ const profiles=(()=>{
   const source=g.look?'Cleveland Museum of Art · CC0':g.art.kind+' · original interpretation'
   const v=plate(g,scene),active=v?study(g).views[0][0]:scene
   const shot=reference.find(a=>a[0]===active)
-  const caption=scene==='original'?source:shot?(scene==='book'?'Book cover':'Record sleeve')+' · Forma concept':mediumNames[format]+' preview · '+e(startCase())
+  const tested=applicationFor(g)
+  const caption=scene==='original'?source+(tested&&!tested.example&&!tested.scene?' · '+e(tested.note):''):shot?(scene==='book'?'Book cover':'Record sleeve')+' · Forma concept':mediumNames[format]+' preview · '+e(startCase())
   const zoom=scene==='original'?'inspect':'pfZoom'
   const frame=v?studyImage(g,v):shot?(scene==='original'?artView(g):printScene(g,scene)):device(g)
   const options=html(reference,([id,label,thumb])=>control('View','<span aria-hidden="true">'+thumb+'</span>'+label,id,'pfThumb',selected(id===active)))
@@ -439,7 +440,9 @@ const profiles=(()=>{
    else modal.showModal()
   }
   const chosen=mark()
-  if(dock&&card&&before>=0&&before<innerHeight&&scrollY>10){
+  // Docking can push the selected card below the fold even at scroll zero.
+  // Keep that card visible so Back can restore its position and focus.
+  if(dock&&card&&before>=0&&before<innerHeight&&(scrollY>10||card.getBoundingClientRect().top>=innerHeight)){
    window.scrollBy(0,card.getBoundingClientRect().top-before)
   }else if(dock&&chosen&&scrollY>0){
    const r=chosen.getBoundingClientRect()
@@ -465,11 +468,13 @@ const profiles=(()=>{
    focusCard=document.activeElement
    restoring=focusCard
   }else focusCard=null
-  if(!same||key!==g.key){
+  const applied=direct?null:applicationFor(g)
+  if(!same||key!==g.key||applied){
    tracing=false
-   sample=''
+   sample=applied?.example||''
    format=g.key==='cabinet'&&S.case!=='Your content'?'d':parse(q).med[0]||g.best[0]||'w'
-   scene=(page==='library'&&library.example(g)?.id)||'original'
+   const featured=page==='library'?library.example(g):page==='explore'&&filters.Features==='3D examples'&&example(g)
+   scene=applied?.scene||featured?.id||'original'
   }
   parent=null
   key=g.key
@@ -479,6 +484,7 @@ const profiles=(()=>{
    source={id:history.state.flowDetail,root:page}
   }
   layOut(g,extra)
+  if(applied?.example||!applied&&page==='explore'&&filters.Features==='Five examples'&&exampleSet(g.key))jump('examples')
   updateLink()
  }
  function direct(id,example){

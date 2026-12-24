@@ -1,0 +1,118 @@
+{
+  "Graphics": [
+    {
+      "key": "swiss-style",
+      "example": "anchor",
+      "note": "The large 4 marks the ferry route. Two narrow columns line up the stops and times.",
+      "title": "Ferry timetable"
+    },
+    {
+      "key": "map",
+      "example": "anchor",
+      "note": "At Market, rings mark a transfer between a solid line and a broken one.",
+      "title": "Transit map"
+    },
+    {
+      "key": "riso",
+      "example": "anchor",
+      "note": "The moth crosses two ink colors while the event details keep their own line.",
+      "title": "Night walk poster"
+    },
+    {
+      "key": "sachplakat",
+      "note": "One curled shaving and a short name make the pencil sharpener the focus of a poster.",
+      "title": "Product poster"
+    },
+    {
+      "key": "luggage-label",
+      "note": "The aircraft and peaks share the same small circle on a luggage label.",
+      "title": "Baggage label"
+    }
+  ],
+  "Interiors": [
+    {
+      "key": "liminal",
+      "note": "A row of ceiling lights leads down the empty passage toward a brighter opening.",
+      "title": "Empty corridor"
+    },
+    {
+      "key": "ma",
+      "note": "An open stretch of wall gives the single vase room beside the screen.",
+      "title": "Vase beside a screen"
+    },
+    {
+      "key": "organic",
+      "note": "The low table echoes the curve of the sofa. Sunlight picks out the rough surfaces.",
+      "title": "Sofa and table"
+    },
+    {
+      "key": "space",
+      "note": "The curved seating follows the rounded wall below the wide window.",
+      "title": "Curved lounge"
+    },
+    {
+      "key": "bauhaus",
+      "example": "transfer",
+      "note": "The clock, arrow and door sign guide someone through the hall to room B.",
+      "title": "Workshop signs"
+    }
+  ],
+  "Physical objects": [
+    {
+      "key": "concrete",
+      "example": "transfer",
+      "note": "A projecting slab leaves a slot for the envelope above the base of the letter tray.",
+      "title": "Letter tray"
+    },
+    {
+      "key": "art-nouveau",
+      "example": "transfer",
+      "note": "Stems wrap around the tea caddy while the oval at the front stays clear.",
+      "title": "Ceramic tea caddy"
+    },
+    {
+      "key": "streamline",
+      "example": "transfer",
+      "note": "Parallel bands follow the curve from the back of the stapler to its narrow tip.",
+      "title": "Stapler"
+    },
+    {
+      "key": "fluted-body",
+      "note": "The ribs spread around the widest part of the porcelain vase and gather near the waist.",
+      "title": "Porcelain vase"
+    },
+    {
+      "key": "y2k",
+      "scene": "radio",
+      "note": "The oval case, display and small dial repeat the same rounded shape on a pocket radio.",
+      "title": "Pocket radio"
+    }
+  ],
+  "Painting": [
+    {
+      "key": "sky-shape",
+      "note": "Two dark trees nearly close the patch of sky above the workers.",
+      "title": "Oil landscape"
+    },
+    {
+      "key": "lost-edge",
+      "note": "The edge of the pan fades into the wall on one side and stands out on the other.",
+      "title": "Oil still life"
+    },
+    {
+      "key": "night-reserve",
+      "note": "A face and a lifted arm form two small pools of light under the dark trees.",
+      "title": "Tempera and gold"
+    },
+    {
+      "key": "bamboo",
+      "note": "A column of marks on the right steadies the slanting leaves in this ink painting.",
+      "title": "Ink on paper"
+    },
+    {
+      "key": "pith",
+      "note": "A thin gap keeps the edge of a leaf separate from the flower on pith paper.",
+      "title": "Pith painting"
+    }
+  ]
+}

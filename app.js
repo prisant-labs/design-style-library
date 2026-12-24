@@ -7,6 +7,8 @@ const filterItems={
  Era:opt(uniq(guides.map(g=>g.era))),
  Density:opt(den.slice(1)),
  Medium:Object.entries(mediumNames),
+ Discipline:opt(disciplines),
+ Features:opt(uniq(guides.flatMap(g=>searchFields(g).Features)).sort()),
  Family:opt(uniq(guides.map(g=>g.family)))
 }
 const saved=k=>S.saved.includes(k)
@@ -105,10 +107,25 @@ function header(){
  html([['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${toolbox.launch()}${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
+function applicationFor(g){
+ const selected=page==='library'?library.disciplines():page==='explore'&&section!=='works'?[filters.Discipline]:[]
+ return applications.get(g?.key)?.find(a=>selected.includes(a.discipline))
+}
+// A normal link can be copied or opened in another tab. Unmodified activation
+// uses the same in-tab return path as other gallery pictures.
+function applicationLink(g,cls,body){
+ const a=applicationFor(g)
+ if(!a)return ''
+ const label=e('Open '+g.name+' · '+a.discipline+' pilot. '+a.note)
+ const picture='<img loading="lazy" decoding="async" alt="" src="'+a.path+'">'
+ return `<a class="${cls}" href="${a.href}" data-application="${e(a.discipline)}" data-act="detail" data-id="${g.key}" aria-label="${label}" title="${label}">${body||(cls==='cover'?'<span class="art">'+picture+'</span>':picture)}</a>`
+}
 function card(g,why='',inCollection=false){
  const w=g.image,k=g.key
+ const study=page==='explore'&&filters.Features==='3D examples'&&profiles.example(g)
+ const picture=study?'<span class="art"><img loading="lazy" src="'+study.path+'" alt="'+e(study.name)+'"></span>':thumb(g)
  return `<article class="card">
- <button data-act="detail" data-id="${k}" class="cover" aria-label="Open ${e(g.name)}">${thumb(g)}</button>
+ ${applicationLink(g,'cover')||`<button data-act="detail" data-id="${k}" class="cover" aria-label="Open ${e(g.name)}">${picture}</button>`}
  ${!w&&!inCollection?cmpButton(k):''}
  <div class="meta"><div>${btn('detail',e(g.name),'name',k)}
  <div class="desc">${e(why||(w?g.family+' · '+g.date:g.family))}</div></div>${saveButton(k)}</div>
@@ -132,7 +149,14 @@ function skipContent(){
 }
 const search=(placeholder,results=false)=>`<div class="search">${icon('search')}<input type="search" id="query" ${results?'aria-keyshortcuts="ArrowDown"':''} autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${results?jumpResults:''}${page==='explore'&&(!modal.open||profiles.split())?ib('picture','picture','Find by image'):''}</div>`
 const sizeButtons=()=>`<div class="seg sizes">${ib('size','grid','Large thumbnails','large',!S.small?'on':'')}${ib('size','compact','Small thumbnails','small',S.small?'on':'')}</div>`
-const pickFilter=k=>`<label class="drop ${filters[k]?'chosen':''}">${e(filters[k]?(k==='Medium'?mediumNames[filters[k]]:cap(filters[k])):k)}${icon('down')}<select data-filter="${k}" aria-label="${k}">${options([['','Any '+k.toLowerCase()],...filterItems[k]],filters[k])}</select></label>`
+function pickFilter(k){
+ const active=filters[k]
+ const title=e(active?(k==='Medium'?mediumNames[active]:cap(active)):k)
+ const shown=k==='Discipline'||k==='Features'?'<span style="white-space:normal;line-height:1.1;text-align:center">'+title+'</span>':title
+ const prompt=k==='Features'?'Any feature':'Any '+k.toLowerCase()
+ const hint=k==='Discipline'?' aria-describedby="disciplineInfo"':''
+ return `<label class="drop ${active?'chosen':''}">${shown}${icon('down')}<select data-filter="${k}" aria-label="${k}"${hint}>${options([['',prompt],...filterItems[k]],active)}</select></label>`
+}
 function explore(){
  return `<div class="title"><h1>Explore styles</h1><div class="line">
  ${btn('tryBridge','<span class="bridgeTaste">'+thumb(item('swan'))+thumb(item('y2k'))+'</span> Bridge two images','outline enterBridge')}
@@ -140,7 +164,8 @@ function explore(){
  <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…',true):search(matchMedia('(max-width:600px)').matches?'Search styles or moods…':'Search styles, moods, or describe a feeling…',true)}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
  ${section==='works'?btn('randomWork',icon('dice')+' Random work','outline'):btn('filters',icon('filters')+'Filters'+(Object.values(filters).filter(Boolean).length?' ('+Object.values(filters).filter(Boolean).length+')':''),'outline '+(filterOpen?'chosen':''))}${sizeButtons()}</div>
  ${filterOpen?`<div class="filterwell"><div class="line">${Object.keys(filterItems).map(pickFilter).join('')}<input id="neg" aria-label="Exclude" value="${e(filters.Exclude||'')}" placeholder="Exclude e.g. neon, glass">${btn('reset','Clear all','text')}</div>
- <div class="line"><span>Try a brief</span>${btn('preset','Museum after hours','soft','cabinet')}${btn('preset','Newspaper × synth × transit','soft','fusion')}</div></div>`:''}
+ <small id="disciplineInfo">${e(disciplineScope)}</small>
+  <div class="line"><span>Try a brief</span>${btn('preset','Museum after hours','soft','cabinet')}${btn('preset','Newspaper × synth × transit','soft','fusion')}</div></div>`:''}
  <div id="results"></div>`
 }
 function resultBar(n,isSearch,ranked){
@@ -169,9 +194,9 @@ function guideHints(text,search,fits=()=>true){
  }
  return extra+toolbox.suggestProject(text)
 }
-function searchEmpty(clear,limited,guidesOnly){
+function searchEmpty(clear,limited,guidesOnly,pilot=false){
  return '<div class="empty searchEmpty"><h2 role="status">'+(guidesOnly?'No matching guides':'No matches here')+'</h2><p>'+
-  (limited?'A filter may be narrowing your search.':'Try fewer words, or look up the term in the design index.')+
+  (pilot?'No illustrated application in this pilot matches all your choices. Other guides may still fit.':limited?'A filter may be narrowing your search.':'Try fewer words, or look up the term in the design index.')+
   '</p><div class="line">'+clear+btn('lookup','Search the index','black')+'</div></div>'
 }
 function results(){
@@ -185,17 +210,20 @@ function results(){
  const recipe=/synth/i.test(q)&&/newspaper|newsprint/i.test(q)&&/transit|metro/i.test(q)
  if(recipe&&section==='guides')banner=`<div class="match"><b>Newspaper × Analog Synthesizer × Transit Atlas</b>${btn('recipe','Try this mix '+icon('arrow'),'black','0')}</div>`
  else if(arr.length&&section!=='works'&&searchOn&&!(section==='guides'&&g[0]?.exact))banner=`<div class="match"><span><b>${e(arr[0].name)}</b> · ${e([...hits.get(arr[0].key),...Object.values(filters).filter(Boolean).map(v=>mediumNames[v]||v)].slice(0,6).join(' · ')||'Closest match')}${parsed.neg.length?' · excluding '+e(parsed.neg.join(', ')):''}</span>${btn('branch','Go further '+icon('trail'),'outline',arr[0].key)}</div>`
- const none=searchEmpty(btn('reset','Reset search','outline'),Object.values(filters).some(Boolean),section==='guides')
+ const none=searchEmpty(btn('reset','Reset search','outline'),Object.values(filters).some(Boolean),section==='guides',!!filters.Discipline)
  const hints=section==='guides'?guideHints(q,search):''
  let note=section==='works'?'<p class="intro">Cleveland Museum of Art · Pick a work to inspect it, borrow a palette or follow its visual relatives in Drift.</p>':''
  if(section==='studies')note='<p class="intro">A selection from the guides. Open a study to magnify a detail in the original work and see what you could borrow.</p>'
  const explain=a=>{
+  const application=applicationFor(a)
+  if(application)return application.title
   const h=hits.get(a.key)
   return h?.length&&q&&h[0]!==a.name?'Matched '+h.slice(0,3).join(' · '):''
  }
  queue=arr.slice(0,limit)
  const host=$('#results')
- host.innerHTML=resultBar(arr.length,searchOn,g)+note+hints+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
+ const selected=filters.Discipline?btn('clearDiscipline',e(filters.Discipline)+' · pilot ('+number(arr.length)+') '+icon('close'),'text','','Remove '+filters.Discipline+' and keep other filters'):''
+ host.innerHTML=resultBar(arr.length,searchOn,g)+selected+note+hints+banner+research.suggest(q)+(arr.length?grid(queue,explain):none)
  const cards=$('.grid',host)
  addPages(host,cards,arr,rows=>cards.insertAdjacentHTML('beforeend',html(rows,g=>card(g,explain(g)))))
 }
@@ -685,7 +713,7 @@ const actions={
  picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{
   if(!pictureFinder.inspect(key,button))paging.inspect(key,button)
   showDetail(key)
-  if(page==='library'&&button?.matches('.lOpen,.lItemTitle')&&library.worked(item(key)))profiles.actions.pfJump('examples')
+  if(page==='library'&&button?.matches('.lOpen,.lItemTitle')&&!applicationFor(item(key))&&library.worked(item(key)))profiles.actions.pfJump('examples')
  },next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
@@ -713,7 +741,13 @@ const actions={
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
  size:id=>{S.small=id==='small';persist();draw()},
- filters:()=>{filterOpen=!filterOpen;draw()},
+ filters:()=>{
+  filterOpen=!filterOpen
+  draw()
+  const target=filterOpen?$('.filterwell select'):$('#content [data-act=filters]')
+  target?.focus({preventScroll:true})
+ },
+ clearDiscipline:()=>{delete filters.Discipline;limit=32;draw();$('#query').focus({preventScroll:true})},
 
  shuffle:()=>{shuffled=new Map(shuffle([...guides,...works]).map((g,i)=>[g.key,i]));results()},
  lookup:()=>{const prev=page==='library'?$('#libSearch').value:q;go('index');reset(prev);$('#query').focus()},
@@ -795,6 +829,13 @@ document.addEventListener('click',ev=>{
   return changeLayout(view)
  }
  const a=ev.target.closest('a[href^="#"]')
+ if(a?.hasAttribute('data-application')){
+  if(!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey){
+   ev.preventDefault()
+   actions.detail(a.dataset.id,a)
+  }
+  return
+ }
  if(a&&!ev.ctrlKey&&!ev.metaKey){
   ev.preventDefault()
   if(a.hash==='#content')return skipContent()

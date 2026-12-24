@@ -17,6 +17,12 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 
 Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 727 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
+### Find a discipline
+
+Open **Filters** and choose **Discipline** to see a pilot of five illustrated guides each for [graphics](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Discipline=Graphics), [interiors](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Discipline=Interiors), [physical objects](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Discipline=Physical+objects) and [painting](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Discipline=Painting). Choose a picture to inspect the example. The pilot covers 20 guides. Unmarked guides may also fit.
+
+Use **Medium** in Grid or **Best for** in the library to choose an output such as PDF. Try Interiors with PDF and the Quiet mood. To widen the results, remove the discipline and keep the other filters. In Moodboard, choosing a discipline switches **All images** to **Styles**. Switch from Museum works to Styles to use the pilot.
+
 ### Search for a guide
 
 Explore and Directory use the same guide search. Try **Ukiyo-e**, **teal** or **quiet dense desktop app no neon**. An exact title returns one result. Other searches look for all the meaningful words and any requested format. A matching alias gets priority. Open **related guides** to see alternatives and any missing terms. They stay separate from the result count and Find five.
