@@ -57,7 +57,8 @@ async function build(){
    if(picture)await picture.resize(560,374,{fit:'cover'}).webp({quality:85}).toFile(dest)
    else if(!fs.existsSync(dest))throw new Error('Missing guide cover '+dest)
    const link=(w?'[Museum record]('+w.url+')':art.sheet?'AI study':art.vector?'[Editable SVG](../'+art.vector+')':'Code-drawn motif')+(g.values?' · [Value studio]('+base+'#values/'+g.key+')':'')+(g.vessel?' · [Vessel studio]('+base+'#vessel/'+g.key+')':'')+(g.printRoom?' · [Print Room]('+base+'#print-room/'+g.key+')':'')+(pairs.has(g.key)?' · [Look twice]('+base+'#pair/'+pairs.get(g.key)+')':'')
-   lines.push('| [<img src="../'+dest+'" alt="'+g.name+'" width="260">](../'+(w?w.image:art.vector||dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
+   const alt=(art.sheet?art.alt:g.name).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('|','&#124;')
+   lines.push('| [<img src="../'+dest+'" alt="'+alt+'" width="260">](../'+(w?w.image:art.vector||dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
   }
   lines.push('','[Back to the top](#forma-visual-directory)')
  }

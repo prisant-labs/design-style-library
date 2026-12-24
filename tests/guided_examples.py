@@ -110,6 +110,29 @@ def check(p,k,study,w):
     if w in (390,1440) and k in ('art-deco','riso','cabinet'):
         diagram.scroll_into_view_if_needed()
         p.screenshot(path=out/f'{w}-{k}-drawing.png')
+    count={'ikat':4,'cabinet':4,'term':4,'riso':1,'art-nouveau':1}.get(k,2)
+    choices=diagram.locator('.fcChoose select')
+    assert choices.count()==int(count>1)
+    if count>1:
+        assert choices.locator('option').count()==count
+        choices.focus()
+        for n in range(2,count+1):
+            choices.press('ArrowDown')
+            assert choices.evaluate('s=>s===document.activeElement')
+            assert diagram.locator('.fcStudy').get_attribute('data-study')==k+'-'+str(n)
+            assert diagram.locator('.fcStudy').get_attribute('data-side')=='0'
+            assert diagram.locator('svg desc').text_content()==diagram.locator('.fcRead p').text_content()
+            diagram.locator('.fcSwitch button').first.press('End')
+            assert diagram.locator('.fcStudy').get_attribute('data-side')=='1'
+            assert diagram.locator('svg desc').text_content()==diagram.locator('.fcRead p').text_content()
+            assert p.url==current and p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
+            choices.focus()
+        choices.press('Home')
+        assert diagram.locator('.fcStudy').get_attribute('data-study')==k
+        assert diagram.locator('.fcStudy').get_attribute('data-side')=='1'
+        if k=='ikat' and w in (320,390,1440):
+            diagram.scroll_into_view_if_needed()
+            p.screenshot(path=out/f'{w}-{k}-drawings.png')
     diagram.locator(':scope > summary').press('Enter')
     source=box.locator('.pfEvidence')
     source.locator('summary').press('Enter')

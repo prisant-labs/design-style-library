@@ -289,7 +289,7 @@ const profiles=(()=>{
    if(!comparisonLoading){
     comparisonLoading=new Promise(resolve=>{
      const script=document.createElement('script')
-     script.src='controlled-studies.js?v=2'
+     script.src='controlled-studies.js?v=3'
      script.onload=script.onerror=()=>{
       script.remove()
       resolve(window.FormaControlledStudies)
@@ -302,7 +302,7 @@ const profiles=(()=>{
     if(!drawings)comparisonLoading=null
     if(!host.isConnected||!toggle.open||host.dataset.ready)return
     host.textContent=''
-    if(drawings?.mount(host,key))host.dataset.ready='true'
+    if((drawings?.choose||drawings?.mount)?.(host,key))host.dataset.ready='true'
     else host.textContent='Drawing unavailable. Keep the script with this edition, then close and reopen this comparison.'
    })
   }

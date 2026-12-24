@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Choose a second comparison
+
+- **Compare one change** includes 16 more two-state drawings. Try moving a clock off its axis or changing one detail in a seed diagram. In guides with multiple comparisons, switch drawings and return to the side you last viewed. The selected gallery picture stays in place.
+
 ### Read the cover and take the references
 
 - All 84 illustrations on the original picture sheets have individual descriptions. Twelve teaching sets have more specific guidance on labels, materials and sources.

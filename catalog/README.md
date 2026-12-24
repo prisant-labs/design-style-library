@@ -86,6 +86,8 @@ For a reviewed teaching set, add one record under its guide key in [example-deta
 - In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to a Forma example. Do not import the source image into a teaching record.
 - A comparison changes one variable. Give both states independent descriptions, keyboard access, a visible text alternative and a simulated or fictional label where appropriate. A crop, highlighted area or alternate setting does not add a new picture to the gallery.
 
+One guide may have multiple drawings in [controlled-studies.js](../controlled-studies.js). Register the first with the guide key. For an independent subject append `-2`, `-3` and so on. Isolate the one thing that changes, write an accessible description for each state and check the narrow layout. Update the expected counts in [the guided checks](../tests/guided_examples.py). A new state does not add a new work.
+
 ### Describing an illustrated cover
 
 [Cover notes](cover-notes.json) describe each visible panel from the original illustrated sheets. Give every sheet-backed guide a distinct `alt` entry. Read the visible crop, include key lettering where it matters and describe the relationship the guide teaches. An optional `type` note replaces the default guidance with a specific task. The build checks the set of keys and duplicate descriptions. Vector and museum guides keep their own credit and description paths.

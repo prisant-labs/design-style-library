@@ -323,6 +323,473 @@
   },'Simulated weave · fictional notebook')
 
 
+ register('art-deco-2','Art Deco','Above the lift','Which clock position follows the seam between the lift doors?',
+  'A lobby clock hangs between two stepped stone piers. A narrow brass diamond marks the seam in the lift doors below. The time and the stonework stay fixed.',
+  [['Left of seam','The hands meet to the left of the diamond.','Trace straight up from the diamond. You reach the right half of the dial. The clock has a different center from the doors.'],
+   ['On axis','The hands meet directly above the diamond.','Follow the seam through the diamond to the pin in the hands. The clock and both stepped piers now share one axis.']],
+  (id,b)=>{
+   const ink='#112f31',jade='#1e554d',light='#fbe8bc',sand='#c08046',blue='#213e47',pale='#ffe3a8'
+   const door=path('M8 270V115H34V91H57V70H83V53H112V35H132V158H95V270Z',jade,ink,3)+
+    line('M16 269V125H42V101H65V80H91V63H113',light,3)+
+    line('M24 269V134H50V110H73V89H99V72H111',sand,3)+
+    seq(4,i=>rect(39+i*14,151+i*4,7,119-i*4,i%2?blue:ink))+
+    rect(103,189,76,81,paint(id+'door'))+
+    line('M109 270V200H167V270M117 270V209H159V270M125 270V217H151V270',light,1.7)+
+    line('M132 269V226H145V269',ink,2)+rect(158,213,10,52,blue,2,light,1.5)
+   const clock=dot(0,3,61,ink)+dot(0,0,60,paint(id+'rim'),ink,2)+dot(0,0,53,light,ink,2.5)+
+    dot(0,0,45,'none',sand,1)+seq(60,i=>turn(i*6,line('M0 -49V'+(i%5?-47:-43),ink,i%5?1:2.5)))+
+    [[0,-22,'12'],[32,6,'3'],[0,39,'6'],[-32,6,'9']].map(([x,y,n])=>text(x,y,n,18,ink,800,'middle','serif')).join('')+
+    path('M3 0L-3 4L-25 -16Z',jade,ink,1.5)+path('M-2 -4L4 2L30 -21Z',ink)+dot(0,0,5,sand,ink,2)
+   return back(tone(id+'door',[blue,jade,ink])+tone(id+'rim',[sand,pale,sand,pale]))+
+    field(ink)+path('M80 156V21H280V156Z',blue)+
+    seq(6,i=>rect(109+i*26,22,12,140,jade))+
+    line('M94 24V14H266V24M116 9H244',light,2)+mirror(door)+
+    rect(77,152,206,41,ink,1,pale,2.5)+
+    mirror(seq(3,i=>rect(85+i*11,160+i*4,78-i*19,3,i===1?sand:light)))+
+    path('M180 153L198 172L180 192L162 172Z',sand,pale,2)+path('M180 163L188 172L180 182L172 172Z',jade)+
+    line('M180 192V271',pale,3)+
+    change(clock,'translate('+(b?180:151)+' 84)')
+  },'Fictional lobby · original elevation')
+
+ register('map-2','Transit Atlas','Cables over the ravine','Can you change cars where the two cables cross?',
+  'Four circles mark boarding platforms in a fictional cable park. The orange cable runs from Pine to Crag. The dark cable runs from Nest to Mill. There is no circle at the crossing.',
+  [['Touching','The orange cable touches the dark cable in the middle of the sign.','The cables seem to meet. Count the platform circles before planning a change. There are only four, all at the ends.'],
+   ['Clear gap','The dark cable breaks on both sides of the orange cable.','The break lets your eye follow Pine to Crag over the other cable. No transfer is possible in the ravine.']],
+  (id,b)=>{
+   const ink='#16384a',paper='#fff9e4',red='#b53817',green='#438272'
+   const pine=(x,y,s)=>shift(x,y,path('M0 0L-14 24H-8L-19 41H-4V48H4V41H19L8 24H14Z',green),s)
+   const mount=(x,y,title,side)=>shift(x,y,dot(0,0,11,paper,ink,4)+
+    text(side*20,7,title,20,ink,800,side>0?'start':'end'))
+   const car=shift(28,23,line('M-12 -13H12M0 -12V-6',paper,3)+
+    rect(-16,-6,32,20,paper,6)+rect(-12,-3,10,10,ink,2)+rect(2,-3,10,10,ink,2))
+   return field(paper)+rect(0,0,360,47,ink)+car+text(59,32,'RAVINE CABLES',21,paper,750,'start','dm',1)+
+    wash(.18,path('M0 84L45 54L64 76L81 64L142 127L214 81L230 96L284 50L360 91V214H0Z',green)+
+     seq(5,i=>line('M-9 '+(109+i*11)+'L45 '+(64+i*11)+'L142 '+(142+i*9)+'L279 '+(65+i*11)+'L380 '+(116+i*11),ink,1)))+
+    wash(.45,pine(11,119,.68)+pine(31,130,.59)+pine(332,121,.84)+pine(352,114,.72))+
+    line('M78 89H113L161.26 133.08M191.74 160.92L240 205H282',ink,13)+
+    change(line('M161.26 133.08L191.74 160.92',ink,13),'','opacity="'+(b?0:1)+'"')+
+    line('M78 205H113L240 89H282',red,13)+
+    mount(78,89,'Nest',-1)+mount(282,89,'Crag',1)+mount(78,205,'Pine',-1)+mount(282,205,'Mill',1)+
+    line('M14 228H346',ink,1.8)+dot(24,248,8,paper,ink,3.4)+text(42,254,'Boarding platform',18,ink,700)
+  },'Fictional network · schematic crossing')
+
+ register('synth-2','Analog Synthesizer','Back to neutral','How many clicks to the right would bring the exposure slider back to zero?',
+  'A silent exposure console has eleven settings from minus five to plus five. The stripe on the silver handle points to the fourth mark from the left. Each gap is one click.',
+  [['Equal ticks','All eleven marks are the same length.','Count five gaps from either end to find zero. Now count from the stripe to that middle tick.'],
+   ['Zero notch','The middle mark has a long stem and a small triangular notch.','Two clicks to the right. One long mark gives you a reference without putting a number under every tick.']],
+  (id,b)=>{
+   const black='#181716',ivory='#fff0c9',wood='#713619',amber='#ffc069',warm='#d5571d'
+   const screw=(x,y,a)=>shift(x,y,dot(0,0,6,paint(id+'cap'),black,1.2)+line('M-4 0H4',black,2),1,a)
+   const edge=rect(0,0,18,270,wood)+seq(7,i=>line('M'+(i*2.5)+' 0q-4 71 0 135t0 135',i%2?'#a25a31':'#512914',1))+
+    rect(18,0,6,270,black)+line('M23 0V270','#8b6a4c',1.3)
+   const sun=(x,y,dark)=>shift(x,y,dot(0,0,9,dark?black:amber,amber,2)+
+    seq(8,i=>turn(i*45,line('M0 -13V-18',amber,2.4))))
+   const tick=x=>line('M'+x+' 143v12',ivory,2.4)
+   const slider=rect(-20,4,40,57,black,4)+rect(-20,0,40,56,paint(id+'cap'),4,black,2)+
+    rect(-16,6,32,44,'#363331',2)+seq(6,i=>line('M-13 '+(10+i*7)+'H13','#aaa49a',1.4))+
+    rect(-3,2,6,52,warm,1,black,1)+line('M0 5V51',amber,1.6)
+   return back(tone(id+'cap',['#6f6f6c','#f9efda','#bcb7ae','#fff9ed','#8a857c'])+
+    tone(id+'face',['#343635','#262829','#161718'])+dots(id+'grain',5,.52,'#565556'))+
+    field(paint(id+'face'))+rect(24,0,312,270,paint(id+'grain'))+mirror(edge)+
+    screw(38,16,35)+screw(322,16,135)+screw(38,254,65)+screw(322,254,5)+
+    text(180,34,'EXPOSURE',24,ivory,750,'middle','dm',3)+line('M43 47H317',amber,1.4)+
+    sun(65,79,true)+sun(295,79,false)+
+    seq(11,i=>rect(97+i*15.3,65,13,28,'rgb('+(47+i*20)+','+(47+i*18)+','+(47+i*14)+')',1))+
+    text(60,131,'−5',21,ivory,700,'middle')+text(300,131,'+5',21,ivory,700,'middle')+
+    seq(11,i=>tick(60+i*24))+
+    change(line('M180 143V123',ivory,3)+path('M171 111H189L180 123Z',ivory),'','opacity="'+(b?1:0)+'"')+
+    rect(43,169,274,33,black,7,'#999187',1.1)+rect(54,181,252,8,'#050505',4)+
+    shift(132,157,slider)+line('M54 229H306',amber,1.4)+mono(180,254,'ONE CLICK PER GAP',17,ivory,'middle')
+  },'Fictional exposure control · static study')
+
+ register('news-2','Newspaper','Two reports at the quay','Read down the ferry report. Where can you buy a ticket?',
+  'A harbor bulletin has two short columns set on the same baselines. A ferry heads the left column and a tide gauge heads the right. The ferry report reads “First boat at six. Board at the pier. Tickets on deck.” The tide report reads “High tide at five. Low tide at noon. Mud at the steps.”',
+  [['Open gutter','A narrow strip of paper separates the two reports.','If you follow the first line all the way across, the sailing time runs into a tide time. Try reading straight down from the ferry.'],
+   ['Column rule','A fine vertical rule fills the gap between the reports.','Buy a ticket on deck. The rule keeps the ferry times and boarding details together. The right column reports the tide.']],
+  (id,b)=>{
+   const paper='#fff3d8',ink='#222321',red='#993321'
+   const hatch=(x,y,n)=>seq(n,i=>line('M'+(x+5*i)+' '+y+'l6 -6',paper,1))
+   const waves=(x,y,n)=>seq(n,i=>line('M'+(x+i*14)+' '+y+'q3 -3 7 0t7 0',ink,1.6))
+   const boat=path('M-55 7H56L45 20H-37Z',ink)+hatch(-31,17,15)+
+    rect(-35,-11,66,17,paper,0,ink,2)+rect(-18,-22,27,10,ink)+
+    rect(14,-27,9,15,ink)+line('M14 -23H23',paper,2)+line('M-44 -8V-28M-44 -28l13 5h-13',ink,1.9)+
+    seq(6,i=>rect(-31+10*i,-7,7,8,ink))+waves(-60,24,9)+waves(-44,29,7)
+   const gauge=rect(-14,-29,28,49,paper,0,ink,2)+rect(-14,-29,10,45,ink)+
+    seq(6,i=>line('M-4 '+(-24+i*7)+'h'+(i%2?7:14),ink,1.7))+
+    waves(-62,13,9)+waves(-55,19,8)+waves(-63,25,9)+waves(-42,30,6)+
+    line('M-56 -7l7 7 7 -7M-49 -21V0M35 -7l7 7 7 -7M42 -21V0',ink,2)
+   const body=(x,head,rows)=>text(x,155,head,23,ink,800,'start','serif')+
+    rows.map((s,i)=>text(x,187+27.5*i,s,18,ink,540,'start','serif')).join('')
+   return back(dots(id+'stock',5,.34,'#c0a67a'))+field(paper)+rect(0,0,360,270,paint(id+'stock'))+
+    line('M13 11H347M13 59H347M13 64H347M13 253H347M13 259H347',ink,1.6)+
+    text(180,50,'The Quay',45,ink,720,'middle','news')+text(13,42,'LOCAL',16,red,800)+text(347,42,'8 MAY',16,red,800,'end')+
+    shift(92,98,boat)+shift(265,98,gauge)+
+    body(15,'First sailing',['First boat at six.','Board at the pier.','Tickets on deck.'])+
+    body(191,'Falling tide',['High tide at five.','Low tide at noon.','Mud at the steps.'])+
+    change(line('M180 74V242',ink,2),'','opacity="'+(b?1:0)+'"')
+  },'Fictional local bulletin')
+
+ register('cabinet-2','Museum After Hours','Ready for dispatch','Which pitcher belongs in the loan crate?',
+  'Two ceramic pitchers wait on a shelf. The pitcher with a blue leaf is numbered 032. The pitcher with a red flower is numbered 036. Both shelf labels say Pitcher.',
+  [['Name only','The paper tag on the wooden crate reads Pitcher.','Both names match. Without the number, a second person would have to guess which pitcher to pack.'],
+   ['Add number','The same tag reads Pitcher 036.','Match 036 on the tag to 036 on the shelf. The red flower is a second way to check the pitcher before packing it.']],
+  (id,b)=>{
+   const deep='#112924',paper='#ffedc3',tawny='#b3753e',leaf='#145979',red='#a63820',dark='#342014'
+   const pot=(x,n,blue)=>{
+    const c=blue?leaf:red
+    const stem=line('M1 30Q-5 11 1 -2M-1 22Q-22 23 -18 10Q-4 10 -1 22M0 16Q7 3 16 7Q12 18 0 16',c,2.4)
+    const pattern=blue?path('M1 17Q-25 -3 1 -10Q14 0 1 17Z',leaf)+line('M1 17Q-3 3 1 -6',paper,1.5):
+     shift(1,0,seq(6,i=>turn(i*60,oval(0,-8,4.6,6,c,paper,.7)))+dot(0,0,5,tawny,paper,1.2))
+    const body='M-29 -47L15 -43Q8 -21 22 -12C44 8 30 31 15 38H-15C-39 27 -38 4 -23 -10Q-12 -23 -17 -36Z'
+    return shift(x,63,oval(0,44,38,6,deep)+line('M13 -31C51 -44 51 1 28 12',tawny,10)+
+     line('M13 -32C50 -45 50 0 28 11',paper,5)+path(body,paint(id+'clay'),dark,2)+
+     path('M-28 -46Q-9 -57 15 -43Q-4 -35 -28 -46Z',dark,paper,2)+
+     line('M-15 -29Q-3 -25 12 -29M-17 -23Q-3 -20 13 -23',c,3.2)+
+     line('M-25 28Q0 37 25 28M-20 34Q0 41 20 34',c,2.5)+stem+pattern+
+     rect(-18,38,36,6,c,2,paper,1.5)+rect(-70,54,140,35,paper,3,tawny,2)+
+     text(-60,78,'Pitcher',19,deep,740)+mono(59,78,n,19,deep,'end'))
+   }
+   const fasten=x=>rect(x,165,32,105,'#403e31',2,dark,2)+line('M'+(x+5)+' 167V270','#ad9865',1.4)+
+    seq(2,i=>dot(x+17,178+i*79,4,tawny,dark,1.4))
+   return back(tone(id+'clay',['#ae743d','#ffefc6','#fff6df','#eec68f','#ae7740'])+
+    tone(id+'lit',['#90783b','#3b5943','#142a23'],true))+
+    field(deep)+oval(180,43,222,119,paint(id+'lit'))+rect(0,105,360,58,'#604025')+
+    line('M0 106H360M0 160H360',tawny,4)+pot(92,'032',true)+pot(268,'036',false)+
+    rect(0,165,360,105,'#b17a46')+seq(11,i=>line('M0 '+(171+10*i)+'q73 -7 165 1t206 -2',i===4?dark:'#956239',i===4?3:1.3))+
+    fasten(23)+fasten(305)+rect(75,177,210,83,paper,3,dark,1.8)+
+    rect(81,183,198,71,'none',2,tawny,1)+text(180,204,'ON LOAN',16,red,800,'middle','dm',3)+
+    line('M93 212H267',tawny,1.4)+text(101,242,'Pitcher',24,dark,720)+
+    change(mono(259,242,'036',24,dark,'end'),'','opacity="'+(b?1:0)+'"')
+  },'Fictional collection · loan preparation')
+
+ register('cabinet-3','Museum After Hours','The shell under glass','Use the bars below the shell. How wide is it in each view?',
+  'A round, ribbed shell appears twice on a dark mounting board. The right drawing is twice the diameter of the left drawing. Both show the same shell.',
+  [['One scale','Only the left view has a 10 mm bar. Two bars would span the small shell.','The small shell measures about 20 mm across. Borrowing its bar for the larger view would double that estimate.'],
+   ['Local scales','Each view has its own 10 mm bar. The right bar is twice as long. Each shell spans two of its own bars.','Both views give about 20 mm. When you enlarge a detail, enlarge its scale bar by the same amount.']],
+  (id,b)=>{
+   const bg='#102532',bone='#fff0c7',blue='#8bd5c9',shadow='#442c25'
+   const pt=(r,a)=>[rounded(r*Math.cos(a)),rounded(r*Math.sin(a))].join(' ')
+   const coil=t=>4.4*Math.exp(.159*t)
+   const spiral='M0 0'+seq(174,i=>'L'+pt(coil(i/10),i/10))
+   const shell=dot(0,0,75,paint(id+'amber'),bone,2)+
+    seq(40,i=>turn(i*9,path('M-3 -70Q-25 -55 -16 -36L-14 -36Q-18 -59 4 -69Z',i%2?'#ffe1a2':'#b67743')))+
+    dot(0,0,68,'none','#a9683d',1)+dot(0,0,71,'none',bone,1.5)+
+    seq(43,i=>{
+     const a=1+i*.385,r=coil(a)
+     return line('M'+pt(r,a)+'Q'+pt(r*.73,a-.34)+' '+pt(r*.377,a+.26),shadow,1.4)+
+      line('M'+pt(r*.96,a+.05)+'Q'+pt(r*.76,a-.26)+' '+pt(r*.41,a+.32),bone,1)
+    })+line(spiral,shadow,5)+line(spiral,bone,2.1)+dot(0,0,4,shadow)
+   const ruler=(x,w)=>shift(x,213,line('M'+(-w/2)+' -6V6M'+(-w/2)+' 0h'+w+'M'+(w/2)+' -6V6',bone,3)+
+    mono(0,33,'10 mm',19,bone,'middle'))
+   return back(tone(id+'amber',['#72452b','#a96336','#df9f5a','#81462a','#e3ad66','#b17845'],true))+
+    field(bg)+rect(8,8,344,254,'none',4,'#568386',1.4)+line('M134 23V247','#568386',1.1)+
+    text(70,36,'Tray',19,blue,750,'middle')+text(242,36,'Detail',19,blue,750,'middle')+
+    shift(70,123,shell,.5)+shift(242,123,shell)+ruler(70,38)+
+    change(ruler(242,76),'','opacity="'+(b?1:0)+'"')
+  },'Invented shell · scale exercise')
+
+ register('cabinet-4','Museum After Hours','Turn the tray plan','Which numbered stone matches the star on the plan?',
+  'A square tray holds four stones. A brass pin marks the upper left corner. The top row holds purple stone 1 and green stone 2. The bottom row holds silver stone 3 and orange stone 4. A separate plan has a star in the upper left cell. The plan can turn, but it cannot flip over.',
+  [['No corner key','The plan has four identical corners.','The star seems to point to stone 1 if the two top edges match. Without a common mark you cannot tell which edge goes at the top.'],
+   ['Match the pin','A matching brass pin appears in the lower right corner of the plan.','Turn the plan halfway around to bring the pins together. The star lands on the orange stone, number 4.']],
+  (id,b)=>{
+   const ink='#162b32',wood='#8e5334',linen='#f7e4bc',pin='#f1b844',sage='#2f4b49'
+   const brass=dot(0,0,9,pin,ink,2.4)+dot(0,0,4,ink)+dot(-4,-4,1.6,linen)
+   const quartz=path('M-22 7L-19 -11L-10 -20L2 -17L9 -22L19 -8L21 14L-6 21Z','#cfa7e0',ink,1.5)+
+    path('M-22 7L-11 4L-10 -20L-4 -7L2 -17L-1 18L-6 21Z','#784e89')+
+    path('M-1 18L2 -17L10 0L19 -8L21 14Z','#9e7cbf')+line('M4 -10L1 15M-15 -5L-15 1',linen,2)
+   const cube=path('M-21 -12L3 -21L21 -8V14L-2 22L-21 9Z','#a7c971',ink,1.6)+
+    path('M-21 -12L-1 1L-2 22L-21 9Z','#4c985e')+path('M-1 1L21 -8V14L-2 22Z','#256655')+
+    line('M-14 -11L1 -17L12 -10M-8 -7L1 -11L5 -9M3 4L17 -2V9','#e4eba8',1.7)
+   const pebble=path('M-23 3Q-12 -21 7 -18Q27 -13 21 6Q15 23 -10 16Q-27 12 -23 3Z',paint(id+'mica'),ink,1.4)+
+    line('M-19 3Q-4 -7 11 -13M-21 8Q-1 -4 18 -9M-11 12Q5 4 15 3','#eaf1eb',1.4)
+   const amber=seq(6,i=>turn(i*60,path('M-8 -5L-4 -20L4 -23L10 -7L0 2Z','#c76032','#893917',1.2)+
+    path('M-4 -20L4 -23L2 -10Z','#ffce61')))+dot(0,0,9,'#ff9236','#7c3619',1.3)
+   const star=path('M0 -22L6 -7L23 -7L10 4L15 21L0 11L-15 21L-10 4L-23 -7L-6 -7Z',ink)
+   const tray=rect(9,49,162,162,wood,5,ink,2)+rect(15,55,150,150,'none',3,'#dea55e',1.6)+
+    seq(4,i=>shift(55+i%2*70,94+70*Math.floor(i/2),rect(-33,-33,66,66,sage,3,ink,1.8)+
+     shift(0,-7,[quartz,cube,pebble,amber][i],.94)+text(0,29,i+1,17,linen,760,'middle')))
+   return back(tone(id+'mica',['#40505b','#adbfc6','#849198','#546973']))+
+    field('#12262b')+text(90,32,'STONES',19,linen,750,'middle','dm',1.4)+text(270,32,'PLAN',19,linen,750,'middle','dm',1.4)+
+    tray+shift(20,60,brass)+rect(189,49,162,162,linen,4)+rect(200,60,140,140,'none',1,ink,2)+
+    line('M270 60V200M200 130H340',ink,2)+shift(235,95,star)+
+    change(brass,'translate(340 200)','opacity="'+(b?1:0)+'"')+
+    shift(44,240,brass)+text(63,247,'Brass corner pin',19,linen,600)
+  },'Fictional mineral tray · orientation exercise')
+
+ register('term-2','Phosphor Terminal','Two lines of weather','How many lines of output belong to WIND?',
+  'A pier terminal shows the command WIND, then NORTH WEST and 12 KNOTS. The next command is TIDE, followed by FALLING. A new prompt waits below.',
+  [['Flush replies','Every line starts at the same left edge. A chevron marks each command.','Look for the chevrons. The speed is on a second line between WIND and TIDE.'],
+   ['Inset replies','The three lines of output move right. Each command stays at the left edge.','Two lines. The indent groups NORTH WEST and 12 KNOTS under WIND. TIDE begins at the left edge again.']],
+  (id,b)=>{
+   const coal='#221910',phosphor='#ffdb82',mark='#f8ac42',frame='#513c30'
+   const sock=shift(287,40,line('M-19 14V-12',mark,2.5)+dot(-19,-13,2,mark)+
+    path('M-16 -11L15 -5L17 3L-16 1Z',phosphor)+path('M-10 -10L-4 -9V2L-10 1ZM2 -8L7 -7L8 3L2 2Z',coal))
+   const reply=(y,s)=>mono(38,y,s,20,phosphor)
+   const direction=shift(260,130,seq(8,i=>turn(i*45,line('M0 -33V-28',mark,2)))+
+    dot(0,0,38,'none',mark,1.6)+path('M-19 -19L11 -8L3 3L-8 11Z',phosphor)+
+    path('M19 19L-8 11L3 3L11 -8Z','none',phosphor,1.4)+dot(0,0,4,coal,phosphor,1.5))
+   const screen='M38 15Q180 6 322 15Q343 18 343 37Q350 135 343 233Q340 253 322 255Q180 264 38 255Q18 253 17 233Q10 135 17 37Q18 17 38 15Z'
+   return back(tone(id+'crt',['#412b15','#31200f','#130d07'],true)+mask(id+'edge',path(screen,coal)))+
+    field(frame)+path(screen,paint(id+'crt'),'#170f0c',6)+
+    clipped(id+'edge',wash(.18,seq(64,i=>line('M10 '+(10+i*4)+'h340',coal,1))))+
+    mono(38,48,'PIER WEATHER',19,mark)+sock+line('M38 60H321',mark,1.8)+direction+
+    reply(86,'> WIND')+reply(171,'> TIDE')+reply(228,'>')+rect(62,212,12,19,phosphor)+
+    change(reply(115,'NORTH WEST')+reply(143,'12 KNOTS')+reply(200,'FALLING'),'translate('+(b?26:0)+' 0)')
+  },'Fictional readings · static terminal')
+
+ register('term-3','Phosphor Terminal','A mark on the plotter','The plotter expects two numbers. Which character stopped the pen?',
+  'A green plotter display shows a pen above a grid. The last command says MARK, then one two zero, then one, the letter O and five. The reply says DIGITS ONLY. A block waits at a new prompt.',
+  [['Reply only','The reply names the problem but leaves both coordinates unmarked.','Compare the two round characters. The first coordinate has a slashed zero. The second contains the letter O.'],
+   ['Point to error','A small pointer appears beneath the letter O in the second coordinate.','Replace the O with a zero to make 105. The pointer stays with the rejected line. The block below belongs to the next command.']],
+  (id,b)=>{
+   const panel='#071e1b',light='#90ffa9',grid='#245949',amber='#ffd276',dark='#04110f'
+   const graph=rect(16,13,328,103,dark,3,grid,1.5)+
+    seq(17,i=>line('M'+(20+20*i)+' 15v99',grid,1))+seq(5,i=>line('M17 '+(25+20*i)+'h326',grid,1))+
+    line('M32 29V100H323M28 34l4 -5 4 5M317 96l6 4 -6 4',light,1.6)+
+    line('M48 91L93 63L120 75L168 37L211 69L254 47',light,2.6)+
+    [[48,91],[93,63],[120,75],[168,37],[211,69],[254,47]].map(([x,y])=>dot(x,y,3.3,panel,light,1.8)).join('')+
+    path('M252 41L254 29L274 9L286 21L266 41L254 44Z',panel,light,2)+
+    line('M254 29L266 41M259 25L272 37M254 43L253 38L259 43Z',light,1.8)
+   // The pointer sits under a separately positioned letter, independent of font metrics.
+   const character=(i,c)=>c===' '?'':mono(39+i*21,157,c,26,light,'middle')
+   const letter=39+12*21
+   return field(panel)+graph+Array.from('> MARK 120 1O5',(c,i)=>character(i,c)).join('')+
+    change(path('M-8 9L0 0L8 9Z',amber)+rect(-2,8,4,5,amber),'translate('+letter+' 163)','opacity="'+(b?1:0)+'"')+
+    mono(39,204,'DIGITS ONLY',21,amber)+line('M20 217H340',grid,1.4)+
+    mono(28,248,'>',23,light)+rect(55,230,14,21,light)
+  },'Fictional plotting terminal · static error example')
+
+ register('term-4','Phosphor Terminal','Where will the note go?','Can you tell which outpost will receive the next line?',
+  'A portable text terminal lists two connected outposts, COVE and REEF. One is the current destination. Their signal bars and the text history stay the same.',
+  [['Plain prompt','The last line has only a chevron and a waiting block.','Both outposts are online. Neither the signal bars nor their order tells you which one will receive a note.'],
+   ['Show name','The last line reads REEF, a chevron and a waiting block.','The note will go to REEF. Keeping the destination beside the cursor makes it visible at the moment you type.']],
+  (id,b)=>{
+   const shell='#293746',side='#141e28',metal='#9ca8ae',screen='#b7f5cc',ink='#092a32',paper='#fcf4dc'
+   const rib=seq(16,i=>rect(4,31+i*13,12,7,side,2))
+   const tower=shift(62,43,line('M-8 13L0 -7L8 13M-4 5H4',ink,2)+dot(0,-7,3,ink)+
+    mirror(line('M5 -13Q12 -7 5 0M10 -17Q20 -7 10 3',ink,1.8)))
+   const bars=x=>shift(252,x,seq(4,i=>rect(i*11,-6-i*4,7,6+i*4,screen)))
+   const key=(x,word)=>shift(x,229,rect(0,3,82,27,side,5)+rect(0,0,82,26,metal,5,side,1.5)+
+    line('M6 4H76',paper,1.2)+text(41,19,word,15,side,800,'middle','dm',.9))
+   const prompt=mono(0,0,b?'REEF >':'>',22,screen)+rect(b?93:27,-17,13,19,screen)
+   return back(tone(id+'case',['#627180',shell,'#415262'])+tone(id+'glass',['#10413e','#0f3738','#092a32']))+
+    field(side)+rect(12,0,336,270,paint(id+'case'),16)+mirror(rib)+
+    rect(24,11,312,209,side,10,metal,1.3)+rect(32,19,296,193,paint(id+'glass'),6)+
+    rect(32,19,296,47,screen,5)+tower+mono(91,50,'OUTPOST LINK',20,ink)+
+    rect(270,33,34,17,'none',2,ink,2)+rect(305,38,4,7,ink)+seq(3,i=>rect(274+i*9,36,7,11,ink))+
+    mono(48,94,'> LIST',21,screen)+mono(74,122,'COVE',21,screen)+bars(122)+mono(74,150,'REEF',21,screen)+bars(150)+
+    line('M48 164H312',screen,1)+change(prompt,'translate(48 195)')+
+    key(44,'LIST')+key(139,'PORT')+key(234,'SEND')
+  },'Fictional outposts · static message terminal')
+
+
+ register('swiss-style-2','Swiss Modernism','A number across the hall','Which version lets you find room 12 from a distance?',
+  'A suspended sign reads 12, Library, Bibliothèque. A white arrow points right on a red square. The two names start on the same left edge as the number.',
+  [['Small number','The black 12 is about the height of a line of lettering. A large blank space sits above it.','Squint at the sign. The arrow is easy to find. Which shape tells you the room?'],
+   ['Large number','The 12 fills most of the upper left corner. The names and right arrow stay in place.','Look from the number to the arrow. The taller figures make a second strong shape without moving the bilingual lines.']],
+  (id,b)=>{
+   const black='#121715',card='#f9f8f2',red='#e43118'
+   const support=x=>rect(x,0,8,68,'#282d2d')+rect(x+1,0,2,68,'#bbbdb8')+rect(x-5,24,18,19,black,3)
+   // The two custom figures share a baseline and left bearing at the same point in both states.
+   const numbers=path('M0 -88L27 -108H50V0H23V-78L0 -62Z',black)+
+    path('M65 -70C65 -94 83 -110 108 -110C135 -110 151 -97 151 -76C151 -60 141 -50 128 -41L103 -23H153V0H65V-20L108 -55Q125 -67 125 -76Q125 -88 109 -88Q92 -88 91 -70Z',black)
+   return back(tone(id+'wall',['#bbbfb9','#eceae1','#c5c8c5'])+dots(id+'stone',6,.45,'#877e76'))+
+    field(paint(id+'wall'))+field(paint(id+'stone'))+
+    seq(5,i=>line('M'+(i*87+12)+' 0v270','#8e9893',.7))+
+    path('M0 234L360 151V270H0Z','#9caaa9')+line('M0 245L360 162','#becac8',3)+
+    support(73)+support(278)+wash(.2,rect(45,52,285,200,black,1))+
+    rect(36,36,289,203,black,2)+rect(32,32,289,203,card,1)+
+    rect(212,43,98,108,red)+path('M223 90H270L252 72L262 62L297 97L262 132L252 122L270 104H223Z',card)+
+    shift(46,151,change(numbers,'scale('+(b?1:.28)+')'))+
+    rect(45,162,265,3,black)+text(44,194,'Library',26,black,760)+
+    text(44,222,'Bibliothèque',26,black,520)+seq(2,i=>dot(308,182+34*i,2.4,'#7f8682')+line('M306 '+(182+34*i)+'h4',black,.8))
+  },'Fictional library sign · English and French')
+
+ register('wood-2','Ukiyo-e','Rain on the crossing','Which skyline looks farther behind the bridge?',
+  'A contemporary city scene. A red bicycle and railing enter from the left. Behind an arched bridge, a clock tower rises among the rooftops.',
+  [['Dark skyline','The tower, roofs and bridge are close in tone. The bridge meets the roof shapes along its upper edge.','Follow the top of the bridge from right to left. Notice where the roofs make that edge hard to trace.'],
+   ['Pale skyline','The same tower and rooftops are pale. The bridge forms a dark band in front of them.','The roofs recede as their contrast drops. The distant clock stays at the same height and the bicycle keeps its size.']],
+  (id,b)=>{
+   const ink='#153045',deep='#091c2a',steel='#44667a',cream='#ffedc0',red='#c84228'
+   const sky='<linearGradient id="'+id+'sky" x2="0" y2="1"><stop stop-color="#5e8798"/><stop offset=".43" stop-color="#d4d7b8"/><stop offset=".56" stop-color="#ffdda5"/><stop offset=".58" stop-color="#5394a3"/><stop offset="1" stop-color="#1c4c68"/></linearGradient>'
+   const street=seq(12,i=>{
+    const h=[45,55,38,63,43,48,59,39,48,69,53,49][i]
+    return shift(31*i-4,145-h,rect(0,0,32,h,ink)+
+     path('M-3 1L4 -6H27L34 1Z',ink)+rect(6,-10,3,9,ink)+
+     seq(3,j=>rect(6+8*j,4,4,7,(i+j)%3?steel:cream))+seq(3,j=>rect(6+8*j,15,4,7,(i+j)%4?steel:cream)))
+   })
+   const tower=rect(213,52,35,88,ink)+rect(209,72,43,6,ink)+rect(211,46,39,8,ink)+
+    path('M209 48Q218 43 229 12Q240 43 252 48Z',ink)+line('M229 9V26',ink,1.4)+
+    dot(230,62,9,cream)+line('M230 56V62L236 65',ink,1.5)+seq(3,i=>rect(218+9*i,83,4,18,steel))
+   const arch='M0 118Q170 96 360 118V151H335Q280 105 229 151H208Q140 95 67 151H0Z'
+   const bridge=path(arch,ink)+line('M0 118Q170 96 360 118',deep,4)+
+    line('M0 112Q170 90 360 112',ink,2)+
+    seq(25,i=>line('M'+i*15+' '+rounded(112-11*Math.sin(i*Math.PI/24))+'v7',ink,2))+
+    line('M69 151Q140 96 206 151M231 151Q280 108 334 151',steel,2)
+   const wheel=shift(50,233,seq(22,i=>turn(i*360/22,line('M0 0V-59',steel,1.2)))+
+    dot(0,0,61,'none',deep,8)+dot(0,0,57,'none',cream,1.8)+dot(0,0,9,ink,deep,2))
+   const bicycle=wheel+line('M51 232L95 133L27 99M92 137L21 163L-18 224',deep,12)+
+    line('M51 232L95 133M92 137L21 163L-18 224',red,7)+
+    line('M95 134L102 109Q105 103 119 103H140',ink,8)+line('M96 132L103 108Q105 103 113 103H137',red,3)+
+    line('M115 103H141',deep,12)+line('M118 100H141','#c17a45',3)+oval(98,100,8,7,cream,ink,2)+line('M85 146L77 163',cream,3)+
+    path('M107 125L181 118L170 165L118 167Z',deep,'#d6a564',1)+
+    seq(7,i=>line('M'+(114+i*10)+' '+(130-i)+'l'+(10-i*3)+' 32','#bd7d44',2))+
+    line('M110 138L177 132M114 151L173 146','#d09b57',3)
+   return back(sky+dots(id+'grain',3,.35,ink))+field(paint(id+'sky'))+
+    path('M0 84Q65 57 136 76T283 66Q322 59 360 68V99H0Z','#a7bcb1')+
+    change(street+tower,'','opacity="'+(b ? .25 : 1)+'"')+
+    rect(0,118,360,54,'#edce9d')+bridge+
+    rect(0,151,360,119,'#35758a')+seq(83,i=>{
+     const y=153+(i*11)%87,x=(i*151)%380-22
+     return line('M'+x+' '+y+'h'+(5+i*9%42),i%3?steel:'#77a8ab',i%4 ? .9 : 2.3)
+    })+seq(17,i=>line('M'+(263-(i*7)%29)+' '+(153+4*i)+'h'+(29+i%4*7),i%3?cream:'#de7139',1.7))+
+    seq(5,i=>rect(8+i*92,189,8,99,deep)+rect(8+i*92,189,2,99,red))+
+    path('M0 189L360 182V193L0 202Z',deep)+line('M0 190L360 183',red,3)+
+    path('M0 251L360 232V270H0Z',ink)+bicycle+
+    wash(.33,seq(96,i=>line('M'+((i*101)%383)+' '+((i*73)%287-23)+'l-7 20','#f4f6ec',.86)))+
+    wash(.21,field(paint(id+'grain')))
+  },'Fictional city view · a study of depth')
+
+ register('natural-2','Natural History Illustration','First the whole seed','Which picture do you see first on this plate?',
+  'An invented pair of winged seeds sits at the left. Two round details at the right show an oval base and the fine veins across one wing.',
+  [['Equal sizes','The whole pair is about as tall as each circular detail. A wide blank margin surrounds the pair.','Try to locate the joining point of the two wings. At this size the base detail may draw your eye before you see the pair.'],
+   ['Larger pair','The two wings spread across the left part of the plate. Each detail keeps its size and center.','Start with the two oval bases touching below the wings. Then find the fine curved veins in the lower circle. Only the whole pair grew.']],
+  (id,b)=>{
+   const sepia='#59311f',paper='#fff7dc',honey='#da9046',stem='#545831'
+   const wing='M0 4C-18 -5 -40 -33 -58 -74C-76 -114 -108 -113 -97 -143C-90 -164 -56 -148 -43 -136C-15 -112 4 -56 5 -19Q5 -7 0 4Z'
+   const base=oval(0,0,13,20,paint(id+'seed'),sepia,1.2)+seq(7,i=>{
+    const x=(i-3)*2.6
+    return line('M0 -18Q'+(x*1.9)+' -8 '+x+' 6Q'+(x*.4)+' 15 -1 18',i%2?paper:sepia,.68)
+   })+seq(16,i=>dot(-6+(i*2.3)%12,-11+(i*5.7)%23,.65,sepia))
+   const half=path(wing,paint(id+'wing'),sepia,1.45)+clipped(id+'outline',
+    seq(23,i=>{
+     const x=-103+i*3.1
+     return line('M-2 -1Q'+(x*.15)+' '+(-8-i*2)+' '+(x*.39)+' -76T'+x+' -159',i%3?sepia:paper,i%4 ? .44 : 1.15)
+    })+seq(21,i=>line('M'+(-2-i*2.7)+' '+(-9-i*6.8)+'l-24 -8',honey,.65))+
+    seq(28,i=>dot(-74+(i*23)%70,-140+(i*31)%120,.52+i%4*.3,honey))+wash(.5,rect(-112,-164,126,184,paint(id+'dust'))))+
+    line('M-3 0C-14 -46 -21 -87 -54 -136',stem,2.2)+
+    line('M-3 0C-15 -40 -35 -90 -90 -144',paper,.85)+shift(-8,0,base,1,-18)
+   const pair=line('M-29 23Q-6 27 2 -5L3 -13',stem,3)+half+group(half,'rotate(-7) scale(-1.05 .96)')
+   const veins=rect(-46,-46,92,92,paint(id+'wing'))+seq(16,i=>{
+    const d='M'+(-85+i*7)+' 58Q'+(-10+i*4)+' 10 '+(-37+i*8)+' -63'
+    return line(d,sepia,i%3?1:2.5)+line('M'+(-81+i*7)+' 59Q'+(-8+i*4)+' 12 '+(-35+i*8)+' -63',paper,.9)
+   })+seq(11,i=>line('M-45 '+(-34+i*7)+'l82 20',honey,.78))
+   const lens=dot(0,0,39,paper,sepia,1.3)+dot(0,0,35,'none',honey,.7)
+   return back(tone(id+'seed',['#805220','#d2a85f','#e8c38c','#795126'])+
+    tone(id+'wing',['#be642e','#f9d28d','#d99846','#adb073'])+dots(id+'dust',3,.3,sepia)+
+    mask(id+'outline',path(wing,sepia))+mask(id+'lens',dot(0,0,35,sepia)))+
+    field(paper)+wash(.17,field(paint(id+'dust')))+
+    line('M14 12H346M14 258H346M228 27V242',sepia,.8)+
+    shift(112,119,change(shift(0,64,pair),'scale('+(b?1:.46)+')'))+
+    shift(291,63,lens+shift(0,0,base,1.52,32))+
+    shift(291,173,lens+clipped(id+'lens',veins))+
+    text(112,237,'Whole pair',21,sepia,700,'middle','serif')+
+    text(291,124,'Base',18,sepia,700,'middle','serif')+text(291,237,'Wing veins',18,sepia,700,'middle','serif')
+  },'Invented specimen · no measured scale')
+
+ register('ikat-2','Warp Ikat','One strand in a diagonal','Does a diagonal band need a diagonal thread?',
+  'A sample board shows seventeen parallel strands. A rust band slopes down to the right across teal and cream lengths. A round brass tag hangs from one strand.',
+  [['Together','The tagged strand hangs in the middle of the sloping band. A cream inspection space at right is empty.','Follow the strand above the brass tag. The rust sections on either side begin at different heights.'],
+   ['Set apart','The tagged strand is alone at the right. The gap it left runs straight down through the sloping band.','The isolated strand is vertical. Short rust sections at different heights make the diagonal when the strands stand side by side.']],
+  (id,b)=>{
+   const walnut='#362422',ivory='#ffebc1',teal='#085659',rust='#c54421',gold='#dda747'
+   const peg=x=>dot(x,28,4,walnut)+dot(x,28,2,gold)+dot(x,242,4,walnut)+dot(x,242,2,gold)
+   const strand=i=>{
+    const rise=55+i*5+(i%3-1)*2,blue=rise+45
+    const length=(y,h,c)=>rect(-5.2,y,10.4,h,c)
+    return rect(-5.4,36,10.8,191,walnut,5)+length(41,182,teal)+
+     length(rise-9,68,ivory)+length(rise,34,rust)+length(blue-7,3,teal)+length(blue+1,6,teal)+
+     length(204,4,gold)+length(210,2,ivory)+
+     line('M-3 42V220','#ffffff42',1.6)+line('M4 42V220','#0a20274d',1.6)+
+     seq(37,j=>line('M-4 '+(43+4.8*j)+'l8 3',j%2?'#fff6df49':'#140c0a49',.65))+
+     line('M-4 39Q0 36 4 39M-4 223Q0 226 4 223',ivory,.9)
+   }
+   const bar=y=>shift(0,y,rect(14,-13,237,26,walnut,7)+rect(15,-12,235,22,paint(id+'wood'),6)+
+    line('M23 -9H241',ivory,.7)+seq(4,i=>line('M30 '+(i*4-6)+'q76 -3 116 1t89 -1','#542a2199',.72)))
+   return back(tone(id+'wood',['#7c4126','#cb8955','#824128'])+tone(id+'felt',['#192d30','#345758','#243d3e'])+
+     tone(id+'tag',['#b97c27','#ffe4a0','#b7853e'])+dots(id+'cloth',4,.42,ivory))+
+    field(paint(id+'felt'))+wash(.17,field(paint(id+'cloth')))+
+    rect(271,17,73,236,ivory,3)+rect(276,22,63,226,'none',2,'#a37744',1)+
+    seq(11,i=>line('M280 '+(45+i*18)+'h'+(i%5?5:11),'#97652d',1.2))+
+    rect(27,39,213,187,'#917954')+bar(28)+bar(242)+seq(17,i=>peg(33+i*12.5))+
+    seq(17,i=>i===8?'':shift(33+i*12.5,0,strand(i)))+
+    change(strand(8)+line('M0 217V230',gold,2)+dot(0,229,9,paint(id+'tag'),walnut,1.4)+dot(0,229,3,walnut),
+     'translate('+(b?308:133)+' 0)')
+  },'Fictional diagram of color placement')
+
+ register('ikat-3','Warp Ikat','Across a shade seam','Can you trace the saffron band across the join?',
+  'A drum shade on a green ceramic lamp. Rows of dark blue arches and narrow saffron bands wrap around the shade. A vertical seam runs down its front.',
+  [['Offset seam','On the right half the bands sit too low to meet their partners on the left. The two sides of each arch also miss each other.','Start on a narrow yellow stripe at the left. Check what touches it at the center seam.'],
+   ['Matched seam','The stripes continue across the join. The blue arch over the seam has a single peak.','The whole right piece moved up together. Its tiny uneven color edges survive inside the larger continuous arch.']],
+  (id,b)=>{
+   const plum='#301e36',blue='#27354e',paper='#ffe6af',gold='#dc8623'
+   const rim='M49 33Q180 50 311 33V153Q180 175 49 153Z'
+   const bundle=seq(40,i=>{
+    const x=i*2,d=(i-20)/20,y=rounded(7+24*d*d+(i*23%7)*.61)
+    return rect(x,y,2.12,12,blue)+rect(x,y+15,2.12,5,'#b54c23')+
+     rect(x,y+23,2.12,18,blue)+rect(x,61,2.12,5,gold)
+   })
+   const repeat='<pattern id="'+id+'tile" width="80" height="72" x="140" y="20" patternUnits="userSpaceOnUse">'+
+    rect(0,0,80,72,paper)+clipped(id+'repeat',bundle+shift(0,-72,bundle))+
+    seq(40,i=>line('M'+2*i+' 0v72','#47244028',.7))+line('M0 60H80M0 67H80',plum,1.4)+'</pattern>'
+   const cloth=rect(49,-47,262,262,paint(id+'tile'))
+   const foot='M156 173Q159 187 128 196C95 206 105 231 142 244Q180 252 218 244C255 231 265 206 232 196Q201 187 204 173Z'
+   return back(tone(id+'glow',['#f5bc70','#975542','#3b2d3a'],true)+
+    tone(id+'clay',['#113536','#2e6564','#83a288','#2b6060','#102c33'])+
+    tone(id+'edge',['#21151d8c','#ffed9b18','#ffe6a21a','#21151d80'])+
+    mask(id+'drum',path(rim,plum))+mask(id+'right',rect(180,0,144,180,plum))+
+    mask(id+'repeat',rect(0,0,80,72,plum))+repeat)+
+    field(paint(id+'glow'))+path('M0 226L360 210V270H0Z','#693b36')+
+    line('M0 241L360 220M0 262L360 241','#b57248',1.1)+oval(183,246,107,13,'#341f29')+
+    ellipseBase()+rect(173,7,14,19,'#ca9652',6,plum,1.8)+
+    oval(180,33,131,16,'#4b2b31',plum,2)+oval(180,36,122,12,'#da9146')+
+    clipped(id+'drum',rect(49,0,131,189,paint(id+'tile'))+
+     clipped(id+'right',change(cloth,'translate(0 '+(b?0:25)+')'))+
+     rect(49,25,262,150,paint(id+'edge'))+line('M180 30V170','#382636',1.1))+
+    path(rim,'none',plum,2.4)+line('M52 36Q180 53 308 36M52 150Q180 171 308 150',paper,2)
+   function ellipseBase(){
+    return oval(180,243,43,9,'#c58d40',plum,2)+rect(172,140,16,41,'#bb7236',3,plum,2)+
+     path(foot,paint(id+'clay'),plum,2)+oval(180,174,24,5,'#ca8f44',plum,1.6)+
+     line('M143 200Q119 210 134 225',paper,3)+line('M118 228Q176 250 242 228','#a5b28f',1.2)+
+     line('M130 236Q180 250 230 236',gold,1.3)
+   }
+  },'Fictional lamp · simulated textile and seam')
+
+ register('ikat-4','Warp Ikat','From the gallery door','Which stripes can you follow to the fringe?',
+  'A tall plum banner hangs in a bright gallery. Coral arrowheads fill its center. Two unbroken stripes run down the cloth, one on each side.',
+  [['Low contrast','Dark violet stripes blend into the ground. The coral shapes stand out first.','Look just inside each outer edge. The two stripes have the same width all the way down, even where they are difficult to see.'],
+   ['High contrast','Both side stripes are now cream. They form two continuous lines down to the loose ends.','Trace one cream line from the hanging rod to the fringe. Its color changed. The width, repeat and position stayed fixed.']],
+  (id,b)=>{
+   const plum='#481731',sand='#f4daa6',red='#ee6944',deep='#132930'
+   const panel=seq(47,j=>{
+    const x=86+2*j,v=Math.abs(j-23)/23,y=rounded(v*35+(j*19%7)*.55)
+    return rect(x,y,2.2,18,red)+rect(x,y+22,2.2,6,'#f2a243')+rect(x,y+31,2.2,10,'#922c42')
+   })
+   const visitor=path('M270 207L276 185Q280 177 290 180Q298 182 298 194L297 211L301 239L295 240L286 214L281 242H274L277 209Z',deep)+
+    dot(286,170,8,deep)+line('M283 176V183M273 239H280M294 239H301',deep,4)+
+    path('M284 163Q292 157 296 168T302 181Q291 180 291 171Z',deep)+
+    path('M278 182H292L294 206H273Z','#176064')+line('M281 188L277 201L269 207',deep,4)+
+    rect(264,204,14,15,'#b05930',1,deep,1.4)
+   return back(tone(id+'floor',['#aca79e','#f2e5d4','#b99075'])+dots(id+'wall',5,.33,'#8f857a')+
+     mask(id+'banner',rect(67,30,132,176,plum)))+
+    field('#e9dcc9')+field(paint(id+'wall'))+
+    path('M0 0H360L235 22H0Z','#bfb4a7')+path('M237 22L360 0V234L237 214Z','#f8eddb')+
+    path('M0 237L237 214L360 234V270H0Z',paint(id+'floor'))+
+    seq(4,i=>path('M'+(253+27*i)+' '+(45-5*i)+'l16 -3v'+(111+8*i)+'l-16 -3Z','#aac4c9',deep,1.6))+
+    seq(4,i=>path('M'+(259+28*i)+' '+(219+5*i)+'l18 3l-66 59h-33Z','#ffefca'))+
+    path('M19 237L64 201H210L181 220Z','#b0a18a')+
+    line('M49 26H217',deep,4)+line('M56 26L74 1M210 26L191 1',deep,1)+
+    rect(67,27,132,177,plum,1)+seq(65,i=>line('M'+(69+i*2)+' 202v'+(6+i*5%7),i%3?plum:red,1.4))+
+    clipped(id+'banner',seq(4,i=>shift(0,6+i*67,panel))+
+     seq(7,i=>line('M'+(70+i)+' 32V201M'+(196-i)+' 32V201','#82233e',.82))+
+     change('<path d="M75 29H81V205H75ZM185 29H191V205H185Z"/>','','fill="'+(b?sand:'#73274d')+'"')+
+     seq(60,i=>line('M'+(69+i*2.2)+' 32V204','#250c292c',.65)))+
+    line('M67 32H199M67 201H199','#e8915d',1.5)+rect(210,140,19,13,'#fffdf7')+
+    line('M213 143H226M213 146H222M213 149H225','#645043',.7)+
+    path('M249 245L276 238L302 238L271 247Z','#ae9b86')+visitor
+  },'Invented exhibition · simulated banner')
+
  const keys=Object.freeze(Object.keys(defs))
  const has=key=>typeof key==='string'&&Object.hasOwn(defs,key)
  const mounted=new WeakMap()
@@ -384,5 +851,25 @@
   mounted.set(host,handle)
   return handle
  }
- window.FormaControlledStudies=Object.freeze({has,keys,mount})
+ // Related comparisons keep their own state while the gallery stays on the same picture.
+ function choose(host,key){
+  const related=keys.filter(id=>id===key||id.startsWith(key+'-')&&/^\d+$/.test(id.slice(key.length+1)))
+  if(related.length<2)return mount(host,key)
+  const wrap=document.createElement('div')
+  wrap.className='fcChoose'
+  const options=related.map((id,i)=>'<option value="'+esc(id)+'">'+(i+1)+' · '+esc(defs[id].title)+'</option>').join('')
+  wrap.innerHTML='<label><span>Choose a drawing</span><select>'+options+'</select></label><div class="fcHost"></div>'
+  const picker=wrap.querySelector('select')
+  const frame=wrap.querySelector('.fcHost')
+  const sides=new Map()
+  let active=key,handle=mount(frame,key)
+  picker.addEventListener('change',()=>{
+   sides.set(active,handle.side)
+   active=picker.value
+   handle=mount(frame,active,sides.get(active))
+  })
+  host.append(wrap)
+  return true
+ }
+ window.FormaControlledStudies=Object.freeze({has,keys,mount,choose})
 })()
