@@ -448,6 +448,11 @@ const library=(()=>{
   const prior=$('#libFacets')?.scrollTop||0
   const activeNode=document.activeElement
   const facetEl=$('#libFacets')
+  // A details toggle event may still be queued when a checkbox redraws the drawer.
+  // Read the open groups before their nodes and the focused input are replaced.
+  if(facetEl)for(const d of $$('details[data-group]',facetEl)){
+   if(d.open)openGroups.add(d.dataset.group);else openGroups.delete(d.dataset.group)
+  }
   const keep=activeNode&&facetEl?.contains(activeNode)
   const focusKey=keep&&['check','flag','group','lib'].find(k=>activeNode.dataset[k])
   const range=keep&&activeNode.id==='lOmit'?[activeNode.selectionStart,activeNode.selectionEnd]:null

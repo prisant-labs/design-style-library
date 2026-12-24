@@ -136,6 +136,19 @@ def run():
     assert p.input_value('#query') == 'Organic modern'
     check_results({'organic'})
 
+    # Details toggle events are queued. A keyboard user can act before one arrives.
+    visit('directory')
+    p.locator('[data-lib=open]:visible').first.press('Enter')
+    focus = p.locator('#modal details[data-group=Discipline]').evaluate("""d=>{
+        d.open=true
+        const el=d.querySelector('[data-check="Discipline|Interiors"]')
+        el.focus()
+        el.click()
+        return document.activeElement.dataset.check
+    }""")
+    assert focus == 'Discipline|Interiors', focus
+    assert p.locator('[data-check="Discipline|Interiors"]:visible').is_checked()
+
     for view in ('directory', 'wall', 'catalog'):
         # The default Moodboard contains both guides and works. Its counts must
         # include every eligible guide, even if the source work appears first.
