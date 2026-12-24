@@ -260,6 +260,7 @@ def run():
             'concrete', 'art-nouveau', 'streamline', 'y2k', 'natural', 'wood', 'ikat', 'googie',
             'solar', 'art-deco', 'prairie', 'split-flap', 'craft', 'memphis', 'cyano', 'katagami',
             'seven-segment', 'gothic-chair', 'bentwood-seating', 'tubular-seating',
+            'bottle-form', 'low-jar', 'trumpet-mouth', 'pedestal-form', 'fluted-body', 'stem-cup',
         })
         visit(view, library_url(Discipline='Interiors', Features='Five examples'))
         check_results({

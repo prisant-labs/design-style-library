@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Compare silhouettes, light, interfaces and patterned paper
+
+- Find five examples in 24 more guides. Trace a cup’s silhouette, follow a reflection across wet pavement, check a chart against its labels or try a marbled pattern on a kite.
+- Two dense striped paper studies now start with a description and an option to show the pattern.
+- Each group includes two pictures to compare. Look for the change that makes a detail easier to read.
+
 ### Try four projects offline
 
 - Follow a poster, room, bottle or bridge from the README or illustrated tour. Each walkthrough names the starting variation, one change, the download and what you can edit afterward.
