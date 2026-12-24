@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Browse the first examples
+
+- With **Five examples** selected in Directory, turn on **Preview examples** to see the first picture and its title before opening a guide. The switch reads **Preview** on narrow screens. Switching back restores the usual covers. Search, palette filters and saved searches keep their existing meaning.
+
 ### Find 15 more uses through Discipline
 
 - A discipline result with dense gallery artwork now links to the description. Open the guide and choose **Show pattern** to see it.

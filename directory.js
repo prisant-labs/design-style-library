@@ -53,6 +53,7 @@ const library=(()=>{
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
  let clueRequest=null,clueLead=null,resumeClues=null
  let five=false,picks=[],held=[],undoRelax=null
+ let previewMode=false,previewData,previewPending=false
  const openGroups=new Set(['Medium','Mood','Hue','Kind'])
  const expandedValues=new Set()
  const checked=(k,value)=>state.facets[k]?.includes(value)
@@ -245,6 +246,74 @@ const library=(()=>{
  const sub=g=>applicationFor(g)?.title||(g.image?[g.family,g.date]:[g.family,g.era]).join(' · ')
  const example=g=>checked('Features','3D examples')&&profiles.example(g)
  const worked=g=>g&&checked('Features','Five examples')&&LIBRARY.examples?.[g.key]&&!example(g)
+ // Previews are a local display choice. The filters, ordering and guide palettes stay intact.
+ const previewScope=()=>view==='directory'&&!five&&checked('Features','Five examples')&&!state.facets.Discipline
+ function previewOption(){
+  if(!previewScope()||!matches.some(worked))return ''
+  return '<label class="flowToggle lPreviews" title="Show the first example. Swatches and filters use guide colors.">'+
+   '<input id="lPreviews" type="checkbox" role="switch" aria-label="Preview examples" aria-controls="libList"'+
+   (previewMode?' checked':'')+'><i aria-hidden="true"></i><span>Preview<span class="lPreviewWide"> examples</span></span></label>'
+ }
+ function previewCard(g){
+  if(!previewMode||!previewData||!previewScope()||!worked(g)||applicationFor(g))return
+  const card=previewData[g.key]
+  if(!card)return
+  const warning=descriptionFirst.has(g.key)?'High contrast. Read the description before showing the pattern. ':''
+  const description=e(warning+card.title+'. '+card.alt+' '+card.credit+' · '+card.rights)
+  const body=warning?'<span class="lReadFirst">Pattern hidden<strong>Read first</strong></span>':
+   '<img loading="lazy" decoding="async" width="360" height="240" alt="'+e(card.alt)+'" src="assets/covers/examples/'+g.key+'.webp?v='+card.image+'">'
+  return {title:card.title,html:'<button class="lOpen lPreview" data-act="detail" data-id="'+g.key+'" aria-label="'+openLabel(g)+
+   '" aria-description="'+description+'" title="'+description+'">'+body+'</button>'}
+ }
+ function paintPreviews(){
+  const input=$('#lPreviews')
+  if(!input||page!=='library')return
+  input.removeAttribute('aria-busy')
+  input.checked=previewMode
+  // A slow file can arrive after a visitor entered a result.
+  if(modal.open){modal.addEventListener('close',paintPreviews,{once:true});return}
+  const controls=()=>$$('#libList :is(button,a,input)')
+  const focus=controls().indexOf(document.activeElement)
+  showList([],filtered().hints)
+  if(focus>=0)controls()[focus]?.focus({preventScroll:true})
+ }
+ function changePreviews(input){
+  previewMode=input.checked
+  if(previewData)return paintPreviews()
+  if(!previewMode){input.removeAttribute('aria-busy');return}
+  input.setAttribute('aria-busy','true')
+  if(previewPending)return
+  previewPending=true
+  const script=document.createElement('script')
+  script.src='assets/covers/examples/cards.js?v='+LIBRARY.previewVersion
+  script.onload=script.onerror=()=>{
+   script.remove()
+   previewPending=false
+   const payload=script.formaPreviews
+   const cards=payload?.records
+   if(cards&&payload.version===LIBRARY.previewVersion&&Object.keys(LIBRARY.examples).every(k=>{
+    const card=cards[k]
+    return card&&[card.title,card.alt,card.credit,card.rights].every(v=>typeof v==='string'&&v)&&
+     (descriptionFirst.has(k)||/^[0-9a-f]{16}$/.test(card.image))
+   }))previewData=cards
+   if(!previewMode)return
+   if(!previewData){
+    previewMode=false
+    if($('#lPreviews'))toast('Previews unavailable. Open a style to see its examples.')
+   }
+   paintPreviews()
+  }
+  document.head.append(script)
+ }
+ document.addEventListener('error',event=>{
+  const picture=event.target
+  if(picture.matches?.('.lPreview img')){
+   const message=document.createElement('span')
+   message.className='lReadFirst'
+   message.textContent='Preview unavailable'
+   picture.replaceWith(message)
+  }
+ },true)
  const openLabel=g=>e((worked(g)?'See five examples of ':'Open ')+g.name)
  const cover=(g,alt='')=>{
   const study=example(g)
@@ -297,19 +366,19 @@ const library=(()=>{
   return '<div class="lChips">'+linkScope()+html(Object.entries(state.facets),([k,list])=>html(list,v=>chip(k+'|'+v,v+(k==='Discipline'?pilot:''))))+
    (state.omit?chip('omit','Without '+state.omit):'')+(state.near?chip('near','Closest to '+state.near):'')+
    (state.focus?chip('focus','Like '+item(state.focus).name):'')+(state.saved?chip('saved','Saved'):'')+(state.unseen?chip('unseen','Unseen'):'')+
-   (state.allMoods?chip('allMoods','All moods'):'')+(anyFilter()?command('reset','Clear all','lClear'):'')+'</div>'
+   (state.allMoods?chip('allMoods','All moods'):'')+(anyFilter()?command('reset','Clear all','lClear'):'')+previewOption()+'</div>'
  }
  function swatches(g){
   return '<div class="lDots">'+html(inks(g),c=>command('near','<i style="background:'+c+'"></i>','',c,'Sort by '+c))+'</div>'
  }
  function tile(g,i){
-  const title=e(g.name)
+  const title=e(g.name),preview=previewCard(g)
   return `<article class="listing">
-    <div class="lPicture">${applicationLink(g,'lOpen')||`<button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>`}
-     <div class="lOverlay">${mini('like','drift','Find similar images',g.key)}${g.image?'':cmpButton(g.key)}</div>
+    <div class="lPicture">${applicationLink(g,'lOpen')||preview?.html||`<button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>`}
+     <div class="lOverlay">${mini('like','drift',preview?'Find similar guide covers':'Find similar images',g.key)}${g.image?'':cmpButton(g.key)}</div>
     </div>
     <div class="lByline">${btn('detail',title,'lItemTitle',g.key)}${saveButton(g.key)}</div>
-    <div class="lSub"><span>${e(sub(g))}</span>${swatches(g)}</div>
+    <div class="lSub"><span>${e(preview?.title||sub(g))}</span>${swatches(g)}</div>
     ${five?decision(g,i):''}
    </article>`
  }
@@ -597,6 +666,7 @@ const library=(()=>{
    ${clues}${more}
    <div class="lToolsRight" id="viewExtras">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
    ${book?'':sortBox()+(five?'':sizeBox())}${toolRow()}</div>`
+  if(!checked('Features','Five examples'))previewMode=false
   $('#libTags').innerHTML=chipsHTML()
   showList(alternatives,hints)
   sync()
@@ -812,6 +882,7 @@ const library=(()=>{
   if(page!=='library')return
   const el=ev.target
   if(trial&&['fiveCopy','fivePalette'].includes(el.id))return changeBrief(el)
+  if(el.id==='lPreviews')return changePreviews(el)
   if(el.dataset.check)toggle(el.dataset.check)
   else if(el.dataset.flag)state[el.dataset.flag]=el.checked
   else if(el.hasAttribute('data-near')){noSort();state.near=el.value}

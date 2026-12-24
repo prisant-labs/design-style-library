@@ -260,12 +260,14 @@ for(const id of ['orbit','fan','fern'])vectors['transfer-'+id]=read('assets/tran
 output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images,vectors})+';\n')
 save('guides',guides)
 save('media',media)
+// The image descriptions and thumbnails load only after a reader opts in.
+data.previewVersion=require('./tools/example-previews.cjs')().version
 output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
 for(const [view,label] of Object.entries({directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'})){
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
-  .replace('</head>','<link rel="stylesheet" href="directory.css?v=10">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=4"></script>\n':'')+'<script src="directory.js?v=28"></script>\n<script src="app.js')
+  .replace('</head>','<link rel="stylesheet" href="directory.css?v=11">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=4"></script>\n':'')+'<script src="directory.js?v=29"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

@@ -385,6 +385,20 @@ button.libMore{display:none}
  #libTools .lToolsRight .ib{width:34px}
  .libTitle .findFive{min-width:75px;padding:0 8px}
 }
+/* Guide covers stay in place until the reader requests the first example. */
+.lPreviews{margin-left:18px;font-size:13px;min-height:36px}
+.lPreviews input[aria-busy=true]{cursor:progress}
+@media(max-width:500px){
+ .lChips:has(.lPreviews) .lClear{margin-left:0}
+ .lPreviews{margin-left:auto}
+}
+@media(max-width:375px){.lPreviewWide{display:none}}
+.lPicture .lPreview{aspect-ratio:3/2;font-size:13px;line-height:1.35}
+.lPreview img{object-fit:contain}
+.lPreview:hover img{transform:none}
+.lReadFirst{display:block;max-width:19ch;margin:auto;padding:9px;color:var(--lmuted)}
+@media(max-width:520px){.lReadFirst{padding:38px 6px 4px}}
+.lReadFirst strong{display:block;color:var(--ink);margin-top:4px}
 /* Keep edge labels visible on the full discipline picture, including narrow cards. */
 .lOpen[data-application]{aspect-ratio:3/2}
 .lOpen[data-application] img{object-fit:contain}

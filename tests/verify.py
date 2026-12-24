@@ -35,9 +35,9 @@ def main():
     run(sys.executable, "-X", "utf8", "tests/guidance.py")
     run(sys.executable, "-X", "utf8", "tools/gallery_intake.py")
     run(sys.executable, "-X", "utf8", "tests/gallery_intake_check.py")
-    # These four suites share no browser state or output files with the
+    # These five suites share no browser state or output files with the
     # other journeys. Keep their order, and wait for failures in both groups.
-    galleries = ("examples", "guided_examples", "worked_examples", "illustrations")
+    galleries = ("examples", "guided_examples", "worked_examples", "illustrations", "example_previews")
     journeys = (
         "check", "storage", "saved_compare", "portable_saves", "portable_credits",
         "output_privacy", "public_links", "result_returns", "picture_history", "search",
