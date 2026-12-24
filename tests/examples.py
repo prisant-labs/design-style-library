@@ -18,6 +18,19 @@ def button(action,key):
     return p.locator(f'#modal [data-act="{action}"][data-id="{key}"]')
 
 
+def check_example_directory():
+    cards = p.locator('.listing .lOpen')
+    assert int(p.locator('#lAmount').text_content().split()[0]) == len(groups)
+    while cards.count() < len(groups):
+        prior = cards.count()
+        p.locator('#libList .flowMore [data-lib=more]').press('Enter', timeout=5000)
+        assert cards.count() > prior
+        assert cards.nth(prior).evaluate('e=>document.activeElement===e')
+    keys = cards.evaluate_all('items=>items.map(e=>e.dataset.id)')
+    assert sorted(keys) == sorted(groups)
+    assert keys == p.evaluate('queue.map(g=>g.key)')
+
+
 def example(key,role):
     group = groups[key]
     entry = next(v for v in group['examples'] if v['key']==role)
@@ -203,7 +216,7 @@ with sync_playwright() as pw:
         p.wait_for_url(sample_url)
         p.wait_for_selector('.listing .lOpen')
         assert p.locator('.libLaunch .hotPick').text_content()=='Five examples'
-        assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
+        check_example_directory()
         p.screenshot(path=out/'examples-directory.png')
         for width in (1440,390):
             p.set_viewport_size({'width':width,'height':844})
@@ -227,7 +240,7 @@ with sync_playwright() as pw:
             p.wait_for_selector('#modal[open]',state='hidden')
             p.reload()
             p.wait_for_selector('.listing .lOpen')
-            assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
+            check_example_directory()
         assert not errors,errors[:4]
         if base.startswith('file:'):
             # Hold an actual picture request. A delayed or failed repair must never

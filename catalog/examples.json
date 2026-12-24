@@ -1253,5 +1253,347 @@
         "alt": "The same almanac cover with leaves confined to the deep green border. The title now sits on plain cream paper."
       }
     ]
+  },
+  "blue": {
+    "rule": "Draw one view. Keep its outlines brighter than the grid and give the dimension line two clear endpoints.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional designs and illustrative dimensions.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Between the mounts",
+        "caption": "Follow each yellow line up to a mount. The 540 mm span belongs to the pair of supports. The skid continues past both.",
+        "alt": "Side drawing of a small submersible with two portholes and a propeller. Yellow arrows mark 540 mm between the skid mounts."
+      },
+      {
+        "key": "variation",
+        "title": "Room for the bellows",
+        "caption": "The arrows meet the two ends of the pleated bellows. Follow the lens farther right to see what lies outside the 434 mm span.",
+        "alt": "A folding field camera in side view. A yellow dimension line above the bellows reads 434 mm. The base and lens extend beyond it."
+      },
+      {
+        "key": "transfer",
+        "title": "A packet laid flat",
+        "caption": "Find the folds to either side of the daisy. The 64 mm width stops at those two dashed lines, leaving the yellow side panel out.",
+        "alt": "Flat seed packet artwork with a white daisy, a yellow side panel, sprouts and four seeds. Arrows mark a 64 mm front panel."
+      },
+      {
+        "key": "miss",
+        "title": "A grid that competes",
+        "caption": "Try tracing the lines from 570 mm to the two opposite holes. The bright squares give your eye other verticals to follow.",
+        "alt": "A circular hub with eight rim holes on a bright blue grid. The grid crosses the lettering and two yellow lines above 570 mm."
+      },
+      {
+        "key": "repair",
+        "title": "Bring the plate forward",
+        "caption": "Only the grid has faded. Start at 570 mm and follow the two fine yellow lines to the holes at left and right.",
+        "alt": "The same hub over a faint square grid. Yellow lines below the left and right holes mark a 570 mm span between their centers."
+      }
+    ]
+  },
+  "topo": {
+    "rule": "Nest contours to show the slope. Leave a small clearing at each label and use a single cross for the landmark.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Imaginary terrain and fictional field gear. Not for navigation.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Moth Island",
+        "caption": "Look above the cross at Beacon. Many contours squeeze together on the north slope. Follow them to the left where the ground opens out.",
+        "alt": "Green contours on a fictional island surrounded by pale blue water. A red cross marks Beacon on the high ground above Lark Sound."
+      },
+      {
+        "key": "variation",
+        "title": "Twin Ridges",
+        "caption": "Use the key on the right. Close lines mark a steep slope. Below the East cross, wider gaps show a gentler patch.",
+        "alt": "A circular amber relief map with a cross at East. Two sets of equally long lines show wide spacing for gentle slopes and tight spacing for steep ones."
+      },
+      {
+        "key": "transfer",
+        "title": "A flask for the field",
+        "caption": "The curves run around the metal body but break twice on the front. The small 750 mL mark gets a clearing of its own below the name.",
+        "alt": "Gold contours on a green flask leave room for Ridge Spring and 750 mL. A compass, leaves, cord and clip lie on a wooden table."
+      },
+      {
+        "key": "miss",
+        "title": "Letters on the slope",
+        "caption": "Try following the crossbar of the A in Gap. Several contour lines run right through the word and compete with its strokes.",
+        "alt": "Brown contour lines run through the words Hemlock, Swift Gap and Hare Wood. A red cross sits just below Swift Gap."
+      },
+      {
+        "key": "repair",
+        "title": "Give the names room",
+        "caption": "Only the short stretches behind the names disappear. Follow a heavy line on either side of Swift Gap to pick up the slope again.",
+        "alt": "The same three names lie in small gaps in the brown contours. The red cross remains just below Swift Gap."
+      }
+    ]
+  },
+  "isotype": {
+    "rule": "Give one symbol a fixed value. Repeat it at one size and start every row at the same place.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional charts and counts.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Mail flights",
+        "caption": "One plane means one flight. Cover the figures and follow the row ends. Each month adds three planes of exactly the same size.",
+        "alt": "Red planes show two mail flights in April, five in May and eight in June. The key equates one plane with one flight."
+      },
+      {
+        "key": "variation",
+        "title": "Bottles back",
+        "caption": "One bottle now stands for ten returns. A gap after the fifth symbol lets you count fifty first, then add the rest.",
+        "alt": "Bottle returns chart. Each green symbol means ten bottles. Friday has 50, Saturday 90 and Sunday 70. A gap separates the first five symbols."
+      },
+      {
+        "key": "transfer",
+        "title": "At the hire stand",
+        "caption": "Each bicycle represents ten trips. The key and the right-hand totals give two ways to read the board from behind the handlebars.",
+        "alt": "Enamel bike hire sign on a tiled wall. One red bike means ten trips. Monday has 40, Tuesday 60 and Wednesday 30. Handlebars cross the foreground."
+      },
+      {
+        "key": "miss",
+        "title": "A false lead",
+        "caption": "Cover the totals. Maple reaches farther right than Alder, even though it has two fewer owls. Compare where those rows begin.",
+        "alt": "Owl Watch shows three sightings at Pine, six at Alder and four at Maple. The rows start at different points and Maple ends farthest right."
+      },
+      {
+        "key": "repair",
+        "title": "One starting point",
+        "caption": "Pine and Maple have slid left. Their first owls now line up with Alder’s, leaving its two extra sightings easy to see at the far end.",
+        "alt": "The same owl chart with all rows aligned at the left. A symbol means one sighting. Alder has six, Maple four and Pine three."
+      }
+    ]
+  },
+  "memphis": {
+    "rule": "Repeat a mark at two sizes. Give the part you can press a solid field.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The speckled cabinet",
+        "caption": "Follow the stripes from the vase to the lampshade and the big circle. Both doors keep a single color around their knobs.",
+        "alt": "A low cream cabinet with a yellow top, blue and pink doors and splayed feet. A striped vase of flowers stands beside a lamp."
+      },
+      {
+        "key": "variation",
+        "title": "Checks on wheels",
+        "caption": "Compare the tight white wiggle above the ankle with the long dark one beside it. Repeating that loose line makes the checks look even more regular.",
+        "alt": "A mint roller skate with a checkerboard ankle, cream laces and two visible wheels tilts up against a striped disk and pink and lilac shapes."
+      },
+      {
+        "key": "transfer",
+        "title": "Three minutes off",
+        "caption": "Trace the edge of the yellow Start button. The stripes and squiggles come close to the timer but leave its numbers and action clear.",
+        "alt": "A phone beside two pencils and a cup shows a three-minute break timer. Black numbers and a yellow Start button sit between patterned corners."
+      },
+      {
+        "key": "miss",
+        "title": "A busy Saturday",
+        "caption": "A squiggle repeats every quarter tile. Its dark strokes cross the day and date, making the checked choice the hardest one to read.",
+        "alt": "Print fair date picker with Friday 14, Saturday 15 and Sunday 16. A check marks the yellow middle tile, where black squiggles cover the text."
+      },
+      {
+        "key": "repair",
+        "title": "Clear the selected day",
+        "caption": "Lift just the pattern from the yellow tile. The check stays in its corner and Saturday 15 reads as clearly as the neighboring dates.",
+        "alt": "The same print fair picker with Saturday 15 on solid yellow between a lilac Friday and a pink Sunday."
+      }
+    ]
+  },
+  "pop-art": {
+    "rule": "Enlarge an everyday object until its outline reaches the edge. Give one short word a solid burst amid the dots.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A pencil breaks",
+        "caption": "Start at the graphite point and work back toward the splinters. The white flash interrupts both thick outlines where the two halves pull apart.",
+        "alt": "Two jagged pieces of a yellow pencil fly apart over large blue dots. A yellow burst reads SNAP! in red."
+      },
+      {
+        "key": "variation",
+        "title": "Off the hook",
+        "caption": "The dial holes echo the dots behind the receiver at a much larger size. The cream burst cuts across the red earpiece.",
+        "alt": "A red rotary telephone fills the lower right. Its receiver lifts above the cradle on a curling cord beside the word RING!"
+      },
+      {
+        "key": "transfer",
+        "title": "Citrus by the can",
+        "caption": "Compare the lemon wheels in the splash with the one on the can. The dark band gives the product name a clear place above the fruit.",
+        "alt": "A tilted Citrus Soda can between two cut lemon rounds in a blue splash. A yellow FIZZ! burst sits against red dots."
+      },
+      {
+        "key": "miss",
+        "title": "The dots take over",
+        "caption": "Compare the finger holes with the blue dots. At this size the scissors almost disappear and the word SNIP! gets all the attention.",
+        "alt": "A tiny pair of open red scissors in a field of large blue dots with a yellow SNIP! burst at lower right."
+      },
+      {
+        "key": "repair",
+        "title": "Enlarge around the screw",
+        "caption": "Hold the yellow pivot in place and enlarge only the scissors. Now the handles crop against two edges and the dots show through the openings.",
+        "alt": "Red scissor handles reach off the left and lower edges. Open blades stretch across the same blue screen above the yellow SNIP! burst."
+      }
+    ]
+  },
+  "zine": {
+    "rule": "Offset a second print and tape a headline across the tear. Put the date and place on clean paper after the copy pass.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A second set of wings",
+        "caption": "Look just above the black feathers. A blue copy peeks out along the wing tips, and the slanted word strip crosses the torn edge below the beak.",
+        "alt": "Black bird in flight with a second blue silhouette on torn paper. A taped strip reads FOLD above Small Press Fair."
+      },
+      {
+        "key": "variation",
+        "title": "Under the tread",
+        "caption": "Find the second print under the heel. Its blue teeth separate the black boot from the dark paper while the slanted strips carry the title.",
+        "alt": "A tall black lace-up boot with blue tread over a fluorescent yellow star. Two strips read STOMP and Poster Show."
+      },
+      {
+        "key": "transfer",
+        "title": "A pass for the print swap",
+        "caption": "The worn moth and taped headline fit inside the pass. The date and studio sit on the clean margin below the copied image.",
+        "alt": "A clipped badge and two round pins on a blue and black surface. Beneath a moth, the pass reads Print Swap, 16 Jun, Studio 2."
+      },
+      {
+        "key": "miss",
+        "title": "A damaged last line",
+        "caption": "The torn headline can lose flecks of ink and still read. On the bottom strip, a scrape cuts through the letters that tell you when and where to go.",
+        "alt": "A blue flyer with a large safety pin and taped words CUT and PASTE. White scratches break up the date, room and time on a cream strip."
+      },
+      {
+        "key": "repair",
+        "title": "Add the details last",
+        "caption": "Keep the tears and tape. Print the last line after the simulated copy wear so the date, room and hour stay whole.",
+        "alt": "The same safety pin flyer with a clean bottom line reading 09 Oct, Room B, 7 PM."
+      }
+    ]
+  },
+  "liminal": {
+    "rule": "Repeat an empty space until you can predict the next opening. Let one threshold break the pattern.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The door left ajar",
+        "caption": "Follow the white ceiling lights down the hall. A sliver of amber on the right breaks the rhythm before the lights run together.",
+        "alt": "Pale green doors line a long empty hallway. A single door on the right spills warm light onto the polished floor.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Beyond the pool",
+        "caption": "Look between the tiled pillars. The light over the water repeats in the reflections, while a yellow opening leads away to the left.",
+        "alt": "An empty indoor pool with green tiles, a metal ladder and rows of fluorescent lights. One doorway glows behind the columns.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A bank of phones",
+        "caption": "Count across the six compartments. Only the fifth changes temperature, even though its phone hangs just like the others.",
+        "alt": "A wooden box holds six miniature telephone booths with blue partitions and black handsets. The second booth from the right glows orange.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Everyone is awake",
+        "caption": "Look at the pavement under each door. Repeating the orange wedges gives every room the same signal.",
+        "alt": "Five motel doors beneath a pale moon. All five have a line of amber at the jamb and a bright patch of light on the pavement."
+      },
+      {
+        "key": "repair",
+        "title": "Room 215",
+        "caption": "Keep the white lamps on. Only the fourth doorway now casts a warm patch onto the pavement, leaving a single clue.",
+        "alt": "The same empty motel at night. Only room 215, the second door from the right, lets amber light escape."
+      }
+    ]
+  },
+  "ma": {
+    "rule": "Leave a long interval between two points of interest. Make the empty space easy to follow from one to the other.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Across a bare wall",
+        "caption": "Trace a line from the red square on the scroll to the leaves at the end of the branch. The open wall holds them apart.",
+        "alt": "A narrow mountain scroll hangs to the left of a plaster wall. A dark vase with a curved branch and two leaves sits at the far right.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Along the shore",
+        "caption": "Let the pine lead your eye out over the water. The tiny sail near the right edge gives the open paper a sense of distance.",
+        "alt": "An ink study on cream paper. A red square and windblown pine stand at the lower left, with a small boat far to the right above pale hills.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A plate for one fig",
+        "caption": "Start at the cut fruit and follow the leaf. A small patch of red glaze at the other end gives the empty stretch of ceramic a purpose.",
+        "alt": "A long narrow dish on a wooden surface. A fig half and a green leaf sit at the left end and a red square marks the right.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "The island next door",
+        "caption": "Read Low water and find the first bird. The short gap ties the island to the title and leaves the right side unused.",
+        "alt": "A cream cover marked Island Notes, with a red square at the top. A small lighthouse, sun and birds sit just after the title Low water."
+      },
+      {
+        "key": "repair",
+        "title": "A longer crossing",
+        "caption": "The lighthouse moves to the far side. The title and the birds stay at the same height, so the blank stretch reads like open water.",
+        "alt": "The same Low water cover. The title stays at the left and a small island with a lighthouse, birds and sun now sits near the right edge."
+      }
+    ]
+  },
+  "organic": {
+    "rule": "Nest uneven curves so the eye can follow one outline into the next. Give the text a straight edge of its own.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A corner without corners",
+        "caption": "Trace the olive rug where it meets the rust rug. The curved sofa and oval table echo those edges at two more heights.",
+        "alt": "A sunlit room with cream seating, overlapping green and rust rugs, a low wooden table, a round stone table and an abstract print.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Layers of paper",
+        "caption": "Follow the pale green piece around the charcoal oval. Its narrow end winds between the orange and olive layers.",
+        "alt": "An abstract paper collage with rounded olive, orange, yellow and cream shapes. A cord curls across the layers.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A family of dishes",
+        "caption": "Compare the narrow ends of all three dishes. They tilt in the same direction, with the straight spoon as a fixed point.",
+        "alt": "Three nested leaf-shaped dishes in dark green, speckled cream and orange. A wooden spoon lies to the right.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "When the labels wander",
+        "caption": "Read the class names from top to bottom. Their starts drift sideways like the curved shapes beside them, even though the times line up.",
+        "alt": "A cream Open table schedule. Pinch pots, Coil bowls and Leaf dishes begin at different indents. The second title line also shifts right."
+      },
+      {
+        "key": "repair",
+        "title": "One column for the classes",
+        "caption": "Find Leaf dishes again. Aligning the title and class names makes the list easy to scan while the colored forms keep their curves.",
+        "alt": "The same clay studio poster with a shared left margin for Open table and all three classes. The times and nested forms stay in place."
+      }
+    ]
   }
 }
