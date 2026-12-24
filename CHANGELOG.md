@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Contrast a detail across five pictures
+
+- Explore five examples each for 27 more guides. Read the spaces in a bentwood chair, trace the light through a landscape or compare the labels on a counting board.
+- In the library, combine **Five examples** with **Interiors** to see all 15 illustrated interior guides. The studies include imaginary spaces, graphic interpretations and AI-generated object studies. Each example carries its own credit.
+
 ### Return to a picture or a filtered list
 
 - Open a museum record or index term from a shared link and reload to keep it open. Back returns to where you started. A built-in image search can also survive reload without adding an extra stop.

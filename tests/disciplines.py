@@ -259,12 +259,13 @@ def run():
         check_results({
             'concrete', 'art-nouveau', 'streamline', 'y2k', 'natural', 'wood', 'ikat', 'googie',
             'solar', 'art-deco', 'prairie', 'split-flap', 'craft', 'memphis', 'cyano', 'katagami',
-            'seven-segment',
+            'seven-segment', 'gothic-chair', 'bentwood-seating', 'tubular-seating',
         })
         visit(view, library_url(Discipline='Interiors', Features='Five examples'))
         check_results({
             'liminal', 'ma', 'organic', 'bauhaus', 'iso', 'de-stijl', 'metabolism',
             'shaker-peg-rail', 'conversation-pit', 'surrealism',
+            'space', 'arcade', 'museum', 'atomic', 'architectural-cutaway',
         })
         visit(view, library_url(Discipline='Graphics', Features='Five examples'))
         check_results({
@@ -272,9 +273,11 @@ def run():
             'op-art', 'seed-packet', 'isotype', 'blue', 'topo', 'teletext', 'cabinet',
             'library-checkout', 'matchbox-label', 'sachplakat', 'apothecary', 'wood-type-broadside',
             'press', 'mag', 'menu', 'punch-card', 'geological-section', 'planisphere',
+            'executive', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
+            'vienna-secession', 'rubric',
         })
         visit(view, library_url(Discipline='Painting', Features='Five examples'))
-        check_results({'pointillism', 'grisaille-gold', 'rinpa'})
+        check_results({'pointillism', 'grisaille-gold', 'rinpa', 'sky-shape', 'lost-edge', 'night-reserve'})
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
         check_results({'y2k', 'natural', 'art-deco'})
         visit(view, library_url(Discipline='Painting', Features='Value studio'))
