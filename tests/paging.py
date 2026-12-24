@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 
 from playwright.sync_api import sync_playwright
+from guide_counts import GUIDE_COUNT
 
 base = sys.argv[1].rstrip('/')+'/' if len(sys.argv) > 1 else Path.cwd().as_uri()+'/'
 out = Path('_local/verification')
@@ -177,8 +178,10 @@ with sync_playwright() as pw:
         p.locator('.flowEnd input').check()
         p.wait_for_selector('.flowTop progress[value="108"]',state='attached')
         reveal(144)
-        reveal(174)
-        assert len(keys()) == len(set(keys())) == 174
+        for n in range(180, GUIDE_COUNT, 36):
+            reveal(n)
+        reveal(GUIDE_COUNT)
+        assert len(keys()) == len(set(keys())) == GUIDE_COUNT
         assert p.locator('[data-flow-done]').is_visible()
         p.fill('#libSearch','no results zzzzxxy')
         assert not keys() and not p.locator('.flowTop').count()

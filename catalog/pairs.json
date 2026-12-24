@@ -388,5 +388,69 @@
     ],
     "recipe": "010",
     "task": "Choose a cover for a set of seasonal notebooks. Use the smaller unit to set the spacing of the list. Use the broadest leaf to size the title label."
+  },
+  {
+    "key": "library-checkout",
+    "other": "apothecary",
+    "theme": "Names and dates",
+    "question": "What stays fixed when the record changes?",
+    "reads": [
+      "The book title occupies one long space above the rule. The ring in the right column marks one entry among many. A new stamp can follow without moving the title.",
+      "The stag and the name share the center of the label. The smaller line sits in its own strip. Cover that line and the bottle keeps its identity."
+    ],
+    "traces": [
+      "M107 58L215 50M166 131C164 121 236 116 238 128C239 139 168 144 166 131Z",
+      "M135 96C132 68 170 60 174 86C178 110 139 117 135 96ZM97 142L215 132"
+    ],
+    "recipe": "010",
+    "task": "Make a refill log for a seed library. Borrow the bottle’s green and cream, use the card’s evenly spaced numbers and leave several spaces open for future dates."
+  },
+  {
+    "key": "victorian-conservatory",
+    "other": "prairie",
+    "theme": "Ribs and eaves",
+    "question": "Where does a long line change direction?",
+    "reads": [
+      "Begin at a dark post on the left. It runs straight up, then bends toward the crown. Compare the next post. Both rise the same distance before their curves begin.",
+      "The roof projects past the windows in a straight line. A second long edge below the sills repeats the first. The chimney rises straight through the upper edge."
+    ],
+    "traces": [
+      "M79 150V92C79 49 110 25 150 25M93 150V92C93 49 118 25 150 25",
+      "M53 65L283 65M49 93L267 93M123 65V16H149V65"
+    ],
+    "recipe": "101",
+    "task": "Design a garden calendar. Use a low band for the month, repeat the house’s wide spacing across the dates and carry the glasshouse greens through the growing season."
+  },
+  {
+    "key": "nautical-chart",
+    "other": "gis-layout",
+    "theme": "Points and areas",
+    "question": "Does a mark describe one place or a whole area?",
+    "reads": [
+      "The tilted 3 describes one spot inside the inner loop. The upright 5 sits on the boundary. Follow that line around the spot and the other readings inside come into view.",
+      "Find the stripes beside Housing and then look across the river. The stripes fill an entire parcel. Narrow cream gaps separate it from its neighbors."
+    ],
+    "traces": [
+      "M222 126C222 118 232 118 232 126C232 134 222 134 222 126ZM195 140C195 130 204 121 217 116C233 109 249 112 253 123C258 133 249 147 233 153C220 159 208 158 201 153",
+      "M18 103H35V115H18ZM205 77H234V102H205Z"
+    ],
+    "recipe": "011",
+    "task": "Map a neighborhood tree survey. Set individual tree heights in evenly spaced numerals. Put a hatched park boundary and its swatch beside the map so the two scales of information stay distinct."
+  },
+  {
+    "key": "suprematism",
+    "other": "sachplakat",
+    "theme": "Shape and object",
+    "question": "When do separate planes begin to look like a thing?",
+    "reads": [
+      "Follow the long edge of the red plane and the short tip of the ochre bar. The pale spaces keep the two forms apart. A second gap separates the tip from the dark stroke.",
+      "The red faces of the sharpener share a corner. One line meets another, and a hole in the front face makes a small object recognizable."
+    ],
+    "traces": [
+      "M82 147L183 81M102 150L203 83L207 90M214 88L233 31",
+      "M76 100L170 59L217 73L219 136L126 175L81 157ZM76 100L117 116L217 73M117 116L126 175"
+    ],
+    "recipe": "100",
+    "task": "Make a recital program with one large title above a field of floating planes. Borrow the poster’s heavy letters. Leave a clear band between the title and the first shape."
   }
 ]

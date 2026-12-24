@@ -1,4 +1,5 @@
 """Exercise the visual comparisons, cross-script search, SVG files and Mixer."""
+import json
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -32,14 +33,20 @@ with sync_playwright() as pw:
 
         page.goto(base + 'directory.html#view?set=guides&Features=Editable+SVG')
         page.wait_for_selector('#libSearch')
-        keys = page.evaluate('queue.map(g=>g.key)')
-        room_keys = {'sachplakat', 'rotulo', 'prairie', 'planisphere', 'apothecary', 'gis-layout'}
-        signal_first = {'teletext','split-flap','punch-card'}
-        signal_second = {'one-bit','seven-segment','light-pen'}
-        paper_first = {'spot-marbling', 'pulled-paste', 'italian-block'}
-        paper_second = {'nonpareil', 'combed-paste', 'dutch-gilt'}
-        assert set(keys) == room_keys | signal_first | signal_second | paper_first | paper_second | {'filete', 'googie', 'geological-section', 'oscilloscope', 'luggage-label', 'katagami',
-                             'seed-packet', 'chicha', 'metabolism', 'epaper', 'isotype', 'rinpa'}, keys
+        def vector_keys():
+            more = page.locator('[data-lib=more]')
+            while more.is_visible():
+                previous = page.evaluate('queue.length')
+                more.press('Enter')
+                page.wait_for_function('n => queue.length > n', arg=previous)
+            return page.evaluate('queue.map(g=>g.key)')
+
+        keys = vector_keys()
+        vectors = json.loads(Path('catalog/vector-studies.json').read_text('utf8'))
+        comparisons = json.loads(Path('catalog/pairs.json').read_text('utf8'))
+        assert set(keys) == {g['key'] for g in vectors}, keys
+        pair_keys = {p['key'] for p in comparisons if not p.get('diagram')}
+        assert pair_keys and pair_keys <= set(keys)
         shot('directory')
         for query, key in [('型紙', 'katagami'), ('琳派', 'rinpa'), ('afiche chicha', 'chicha'), ('filete porteno', 'filete')]:
             page.fill('#libSearch', query)
@@ -52,13 +59,13 @@ with sync_playwright() as pw:
         assert page.locator('.pairNav .pairRail a').count() >= 12
         page.go_back()
         page.wait_for_selector('#libSearch')
-        assert page.evaluate('queue.map(g=>g.key)') == keys
+        assert vector_keys() == keys
         page.goto(base + 'browse.html')
         page.locator('a[href$="#pair/googie"]').first.click()
         ready()
         page.evaluate("S.custom.title='Preserved';S.saved=['riso'];persist()")
         original = page.evaluate('S.mix.slice()')
-        for key in (k for k in keys if k not in room_keys | signal_second | paper_second):
+        for key in (k for k in keys if k in pair_keys):
             page.locator('.pairNav .pairRail a[href="#pair/' + key + '"]').click()
             ready()
             assert page.url.endswith('#pair/' + key)

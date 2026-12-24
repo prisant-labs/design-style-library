@@ -2,10 +2,19 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys
+import json
 
 base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else Path.cwd().as_uri()+'/'
 out=Path('_local/verification')
 out.mkdir(parents=True,exist_ok=True)
+def records(name):
+    return json.loads((Path('catalog')/(name+'.json')).read_text('utf8'))
+
+
+layers=sum(bool(g.get('layers')) for g in records('vector-studies'))
+pairs=records('pairs')
+diagrams=sum(bool(pair.get('diagram')) for pair in pairs)
+assert layers>=6 and diagrams>=6 and len(pairs)-diagrams>=18
 errors=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
@@ -76,7 +85,7 @@ with sync_playwright() as pw:
         p.go_back()
         assert p.input_value('#toolSearch').endswith('Private word')
         clear()
-        for key,n in [('print-room',6),('compose',3),('layers',6),('diagrams',6),('pairs',18),('bindery',6),('vessel',6),('values',6),('trails',p.evaluate('editorial.length'))]:
+        for key,n in [('print-room',6),('compose',3),('layers',layers),('diagrams',diagrams),('pairs',len(pairs)-diagrams),('bindery',6),('vessel',6),('values',6),('trails',p.evaluate('editorial.length'))]:
             p.locator('a[href="#tools/'+key+'"]').click()
             p.wait_for_selector('#toolSearch')
             assert count()==n,(key,count())

@@ -11188,5 +11188,726 @@
    "alt": "Large gold flower heads nod along a winding stem with engraved leaves on a plum ground."
   },
   "description": "Metallic flowers and stems stand out from a darker sheet. Fine channels in the bright forms reveal smaller details as the light changes."
+ },
+ {
+  "key": "gothic-chair",
+  "name": "Gothic Revival Side Chair",
+  "family": "Furniture",
+  "layout": "frame",
+  "font": "serif",
+  "era": "1800s",
+  "density": 2,
+  "moods": [
+   "ornate",
+   "warm",
+   "formal"
+  ],
+  "materials": [
+   "wood",
+   "velvet"
+  ],
+  "aliases": [
+   "Gothic Revival",
+   "side chair",
+   "pointed arch",
+   "chair back"
+  ],
+  "palette": [
+   "#fae6b9",
+   "#371d1b",
+   "#8d3821",
+   "#445e47"
+  ],
+  "best": [
+   "p",
+   "w"
+  ],
+  "turn": "swan",
+  "rule": "Draw the holes first. Let two low, pointed openings flank a taller one, then connect their edges with the narrowest rails the shape will allow.",
+  "materialNote": "Give the upright edges one warm strip of light. Let the fabric absorb it. In a divider or page frame, use the same contrast between narrow bright lines and a quiet field.",
+  "type": "Center a short serif title under the high point. Keep the caption on a single straight line with enough space to clear the side posts.",
+  "exercise": "Cover the green seat. Trace only the three bright openings in the back, then replace their pointed tops with a flat rail. Try both versions as a folding screen. Which one still leads your eye upward?",
+  "caution": "A dark carving inside a narrow opening can close the gap at small sizes. Check the pale shapes at thumbnail scale before adding leaves.",
+  "variants": "Three lancets above a woven seat / a single wide opening above a plain seat",
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Gothic Revival side chair",
+    "url": "https://www.clevelandart.org/art/1986.11",
+    "note": "Alexander Jackson Davis designed this American chair and William Burns made it around 1858. Curved pieces in the open back meet in points. Forma invents a three-bay back and a sunlit room to show the spaces between the rails."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/gothic-chair.svg",
+   "alt": "A walnut-colored chair with three pointed openings and a green seat stands in slanting sunlight on a rust-colored rug."
+  },
+  "description": "Look through the wooden back. Three pieces of the bright wall become the main ornament. Compare the openings with the solid bird in Cut-Paper Silhouette."
+ },
+ {
+  "key": "architectural-cutaway",
+  "name": "Architectural Cutaway",
+  "family": "Architecture",
+  "layout": "blocks",
+  "font": "grotesk",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "playful"
+  ],
+  "materials": [
+   "ink",
+   "paper"
+  ],
+  "aliases": [
+   "building section",
+   "interior design",
+   "interiors",
+   "cutaway house"
+  ],
+  "palette": [
+   "#143744",
+   "#f8f1d5",
+   "#ff9a72",
+   "#84cec2"
+  ],
+  "best": [
+   "d",
+   "w",
+   "p"
+  ],
+  "turn": "iso",
+  "rule": "Use the strongest continuous line for the surfaces the cut passes through. Keep the furniture beyond it thinner and leave one outside wall intact.",
+  "materialNote": "Lay in the depth with broad washes of cool blue and warm amber. Carry the coral edge down the walls and across the floor. Try that continuous edge around the active pane of a split view.",
+  "type": "Set level names in a sturdy sans serif and align each baseline with its floor. Use smaller, lighter type for objects inside each room.",
+  "exercise": "Draw the front of a two-story house twice. On the second drawing remove the front wall. Mark a studio and a reading room with just two objects each. Cover the labels and see whether the rooms still make sense.",
+  "caution": "If shelves and tabletops are as heavy as the floor slab, the room breaks into false levels. Keep the darkest interior strokes thin.",
+  "variants": "Daylight studio over a reading room / night workshop beneath a greenhouse",
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Hôtel de Ville in section",
+    "url": "https://www.clevelandart.org/art/2008.408",
+    "note": "In a drawing dated 1739–40, Jacques-François Blondel shows a celebration in the courtyard of the Paris town hall and the structure above it. Forma uses the same viewing idea for an invented hillside house."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/architectural-cutaway.svg",
+   "alt": "A coral section line cuts through a blue hillside house at dusk. An easel and worktable stand above a sofa and bookcase."
+  },
+  "description": "Two rooms glow inside a blue house. Follow the coral line from the roof down to the floor between them. Compare the exposed rooms with the outside faces in Isometric World."
+ },
+ {
+  "key": "imari-porcelain",
+  "name": "Imari Porcelain",
+  "family": "Vessel forms",
+  "layout": "seal",
+  "font": "book",
+  "era": "Early modern",
+  "density": 2,
+  "moods": [
+   "ornate",
+   "bright",
+   "precise"
+  ],
+  "materials": [
+   "porcelain",
+   "glaze"
+  ],
+  "aliases": [
+   "Imari ware",
+   "Japanese porcelain",
+   "underglaze blue",
+   "overglaze red"
+  ],
+  "palette": [
+   "#fbf3db",
+   "#0f2b56",
+   "#ad321d",
+   "#235889"
+  ],
+  "best": [
+   "p",
+   "w",
+   "m"
+  ],
+  "turn": "coral",
+  "rule": "Let the blue pattern turn with the body. Compress the repeat at the sides, and keep an open patch on the front for a single red flowering branch.",
+  "materialNote": "Leave pale porcelain visible between the cobalt lines. In the editable drawing, hide the vermilion group to see what the blue carries alone. Borrow the curved repeat for a wraparound label.",
+  "type": "Use a book serif for a short name in a clear panel. Keep the fine lettering off the tight repeats near the rim.",
+  "exercise": "Draw the same six-petal flower across a straight strip and around a jar. Narrow the flowers near the sides without shortening them. Compare the outline with Monochrome Porcelain before adding the red.",
+  "caution": "Even spacing on the page flattens a curved jar. This blue and red study takes its cue from one vessel. Other Imari wares can use different palettes and patterns.",
+  "variants": "A red blossom in a broad white panel / a blue branch between narrow red bands",
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Vase (Imari ware)",
+    "url": "https://www.clevelandart.org/art/1986.1119",
+    "note": "The museum identifies underglaze blue and overglaze red on this Japanese Edo-period porcelain. Look at the blue foliage beside warm flowers. Forma uses an invented jar, a new branch and narrower repeats toward the sides."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/imari-porcelain.svg",
+   "alt": "Cobalt leaves and vermilion blossoms fill a pale panel on a rounded jar. Short floral repeats narrow toward the sides and bend around the shoulder."
+  },
+  "description": "The small flowers bunch up along the sides of the jar. On the front a pale panel gives a single branch room to spread. Compare the changing width of the flowers with the steady height of their band."
+ },
+ {
+  "key": "grisaille-gold",
+  "name": "Grisaille with Gold",
+  "family": "Painting & drawing",
+  "layout": "folio",
+  "font": "book",
+  "era": "Historic",
+  "density": 2,
+  "moods": [
+   "quiet",
+   "precise",
+   "dramatic"
+  ],
+  "materials": [
+   "paint",
+   "gold"
+  ],
+  "aliases": [
+   "grisaille",
+   "gold leaf",
+   "monochrome painting",
+   "gray modeling"
+  ],
+  "palette": [
+   "#eeede6",
+   "#26272a",
+   "#866113",
+   "#696b70"
+  ],
+  "best": [
+   "p",
+   "w"
+  ],
+  "turn": "chalk-profile",
+  "rule": "Model the whole subject in gray. Give one small detail a metallic accent only after the light and dark shapes have established the form.",
+  "materialNote": "Group the lights on one side of the fruit. Let a narrow reflection show on the far edge. The gold is a screen simulation. Reserve that hue for a single mark in a page or diagram.",
+  "type": "Use a dark book serif for the main text. Let a small opening mark carry the gold and leave the body readable in grayscale.",
+  "exercise": "Hide the gold-leaf group in the editable SVG to reveal the gray leaf underneath. Squint at the pear and locate its brightest plane. Bring back the gold. Where do your eyes land first now?",
+  "caution": "A gold edge can conceal weak modeling. Remove the accent and check that the pear still turns away from the light and rests firmly on the cloth.",
+  "variants": "Gray fruit with a gilded leaf / a folded letter with a single gold seal",
+  "refs": [
+   {
+    "name": "Cleveland Museum of Art · Annunciation to the Shepherds",
+    "url": "https://www.clevelandart.org/art/1954.140.1",
+    "note": "The museum lists grisaille and liquid gold on this devotional manuscript leaf by Guillaume Vrelant, made in Bruges around 1470–80. The scene sits in an arch. Forma places an original still life inside a stone niche and limits the gold to one leaf."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/grisaille-gold.svg",
+   "alt": "A gray pear rests on folded fabric in an arched stone niche. One gold leaf curves to the right of its stem."
+  },
+  "description": "Grisaille builds form in shades of gray. The pear turns from light to shadow across its rounded surface. Compare the light edge against dark stone with the highlights in Chalk on Toned Paper."
+ },
+ {
+  "key": "tubular-seating",
+  "name": "Tubular Steel Seating",
+  "family": "Furniture",
+  "layout": "stage",
+  "font": "grotesk",
+  "era": "1920s",
+  "density": 1,
+  "moods": [
+   "industrial",
+   "precise",
+   "bold"
+  ],
+  "materials": [
+   "steel",
+   "canvas"
+  ],
+  "aliases": [
+   "tubular steel chair",
+   "cantilever chair",
+   "steel furniture",
+   "bent tube"
+  ],
+  "palette": [
+   "#e5eddf",
+   "#122f4b",
+   "#b83117",
+   "#225493"
+  ],
+  "best": [
+   "w",
+   "p"
+  ],
+  "turn": "gothic-chair",
+  "rule": "Follow the runner along the floor, around the front bend, under the seat and up behind the backrest. Keep that entire path visible from one side.",
+  "materialNote": "A thin bright streak follows the bend of the tube. The canvas has a broad, matte face. Borrow the contrast for a display stand with a continuous outline and a single fabric panel.",
+  "type": "Set a short, sturdy sans serif title near the seat line. Align the smaller dimensions or captions with the straight stretches of the frame.",
+  "exercise": "Hide the canvas group in the SVG and trace the nearest tube in one stroke. Compare the open side with the posts of the Gothic Revival Side Chair. Add the cloth back. Which bend is easiest to lose?",
+  "caution": "A highlight that stops abruptly at a bend can suggest a joint. Follow the tube around the corner. This drawing explores visual continuity and supplies no engineering dimensions.",
+  "variants": "A low reading chair with a fabric sling / a high stool with a narrow seat pad",
+  "refs": [
+   {
+    "name": "The Metropolitan Museum of Art · B35 armchair",
+    "url": "https://www.metmuseum.org/art/collection/search/483905",
+    "note": "The Met describes how Marcel Breuer used curved steel runners in his 1928–29 armchair. Its seat and armrests project into open space. Forma draws a different, armless chair with an orange sling so you can follow a single tube."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/tubular-seating.svg",
+   "alt": "A bright steel frame bends from the floor up under an orange canvas seat, then rises behind the backrest. The open side reveals the entire support path."
+  },
+  "description": "What holds up the back of the seat? The open side lets you follow a bright tube from the floor around the front corner and back under the orange fabric."
+ },
+ {
+  "key": "exploded-axonometric",
+  "name": "Exploded Axonometric Diagram",
+  "family": "Information design",
+  "layout": "columns",
+  "font": "mono",
+  "era": "Contemporary",
+  "density": 2,
+  "moods": [
+   "technical",
+   "precise",
+   "orderly"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "exploded view",
+   "assembly diagram",
+   "axonometric projection",
+   "exploded drawing"
+  ],
+  "palette": [
+   "#f9f1d8",
+   "#152c35",
+   "#aa341f",
+   "#166363"
+  ],
+  "best": [
+   "d",
+   "p",
+   "w"
+  ],
+  "turn": "architectural-cutaway",
+  "rule": "Separate the parts along a single axis. Keep their angles and scale fixed so that a reader can slide each one back into place.",
+  "materialNote": "Leave the glass partly transparent and give the metal a dark rim. In a layered map, use the same dashed alignment line to keep matching landmarks together.",
+  "type": "Use monospaced numerals for the part labels. Offset the names into the margins and end each leader on a visible surface.",
+  "exercise": "Hide the alignment group in the SVG. Move the compass needle slightly sideways. Can you spot the shift before you bring the guides back? Then compare the intact parts with the wall sliced open in Architectural Cutaway.",
+  "caution": "Rotating the dial for a better view breaks its relationship to the case. Increase the space above it first. The compass is a simplified teaching model.",
+  "variants": "A compass separated vertically / a camera lens separated along its barrel",
+  "refs": [
+   {
+    "name": "Canadian Centre for Architecture · Parc de la Villette",
+    "url": "https://www.cca.qc.ca/en/search/details/collection/object/317726",
+    "note": "The archive identifies a 1986 presentation drawing by Eisenman/Robertson Architects as an exploded axonometric. It applies the method to a Paris park project. Forma changes the subject and scale with five parts of an imaginary compass."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/exploded-axonometric.svg",
+   "alt": "A compass lid, glass, needle, dial and case float above one another. Three dashed guides connect the five parallel planes."
+  },
+  "description": "The lid, glass, needle, dial and case all face the same way. Follow the dashed center line through the five parts to see how the compass would close."
+ },
+ {
+  "key": "wood-type-broadside",
+  "name": "Wood Type Broadside",
+  "family": "Everyday graphics",
+  "layout": "poster",
+  "font": "block",
+  "era": "1800s",
+  "density": 3,
+  "moods": [
+   "bold",
+   "tactile",
+   "retro"
+  ],
+  "materials": [
+   "paper",
+   "ink",
+   "wood"
+  ],
+  "aliases": [
+   "wood type poster",
+   "broadsides",
+   "wooden display type",
+   "bill poster"
+  ],
+  "palette": [
+   "#f3dea9",
+   "#302421",
+   "#a4311f",
+   "#8c5d37"
+  ],
+  "best": [
+   "p",
+   "w"
+  ],
+  "turn": "press",
+  "rule": "Choose a fixed line width. Give the shortest word the broadest letters and narrow the longer words until both edges of the block line up.",
+  "materialNote": "Keep the headline shapes solid. Leave a few flecks of paper visible in the ink. The lettering here uses original vector outlines. Try the same width changes on a three-line shop sign.",
+  "type": "Use broad slabs for BOOK, narrower capitals for MARKET and a compact line for SATURDAY. Give the small details their own line with more space between letters.",
+  "exercise": "Draw two lines down a sheet of paper. Fit a four-letter place, a six-letter event and an eight-letter day between them. Cover the ornaments. Can you read all three lines from across a room?",
+  "caution": "An extra squeeze can close the space inside a B or R. Redraw the narrow form or shorten the wording before the counters fill in.",
+  "variants": "A riverside book market / a winter fair at the town hall",
+  "refs": [
+   {
+    "name": "Hamilton Wood Type and Printing Museum · What Is Wood Type?",
+    "url": "https://woodtype.org/pages/what-is-wood-type",
+    "note": "The museum connects the growth of American commercial printing in the early 1800s with a demand for large letters on broadsides. Forma invents the wharf market, its announcement and its letterforms."
+   },
+   {
+    "name": "University of Texas at Austin · Rob Roy Kelly American Wood Type Collection",
+    "url": "https://rrk.finearts.utexas.edu/info/what-is-wood-type/",
+    "note": "The collection explains why the weight and cost of wood made it useful for large display letters. Compare the width of the O in BOOK with the narrow bowl of the R in SATURDAY."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/wood-type-broadside.svg",
+   "alt": "A cream broadside sets BOOK, MARKET and SATURDAY in three dark lines. Each line spans the same width. The letterforms grow narrower as the words grow longer."
+  },
+  "description": "Four letters, six letters and eight letters fill the same span. The words take different shapes. Compare how this notice changes letter width with the second ink band in Letterpress."
+ },
+ {
+  "key": "desktop-patterns",
+  "name": "Monochrome Desktop Pattern Fills",
+  "family": "Interface systems",
+  "layout": "drawer",
+  "font": "mono",
+  "era": "1980s",
+  "density": 2,
+  "moods": [
+   "technical",
+   "retro",
+   "playful"
+  ],
+  "materials": [
+   "screen",
+   "pixels"
+  ],
+  "aliases": [
+   "desktop patterns",
+   "one-bit fills",
+   "stipple",
+   "dithered interface"
+  ],
+  "palette": [
+   "#f4f2d9",
+   "#101a1b",
+   "#243431",
+   "#57605b"
+  ],
+  "best": [
+   "d",
+   "w"
+  ],
+  "turn": "one-bit",
+  "rule": "Repeat a tiny two-color tile to suggest a third tone. Use a solid checked row for the current choice and striped edges plus a lock for an unavailable one.",
+  "materialNote": "The sky alternates dark and light squares. The water uses short horizontal marks. Carry the same pair of patterns into a black-and-white map with land and water.",
+  "type": "Keep labels on clear ground. Use the same pixel height for each option and reverse the selected label against a solid block.",
+  "exercise": "Hide the screen-tone group in the SVG. Which scene is active? Which one is locked? Restore the texture and compare the dark checkmark field with the silhouette in One-bit Icon.",
+  "caution": "A fine tile can blur or shimmer when scaled. Preserve the check, lock and text at every size. A pattern alone leaves the state open to interpretation.",
+  "variants": "A two-tone harbor editor / a small map with selectable terrain layers",
+  "refs": [
+   {
+    "name": "X Window System Protocol · Graphics context fill styles",
+    "url": "https://www.x.org/releases/current/doc/xproto/x11protocol.html",
+    "note": "The protocol describes a one-bit stipple that selects between the foreground and background colors. Forma uses that idea for an invented harbor editor. Its check, lock and scene controls are original interface choices."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/desktop-patterns.svg",
+   "alt": "A two-color desktop window shows a lighthouse against a checkerboard dusk. A check and dark field identify Dusk. A lock and striped edges mark Night as unavailable."
+  },
+  "description": "Two colors make several apparent shades. Look at the sky and the water, then compare the check beside Dusk with the lock beside Night. The symbols remain readable when the patterns disappear."
+ },
+ {
+  "key": "library-checkout",
+  "name": "Library Checkout Card",
+  "family": "Everyday graphics",
+  "layout": "columns",
+  "font": "mono",
+  "era": "1970s",
+  "density": 2,
+  "moods": [
+   "archival",
+   "tactile",
+   "ordered"
+  ],
+  "materials": [
+   "paper",
+   "ink",
+   "cloth"
+  ],
+  "aliases": [
+   "date due slip",
+   "library book card",
+   "circulation card",
+   "book pocket"
+  ],
+  "palette": [
+   "#fff0cf",
+   "#133f4a",
+   "#a23729",
+   "#32747c"
+  ],
+  "best": [
+   "p",
+   "d",
+   "m"
+  ],
+  "turn": "apothecary",
+  "rule": "Print the book details once. Divide the remaining space into equal boxes that will fit the widest date, even if the stamp lands at a slight angle.",
+  "materialNote": "Blue rules keep the grid steady. The dates vary in ink coverage. On a loan history screen, reserve a ring and the word Current for the active entry so it remains clear in grayscale.",
+  "type": "Set the title in a wide serif and the dates in evenly spaced figures. Give each month three letters. Test the row height with the tallest capitals before ruling the whole slip.",
+  "exercise": "In Open layers, hide Ink stamps. How many loans can this slip hold? Turn the dates back on, cover the last two spaces and find the current loan. Redraw the grid as one column on a phone. Keep the title in view.",
+  "caution": "A date that straddles two rows creates two possible readings. Leave a margin inside the box. Use invented loan records in a shared example and keep names off the slip.",
+  "variants": "A stamped due slip inside a book / a repair log with one outlined current inspection",
+  "layers": [
+   [
+    "Book details",
+    "The seal, title and copy number identify the book. Hide the rest and the slip still belongs to one copy."
+   ],
+   [
+    "Date boxes",
+    "Five rows in each column leave room for ten separate impressions. A dot marks the start of each space."
+   ],
+   [
+    "Ink stamps",
+    "Read down the left column first. One red ring distinguishes the newest date, even when the earlier ink is dark."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "Smithsonian Libraries and Archives · Library Bureau supplies, 1918",
+    "url": "https://www.smithsonianmag.com/blogs/smithsonian-libraries-and-archives/2022/04/06/the-intricacies-of-a-paper-based-library-system/",
+    "note": "Alexia MacClain describes the Library Bureau catalog in the National Museum of American History Library. Page 22 shows a date slip with book details above spaces for stamps. Forma combines the slip and a book card in an invented 1972 example. The circled date is a new cue."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/library-checkout.svg",
+   "alt": "An ivory slip rests on a teal book. Atlas of Tides sits above two ruled columns. Seven dark dates precede a circled red one. Two boxes remain empty."
+  },
+  "description": "The book title stays at the top while dates accumulate below. Read down the left column, then start at the top right. A ring picks out the latest date. Two boxes remain for the next loans."
+ },
+ {
+  "key": "victorian-conservatory",
+  "name": "Victorian Conservatory",
+  "family": "Architecture",
+  "layout": "panorama",
+  "font": "book",
+  "era": "1800s",
+  "density": 2,
+  "moods": [
+   "luminous",
+   "botanical",
+   "rhythmic"
+  ],
+  "materials": [
+   "glass",
+   "iron",
+   "foliage"
+  ],
+  "aliases": [
+   "Victorian glasshouse",
+   "palm house",
+   "iron and glass",
+   "greenhouse architecture"
+  ],
+  "palette": [
+   "#fff1c8",
+   "#103840",
+   "#a0392c",
+   "#357964"
+  ],
+  "best": [
+   "w",
+   "p"
+  ],
+  "turn": "prairie",
+  "rule": "Start with equal bays across the front. Carry each upright into the roof as a curve. Let the spaces narrow near the crown until the ribs meet.",
+  "materialNote": "Strong dark ribs hold the outline together. Put soft green leaves behind them and run bright reflections across several panes. Keep one pane quiet beside the door.",
+  "type": "Place a garden name in a single line below the sill. A sturdy serif can keep pace with the ironwork. Save small labels for a solid strip where leaves and reflections cannot cut through them.",
+  "exercise": "Solo Iron ribs in Open layers. Count the spaces on either side of the door. Restore the planting and look for the frame inside the palm fronds. Make a garden invitation with five wide bays and move the title below them.",
+  "caution": "Equally dark leaves, bars and reflections can merge into one tangle. At thumbnail size, preserve the main curve first and lighten the planting or omit alternate bars.",
+  "variants": "A glasshouse invitation with a central door / a botanical exhibition header with a lighter roof behind it",
+  "layers": [
+   [
+    "Glass",
+    "One diagonal streak continues through several panes. It gives the eye a second direction to follow across the curve."
+   ],
+   [
+    "Planting",
+    "The palms vary in height behind the glazing. The tallest crown reaches into the roof and helps show the height of the middle room."
+   ],
+   [
+    "Iron ribs",
+    "The straight lower posts turn into curves. Compare the broad spaces at the sill with the narrow gaps near the crown."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "Historic England · The Palm House, Royal Botanic Gardens, Kew",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1262670",
+    "note": "Historic England credits engineer Richard Turner and architect Decimus Burton for the iron and glass Palm House of 1844–48. It describes a tall central chamber, curved roof and lower wings. Forma’s imaginary glasshouse uses a different dome, doors and planting to study repeated curves."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/victorian-conservatory.svg",
+   "alt": "A tall iron and glass dome rises above low wings in evening light. Straight uprights bend inward overhead. Palms and slanted reflections cross the panes."
+  },
+  "description": "Follow an upright from the sill to the roof. It bends inward as it rises. The ribs gather at the crown while leaves and reflections cross the spaces between them."
+ },
+ {
+  "key": "nautical-chart",
+  "name": "Nautical Chart",
+  "family": "Instruments & maps",
+  "layout": "route",
+  "font": "mono",
+  "era": "Contemporary",
+  "density": 3,
+  "moods": [
+   "technical",
+   "precise",
+   "clear"
+  ],
+  "materials": [
+   "paper",
+   "ink"
+  ],
+  "aliases": [
+   "depth chart",
+   "sea chart",
+   "soundings",
+   "bathymetric chart"
+  ],
+  "palette": [
+   "#fff9e7",
+   "#133c56",
+   "#9a3754",
+   "#63babd"
+  ],
+  "best": [
+   "d",
+   "p"
+  ],
+  "turn": "gis-layout",
+  "rule": "Give a point reading and a line label different jobs. Tilt the individual depths slightly. Keep the contour values upright on clear patches along the lines.",
+  "materialNote": "Two tints separate the bands. The same progression wraps around the offshore bank. Use a break in the line behind each contour label so a stroke cannot change a numeral.",
+  "type": "Set the tilted point values in a serif and the upright line labels in a plain sans serif. Keep place names farther apart. Reserve a small panel for the units and the status of the drawing.",
+  "exercise": "Hide Depth tints in Open layers. Find the 3 on Shell Bank. Which labeled loop encloses it first? Restore the tints, then hide Soundings. Name a question you can answer only with the point readings.",
+  "caution": "A number placed on a line can look like its label. Separate them before shrinking the drawing. The coastline, depths and names here are invented for a design exercise. Never use this image for navigation.",
+  "variants": "A fictional depth study for a classroom / a rainfall diagram with station values and labeled bands",
+  "layers": [
+   [
+    "Depth tints",
+    "The darker blue follows the coast and fills the middle of the offshore bank. A wider pale band separates each dark area from the open paper."
+   ],
+   [
+    "Contour labels",
+    "A light patch interrupts the line behind each 5 or 10. Trace the closed loops around Shell Bank, then find their open counterparts near land."
+   ],
+   [
+    "Soundings",
+    "Each tilted number gives one invented depth in metres. Compare the 3 inside the small loop with the 7 between the two lines."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "NOAA and NGA · U.S. Chart No. 1, symbols for depth",
+    "url": "https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf#page=47",
+    "note": "The National Oceanic and Atmospheric Administration and National Geospatial-Intelligence Agency explain depth areas, point soundings and labels on electronic charts in the 2019 edition. See page 47. Forma uses invented data, tilted figures and a simplified pair of bands for a graphic exercise."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/nautical-chart.svg",
+   "alt": "An invented coastline and an offshore bank have two blue bands. The labels 5 and 10 interrupt the contour lines. Tilted figures sit between them. The chart is fictional and unsuitable for navigation."
+  },
+  "description": "The tilted figures give depths at individual points. The upright 5 and 10 label the lines around the bank. Follow a line to see a whole band, then look inside it for a single reading. This coast is fictional."
+ },
+ {
+  "key": "suprematism",
+  "name": "Suprematism",
+  "family": "Modern movements",
+  "layout": "stage",
+  "font": "geo",
+  "era": "1910s",
+  "density": 1,
+  "moods": [
+   "geometric",
+   "minimal",
+   "experimental"
+  ],
+  "materials": [
+   "paint",
+   "canvas"
+  ],
+  "aliases": [
+   "Suprematizm",
+   "супрематизм",
+   "nonobjective painting",
+   "floating geometry"
+  ],
+  "palette": [
+   "#f8f4e8",
+   "#242222",
+   "#c03520",
+   "#193996"
+  ],
+  "best": [
+   "p",
+   "w"
+  ],
+  "turn": "sachplakat",
+  "rule": "Float a broad plane and a smaller, darker shape on an open field. Tilt them independently of the page. Keep a visible interval around each edge so neither shape rests on a baseline.",
+  "materialNote": "Vermilion spreads across the upper left. Dense blue in a smaller area balances it from below. Leave the pale ground visible around the ochre bar, including its tips.",
+  "type": "Keep type off the painted field. For a program cover, set the title and date in a separate band using a plain geometric face. Align their baseline with the page edge and leave the forms tilted.",
+  "exercise": "Hide Small intervals in Open layers. Look at the space between the two largest shapes. Return the ochre bar, then move it in the SVG until one end touches its neighbor. Does the pair now read as one connected object?",
+  "caution": "A bar touching a second shape can create an unintended letter or arrow. Open the gap until it survives reduction. For a sign that needs a recognizable object, try the sharpener in Sachplakat.",
+  "variants": "An abstract field above a recital program / an exhibition cover with a separate title strip",
+  "layers": [
+   [
+    "Vermilion plane",
+    "The broad plane tilts up to the right. A short dark stroke above it takes a shallower angle. Neither rests on an edge."
+   ],
+   [
+    "Blue half circle",
+    "The straight edge of the half circle runs almost parallel to the red plane. Its curve pulls the weight toward the lower right."
+   ],
+   [
+    "Small intervals",
+    "Look at the narrow space between the ochre tip and the dark upright. A small shift would join them into a single sign."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "The Museum of Modern Art · Suprematism",
+    "url": "https://www.moma.org/collection/terms/suprematism",
+    "note": "MoMA dates Kazimir Malevich’s term to 1915 and describes colored geometries floating against white. Forma’s arrangement of angled planes and intervals is an original interpretation of this approach."
+   },
+   {
+    "name": "The Museum of Modern Art · Kazimir Malevich, Painterly Realism of a Boy with a Knapsack, 1915",
+    "url": "https://www.moma.org/collection/works/80383",
+    "note": "The museum invites viewers to compare two colored squares against white. Its account places the public debut of Suprematism in Petrograd in 1915. Forma changes the shapes, spacing and color relationships. The separate type band is a contemporary design exercise."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/suprematism.svg",
+   "alt": "A tilted vermilion plane hangs above a deep blue half circle. A thin ochre bar passes between them. Smaller dark marks stop short of the canvas edges."
+  },
+  "description": "A wide red plane and a smaller blue half circle appear to float. A narrow ochre bar divides the pale space between them. Follow its tips to see the small gaps that keep the shapes apart."
  }
 ]

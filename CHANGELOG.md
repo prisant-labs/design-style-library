@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Four more guides with editable layers
+
+- Hide the dates on a library checkout card, isolate the ribs of a Victorian conservatory, read a fictional nautical chart without its blue tints or test the gaps between floating shapes in Suprematism.
+- Open each drawing in Open layers to compare edits with the original. Four new comparisons in Look twice connect these studies to an apothecary label, Prairie School architecture, a GIS map and a Sachplakat poster.
+
+### Draw a frame, align parts and set type
+
+- Follow a tubular steel frame, line up the five parts of an exploded compass, fit three headlines to a common width and separate interface states with two colors.
+- Each new guide includes an editable SVG, a source note, an exercise and a comparison with another guide.
+
+### Four illustrated guides
+
+- Explore a Gothic Revival side chair, an architectural cutaway, Imari porcelain and grisaille with gold. Each original drawing has an editable SVG, a museum reference, a comparison and a hands-on exercise.
+- Hide the section line in the house or the red decoration on the jar. In the pear study, hide the gold leaf to see the gray values underneath.
+
 ### Find a worked example
 
 - **Discover** links to every style with a set of five pictures. Use the **Five examples** filter in the library to narrow these guides by medium, mood or color. Open a picture to start at the examples.

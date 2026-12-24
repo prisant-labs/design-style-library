@@ -78,18 +78,23 @@ def recovery(p, directory, width):
         task = p.locator('.projectSuggestion a')
         assert task.get_attribute('href') == '#tools/project/' + project
     assert 'Reading room' in p.inner_text('.projectSuggestion')
+    assert p.evaluate("queue[0].key") == 'gothic-chair'
+    field.fill('furniture design')
     assert p.evaluate('queue.length===0')
+    assert 'Reading room' in p.inner_text('.projectSuggestion')
     p.screenshot(path=proof / f'guide-project-{width}.png')
     task.press('Enter')
     p.locator('[data-project=interiors]').wait_for()
     p.go_back()
-    assert field.input_value() == 'furniture'
+    assert field.input_value() == 'furniture design'
     field.fill('Gothic Revival')
+    assert p.evaluate("queue[0].key") == 'gothic-chair'
+    field.fill('Impressionism')
     assert not p.locator('.projectSuggestion,.spelling').count()
     assert p.evaluate('!queue.length')
     p.locator('.empty [data-act=lookup]').press('Enter')
     p.wait_for_selector('#indexRows')
-    assert p.input_value('#query') == 'Gothic Revival'
+    assert p.input_value('#query') == 'Impressionism'
     assert p.evaluate('document.activeElement.id') == 'query'
 
 

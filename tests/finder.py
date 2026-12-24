@@ -5,6 +5,7 @@ import json
 import sys
 
 from playwright.sync_api import sync_playwright
+from guide_counts import GUIDE_COUNT, PICTURE_COUNT
 
 remote = len(sys.argv) > 1
 base = sys.argv[1].rstrip('/')+'/' if remote else Path.cwd().as_uri()+'/'
@@ -98,7 +99,7 @@ with sync_playwright() as pw:
         choose(file)
         ready()
         assert not p.evaluate('window.FORMA_DETAILS') and p.url.endswith('#picture')
-        assert p.locator('#picResults progress').get_attribute('max') == '715'
+        assert p.locator('#picResults progress').get_attribute('max') == str(PICTURE_COUNT)
         p.locator('[data-act=findLens][data-id=form]').click()
         assert keys()[0] == 'night-rain'
         initial = colors()
@@ -149,7 +150,7 @@ with sync_playwright() as pw:
         assert secret not in p.evaluate("JSON.stringify([history.state,location.href,localStorage])")
         button('reset').click()
         p.select_option('#picScope','guides')
-        assert p.locator('#picResults progress').get_attribute('max') == '174'
+        assert p.locator('#picResults progress').get_attribute('max') == str(GUIDE_COUNT)
         p.locator('#picResults .flowMore button').click()
         assert len(keys()) == 36
         p.locator('#picResults .flowTop input').check()
@@ -182,7 +183,7 @@ with sync_playwright() as pw:
                 ready()
             assert p.url.endswith('#picture/'+d['id']) and p.inner_text('#picCue') == d['regions'][0]['note']
             assert p.locator('.picCredit a').get_attribute('href') == works[d['key']]['url']
-            assert p.locator('#picResults progress').get_attribute('max') == '714'
+            assert p.locator('#picResults progress').get_attribute('max') == str(PICTURE_COUNT - 1)
             first = keys()
             button('area', '1').click()
             assert keys() != first

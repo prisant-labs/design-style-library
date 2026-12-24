@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys,json
+from guide_counts import GUIDE_COUNT, PICTURE_COUNT
 folder=Path('_local/verification')
 folder.mkdir(parents=True,exist_ok=True)
 remote=len(sys.argv)>1
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
   for view in views:
    visit(view)
    shot('v-'+view)
-   assert results()==(715 if view=='wall' else 174)
+   assert results()==(PICTURE_COUNT if view=='wall' else GUIDE_COUNT)
    assert not errors,errors
   visit('directory')
   pg.keyboard.press('/')
@@ -69,14 +70,14 @@ with sync_playwright() as pw:
   tap('like','cabinet')
   assert keys()[0]=='cabinet'
   tap('reset')
-  assert results()==174
+  assert results()==GUIDE_COUNT
   tap('savedViews')
   tap('restore','0')
   assert set(keys())==set(k)
   tap('reset')
   tap('source','all')
   tap('switch','Hue|Blue')
-  assert 0<results()<715
+  assert 0<results()<PICTURE_COUNT
   tap('reset')
   tap('source','works')
   assert results()==601

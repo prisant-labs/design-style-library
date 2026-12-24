@@ -1738,5 +1738,701 @@
         71
       ]
     }
+  },
+  "gothic-chair": {
+    "alt": "A walnut-colored chair with three pointed openings and a green seat stands in slanting sunlight on a rust-colored rug.",
+    "svg": "5c784aa9e4cf5a51aa20f498b848cae3af116d12eabc5acb3719d1e056c9ff3d",
+    "cover": "a24b95b600283fef6cb6f0cf67d58d561c07ac8a3e6c91288d1ff01b2f00c969",
+    "signal": {
+      "tone": [
+        1,
+        -4,
+        5,
+        32,
+        11,
+        5,
+        13,
+        36,
+        -1,
+        -21,
+        -20,
+        1,
+        6,
+        -27,
+        -30,
+        -6
+      ],
+      "edge": [
+        3,
+        7,
+        8,
+        4,
+        3,
+        10,
+        11,
+        4,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        7,
+        5
+      ],
+      "angle": [
+        45,
+        10,
+        8,
+        30,
+        3,
+        4
+      ],
+      "texture": [
+        148,
+        57,
+        19,
+        19,
+        77
+      ]
+    }
+  },
+  "architectural-cutaway": {
+    "alt": "A coral section line cuts through a blue hillside house at dusk. An easel and worktable stand above a sofa and bookcase.",
+    "svg": "8b7afd660208768faec2a20ac26728a4318f6b906c45e857f1a1ab529199cd2d",
+    "cover": "4b6dbe662a78638927a99e8ecdeaa2cc27244746f46b120bf27f49ff56787c7d",
+    "signal": {
+      "tone": [
+        -12,
+        -13,
+        -2,
+        -18,
+        -2,
+        33,
+        29,
+        -9,
+        -4,
+        40,
+        20,
+        -18,
+        -19,
+        7,
+        -2,
+        -29
+      ],
+      "edge": [
+        3,
+        4,
+        4,
+        1,
+        4,
+        15,
+        12,
+        3,
+        4,
+        15,
+        12,
+        3,
+        3,
+        8,
+        7,
+        0
+      ],
+      "angle": [
+        34,
+        11,
+        14,
+        30,
+        5,
+        5
+      ],
+      "texture": [
+        78,
+        44,
+        18,
+        21,
+        59
+      ]
+    }
+  },
+  "imari-porcelain": {
+    "alt": "Cobalt leaves and vermilion blossoms fill a pale panel on a rounded jar. Short floral repeats narrow toward the sides and bend around the shoulder.",
+    "svg": "28f72dea9cf01ecadcb2d14dc4c1320cbdb832941460a6eb2030b592f95215d0",
+    "cover": "41c8c342a9e09c11b0d2ab946453dfce0a78bd788631ed1bf513daa58b291695",
+    "signal": {
+      "tone": [
+        -23,
+        4,
+        6,
+        -11,
+        -16,
+        35,
+        29,
+        -10,
+        -12,
+        33,
+        28,
+        -14,
+        -26,
+        4,
+        0,
+        -27
+      ],
+      "edge": [
+        1,
+        7,
+        7,
+        1,
+        1,
+        13,
+        15,
+        1,
+        1,
+        13,
+        15,
+        1,
+        1,
+        12,
+        12,
+        1
+      ],
+      "angle": [
+        22,
+        16,
+        14,
+        34,
+        7,
+        7
+      ],
+      "texture": [
+        79,
+        56,
+        18,
+        20,
+        66
+      ]
+    }
+  },
+  "grisaille-gold": {
+    "alt": "A gray pear rests on folded fabric in an arched stone niche. One gold leaf curves to the right of its stem.",
+    "svg": "fe5053068f7893727758f6d3e0818d2e90520d8dfdcbd5fbd03d13ef4fcb15c1",
+    "cover": "321138f110e338e4546801d630b194707668def3e8356986a3236acdee1cbe31",
+    "signal": {
+      "tone": [
+        -9,
+        -20,
+        -5,
+        -10,
+        -14,
+        5,
+        -3,
+        -13,
+        -6,
+        30,
+        -4,
+        1,
+        -7,
+        38,
+        14,
+        3
+      ],
+      "edge": [
+        6,
+        6,
+        9,
+        7,
+        5,
+        4,
+        4,
+        5,
+        6,
+        5,
+        4,
+        6,
+        8,
+        9,
+        7,
+        10
+      ],
+      "angle": [
+        30,
+        18,
+        14,
+        24,
+        6,
+        7
+      ],
+      "texture": [
+        95,
+        48,
+        15,
+        17,
+        8
+      ]
+    }
+  },
+  "tubular-seating": {
+    "alt": "A bright steel frame bends from the floor up under an orange canvas seat, then rises behind the backrest. The open side reveals the entire support path.",
+    "svg": "697d2912fbcff3b1b442e3f78373023424367a0bc1f7be67fa58bc98516db046",
+    "cover": "f615d08316100e09bd7a6a2fea267878fa74ff6f2a93b39d289f05a6e22b43f0",
+    "signal": {
+      "tone": [
+        31,
+        -1,
+        -15,
+        26,
+        29,
+        -30,
+        -33,
+        4,
+        16,
+        -24,
+        -23,
+        6,
+        -2,
+        -5,
+        2,
+        19
+      ],
+      "edge": [
+        1,
+        4,
+        12,
+        4,
+        2,
+        9,
+        8,
+        6,
+        8,
+        12,
+        12,
+        4,
+        3,
+        7,
+        7,
+        2
+      ],
+      "angle": [
+        19,
+        17,
+        24,
+        28,
+        7,
+        6
+      ],
+      "texture": [
+        171,
+        61,
+        14,
+        15,
+        60
+      ]
+    }
+  },
+  "exploded-axonometric": {
+    "alt": "A compass lid, glass, needle, dial and case float above one another. Three dashed guides connect the five parallel planes.",
+    "svg": "c00a906d3c13532f5a35f43b0c1a32baf96a39f6462a95a0bcf32b59f0fa5649",
+    "cover": "9c3e0a45798c9440465ef14b53a0b6cfcf979a621aa3401455552fe25766be19",
+    "signal": {
+      "tone": [
+        11,
+        -24,
+        -25,
+        17,
+        15,
+        4,
+        -1,
+        11,
+        14,
+        3,
+        4,
+        11,
+        11,
+        -31,
+        -37,
+        16
+      ],
+      "edge": [
+        5,
+        10,
+        10,
+        1,
+        2,
+        8,
+        9,
+        5,
+        3,
+        11,
+        10,
+        5,
+        5,
+        7,
+        8,
+        2
+      ],
+      "angle": [
+        17,
+        10,
+        18,
+        42,
+        7,
+        6
+      ],
+      "texture": [
+        206,
+        59,
+        17,
+        19,
+        37
+      ]
+    }
+  },
+  "wood-type-broadside": {
+    "alt": "A cream broadside sets BOOK, MARKET and SATURDAY in three dark lines. Each line spans the same width. The letterforms grow narrower as the words grow longer.",
+    "svg": "7028b5ca4e3e9f4d973c9f716b2f1b42522a87a94282f4fd2ffbe9cbae70547c",
+    "cover": "f56f5aeca6e510ca7fbc525301c5c30304a5115e1dfcabf697b8ec3760251ef7",
+    "signal": {
+      "tone": [
+        1,
+        1,
+        3,
+        9,
+        -0.0,
+        -9,
+        -11,
+        -5,
+        4,
+        -11,
+        -11,
+        3,
+        15,
+        9,
+        -0.0,
+        3
+      ],
+      "edge": [
+        5,
+        5,
+        6,
+        5,
+        6,
+        6,
+        7,
+        6,
+        7,
+        9,
+        8,
+        6,
+        7,
+        7,
+        7,
+        5
+      ],
+      "angle": [
+        44,
+        9,
+        6,
+        32,
+        4,
+        5
+      ],
+      "texture": [
+        150,
+        72,
+        43,
+        46,
+        59
+      ]
+    }
+  },
+  "desktop-patterns": {
+    "alt": "A two-color desktop window shows a lighthouse against a checkerboard dusk. A check and dark field identify Dusk. A lock and striped edges mark Night as unavailable.",
+    "svg": "a123d555e660563404737c27d0109ea3244e376d12afdd9aef45db545279da90",
+    "cover": "de1289829e94dd12a6690f51af65187062cd239568bd47b3d3eef3955d2abbdc",
+    "signal": {
+      "tone": [
+        -6,
+        -4,
+        -1,
+        -3,
+        -2,
+        3,
+        6,
+        5,
+        -12,
+        -20,
+        9,
+        12,
+        1,
+        1,
+        7,
+        3
+      ],
+      "edge": [
+        6,
+        8,
+        7,
+        6,
+        4,
+        5,
+        6,
+        6,
+        6,
+        5,
+        9,
+        7,
+        7,
+        7,
+        6,
+        5
+      ],
+      "angle": [
+        35,
+        1,
+        10,
+        53,
+        1,
+        1
+      ],
+      "texture": [
+        133,
+        79,
+        51,
+        37,
+        15
+      ]
+    }
+  },
+  "library-checkout": {
+    "alt": "An ivory slip rests on a teal book. Atlas of Tides sits above two ruled columns. Seven dark dates precede a circled red one. Two boxes remain empty.",
+    "svg": "ec20e98c46ce7fd558c78ae38cdf3f995fa73f276ac7dc6ffe9fc97d18c823f3",
+    "cover": "444618a1ac400c517470643692f237c48cfa921b31ee66bfa91c161893e7ba86",
+    "signal": {
+      "tone": [
+        -25,
+        3,
+        12,
+        -16,
+        -20,
+        25,
+        27,
+        -10,
+        -21,
+        29,
+        27,
+        -9,
+        -26,
+        15,
+        8,
+        -18
+      ],
+      "edge": [
+        5,
+        7,
+        7,
+        4,
+        6,
+        10,
+        9,
+        5,
+        6,
+        7,
+        7,
+        5,
+        5,
+        8,
+        5,
+        5
+      ],
+      "angle": [
+        36,
+        9,
+        11,
+        36,
+        3,
+        4
+      ],
+      "texture": [
+        152,
+        82,
+        18,
+        19,
+        55
+      ]
+    }
+  },
+  "victorian-conservatory": {
+    "alt": "A tall iron and glass dome rises above low wings in evening light. Straight uprights bend inward overhead. Palms and slanted reflections cross the panes.",
+    "svg": "3b9a747442846fc98dc2dec7c101beb75fd1cb9086c6ede983b6edaa69c9c6e7",
+    "cover": "8201844a5bffd5bd884b8db2f045ebf468dca0b82aa16ff1898ac3efa3125de0",
+    "signal": {
+      "tone": [
+        25,
+        17,
+        17,
+        29,
+        34,
+        -8,
+        -3,
+        32,
+        -22,
+        -26,
+        -24,
+        -26,
+        -31,
+        8,
+        8,
+        -31
+      ],
+      "edge": [
+        1,
+        7,
+        7,
+        1,
+        5,
+        10,
+        10,
+        4,
+        8,
+        9,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        28,
+        16,
+        13,
+        30,
+        6,
+        7
+      ],
+      "texture": [
+        135,
+        57,
+        23,
+        27,
+        70
+      ]
+    }
+  },
+  "nautical-chart": {
+    "alt": "An invented coastline and an offshore bank have two blue bands. The labels 5 and 10 interrupt the contour lines. Tilted figures sit between them. The chart is fictional and unsuitable for navigation.",
+    "svg": "4f036ba08a84f585dd8cfa66f8a9111b2679c61eb6dc414ff61bd8a541f54cba",
+    "cover": "413cec5021068f6b49f7e8a2dec348495db4254482a554476687dbbf99f0e054",
+    "signal": {
+      "tone": [
+        -4,
+        -4,
+        19,
+        10,
+        -22,
+        9,
+        22,
+        17,
+        -19,
+        -19,
+        -1,
+        -8,
+        -18,
+        -6,
+        10,
+        14
+      ],
+      "edge": [
+        13,
+        11,
+        4,
+        9,
+        6,
+        6,
+        4,
+        6,
+        4,
+        4,
+        4,
+        6,
+        5,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        30,
+        11,
+        15,
+        35,
+        5,
+        5
+      ],
+      "texture": [
+        216,
+        37,
+        18,
+        23,
+        46
+      ]
+    }
+  },
+  "suprematism": {
+    "alt": "A tilted vermilion plane hangs above a deep blue half circle. A thin ochre bar passes between them. Smaller dark marks stop short of the canvas edges.",
+    "svg": "3243507cf4cdf268e4c186c16dd4dd5e4d97d01e3d5d77870d8fa0a0dc37c9a4",
+    "cover": "8acf5f7ded18ad75c72b5c1d5d098e379136d72b1f8c616f6a8bbda26bf38455",
+    "signal": {
+      "tone": [
+        16,
+        10,
+        14,
+        10,
+        5,
+        -34,
+        -10,
+        7,
+        5,
+        -24,
+        -33,
+        -5,
+        17,
+        15,
+        -8,
+        14
+      ],
+      "edge": [
+        1,
+        8,
+        2,
+        5,
+        7,
+        4,
+        11,
+        7,
+        4,
+        10,
+        10,
+        16,
+        0,
+        4,
+        10,
+        3
+      ],
+      "angle": [
+        24,
+        23,
+        36,
+        10,
+        3,
+        5
+      ],
+      "texture": [
+        210,
+        60,
+        8,
+        8,
+        47
+      ]
+    }
   }
 }
