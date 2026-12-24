@@ -463,3 +463,14 @@ dialog.pfDock{
 @container (max-width:380px){
  .pfSwitch a,.pfSwitch button{padding-inline:4px}
 }
+.pfDetailPair{margin:12px 0;color:var(--ink)}
+.pfDetailPair summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600;line-height:1.35}
+.pfDetailPair[open] summary{margin-bottom:10px}
+.pfDetailPair summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pfDetailViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;max-width:460px}
+.pfDetailViews figure{margin:0;min-width:0}
+.pfDetailViews figure>div{position:relative;overflow:hidden;background:var(--soft);border-radius:6px}
+.pfDetailViews img{display:block;position:absolute;max-width:none;height:auto}
+.pfDetailViews figcaption{font-size:15px;line-height:1.35;margin-top:6px}
+.pfDetailViews b{display:block}
+.pfDetailViews small{grid-column:1/-1;line-height:1.4}

@@ -461,6 +461,65 @@ const profiles=(()=>{
   }
   $('.pfExampleNote',box).innerHTML='<small>'+roles[entry.key][1]+'</small><h3>'+e(entry.title)+'</h3><p>'+e(entry.caption)+'</p>'+
    '<span class="pfImageAlt">'+e(entry.alt)+'</span><small>'+e(entry.credit||set.credit)+' · '+e(entry.rights||set.rights)+'</small>'
+  detailPair(box,set,role)
+ }
+ // Selected pairs differ by a small mark. Crop both originals to the same window on request.
+ // Coordinates are percentages of the full picture from its left and top edges.
+ const closeups={
+  manual:['the part number',53.4,57.4,11.5,17.4,'Step 3','Step 2'],
+  filete:['the shadow',22,31,20,32,'Shadow fills the gap','Green shows through'],
+  marquetry:['the grain',29,46,20,20,'Upright lines','Diagonal lines'],
+  illuminate:['the text after the initial',41,20,15.1,12.4,'An extra F','The o follows the initial'],
+  'punch-card':['the zero column',31.65,18,9.55,19,'No opening','Slot on row zero'],
+  panel:['the dial',17.75,60,30.5,21,'No unit','Revolutions per minute']
+ }
+ function detailPair(box,set,role){
+  $('.pfDetailPair',box)?.remove()
+  const spec=closeups[key]
+  if(!Array.isArray(spec)||descriptionFirst.has(key)||!['miss','repair'].includes(role))return
+  const [label,x,y,w,h,miss,repair]=spec
+  const id=key
+  const compare=document.createElement('details')
+  compare.className='pfDetailPair'
+  compare.innerHTML='<summary>Compare '+e(label)+'</summary>'
+  const status=document.createElement('div')
+  status.setAttribute('role','status')
+  compare.append(status)
+  compare.ontoggle=()=>{
+   if(!compare.open||compare.querySelector('figure'))return
+   const parts=['miss','repair'].map(k=>set.examples.find(v=>v.key===k))
+   if(parts.some(v=>!v))return
+   const credits=parts.map(v=>(v.credit||set.credit)+' · '+(v.rights||set.rights))
+   const body=document.createElement('div')
+   body.className='pfDetailViews'
+   status.textContent='Loading details…'
+   let loaded=0
+   parts.forEach((part,i)=>{
+    const figure=document.createElement('figure')
+    const title=roles[part.key][0]
+    const difference=i?repair:miss
+    figure.innerHTML='<div style="aspect-ratio:'+1.5*w+'/'+h+'"></div><figcaption><b>'+title+'</b> '+e(difference)+'</figcaption>'
+    const image=new Image()
+    image.alt=''
+    image.style.cssText='width:'+10000/w+'%;left:'+-100*x/w+'%;top:'+-100*y/h+'%'
+    image.onload=()=>{
+     if(++loaded===2&&body.isConnected)status.textContent=''
+    }
+    image.onerror=()=>{
+     if(!body.isConnected)return
+     body.remove()
+     status.textContent='Detail unavailable. Close and reopen to try again.'
+    }
+    figure.firstElementChild.append(image)
+    body.append(figure)
+    image.src='assets/examples/'+id+'/'+part.key+'.webp'
+   })
+   const note=document.createElement('small')
+   note.textContent=credits[0]===credits[1]?credits[0]:'Miss · '+credits[0]+' / Repair · '+credits[1]
+   body.append(note)
+   compare.append(body)
+  }
+  $('.pfExampleNote',box).after(compare)
  }
  function chooseExample(id){
   if(!validExample(id))return

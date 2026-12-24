@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Compare small changes at the same scale
+
+- In Marquetry, Filete porteño, Technical manual and three other guides, choose **Miss** or **Repair** and expand **Compare**. Two enlarged details show exactly where a line, letter, shadow or number changed. Only opening the comparison requests the other picture.
+
 ### Keep filter choices in reach
 
 - When you choose a filter on a short screen, the checkbox stays in view. The phone filter sheet leaves enough room to tab past its bottom button. Closing the sheet returns focus to Filters, even after a change. Switching between the sidebar and sheet keeps a keyboard route into the filters.
