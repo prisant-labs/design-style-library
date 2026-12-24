@@ -60,7 +60,7 @@
       {
         "key": "transfer",
         "title": "Pocket edition",
-        "caption": "The F takes the space the photograph occupied. When Forum Hall wraps onto a second line, the date still has its own column.",
+        "caption": "The F takes the place of the stair. On the left phone, East wing falls below Forum Hall while 28.08 keeps its own column.",
         "alt": "Two mobile screens for Form Forum. A large red F heads the program. The second screen aligns times for three talks under the date."
       },
       {
@@ -205,7 +205,7 @@
       {
         "key": "anchor",
         "title": "Read the spiral",
-        "caption": "The large view shows the opening. Two small studies separate the spiral and the texture of a ridge. The bar suggests scale without giving a measurement.",
+        "caption": "The large view shows the opening. Two small studies separate the spiral and the texture of a ridge. The bar is decorative. It gives no measurement.",
         "alt": "Cream and rust striped spiral shell on ivory paper with a top view, a circular detail and an unlabeled scale bar.",
         "credit": "Forma contributors · AI-generated interpretation"
       },
@@ -219,14 +219,14 @@
       {
         "key": "transfer",
         "title": "The feather tin",
-        "caption": "A diagonal feather fits the long lid. The smaller studies tuck beside its narrow end and keep the silhouette clear. The marks are decorative.",
+        "caption": "A diagonal feather fits the long lid. The smaller studies tuck beside its narrow end and keep the silhouette clear. The marks are decorative and give no measurement.",
         "alt": "A cream tin on teal cloth with a large illustrated blue feather, three small feathers and an unnumbered rule.",
         "credit": "Forma contributors · AI-generated interpretation"
       },
       {
         "key": "miss",
         "title": "Three equal voices",
-        "caption": "The equal sizes work for a comparison. For a plate about the gold leaf, its neighbors compete for the first look.",
+        "caption": "Equal sizes make comparison easy. If the ochre leaf is the subject, its neighbors compete for the first look.",
         "alt": "Three fan-shaped leaves in ochre, green and orange, similar in size, arranged in a single row. The caption says not to scale."
       },
       {
@@ -456,6 +456,348 @@
         "title": "Shift the color boundary",
         "caption": "Move the split down one mark. The frame now holds six yellow marks and the outline of the beam stays the same.",
         "alt": "The same enlarged beam. The outlined cell is entirely yellow, with the first cyan row just below it."
+      }
+    ]
+  },
+  "wood": {
+    "rule": "Crop a large shape at the edge. Keep a distant object small enough to see the space between them.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Across the river",
+        "caption": "Start with the grooves in the trunk. Follow the thin twig to the right, then look down to the tiny boats. How far away do they seem?",
+        "alt": "A dark flowering branch enters from the left above three boats, low blue hills and a small orange sun.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Under the umbrella",
+        "caption": "The umbrella crosses two edges of the picture. Compare the width of one panel with the length of a boat below it.",
+        "alt": "A close red umbrella cuts across the top right corner of a dark teal harbor. Fine rain falls over small boats and a pale moon.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A landscape in folds",
+        "caption": "The pine fills the narrow end of the paper on the right. Follow its lowest branch toward the sailboat across the folds.",
+        "alt": "An open paper fan on blue cloth. An indigo pine extends across the curved paper above a single small sail and a vermilion sun.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Two small circles",
+        "caption": "The lantern and the sun compete for attention. Compare the lantern with the nearest sail. There is little difference in size.",
+        "alt": "A small hanging paper lantern at upper left and a red sun at upper right over three boats on a sheltered bay."
+      },
+      {
+        "key": "repair",
+        "title": "Bring the lantern closer",
+        "caption": "Enlarge the lantern until its left edge disappears. Its lower fringe now reaches past the nearest boat. The boats and hills have stayed put.",
+        "alt": "A much larger orange lantern extends off the left side. The same small boats sit against the distant hills."
+      }
+    ]
+  },
+  "cyano": {
+    "rule": "Keep one edge sharp against the blue. Use softer marks to suggest what lifts away from the paper.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Stem and shadow",
+        "caption": "Follow one bright stalk to the tiny seed heads. A paler, softer stalk behind it hints at a gap above the paper in this simulated print.",
+        "alt": "A finely divided white plant silhouette spreads from the lower left across mottled deep blue. Pale blurred stems cross behind it.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Where the lace turns",
+        "caption": "Trace the loops below the three bobbins. The little openings disappear as the lace curls up, then come back where the ribbon flattens.",
+        "alt": "Three white bobbins and a thin thread float above a lace border. The raised portion of the lace fades into a blue haze.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "On the cover",
+        "caption": "Start with the veins on the broad leaf. The cover weave is visible even where the far leaf turns hazy. The two textures play different roles.",
+        "alt": "A blue cloth notebook with a stitched spine and pale skeletal leaves, some sharp and others translucent, lies on a wooden table.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A soft outline everywhere",
+        "caption": "Try to count the narrow leaflets near the center. The same blur affects the nearest frond and the ones behind it.",
+        "alt": "Three hazy fronds lie behind a larger diagonal white frond. The edges of all four are soft."
+      },
+      {
+        "key": "repair",
+        "title": "One edge in focus",
+        "caption": "Bring only the long diagonal frond into focus. The slivers of blue between leaflets separate its two rows from the background.",
+        "alt": "A crisp white frond runs up to the right. Each narrow leaflet has a pointed tip against the softer background fronds."
+      }
+    ]
+  },
+  "googie": {
+    "rule": "Aim a rising edge at a distant sign. Keep a row of windows or stripes level beneath it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A sign across the gap",
+        "caption": "Follow the red canopy from left to right. Its tip stops short of the star, but the diagonal carries your eye across the gap.",
+        "alt": "A desert diner with long level windows. Three red V supports hold a canopy that points toward a turquoise starburst.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "The other direction",
+        "caption": "Read the row of yellow doors from right to left. The roof lifts away from the doors until it meets the diving tower.",
+        "alt": "A coral and cream roof rises to the left above a row of yellow poolside doors. A red star tops a teal diving platform.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A tabletop skyline",
+        "caption": "The diner canopy becomes a coral fin above a radio. The straight brass grille gives you the same horizontal reference as the windows.",
+        "alt": "Ivory tabletop radio with two turquoise dials. A long red fin sweeps upward to a chrome star ornament.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Separate sign and roof",
+        "caption": "Trace the yellow roof edge past the last window. The line runs into the pole well below the star.",
+        "alt": "A night view of a pavilion with a level coral canopy. A high eight-pointed star stands on a separate pole to its right."
+      },
+      {
+        "key": "repair",
+        "title": "Meet the star",
+        "caption": "Lift the right tip of the canopy. Its upper edge now leads to the star. Compare it with the level windows and the unchanged supports.",
+        "alt": "The same pavilion with a coral roof rising to the star. Three V supports and a low horizontal window grid stay in place."
+      }
+    ]
+  },
+  "news": {
+    "rule": "Reserve blackletter for the paper’s name. Use a heavy serif for the lead story and keep the picture and caption together.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional newspaper with original illustrations.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A morning edition",
+        "caption": "The double rule separates the paper’s name from the news. The narrower column holds the lead. The wider one gives the glasshouse and its caption room to sit together.",
+        "alt": "The Lantern, 12 June. A headline reads “Glasshouse opens at dawn” beside a line drawing of a domed glasshouse and palms. The caption names the east entrance."
+      },
+      {
+        "key": "variation",
+        "title": "An evening extra",
+        "caption": "Swap the columns to let the lily lead. The red Extra flag cuts the space for the nameplate, but the same two rules still mark where the story begins.",
+        "alt": "A stack of small newspapers with The Lantern in blackletter beside a red Extra flag. A white water lily on dark water faces the headline “One night in bloom”."
+      },
+      {
+        "key": "transfer",
+        "title": "In the reader",
+        "caption": "Shorten the running head to “Dawn opening”. In one column, keep the full headline, byline and date together above the dome.",
+        "alt": "A reader screen headed The Lantern and Dawn opening. Under “Glasshouse opens at dawn”, the Garden Desk byline and 12 June share a line. A wide detail shows the dome."
+      },
+      {
+        "key": "miss",
+        "title": "Two names on one page",
+        "caption": "Read the first two lines aloud. “Orchard fair” repeats the ornate strokes of The Lantern, so the story can pass for a second nameplate.",
+        "alt": "The Lantern and Orchard fair both appear in large blackletter above a Market Desk story and a drawing of two pears."
+      },
+      {
+        "key": "repair",
+        "title": "A distinct story title",
+        "caption": "Switch just “Orchard fair” to a heavy serif. Only the paper’s name keeps the ornate strokes. The headline shares shapes with the story below.",
+        "alt": "The Lantern stays in blackletter. Orchard fair now appears in a heavy serif above the same byline, pear drawing and story."
+      }
+    ]
+  },
+  "term": {
+    "rule": "Align commands at a prompt, indent their answers and leave a single solid cursor where the next command begins.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional displays and instruments.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Plot the ridge",
+        "caption": "Read down from PLOT RIDGE to the indented reply, 24 ROWS. The next prompt ends in a solid block, even with a large plot sharing the screen.",
+        "alt": "Green letters on a dark terminal show PLOT RIDGE, then 24 ROWS. A block cursor sits to the left of a wireframe mountain. The bottom keys read PLOT RIDGE, TURN and CLEAR."
+      },
+      {
+        "key": "variation",
+        "title": "An amber instrument",
+        "caption": "Follow the left edge of FIND KITE and TRACK. Each command has a matching key below the scan, and each answer starts two character spaces past its prompt.",
+        "alt": "An amber display shows FIND KITE, BEACON 04, TRACK and IN RANGE beside a circular sweep. Three physical keys below read FIND KITE, TRACK and HOME."
+      },
+      {
+        "key": "transfer",
+        "title": "A lunar kiosk",
+        "caption": "Match OPEN MOON and ZOOM in the transcript to the touch targets below. The screen keeps both steps visible beside the enlarged moon.",
+        "alt": "A blue kiosk screen shows OPEN MOON, NORTH VIEW, ZOOM and SCALE 2X beside a cratered moon. Touch targets read OPEN MOON, ZOOM and RESET."
+      },
+      {
+        "key": "miss",
+        "title": "Three places to type",
+        "caption": "Count the solid blocks. Two linger on commands that already have replies, so the open prompt looks just like the finished ones.",
+        "alt": "Three green block cursors follow FIND KITE, the mistyped TARK and an empty prompt. UNKNOWN TARK appears beside the TRACK key."
+      },
+      {
+        "key": "repair",
+        "title": "One waiting prompt",
+        "caption": "Remove the two old blocks. The blank prompt now carries the only cursor. UNKNOWN TARK keeps the failed input visible so you can compare it with TRACK.",
+        "alt": "The same display keeps the FIND KITE and TARK history. Only the last, empty prompt has a block cursor. The key to the right says TRACK."
+      }
+    ]
+  },
+  "new-wave-typo": {
+    "rule": "Tilt one word on a band of color. Keep the smaller details on a level line so the reader can find them quickly.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional event graphics and merchandise.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The poster breaks its grid",
+        "caption": "Follow the grid behind OFF. The violet band carries GRID uphill and off both edges, but the date, hall and opening time still follow one horizontal rule.",
+        "alt": "A yellow poster reads OFF GRID. The second word rises across a violet band. Registration marks sit at the edges. The bottom line reads 08 Oct, East Hall, Doors 18.00."
+      },
+      {
+        "key": "variation",
+        "title": "Stress the second syllable",
+        "caption": "Keep the lowercase “re” upright. The upward slant and change to capitals put the stress on SET. The Type Lab credit follows the tote’s bottom seam.",
+        "alt": "A canvas tote has dark lowercase re above yellow SET on a tilted violet band. Type Lab sits straight below. Two handles rise out of the frame."
+      },
+      {
+        "key": "transfer",
+        "title": "The stage schedule",
+        "caption": "Push UP across the lower edge of NEXT. The times in the other column still line up, so you can scan the order without following the tilt.",
+        "alt": "A dark stage display reads NEXT UP, with UP tilted on pink. Stage Two lists Echo at 19.00, Flux at 20.00 and Blur at 21.00 in one upright column."
+      },
+      {
+        "key": "miss",
+        "title": "The date rides uphill",
+        "caption": "The event details copy the tilt of STEP. Follow the time across to the venue and watch the gap above the letters shrink to almost nothing.",
+        "alt": "A pink and violet Side Step dance card. The words 12 May, 18.30 and Hall Six climb diagonally across a yellow strip between two horizontal rules."
+      },
+      {
+        "key": "repair",
+        "title": "A level line for the facts",
+        "caption": "Rotate only the small line back to horizontal. The date, time and hall now sit evenly between the rules. STEP keeps its tilt.",
+        "alt": "The same dance card with STEP still at an angle. 12 May, 18.30 and Hall Six now share one horizontal line between the rules."
+      }
+    ]
+  },
+  "y2k": {
+    "rule": "Give one reflective sphere a set of elliptical tracks. Stretch the headline and leave the controls level.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A night relay",
+        "caption": "Look at the slant of Relay and the long white glint on the sphere. The run distance and start time sit on a straight line below.",
+        "alt": "An italic Relay poster with one silver-blue sphere inside thin orbits. The night run is 5 km and starts at 21:00."
+      },
+      {
+        "key": "variation",
+        "title": "The tide display",
+        "caption": "Follow the white ring across the blue sphere. It disappears behind the far edge and comes forward again above the water.",
+        "alt": "A glossy blue orb hangs above a dark coast. Tide leans over two rows showing high water at 21:15 and low water at 03:40."
+      },
+      {
+        "key": "transfer",
+        "title": "A boarding pass",
+        "caption": "Shrink the orbit to fit the top of the pass. Gate, row and seat keep regular widths in a plain strip beneath it.",
+        "alt": "A lilac flight ticket with a mirrored violet sphere, a plane on the stub and separate fields for gate 07, row 12 and seat 04."
+      },
+      {
+        "key": "miss",
+        "title": "Buttons on the orbit",
+        "caption": "Read the three route names in order. The center button follows the arc, so your eyes have to climb and drop again.",
+        "alt": "Under the italic word Routes, the selected Central button sits high above the North and South buttons."
+      },
+      {
+        "key": "repair",
+        "title": "Level the route names",
+        "caption": "Place all three buttons on one line. The curved tracks stay visible above them, and Central keeps its dark fill.",
+        "alt": "The same route selector with North, Central and South aligned across the bottom beneath the chrome sphere."
+      }
+    ]
+  },
+  "rpg": {
+    "rule": "Group tools by use, mark one active slot and show what the choice changes. Keep the sequence in a short log.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Ridge pass",
+        "caption": "Find the ford on the map. Its number links it to the middle log entry, and the lens below shows what came into view at the gate.",
+        "alt": "Parchment map with a compass and a dotted trail from camp across a ford to a gate. A numbered log and a lens sit alongside."
+      },
+      {
+        "key": "variation",
+        "title": "A field kit",
+        "caption": "Choose between surveying and marking. The checked tab singles out ink, and the line below explains what it lets you do.",
+        "alt": "A lens and compass form one group. Ink and a quill form another. Only the ink has a check, ready to trace the route."
+      },
+      {
+        "key": "transfer",
+        "title": "The binder’s press",
+        "caption": "Look from the checked brass die to the finished cover. The eight points of the star show the result of the choice.",
+        "alt": "Leaf, star and sun dies sit beside a red leather book. The selected star appears in gold on the cover."
+      },
+      {
+        "key": "miss",
+        "title": "Two tools checked",
+        "caption": "The instruction asks for one tool. The log names the lens, but the key carries the same red frame and check.",
+        "alt": "Lens and Key both have checked red ribbons. A third slot holds a lantern. The log says the raised lens reveals the inner arch."
+      },
+      {
+        "key": "repair",
+        "title": "Keep one active slot",
+        "caption": "Remove the extra mark from the key. The single checked ribbon now agrees with the lens named in the log.",
+        "alt": "The same three tools at the gate. Only Lens has a check and red frame. The result still says the inner arch is in view."
+      }
+    ]
+  },
+  "iso": {
+    "rule": "Keep the location marker and the flat directory in sync. Give each destination a name you can find without the scene.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The island directory",
+        "caption": "Cover the island. The highlighted row still names the dome. Uncover it and match the row number to the pin above the telescope.",
+        "alt": "A grassy island holds a glasshouse, a blue observatory and a studio. A blue pin numbered 2 and the Dome row mark the same place."
+      },
+      {
+        "key": "variation",
+        "title": "A print shop",
+        "caption": "Trace the shared angle of the tables. The pin over the press and the selected label below both carry the number 2.",
+        "alt": "Cutaway studio with a drawing desk, a printing press and a drying rack. The row below selects Press between Draw and Dry."
+      },
+      {
+        "key": "transfer",
+        "title": "A folder path",
+        "caption": "Each floor adds one level to the folder path. Start at Harbor and step down to its parent, Maps, then back to Library.",
+        "alt": "Three evenly spaced platforms show books, maps and a harbor. The top pin and the highlighted Harbor row share the number 3."
+      },
+      {
+        "key": "miss",
+        "title": "The misplaced pin",
+        "caption": "The directory selects Beacon, number 2. The yellow pin points to the crane at number 3, giving you two different destinations.",
+        "alt": "A port with two boats and three numbered locations. The pin is over the crane while the row below selects the beacon."
+      },
+      {
+        "key": "repair",
+        "title": "Point to the beacon",
+        "caption": "Move only the yellow pin. It now sits over the striped tower at number 2, matching the selected Beacon row.",
+        "alt": "The same port with the pin over the striped beacon. Pier, Beacon and Crane remain in the same order, with Beacon selected."
       }
     ]
   }

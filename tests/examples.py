@@ -67,12 +67,14 @@ with sync_playwright() as pw:
         assert not requests,requests
         p.goto(base+'index.html#style/art-deco/example-miss')
         miss=example('art-deco','miss')
-        assert set(requests)=={'art-deco/miss.webp'}, requests
+        assert len(requests)==2 and requests[0].startswith('art-deco/notes.js?v='),requests
+        assert requests[1]=='art-deco/miss.webp',requests
         assert p.locator('.pfThumb').count()==4
         assert p.locator('.pfExampleChoices :focus').get_attribute('data-id')=='miss'
         p.screenshot(path=out/'examples-full.png')
         p.keyboard.press('ArrowRight')
         assert example('art-deco','repair')==miss
+        assert sum('notes.js' in r for r in requests)==1
         assert p.url.endswith('#style/art-deco/example-repair')
         p.reload()
         example('art-deco','repair')
@@ -210,6 +212,36 @@ with sync_playwright() as pw:
             assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
         assert not errors,errors[:4]
         if base.startswith('file:'):
+            # Hold the real file request so that a second guide can overtake it.
+            p.add_init_script("""
+              const insert = Element.prototype.append;
+              const saved = [];
+              Element.prototype.append = function(...nodes){
+                const s=nodes[0]
+                if(s?.src?.includes('/art-deco/notes.js')){
+                  saved.push(s)
+                  return
+                }
+                return insert.apply(this,nodes)
+              }
+              window.releaseNotes=()=>insert.call(document.head,saved.shift())
+              window.failNotes=()=>saved.shift().dispatchEvent(new Event('error'))
+            """)
+            p.goto('about:blank')
+            p.goto(base+'index.html#style/art-deco/example-repair')
+            p.wait_for_selector('.pfExamples[aria-busy=true]')
+            p.keyboard.press('Home')
+            p.evaluate('failNotes()')
+            p.locator('[data-act=pfRetry]').press('Enter')
+            p.wait_for_selector('.pfExamples[aria-busy=true]')
+            p.goto(base+'index.html#style/art-nouveau/example-variation')
+            example('art-nouveau','variation')
+            p.evaluate('releaseNotes()')
+            p.wait_for_function("!document.querySelector('script[src*=\"art-deco/notes.js\"]')")
+            example('art-nouveau','variation')
+            p.goto(base+'index.html#style/art-deco/example-miss')
+            example('art-deco','miss')
+            assert not errors,errors[:4]
             subprocess.run(['node','tools/example-proof.cjs'],check=True)
             p.goto((out/'example-review.html').resolve().as_uri())
             assert p.locator('figure').count()==len(groups)*5

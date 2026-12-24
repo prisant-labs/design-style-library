@@ -175,11 +175,38 @@ const profiles=(()=>{
  // Keep these studies out of the phone's artwork strip. Only the active WebP enters the DOM.
  const roles={anchor:['Start','First example'],variation:['Vary','Variation'],transfer:['Adapt','New medium'],miss:['Miss','Deliberate near miss'],repair:['Repair','Repair']}
  const exampleSet=k=>LIBRARY.examples?.[k]
- const exampleFor=id=>exampleSet(key)?.examples.find(v=>v.key===id)
+ const validExample=id=>exampleSet(key)&&Object.hasOwn(roles,id)
+ const notes=new Map(),loading=new Set()
+ window.FORMA_NOTES=record=>{
+  const index=exampleSet(record?.key)
+  if(!index||index.version!==record.version||!Array.isArray(record.examples))return
+  const items=record.examples
+  if(items.length!==5||!Object.keys(roles).every((id,i)=>items[i]?.key===id&&items[i].alt&&items[i].title&&items[i].caption))return
+  notes.set(record.key,record)
+ }
+ function loadNotes(id){
+  if(loading.has(id))return
+  loading.add(id)
+  const script=document.createElement('script')
+  script.src='assets/examples/'+id+'/notes.js?v='+exampleSet(id).version
+  script.onload=script.onerror=()=>{
+   script.remove()
+   loading.delete(id)
+   // A visitor can switch examples, jump to another guide or open a brief during the request.
+   if(id!==key||!showing()||!$('.pfExamples',modal))return
+   if(notes.has(id))paintExample()
+   else{
+    const box=$('.pfExamples',modal)
+    box.removeAttribute('aria-busy')
+    $('.pfExampleNote',box).innerHTML='<p>Example notes are unavailable. Keep the assets folder with this edition, then try again.</p>'+control('Retry','Retry example','','outline')
+   }
+  }
+  document.head.append(script)
+ }
  function exampleSection(g){
   const set=exampleSet(g.key)
   if(!set)return ''
-  const buttons=html(set.examples,({key:id,title},i)=>btn('pfExample','<span aria-hidden="true">0'+(i+1)+'</span>'+roles[id][0],'',id,roles[id][0]+' · '+title))
+  const buttons=html(Object.keys(roles),(id,i)=>btn('pfExample','<span aria-hidden="true">0'+(i+1)+'</span>'+roles[id][0],'',id,roles[id][1]))
   return `<section class="pfExamples" data-section="examples" aria-labelledby="pfExampleHeading">
    <div class="pfHeading"><h2 id="pfExampleHeading">${e(g.name)} in practice</h2><small>5 examples</small></div>
    <div class="pfExampleGrid">
@@ -195,20 +222,34 @@ const profiles=(()=>{
   </section>`
  }
  function paintExample(){
-  const set=exampleSet(key)
-  if(!set)return
-  const entry=exampleFor(sample)||set.examples[0]
-  const box=$('.pfExamples',modal),image=$('img',box)
-  if(box.dataset.active===entry.key)return
-  box.dataset.active=entry.key
+  if(!exampleSet(key))return
+  const box=$('.pfExamples',modal)
+  const role=sample||'anchor'
+  if(!box||box.dataset.active===role)return
+  const choices=$$('.pfExampleChoices button',box)
+  for(const b of choices)b.setAttribute('aria-pressed',b.dataset.id===role)
+  const set=notes.get(key)
+  if(!set){
+   box.setAttribute('aria-busy','true')
+   $('.pfExampleNote',box).textContent='Loading example…'
+   loadNotes(key)
+   return
+  }
+  box.removeAttribute('aria-busy')
+  const entry=set.examples.find(v=>v.key===role),image=$('img',box)
+  box.dataset.active=role
   image.alt=entry.alt
   image.src='assets/examples/'+key+'/'+entry.key+'.webp'
-  for(const b of $$('.pfExampleChoices button',box))b.setAttribute('aria-pressed',b.dataset.id===entry.key)
+  for(const [i,b] of choices.entries()){
+   const label=roles[b.dataset.id][0]+' · '+set.examples[i].title
+   b.title=label
+   b.setAttribute('aria-label',label)
+  }
   $('.pfExampleNote',box).innerHTML='<small>'+roles[entry.key][1]+'</small><h3>'+e(entry.title)+'</h3><p>'+e(entry.caption)+'</p>'+
    '<small>'+e(entry.credit||set.credit)+' · '+e(entry.rights||set.rights)+'</small>'
  }
  function chooseExample(id){
-  if(!exampleFor(id))return
+  if(!validExample(id))return
   sample=id
   paintExample()
   updateLink()
@@ -449,7 +490,7 @@ const profiles=(()=>{
   if(plate(item(id),example)){
    scene=example
    change()
-  }else if(example?.startsWith('example-')&&exampleFor(example.slice(8))){
+  }else if(example?.startsWith('example-')&&validExample(example.slice(8))){
    sample=example.slice(8)
    jump('examples')
   }
@@ -602,6 +643,6 @@ const profiles=(()=>{
   scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
-  actions:{pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
+  actions:{pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
    pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

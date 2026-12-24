@@ -25,7 +25,7 @@ Forma is a static browser application. The checked-in HTML, classic scripts, sty
 
 ## Build and data flow
 
-[The catalog guide](catalog/README.md) names the authoring files for each record type. [build.js](build.js) joins guide keys, museum references, visual measurements and editor settings. It writes the public records and browser data. The full vocabulary loads separately through [research.js](research.js) when needed. Separate generators under [tools](tools/) maintain derived assets such as gallery pages, vector drawings and the Atlas.
+[The catalog guide](catalog/README.md) names the authoring files for each record type. [build.js](build.js) joins guide keys, museum references, visual measurements and editor settings. It writes the public records and browser data. A profile requests its own generated `assets/examples/<key>/notes.js` only when a set exists. The build keeps a short rule and a version in the main catalog. [Profiles](profiles.js) checks the version, selects the current picture and ignores stale responses. The full vocabulary loads separately through [research.js](research.js) when needed. Separate generators under [tools](tools/) maintain derived assets such as gallery pages, vector drawings and the Atlas.
 
 Run `node build.js` after editing the shared shell or catalog inputs. Review changes to all three generated library pages. Run `python tests/verify.py` to check derived files without rewriting them and exercise the offline app. See [contributing](CONTRIBUTING.md) for setup and focused checks.
 

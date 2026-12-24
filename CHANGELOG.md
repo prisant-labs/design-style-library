@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### More examples, smaller initial catalog
+
+- Explore 45 new interpretations. Follow a headline from a newspaper to a phone, a rising canopy from a diner to a radio or an oversized branch from a landscape to a folding fan.
+- Examples now load notes one guide at a time. Retry missing notes without leaving the profile. Copy and share the link to a specific picture as before.
+- Clarified a wrapping location in Swiss Modernism and decorative marks in Natural History Illustration.
+
 ### Four more guides with editable layers
 
 - Hide the dates on a library checkout card, isolate the ribs of a Victorian conservatory, read a fictional nautical chart without its blue tints or test the gaps between floating shapes in Suprematism.
