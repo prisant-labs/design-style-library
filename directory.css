@@ -500,3 +500,7 @@ button.libMore{display:none}
 .fiveSketch[data-layout=shell] .fiveImage{align-self:center;height:75%;border-block:1px dashed currentColor}
 .fiveSketch[data-layout=shell] .fiveRows{font-size:3.8cqi;gap:4cqi}
 .fiveSketch[data-layout=shell] b:before{content:"> "}
+
+.libDrawer{scroll-padding-block:80px}
+#libFacets{scroll-padding-block:10px}
+#libFacets :is(input,button,summary,.lCheck){scroll-margin-block:7px}

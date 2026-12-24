@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Keep filter choices in reach
+
+- When you choose a filter on a short screen, the checkbox stays in view. The phone filter sheet leaves enough room to tab past its bottom button. Closing the sheet returns focus to Filters, even after a change. Switching between the sidebar and sheet keeps a keyboard route into the filters.
+
 ### Browse the first examples
 
 - With **Five examples** selected in Directory, turn on **Preview examples** to see the first picture and its title before opening a guide. The switch reads **Preview** on narrow screens. Switching back restores the usual covers. Search, palette filters and saved searches keep their existing meaning.

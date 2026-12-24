@@ -670,7 +670,12 @@ const library=(()=>{
   $('#libTags').innerHTML=chipsHTML()
   showList(alternatives,hints)
   sync()
-  if(resetScroll){window.scrollTo(0,0)}
+  if(resetScroll){
+   window.scrollTo(0,0)
+   // Returning to the first results must leave the chosen filter in sight on short screens.
+   const focus=document.activeElement
+   if(keep&&facetEl.contains(focus))(focus.closest('.lCheck')||focus).scrollIntoView({block:'nearest'})
+  }
  }
  function enterClues(request,navigate){
   threeClues.open({pool:filtered().list,source:sourceNames[state.source],request,navigate,lead:navigate?null:clueLead,params:encode(),
@@ -727,6 +732,11 @@ const library=(()=>{
   for(const k in state.facets)if(!facets().includes(k))delete state.facets[k]
   if(key!=='guides')state.allMoods=false
  }
+ function focusFilters(){
+  const trigger=$('.showFacets',content)
+  const next=trigger?.offsetWidth?trigger:$('#libFacets .lGroup summary',content)
+  next?.focus()
+ }
  function filterSheet(){
   const existing=$('#libFacets')
   if(existing)existing.remove()
@@ -737,7 +747,12 @@ const library=(()=>{
    if(!sheet){if(page==='library'&&view==='directory'&&!$('#libFacets',content))draw();return}
    if(view==='directory'&&page==='library')$('.libBody').prepend(sheet)
    else sheet.remove()
-   if(page==='library')window.scrollTo(0,0)
+   // A changed filter replaces the opener. Keep any focus already moved to a result.
+   const focus=document.activeElement
+   if(!modal.open&&page==='library'&&(focus===document.body||modal.contains(focus)||focus?.matches('.showFacets'))){
+    window.scrollTo(0,0)
+    focusFilters()
+   }
   },{once:true})
  }
  function chooseRow(key){
@@ -924,6 +939,8 @@ const library=(()=>{
  let resizeJob
  window.addEventListener('resize',()=>{
   clearTimeout(resizeJob)
+  const focus=document.activeElement
+  if(view==='directory'&&page==='library'&&!modal.open&&focus?.matches('#libFacets, #libFacets *, .showFacets')&&!focus.getClientRects().length)focusFilters()
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
  return {searchOptions,toGrid,read,draw,example,worked,disciplines:()=>state.facets.Discipline||[],updateMarks,focusSearch,position,toolLinks}

@@ -49,7 +49,7 @@ def main():
         "printroom", "atlas", "research", "layers", "registers",
         "transit", "cutaway", "bindery", "rooms", "paging",
         "grid_covers", "vessels", "finder", "values", "profiles",
-        "strips", "keyboard_journey", "transfers",
+        "strips", "keyboard_journey", "filter_reach", "transfers",
     )
     with ThreadPoolExecutor(max_workers=1) as pool:
         pictures = pool.submit(browser_checks, galleries)
