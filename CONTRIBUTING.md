@@ -34,6 +34,8 @@ For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial
 
 For [style profiles](profiles.js), run `python tests/profiles.py` and `python tests/paging.py`. Check the [profile copy](catalog/README.md#style-profiles), the selected gallery card during reflow, Back from Mixer, nested dialogs and resizing in both directions. Check with a long title, a vector guide and a museum study. Shared links include only a public guide key and an optional example key.
 
+For [five examples in a profile](catalog/README.md#five-examples-in-a-profile), run `python tests/examples.py`. Check a pasted example link, Back from a filtered library and the near miss alongside its repair at phone width.
+
 For [3D examples](catalog/README.md#three-dimensional-examples) run `python tests/transfers.py`. Open a render, toggle the trace and inspect the alignment at both sizes. Try every variant, copy a link and check a download with the network disabled. The generated SVGs and their copies in the offline export kit should agree. Keep the fold of the textile and the positions of the three center lines in mind when changing artwork.
 
 To rebuild the original scenes, use Blender 5.1 and Node with Sharp. The texture command creates the original tile and an ignored render input. Render from the repository root, inspect the four WebP files under `_local/verification` and copy those four files to `assets/transfers`. Verify the alignment of the overlays before publishing. The standard tests run without Blender or Sharp.

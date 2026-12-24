@@ -18,6 +18,7 @@ Forma is a static browser application. The checked-in HTML, classic scripts, sty
 | Tool search, goal filters or project presets | [toolbox.js](toolbox.js), [preview capture](tools/project-previews.py) | [Tools](tests/tools.py), [projects](tests/projects.py) |
 | Gallery filters or paging | [directory.js](directory.js), [paging.js](paging.js) | [Libraries](tests/directories.py), [return and scroll](tests/paging.py) |
 | Map, image routes or reference matching | [atlas.js](atlas.js), [drift.js](drift.js), [finder.js](finder.js) | [Atlas](tests/atlas.py), [Drift](tests/drift.py), [image matching](tests/finder.py) |
+| Five examples inside a profile | [Example records](catalog/examples.json), [profiles.js](profiles.js), [profiles.css](profiles.css) | [Example gallery](tests/examples.py), [catalog](tests/catalog.py) |
 | Guide, comparison or ingredient preview | [profiles.js](profiles.js), [pairs.js](pairs.js), [ingredients.js](ingredients.js) | [Profiles](tests/profiles.py), [pairs](tests/pairs.py), [ingredients](tests/ingredients.py) |
 | Typography, interiors, objects or painting | [composition.js](composition.js), [room.js](room.js), [vessel.js](vessel.js), [values.js](values.js) | [Poster](tests/composition.py), [room](tests/rooms.py), [vessel](tests/vessels.py), [drawing](tests/values.py) |
 

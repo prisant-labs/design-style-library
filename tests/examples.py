@@ -1,0 +1,181 @@
+"""Exercise lazy profile examples, the same-scale comparison and private return paths."""
+import json
+from pathlib import Path
+import sys
+from playwright.sync_api import sync_playwright
+
+base = sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else Path.cwd().as_uri()+'/'
+public = 'https://projects.prisantlabs.com/design-style-library/#style/'
+groups = json.loads(Path('catalog/examples.json').read_text('utf8'))
+assert {'art-deco','swiss-style','art-nouveau'} <= set(groups)
+out = Path('_local/verification')
+out.mkdir(parents=True,exist_ok=True)
+errors,requests = [],[]
+
+
+def button(action,key):
+    return p.locator(f'#modal [data-act="{action}"][data-id="{key}"]')
+
+
+def example(key,role):
+    group = groups[key]
+    entry = next(v for v in group['examples'] if v['key']==role)
+    section = p.locator(f'.pfExamples[data-active="{role}"]')
+    image = section.locator('img')
+    image.wait_for()
+    p.evaluate('document.fonts.ready')
+    image.evaluate('i=>i.decode()')
+    assert image.get_attribute('loading')=='lazy'
+    assert image.get_attribute('src')==f'assets/examples/{key}/{role}.webp'
+    assert image.get_attribute('alt')==entry['alt']
+    assert image.evaluate('i=>Math.abs(i.naturalWidth/i.naturalHeight-1.5)<0.01')
+    assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1')
+    assert section.locator('.pfExampleRule').text_content()==group['rule']
+    assert section.locator('.pfExampleChoices button').count()==5
+    assert section.locator('.pfExampleChoices [aria-pressed=true]').get_attribute('data-id')==role
+    assert button('pfExample',role).bounding_box()['height']>=44
+    note = section.locator('.pfExampleNote')
+    assert note.locator('h3').text_content()==entry['title']
+    assert note.locator('p').text_content()==entry['caption']
+    for field in ['credit','rights']:
+        assert entry.get(field,group[field]) in note.text_content()
+    if role=='miss':
+        assert 'near miss' in note.text_content().lower()
+    assert not errors,errors[:4]
+    return image.bounding_box()
+
+
+def project():
+    return p.evaluate('[S.case,S.selected,S.medium,S.mix,S.locks,S.custom]')
+
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    try:
+        p=browser.new_page(offline=base.startswith('file:'),viewport={'width':1390,'height':870},
+                           has_touch=True,reduced_motion='reduce')
+        p.set_default_timeout(20000 if base.startswith('https:') else 8500)
+        p.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.lastCopy=t}})")
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
+        p.on('request',lambda r:requests.append(r.url.split('assets/examples/')[-1]) if '/assets/examples/' in r.url else None)
+
+        p.goto(base+'index.html')
+        p.wait_for_selector('main .cover')
+        p.evaluate('document.fonts.ready')
+        assert not requests,requests
+        p.goto(base+'index.html#style/art-deco/example-miss')
+        miss=example('art-deco','miss')
+        assert set(requests)=={'art-deco/miss.webp'}, requests
+        assert p.locator('.pfThumb').count()==4
+        assert p.locator('.pfExampleChoices :focus').get_attribute('data-id')=='miss'
+        p.screenshot(path=out/'examples-full.png')
+        p.keyboard.press('ArrowRight')
+        assert example('art-deco','repair')==miss
+        assert p.url.endswith('#style/art-deco/example-repair')
+        p.reload()
+        example('art-deco','repair')
+        assert p.locator('.pfExampleChoices :focus').get_attribute('data-id')=='repair'
+        p.keyboard.press('Home')
+        example('art-deco','anchor')
+        p.keyboard.press('End')
+        example('art-deco','repair')
+        p.keyboard.press('ArrowLeft')
+        example('art-deco','miss')
+        p.locator('.pfUtils [data-act=share]').click()
+        assert p.evaluate('window.lastCopy')==public+'art-deco/example-miss'
+        button('pfView','sconce').click()
+        button('pfTest','graphite').click()
+        assert p.url.endswith('#style/art-deco/graphite')
+
+        p.set_viewport_size({'width':320,'height':760})
+        p.evaluate("S.case='Your content';S.custom.title='Private title'")
+        before=project()
+        for key,group in groups.items():
+            prefix=base+'index.html#style/'+key+'/example-'
+            p.goto(prefix+'anchor')
+            example(key,'anchor')
+            assert p.locator('.pfIntro p').text_content()==group['rule']
+            assert p.locator('.pfDo > button:first-child').get_attribute('data-id')=='examples'
+            assert p.locator('.pfStart>small').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)>=14')
+            assert p.locator('.pfLaunch .black').inner_text().strip().startswith('Apply')
+            for entry in group['examples']:
+                role=entry['key']
+                button('pfExample',role).tap()
+                box=example(key,role)
+                assert p.url==prefix+role
+                if role=='miss':
+                    miss=box
+                elif role=='repair':
+                    assert box==miss
+            p.locator('[data-act=pfExampleCopy]').click()
+            assert p.evaluate('window.lastCopy')==public+key+'/example-repair'
+            assert project()==before
+            assert p.evaluate("!JSON.stringify([history.state,location.href]).includes('Private title')")
+        p.goto(base+'index.html#style/art-deco/example-repair')
+        example('art-deco','repair')
+        p.screenshot(path=out/'examples-phone.png')
+        p.locator('.pfLaunch [data-act=brief]').click()
+        p.wait_for_selector('#briefMedium')
+        p.locator('[data-act=pfReturn]').click()
+        assert project()==before
+        assert p.locator('.pfExamples').get_attribute('data-active')=='repair'
+        button('pfFormat','p').tap()
+        assert p.url.endswith('#style/art-deco')
+        assert p.locator('.pfScreen .m-p').count()==1
+        p.goto(base+'index.html#style/art-deco/example-invalid')
+        p.wait_for_function("location.hash==='#style/art-deco'")
+        assert p.locator('.pfExamples').get_attribute('data-active')=='anchor'
+        missing=next((k for k in p.evaluate('guides.map(g=>g.key)') if k not in groups),None)
+        if missing:
+            p.goto(base+'index.html#style/'+missing+'/example-miss')
+            p.wait_for_function("k=>location.hash==='#style/'+k",arg=missing)
+            assert not p.locator('.pfExamples').count()
+            assert not button('pfJump','examples').count()
+
+        p.set_viewport_size({'width':1390,'height':900})
+        url=base+'directory.html#view?set=guides&Features=3D+examples'
+        p.goto(url)
+        p.locator('.lOpen[data-id=art-deco]').first.click()
+        button('pfJump','examples').press('Enter')
+        example('art-deco','anchor')
+        p.keyboard.press('End')
+        example('art-deco','repair')
+        p.screenshot(path=out/'examples-side.png')
+        for _ in range(2):
+            # Click the sticky header in place. Locator.click would scroll to its original document position.
+            target=p.locator('.pfSize').bounding_box()
+            p.mouse.click(target['x']+target['width']/2,target['y']+target['height']/2)
+            box=example('art-deco','repair')
+            assert 0<box['y']<300
+        assert p.url==url
+        p.go_back()
+        p.wait_for_selector('#modal[open]',state='hidden')
+        p.go_forward()
+        box=example('art-deco','repair')
+        assert 0<box['y']<300 and p.url==url
+        p.locator('.pfLaunch [data-act=remix]').click()
+        p.wait_for_selector('#working')
+        p.go_back()
+        p.wait_for_selector('.pfDock')
+        example('art-deco','repair')
+        assert p.url==url
+        p.reload()
+        p.wait_for_selector('.lOpen')
+        assert p.url==url and not p.locator('#modal[open]').count()
+
+        p.goto(base+'index.html')
+        p.fill('#query','art deco')
+        p.locator('.cover[data-id=art-deco]').first.click()
+        button('pfJump','examples').click()
+        button('pfExample','variation').click()
+        example('art-deco','variation')
+        p.locator('[data-act=pfExampleCopy]').click()
+        assert p.evaluate('window.lastCopy')==public+'art-deco/example-variation'
+        p.go_back()
+        p.wait_for_selector('#modal[open]',state='hidden')
+        assert p.input_value('#query')=='art deco'
+        assert not errors,errors[:4]
+        print(f'{len(groups)} five-example profiles passed. Checked lazy loading, attribution, scale, private return, links and keyboard.')
+    finally:
+        browser.close()

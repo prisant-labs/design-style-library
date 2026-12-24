@@ -1,0 +1,120 @@
+{
+  "art-deco": {
+    "rule": "Stack smaller steps along one centerline. Keep the details people need to read on straight edges.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The ticket office",
+        "caption": "Trace a line from the tallest light to the ticket window. The small arch of steps around the booth repeats the whole roofline.",
+        "alt": "Night view of an illuminated cinema. Neon bands climb to a narrow tower directly over a single ticket booth.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Matinée at noon",
+        "caption": "Cover the coral stripe. The stair-step outline still gives the entrance more height than either wing.",
+        "alt": "White seaside cinema with curved blue windows, low wings and pastel fins rising over the center doors.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "The stair radio",
+        "caption": "The roof has become a grille. Follow the short steps down either side, then find the tuning dial on the same axis as the crest.",
+        "alt": "Wooden tabletop radio with a peaked central ridge, a stepped amber speaker grille and a round dial between two knobs.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A crowded program",
+        "caption": "Find the third showtime. Your eye has to follow the border sideways before it can drop to the next row.",
+        "alt": "A blue Rialto program on cream paper. The four times and film names descend in steps to the right."
+      },
+      {
+        "key": "repair",
+        "title": "Give the times one edge",
+        "caption": "Keep the stepped crown. Straighten the list below it and the 17.30 showing of The Last Ferry falls directly under 14.15.",
+        "alt": "The same Rialto films and times in two aligned columns between groups of vertical rules."
+      }
+    ]
+  },
+  "swiss-style": {
+    "rule": "Give small facts a reliable edge. Let one large shape reach past the grid.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The river timetable",
+        "caption": "The cropped 4 signals the route from a distance. Up close, the two columns pair each pier with a departure, even without the red.",
+        "alt": "An oversized red 4 and arrow beside a black timetable with five stops from Quay to Basin and times from 08.00 to 08.51."
+      },
+      {
+        "key": "variation",
+        "title": "Festival wall",
+        "caption": "The staircase runs off the wall. On the left, both dates begin on the same edge as the title. Read the opening day there.",
+        "alt": "Gallery wall with Form Forum and the dates 12.06 and 28.08 beside a cropped monochrome photograph of a curved concrete stair.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Pocket edition",
+        "caption": "The F takes the space the photograph occupied. When Forum Hall wraps onto a second line, the date still has its own column.",
+        "alt": "Two mobile screens for Form Forum. A large red F heads the program. The second screen aligns times for three talks under the date."
+      },
+      {
+        "key": "miss",
+        "title": "A disrupted list",
+        "caption": "Compare Stadium North and Mill. Each time sits under its own destination and the next departure jumps sideways.",
+        "alt": "Black departures board with a red 8. Each place and time pair is centered on a different point."
+      },
+      {
+        "key": "repair",
+        "title": "Hold the departure column",
+        "caption": "Scan down from 09.18 to 09.26. A common edge connects the times, while route 8 keeps a separate span.",
+        "alt": "The same four departures for route 8 with times in a single column to the left of the destinations."
+      }
+    ]
+  },
+  "art-nouveau": {
+    "rule": "Let a long stem shape the opening around a name. Follow the empty space as closely as the line.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The garden entrance",
+        "caption": "Find where the two heavy stems divide. Their inner edges help form the opening for the brass plate.",
+        "alt": "Green metal gate in a garden. Curved bars with small iris buds sweep around an oval brass nameplate.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Exhibition notice",
+        "caption": "Follow the leaf beneath FLORA. It turns up beside the A, making room for the letters as it closes the frame.",
+        "alt": "A vermilion lily and dark green leaves on cream paper curve around the word FLORA.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "The tea caddy",
+        "caption": "Look for the label before you look at the flowers. The stems leave a pale oval on the curved face of the caddy.",
+        "alt": "A lidded ceramic tea caddy with cream flowers and blue-green stems surrounding a blank oval.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A tangled invitation",
+        "caption": "Trace the R in IRIS. A stem cuts through its bowl and competes with the downward stroke.",
+        "alt": "Invitation to an evening at IRIS, Garden Hall. Two green stems sweep from red blossoms across the large letters."
+      },
+      {
+        "key": "repair",
+        "title": "Make room for the name",
+        "caption": "Only the stems have moved. Read the whole name, then trace either stem from the blossom to the foot of the frame.",
+        "alt": "The same IRIS invitation with both stems bending out around the title, leaving the lettering clear."
+      }
+    ]
+  }
+}

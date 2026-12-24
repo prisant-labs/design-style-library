@@ -224,7 +224,8 @@ with sync_playwright() as pw:
             if w==390:
                 shot('phone')
         p.keyboard.press('Escape')
-        p.wait_for_selector('dialog[open]',state='hidden')
+        # Escape closes the dialog first, then returns to the list entry.
+        p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
         assert p.input_value('#libSearch')=='history'
         p.goto(base+'index.html#style/y2k')
         ready()

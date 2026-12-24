@@ -128,6 +128,31 @@ assert {v['work'] for v in connections.values()}<=set(w['key'] for w in works)
 built=json.loads(Path('data.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
 assert built['guides']==guides and built['works']==works
 assert built['pairs']==pairs
+examples=read('examples')
+assert built['examples']==examples
+sample_files=set()
+sample_hashes=set()
+for key,group in examples.items():
+  assert key in {guide['key'] for guide in guides}
+  assert [entry['key'] for entry in group['examples']]==['anchor','variation','transfer','miss','repair']
+  files=[asset(f"assets/examples/{key}/{entry['key']}.webp") for entry in group['examples']]
+  for file in files:
+    data=file.read_bytes()
+    digest=sha256(data).digest()
+    assert digest not in sample_hashes, 'Repeated example at '+str(file)
+    sample_hashes.add(digest)
+    sample_files.add(file)
+    assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+    assert int.from_bytes(data[4:8],'little')==len(data)-8
+    # Inspect chunk headers. The encoded image body can contain arbitrary bytes.
+    offset=12
+    while offset<len(data):
+      assert offset+8<=len(data)
+      assert data[offset:offset+4] not in {b'EXIF',b'XMP ',b'ANIM',b'ANMF'}, file
+      size=int.from_bytes(data[offset+4:offset+8],'little')
+      offset+=8+size+(size%2)
+    assert offset==len(data)
+assert sample_files==set(Path('assets/examples').rglob('*.webp')), 'Unlisted example file'
 assert built['diagramLicense']==Path('LICENSE').read_text('utf8')
 vision=read('vision')
 assert built['vision']=={**vision,**{k:v['signal'] for k,v in vector_assets.items()},

@@ -1,6 +1,6 @@
 /* Style profiles. The gallery and project previews never change the current mix. */
 const profiles=(()=>{
- let key,format,scene,reference,embedded='',wide=false,parent,source,focusCard
+ let key,format,scene,sample,reference,embedded='',wide=false,parent,source,focusCard
  const previous=[]
  const canDock=()=>!$('#pictureSearch[open]')&&(page==='explore'||page==='library'&&!$('#clues'))
  const screen=matchMedia('(min-width:1120px)')
@@ -99,7 +99,11 @@ const profiles=(()=>{
   if(s)return {id:s.views[0][0],path:'assets/transfers/'+s.views[0][2],name:s.subject}
  }
  const plate=(g,id)=>study(g)?.views.find(v=>v[0]===id)
- const fragment=k=>k===key&&showing()&&plate(item(k),scene)?'/'+scene:''
+ function fragment(k){
+  if(k!==key||!showing())return ''
+  if(sample)return '/example-'+sample
+  return plate(item(k),scene)?'/'+scene:''
+ }
  function updateLink(){
   if(location.hash.startsWith('#style/')&&!$('#pictureSearch[open]')){
    history.replaceState(history.state,'','#style/'+key+fragment(key))
@@ -168,6 +172,64 @@ const profiles=(()=>{
    '<div class="pfStrip" role="group" aria-label="Examples">'+options+'</div></div>'+
    (v?studyControls(g,v):'<small class="pfCaption" aria-live="polite">'+caption+'</small>')
  }
+ // Keep these studies out of the phone's artwork strip. Only the active WebP enters the DOM.
+ const roles={anchor:['Start','First example'],variation:['Vary','Variation'],transfer:['Apply','New medium'],miss:['Miss','Deliberate near miss'],repair:['Repair','Repair']}
+ const exampleSet=k=>LIBRARY.examples?.[k]
+ const exampleFor=id=>exampleSet(key)?.examples.find(v=>v.key===id)
+ function exampleSection(g){
+  const set=exampleSet(g.key)
+  if(!set)return ''
+  const buttons=html(set.examples,({key:id,title},i)=>btn('pfExample','<span aria-hidden="true">0'+(i+1)+'</span>'+roles[id][0],'',id,roles[id][0]+' · '+title))
+  return `<section class="pfExamples" data-section="examples" aria-labelledby="pfExampleHeading">
+   <div class="pfHeading"><h2 id="pfExampleHeading">${e(g.name)} in practice</h2><small>5 examples</small></div>
+   <div class="pfExampleGrid">
+    <p class="pfExampleRule">${e(set.rule)}</p>
+    <img class="pfExampleArt" width="900" height="600" loading="lazy" decoding="async" alt="">
+    <div>
+     <div class="pfExampleChoices" role="group" aria-label="Choose an example">${buttons}</div>
+     <div class="pfExampleNote" aria-live="polite" aria-atomic="true"></div>
+     ${control('ExampleCopy',icon('copy')+' Copy example link','','text')}
+    </div>
+   </div>
+  </section>`
+ }
+ function paintExample(){
+  const set=exampleSet(key)
+  if(!set)return
+  const entry=exampleFor(sample)||set.examples[0]
+  const box=$('.pfExamples',modal),image=$('img',box)
+  if(box.dataset.active===entry.key)return
+  box.dataset.active=entry.key
+  image.alt=entry.alt
+  image.src='assets/examples/'+key+'/'+entry.key+'.webp'
+  for(const b of $$('.pfExampleChoices button',box))b.setAttribute('aria-pressed',b.dataset.id===entry.key)
+  $('.pfExampleNote',box).innerHTML='<small>'+roles[entry.key][1]+'</small><h3>'+e(entry.title)+'</h3><p>'+e(entry.caption)+'</p>'+
+   '<small>'+e(entry.credit||set.credit)+' · '+e(entry.rights||set.rights)+'</small>'
+ }
+ function chooseExample(id){
+  if(!exampleFor(id))return
+  sample=id
+  paintExample()
+  updateLink()
+  leave()
+ }
+ function visibleExample(){
+  if(!sample)return
+  const button=$('.pfExampleChoices [aria-pressed=true]',modal)
+  const box=button?.getBoundingClientRect()
+  if(box&&box.top>=$('.pfBar',modal).offsetHeight&&box.bottom<=modal.clientHeight)return button
+ }
+ function exampleKeys(ev){
+  const buttons=$$('button',ev.currentTarget),i=buttons.indexOf(ev.target)
+  const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:buttons.length-1}[ev.key]
+  if(typeof next!=='number')return
+  ev.stopPropagation()
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return
+  ev.preventDefault()
+  const b=buttons[(next+buttons.length)%buttons.length]
+  b.focus({preventScroll:true})
+  chooseExample(b.dataset.id)
+ }
  function preview(g){
   const template=document.createElement('template')
   template.innerHTML=proof(getMix(g.key),format,S.selected,series(),startCase())
@@ -225,15 +287,15 @@ const profiles=(()=>{
  function starts(g){
   const formats=html(Object.keys(mediumNames),id=>control('Format',icon(mediumIcons[id])+mediumNames[id]+
    (g.best.includes(id)?'<span class="pfFit" aria-label="Recommended">★</span>':''),id,'',selected(format===id&&scene==='preview')))
-  return '<div class="pfStart"><div class="between"><h2>Start with</h2><small>Preview here &nbsp; ★ Best fit</small></div>'+
+  return '<div class="pfStart"><div class="between"><h2>Preview a format</h2><small>★ Best fit</small></div>'+
    '<div class="pfFormats" role="group" aria-label="Preview a format here">'+formats+'</div>'+
-   '<div class="pfLaunch">'+btn('remix',icon('mix')+' Open '+(format==='p'?'PDF':mediumNames[format].toLowerCase())+' in Mixer '+icon('arrow'),'black',g.key)+
+   '<div class="pfLaunch">'+btn('remix',icon('mix')+' Apply '+(format==='p'?'PDF':mediumNames[format].toLowerCase())+' in Mixer '+icon('arrow'),'black',g.key)+
    btn('brief','View design brief','outline',g.key)+'</div>'+
-   '<small>Replaces type, surface, colors and layout. Undo in Mixer.</small></div>'
+   '<small>Apply replaces type, surface, colors and layout. Undo in Mixer.</small></div>'
  }
  function headline(g){
   return '<div class="pfIntro"><small>'+e(g.family)+' &nbsp; / &nbsp; '+e(g.era)+'</small><h1>'+e(g.name)+'</h1>'+
-   '<p>'+e(introduction(g))+'</p><div class="pfTags">'+html(uniq(tags(g)).filter(v=>v!==g.era),t=>'<span>'+e(t)+'</span>')+'</div></div>'
+   '<p>'+e(exampleSet(g.key)?.rule||introduction(g))+'</p><div class="pfTags">'+html(uniq(tags(g)).filter(v=>v!==g.era),t=>'<span>'+e(t)+'</span>')+'</div></div>'
  }
  function compareLabel(g){
   return icon('compare')+(S.compare.includes(g.key)?'Remove from comparison':'Add to comparison')
@@ -259,15 +321,20 @@ const profiles=(()=>{
    <div class="pfHero">
     ${headline(g)}
     <div class="pfMedia">${artPanel(g)}</div>
-    <div class="pfDo">${starts(g)}${side?spotlight(g):''}${parts.tray(g)}
+    <div class="pfDo">
+     ${exampleSet(k)?control('Jump','See five examples '+icon('down'),'examples','pfSpecial'):''}
+     ${starts(g)}${side?spotlight(g):''}
+     ${parts.tray(g)}
      <div class="pfCompare">${btn('compare',compareLabel(g),'text',k)}${'<a href="#compare" class="text pfCompareLink" '+(S.compare.length?'':'hidden')+'>Open Compare '+icon('arrow')+'</a>'}</div>
     </div>
    </div>
+   ${exampleSection(g)}
    <section class="pfMake" data-section="make">
     <div class="pfHeading"><h2>Recreate the look</h2><small>01 / 03</small></div>
     <div class="pfColumns">
      <div>
       <p class="pfRule">${e(guide)}</p>
+      ${exampleSet(k)?'<p class="pfContext">'+e(introduction(g))+'</p>':''}
       ${g.art.work?btn('detail','View the museum record','text pfObject',g.art.work):''}
       <div class="pfPalette"><div class="between"><h3>Palette</h3><small>Click a color to copy</small></div>${palette(g.palette)}</div>
       ${line('Materials · '+e(materials),materialNote(g))}
@@ -313,6 +380,7 @@ const profiles=(()=>{
  }
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
+  const keepExample=showing()&&visibleExample()
   const card=focusCard?.isConnected?focusCard:null
   const before=card?.getBoundingClientRect().top
   const flip=modal.open&&dock===modal.matches(':modal')
@@ -322,6 +390,8 @@ const profiles=(()=>{
   modal.setAttribute('aria-label',g.name+' · Style profile')
   modal.innerHTML=top(g,extra)+specimen(g)
   updateBookmarks(g.key)
+  paintExample()
+  $('.pfExampleChoices',modal)?.addEventListener('keydown',exampleKeys)
   if(!modal.open){
    if(dock)modal.show()
    else modal.showModal()
@@ -336,12 +406,13 @@ const profiles=(()=>{
   modal.scrollTop=0
   scalePreview()
   const first=focus?$('.pfSize',modal):$('[data-act=close]',modal)
-  first?.focus({preventScroll:true})
+  if(keepExample)jump('examples')
+  else first?.focus({preventScroll:true})
   remember()
  }
  function remember(){
   if(!source||source.id!==history.state?.flowDetail||!showing())return
-  Object.assign(source,{key,wide,scene,format,top:scrollY,y:modal.scrollTop})
+  Object.assign(source,{key,wide,scene,sample,format,top:scrollY,y:modal.scrollTop})
  }
  function open(g,extra,direct=false){
   const same=showing()||!!parent
@@ -354,6 +425,7 @@ const profiles=(()=>{
   }else focusCard=null
   if(!same||key!==g.key){
    tracing=false
+   sample=''
    format=g.key==='cabinet'&&S.case!=='Your content'?'d':parse(q).med[0]||g.best[0]||'w'
    scene=(page==='library'&&library.example(g)?.id)||'original'
   }
@@ -376,6 +448,9 @@ const profiles=(()=>{
   if(plate(item(id),example)){
    scene=example
    change()
+  }else if(example?.startsWith('example-')&&exampleFor(example.slice(8))){
+   sample=example.slice(8)
+   jump('examples')
   }
  }
  function leave(){
@@ -409,10 +484,12 @@ const profiles=(()=>{
   const card=$('[data-act=detail][data-id="'+saved.key+'"]',content)
   showDetail(saved.key,saved.wide)
   if(card){restoring=card;paging.reconnect(card)}
-  scene=saved.scene;format=saved.format
+  scene=saved.scene;sample=saved.sample;format=saved.format
   change()
   window.scrollTo(0,saved.top)
   modal.scrollTop=saved.y
+  visibleExample()?.focus({preventScroll:true})
+  remember()
   return true
  }
  function child(cls){
@@ -426,6 +503,7 @@ const profiles=(()=>{
  }
  function change(){
   updateLink()
+  paintExample()
   const g=item(key)
   $('.pfMedia',modal).innerHTML=artPanel(g)
   $('.pfStart',modal).outerHTML=starts(g)
@@ -435,17 +513,19 @@ const profiles=(()=>{
  function test(id){
   if(!plate(item(key),id))return
   scene=id
+  sample=''
+  paintExample()
   updateLink()
   $('.pfMedia',modal).innerHTML=artPanel(item(key))
   $('.pfSwitch [aria-pressed=true]',modal).focus({preventScroll:true})
   remember()
  }
  function view(id){
-  scene=id;change()
+  sample='';scene=id;change()
   $('.pfThumb[aria-pressed=true]',modal).focus({preventScroll:true})
  }
  function selectFormat(id){
-  format=id;scene='preview';change()
+  sample='';format=id;scene='preview';change()
   $('.pfFormats [aria-pressed=true]',modal).focus({preventScroll:true})
   const box=$('.pfMedia',modal).getBoundingClientRect()
   if(box.top<48)modal.scrollTop+=box.top-58
@@ -480,7 +560,7 @@ const profiles=(()=>{
   $('.pfCompareLink',modal).hidden=!S.compare.length
  }
  function related(id){
-  previous.push({key,format,scene,y:modal.scrollTop})
+  previous.push({key,format,scene,sample,y:modal.scrollTop})
   if(previous.length>20)previous.shift()
   showDetail(id)
  }
@@ -488,7 +568,7 @@ const profiles=(()=>{
   const last=previous.pop(),from=key
   if(!last)return
   showDetail(last.key)
-  format=last.format;scene=last.scene
+  format=last.format;scene=last.scene;sample=last.sample
   change()
   modal.scrollTop=last.y
   $('.pfRelative[data-id="'+from+'"]',modal)?.focus({preventScroll:true})
@@ -502,6 +582,11 @@ const profiles=(()=>{
   else{
    const section=$('[data-section="'+id+'"]',modal)
    modal.scrollTop+=section.getBoundingClientRect().top-$('.pfBar',modal).offsetHeight
+   if(id==='examples'){
+    chooseExample(sample||'anchor')
+    $('.pfExampleChoices [aria-pressed=true]',section).focus()
+    return
+   }
    section.tabIndex=-1
    section.focus({preventScroll:true})
   }
@@ -516,5 +601,6 @@ const profiles=(()=>{
   scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
-  actions:{pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
+  actions:{pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
+   pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

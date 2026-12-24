@@ -42,6 +42,24 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 [profiles.js](../profiles.js) assembles the gallery and suggested connections. Use a separate motif for the book where one exists. Use the original image for the sleeve. Check the spine, title length and correct source crop at large and small sizes. A studio link should say what the visitor can do there.
 
+### Five examples in a profile
+
+Each entry in [examples.json](examples.json) belongs to an existing guide key. Start with a short, visible design choice in `rule`. Include the set’s `credit` and `rights`. The `examples` array contains five records in this order.
+
+| Key | What to show |
+| --- | --- |
+| `anchor` | A clear first reading of the rule |
+| `variation` | A second interpretation with a different surface or setting |
+| `transfer` | The same decision in another medium |
+| `miss` | A deliberate near miss that breaks the rule |
+| `repair` | A correction at the same scale, with the same crop and subject |
+
+Each record needs a `key`, `title`, `alt` description and `caption`. Describe the picture in the alt text and explain an observable effect in the caption. An individual `credit` or `rights` value overrides the corresponding set default. Distinguish original drawings from generated illustrations. These are teaching examples and stay separate from the source works and guide counts.
+
+Export still images without EXIF or XMP metadata. Keep an untouched master separately. Check the complete set at thumbnail size and verify legibility on a phone. The catalog check rejects duplicate samples across guides, unlisted files and animations.
+
+Put five distinct landscape WebPs in [assets/examples](../assets/examples) at `<guide-key>/<key>.webp` with a 3:2 aspect ratio. Keep these keys stable for public links such as [the Art Deco near miss](../index.html#style/art-deco/example-miss). Run `node build.js`, then `python tests/catalog.py` and `python tests/examples.py`. Compare the last pair at phone width and full size. Confirm the same details line up, each caption describes the final picture and every displayed credit and reuse notice is correct.
+
 ### Three-dimensional examples
 
 The Radio, Sconce and Fabric views are original Forma renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.

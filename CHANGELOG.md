@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Style examples
+
+- A profile separates previewing a format from applying it in Mixer. On phones the preview labels and the explanation of what changes use larger type.
+- Added five illustrated examples each to Art Deco, Swiss Modernism and Art Nouveau. Switch between a deliberate near miss and its repair at the same scale. Copy a link to any example with its caption, credit and reuse terms.
+
 ### Finding a result and returning from a trail
 
 - Press **↓** from search or tab to **Skip to results** in Explore, Directory, Moodboard, Catalog and the design index.

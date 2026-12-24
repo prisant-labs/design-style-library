@@ -98,6 +98,26 @@ for(const g of illustrated){
  if(typeof text!=='string'||text.length<60||text===g.rule)throw Error('Missing visual introduction for '+g.key)
  g.description=text
 }
+// Profile examples illustrate a guide. Keep their copy separate from museum records and export data.
+const examples=load('catalog/examples.json')
+const roles=['anchor','variation','transfer','miss','repair']
+const hasText=value=>typeof value==='string'&&value.trim().length
+if(!examples||typeof examples!=='object'||Array.isArray(examples))throw Error('Expected a map of guide examples')
+for(const [key,set] of Object.entries(examples)){
+ if(!guides.some(g=>g.key===key)||!Array.isArray(set?.examples)||set.examples.length!==roles.length||
+    ![set.rule,set.credit,set.rights].every(hasText)||
+    Object.keys(set).some(k=>!['rule','credit','rights','examples'].includes(k)))throw Error('Invalid example set for '+key)
+ for(const [i,picture] of set.examples.entries()){
+  const role=roles[i]
+  if(picture?.key!==role||![picture.title,picture.caption,picture.alt].every(hasText)||
+     Object.keys(picture).some(k=>!['key','title','caption','alt','credit','rights'].includes(k)||!hasText(picture[k]))){
+   throw Error('Invalid '+role+' example for '+key)
+  }
+  const file='assets/examples/'+key+'/'+role+'.webp'
+  const bytes=fs.readFileSync(file)
+  if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Expected WebP image at '+file)
+ }
+}
 const pairs=load('catalog/pairs.json')
 for(const pair of pairs){
  if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
@@ -139,7 +159,7 @@ const researchIndex={
 // Classic script for both local files and the hosted edition. Its version follows the records.
 output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
 researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
-const data={guides,works,researchIndex,media,register,vision,pairs,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
+const data={guides,works,researchIndex,media,register,vision,pairs,examples,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))
