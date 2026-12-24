@@ -403,6 +403,12 @@ button.libMore{display:none}
 .lOpen[data-application]{aspect-ratio:3/2}
 .lOpen[data-application] img{object-fit:contain}
 .lOpen[data-application]:hover img{transform:none}
+/* Keep description-first cards readable when actions and titles are visible. */
+.lOpen:has(.applicationNotice){display:grid;aspect-ratio:auto;min-height:114px;background:var(--soft)}
+.lOpen .applicationNotice{position:static;padding:48px 6px 12px;overflow-wrap:anywhere}
+.pin:has(.applicationNotice){background:var(--soft)}
+.pin:has(.applicationNotice) .pinTitle{position:relative;flex-wrap:wrap;gap:5px;padding:9px 12px;background:#292825}
+.pin:has(.applicationNotice) .lItemTitle{overflow-wrap:anywhere}
 
 /* A temporary set of equal-size layout sketches inside Find five. */
 .fiveButtons .fiveTry{background:#fff1e7;color:#93300e}

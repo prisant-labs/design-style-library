@@ -17,7 +17,7 @@ expected = {
         'geological-section', 'chicha', 'rotulo', 'planisphere', 'apothecary', 'gis-layout',
         'exploded-axonometric', 'wood-type-broadside', 'library-checkout', 'nautical-chart',
         'ghana-cinema', 'matchbox-label', 'vienna-secession', 'rubric', 'punch-card',
-        'weather-station', 'manual', 'data', 'one-bit',
+        'weather-station', 'manual', 'data', 'one-bit', 'psychedelic-posters', 'motion-study',
     },
     'Interiors': {
         'liminal', 'ma', 'organic', 'space', 'bauhaus',
@@ -32,7 +32,8 @@ expected = {
         'red-figure', 'bottle-form', 'low-jar', 'trumpet-mouth', 'pedestal-form', 'stem-cup',
         'natural', 'wood', 'ikat', 'googie', 'solar', 'art-deco', 'prairie', 'split-flap',
         'craft', 'memphis', 'cyano', 'katagami', 'seven-segment', 'concertina-panorama',
-        'sketch', 'truck', 'barkcloth', 'boteh', 'iznik',
+        'sketch', 'truck', 'barkcloth', 'boteh', 'iznik', 'brocade', 'velvet',
+        'glass-trail', 'ribbed-glass', 'fish-repeat', 'combed-paste', 'italian-block',
     },
     'Painting': {
         'sky-shape', 'lost-edge', 'night-reserve', 'bamboo', 'pith',
@@ -46,17 +47,17 @@ cross_checks = (
     ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'stipple', 'rinpa'),
     ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'trestle', 'iso'),
     ('Physical objects', 'ornate', 'p', 'PDF', {
-        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck',
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet',
     }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
-        'weather-station', 'manual',
+        'weather-station', 'manual', 'motion-study',
     }, 'light-pen', 'weather-station'),
 )
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 112
+assert len(samples) == sum(map(len, expected.values())) == 121
 assert samples['iso'].get('example') == 'variation'
 assert samples['blue'].get('example') == 'anchor'
 assert samples['art-deco'].get('scene') == 'sconce'
@@ -161,6 +162,32 @@ def verify_link_set(discipline):
         assert ticket.locator('img').count() == 0
         assert 'Pattern hidden' in ticket.inner_text()
         assert 'Read description' in ticket.inner_text()
+    # Both image cards and compact Catalog rows must keep the description-first choice.
+    guarded = {'Graphics': ['op-art', 'psychedelic-posters'],
+               'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste']}
+    for ident in guarded.get(discipline, []):
+        if p.url.split('#')[0].endswith('catalog.html'):
+            tile = p.locator(f'.rowName[data-value="{ident}"]')
+        else:
+            tile = link(ident)
+        assert 'Pattern hidden' in tile.get_attribute('aria-label')
+        assert tile.locator('img').count() == 0
+        # On touch and focus, card controls must leave both lines readable.
+        if tile.evaluate("a=>a.matches('.lOpen')"):
+            tile.focus()
+            assert tile.evaluate("""a=>{
+                const rect=n=>n.getBoundingClientRect()
+                const text=a.querySelector('.applicationNotice')
+                const range=document.createRange()
+                range.selectNodeContents(text)
+                const lines=Array.from(range.getClientRects()).filter(r=>r.width)
+                const card=a.closest('article')
+                const controls=Array.from(card.querySelectorAll('.pinActions,.pinTitle,.lOverlay')).map(rect)
+                const bounds=rect(a)
+                return lines.length>=2 && lines.every(r=>r.left>=bounds.left-1 && r.right<=bounds.right+1 &&
+                  r.top>=bounds.top-1 && r.bottom<=bounds.bottom+1 &&
+                  controls.every(c=>c.bottom<=r.top || c.top>=r.bottom || c.right<=r.left || c.left>=r.right))
+            }"""), ident
     for key, label, target, alt, picture in records:
         assert label == discipline and target == href(key) and samples[key]['note'] in alt
         if picture:  # Catalog rows can also have an icon link.
@@ -208,6 +235,8 @@ def run():
     assert p.evaluate('applications.size') == len(samples)
     assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length') == p.evaluate('guides.length') - len(samples)
     for *_, withheld, _ in cross_checks:
+        assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
+    for withheld in ('lace', 'tile', 'vaporwave', 'desktop-patterns'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
     for key in ('prairie', 'art-deco'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline", key) == ['Physical objects']

@@ -211,6 +211,18 @@
       "example": "variation",
       "title": "Trail sign",
       "note": "The fox fills the dark square. The strip below pairs Fox Trail with a right arrow."
+    },
+    {
+      "key": "psychedelic-posters",
+      "example": "transfer",
+      "title": "Concert ticket",
+      "note": "The wavy title fills the upper panel. A dotted tear line separates it from the date and door number."
+    },
+    {
+      "key": "motion-study",
+      "example": "variation",
+      "title": "Bounce diagram",
+      "note": "Read from 01 to 09. The orange ball sits lowest at 05, so the numbers and the arc tell the same story."
     }
   ],
   "Interiors": [
@@ -534,6 +546,48 @@
       "example": "transfer",
       "title": "Hanging sign",
       "note": "A flower fills the curved top of the sign. Leaves run down each side below the loops."
+    },
+    {
+      "key": "brocade",
+      "example": "transfer",
+      "title": "Monogram purse",
+      "note": "The floral repeat stops at a round border. A single gold initial fills the space left in the middle."
+    },
+    {
+      "key": "velvet",
+      "example": "transfer",
+      "title": "Glasses case",
+      "note": "The dark lining curves around the glasses. Two spirals in the lid echo the round lenses below."
+    },
+    {
+      "key": "glass-trail",
+      "example": "anchor",
+      "title": "Looped glass jar",
+      "note": "Three loops descend from the lip. Compare the long central loop with its shorter neighbors against the hills."
+    },
+    {
+      "key": "ribbed-glass",
+      "example": "anchor",
+      "title": "Cobalt atomizer",
+      "note": "Vertical ribs curve around the body and gather under the narrow collar of the spray head."
+    },
+    {
+      "key": "fish-repeat",
+      "example": "transfer",
+      "title": "Fish tin",
+      "note": "Rows of fish follow the long sides of the tin. The name fills a clear strip that ends at the pull tab."
+    },
+    {
+      "key": "combed-paste",
+      "example": "transfer",
+      "title": "Patterned boots",
+      "note": "On the front boot the pale lines turn from the upright shaft toward the toe. An orange rim follows the sole."
+    },
+    {
+      "key": "italian-block",
+      "example": "transfer",
+      "title": "Printed lampshade",
+      "note": "The repeat fills the flared shade between two dark rims. A plain green base picks up the color of the leaves."
     }
   ],
   "Painting": [

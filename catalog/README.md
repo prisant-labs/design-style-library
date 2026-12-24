@@ -46,13 +46,13 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 ### Illustrated discipline pilot
 
-[disciplines.json](disciplines.json) lists illustrated uses in Graphics (39), Interiors (18), Physical objects (40) and Painting (15). Each record has a guide `key`, a short picture `title` for small cards and a `note` describing what to notice. Check the actual picture before adding a use. A reference to a room, a material or a manufacturing process in the text alone does not qualify. An absent label means unknown. Keep the guide's preferred output formats in `best`.
+[disciplines.json](disciplines.json) lists illustrated uses in Graphics (41), Interiors (18), Physical objects (47) and Painting (15). Each record has a guide `key`, a short picture `title` for small cards and a `note` describing what to notice. Check the actual picture before adding a use. A reference to a room, a material or a manufacturing process in the text alone does not qualify. An absent label means unknown. Keep the guide's preferred output formats in `best`.
 
 Each application opens the guide artwork or museum source by default. For a different picture, set either `example` to a role from [examples.json](examples.json) or `scene` to a named 3D view from [profiles.js](../profiles.js) with the same WebP basename. Keep each guide once per discipline. Reuse the picture's existing credit. This selection adds no new works.
 
 Check a visible decision in the picture. In Graphics, identify a message and how the layout conveys it. In Interiors, find a room, passage or installed arrangement that makes the use of the space clear. In Physical objects, inspect a complete form or a design fitted to that form. In Painting, distinguish museum works cataloged as paintings from original digital studies showing how to apply a painting technique. Keep the source classification and the study credit intact.
 
-This review covered 204 guides. We linked 112 to illustrated applications and left 92 unclassified. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
+This review covered 204 guides. We linked 121 to illustrated applications and left 83 unclassified. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
 
 ### Five examples in a profile
 

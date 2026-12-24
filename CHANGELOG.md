@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Follow nine more design choices
+
+- See how a diagram marks the low point of a bounce, where a tear line separates two parts of a ticket and how a repeat fits the curve of a purse. Two more applications appear in Graphics and seven in Physical objects. Four open with a description before showing a dense pattern.
+- On Moodboard and Directory, a hidden pattern's description link stays clear of the title, swatches and buttons when you focus a card or use touch.
+
 ### Compare small changes at the same scale
 
 - In Marquetry, Filete porteño, Technical manual and three other guides, choose **Miss** or **Repair** and expand **Compare**. Two enlarged details show exactly where a line, letter, shadow or number changed. Only opening the comparison requests the other picture.

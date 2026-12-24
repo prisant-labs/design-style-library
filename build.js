@@ -266,7 +266,7 @@ output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
 for(const [view,label] of Object.entries({directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'})){
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
-  .replace('</head>','<link rel="stylesheet" href="directory.css?v=12">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
+  .replace('</head>','<link rel="stylesheet" href="directory.css?v=13">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
   .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=4"></script>\n':'')+'<script src="directory.js?v=30"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
