@@ -1678,7 +1678,7 @@
       "w"
     ],
     "turn": "swan",
-    "rule": "Draw the holes first. Let two low, pointed openings flank a taller one, then connect their edges with the narrowest rails the shape will allow.",
+    "rule": "Draw three openings in the chair back. Make the middle one wider, line up their bases and bring each top to a point. Leave enough light between the rails to see all three.",
     "materialNote": "Give the upright edges one warm strip of light. Let the fabric absorb it. In a divider or page frame, use the same contrast between narrow bright lines and a quiet field.",
     "type": "Center a short serif title under the high point. Keep the caption on a single straight line with enough space to clear the side posts.",
     "exercise": "Cover the green seat. Trace only the three bright openings in the back, then replace their pointed tops with a flat rail. Try both versions as a folding screen. Which one still leads your eye upward?",
@@ -1730,7 +1730,7 @@
     "rule": "Use the strongest continuous line for the surfaces the cut passes through. Keep the furniture beyond it thinner and leave one outside wall intact.",
     "materialNote": "Lay in the depth with broad washes of cool blue and warm amber. Carry the coral edge down the walls and across the floor. Try that continuous edge around the active pane of a split view.",
     "type": "Set level names in a sturdy sans serif and align each baseline with its floor. Use smaller, lighter type for objects inside each room.",
-    "exercise": "Draw the front of a two-story house twice. On the second drawing remove the front wall. Mark a studio and a reading room with just two objects each. Cover the labels and see whether the rooms still make sense.",
+    "exercise": "Find the floor between the easel and the sofa. In the editable SVG, hide the cut-plane group, then restore it. Draw the house from outside and in section. Can you tell the two rooms apart without adding labels?",
     "caution": "If shelves and tabletops are as heavy as the floor slab, the room breaks into false levels. Keep the darkest interior strokes thin.",
     "variants": "Daylight studio over a reading room / night workshop beneath a greenhouse",
     "refs": [
@@ -1786,7 +1786,7 @@
       {
         "name": "Cleveland Museum of Art · Vase (Imari ware)",
         "url": "https://www.clevelandart.org/art/1986.1119",
-        "note": "The museum identifies underglaze blue and overglaze red on this Japanese Edo-period porcelain. Look at the blue foliage beside warm flowers. Forma uses an invented jar, a new branch and narrower repeats toward the sides."
+        "note": "The museum identifies underglaze blue and overglaze red on this Japanese Edo-period vase. Follow the thin band between dense foliage and open porcelain. The rounded jar and its central panel are Forma’s invention."
       }
     ]
   },
@@ -1835,6 +1835,11 @@
         "name": "Cleveland Museum of Art · Annunciation to the Shepherds",
         "url": "https://www.clevelandart.org/art/1954.140.1",
         "note": "The museum lists grisaille and liquid gold on this devotional manuscript leaf by Guillaume Vrelant, made in Bruges around 1470–80. The scene sits in an arch. Forma places an original still life inside a stone niche and limits the gold to one leaf."
+      },
+      {
+        "name": "Cleveland Museum of Art · Presentation in the Temple",
+        "url": "https://www.clevelandart.org/art/1954.140.4",
+        "note": "Compare another Book of Hours leaf by Guillaume Vrelant, made in Bruges around 1470–80. Gray folds shape the figures beneath an arch. Liquid gold and colored foliage surround the scene. In the pear study, one small accent carries the gold."
       }
     ]
   },

@@ -201,7 +201,7 @@ function thumb(g){
  return '<span class="art" style="background:'+g.palette[0]+'"><img loading="lazy" decoding="async" src="assets/covers/'+g.key+'.webp" alt="'+e(alt)+'"></span>'
 }
 function artView(g,cls=''){
- if(g.image)return `<span class="art ${cls}"><img loading="lazy" alt="${e(g.name)}" src="${g.image}"></span>`
+ if(g.image)return `<span class="art ${cls}${g.wholeCard?' wholeCard':''}"><img loading="lazy" alt="${e(g.alt||g.name)}" src="${g.image}"></span>`
  const a=g.art
  if(g.vessel||g.values)return '<span class="art '+cls+'" style="background:#302f2d"><img loading="lazy" src="'+item(a.work).image+'" style="object-fit:contain" alt="'+e(g.name+' · '+g.look)+'"></span>'
  if(a.work)return '<span class="art '+cls+'"><img loading="lazy" src="'+item(a.work).image+'" style="object-position:'+a.x+'% '+a.y+'%" alt="'+e(g.name+' · '+g.look)+'"></span>'

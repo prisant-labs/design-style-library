@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### See the whole silhouette
+
+- Explore shows the entire Gothic Revival chair and manuscript leaf, including on hover. Four museum pictures now have visual descriptions beside their titles.
+- Compare two manuscript leaves with the Grisaille with Gold study, look for the band around the Imari vase and try the cut line in the editable architectural section.
+
 ### Read every swatch
 
 - Titles and captions sit below each thumbnail in strip layouts such as Warp Ikat. Unselected cards keep a readable background in guide previews, Mixer and newly exported HTML.

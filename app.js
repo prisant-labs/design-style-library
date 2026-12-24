@@ -448,7 +448,7 @@ function showDetail(k,direct=false){
  }
  if(g.image){
   const peak=g.edge.indexOf(Math.max(...g.edge))
-  show('Museum work',`<div class="detail"><div><button data-act="inspect" data-id="${g.key}" class="zoomTarget"><img class="museum" src="${g.image}" alt="${e(g.name)}"><span>${icon('focus')} Inspect</span></button></div><div>
+  show('Museum work',`<div class="detail"><div><button data-act="inspect" data-id="${g.key}" class="zoomTarget"><img class="museum" src="${g.image}" alt="${e(g.alt||g.name)}"><span>${icon('focus')} Inspect</span></button></div><div>
   <small>${e(g.family)} · ${e(g.date)}</small><h1>${e(g.name)}</h1><p>${e(g.artist||'Maker not listed')}</p><p>${e(g.place)}<br>${e(g.technique)}</p>
   ${palette(g.colors)}
   ${studyFor(g)}${research.workLink(g)}${pictureFinder.invite(g)}

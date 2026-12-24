@@ -13641,6 +13641,8 @@
  },
  {
   "key": "cma-152989",
+  "alt": "Dark wooden chair with a deep blue upholstered seat. The rails curve inward and meet in points at the top of the open back.",
+  "wholeCard": true,
   "name": "Side Chair:  Gothic Revival Style",
   "family": "Furniture and woodwork",
   "place": "America",
@@ -13858,6 +13860,7 @@
  },
  {
   "key": "cma-153015",
+  "alt": "A flared porcelain vase with dense blue foliage and warm flowers above a thin red band. Sparse branches and a blue border ring the base.",
   "name": "Vase (Imari ware)",
   "family": "Ceramic",
   "place": "Japan, Edo period (1615–1868)",
@@ -16710,6 +16713,8 @@
  },
  {
   "key": "cma-131365",
+  "alt": "A gray-robed group gathers around a child beneath an arch. Blue and green foliage fills the gold border of the manuscript page.",
+  "wholeCard": true,
   "name": "Leaf from a Book of Hours: Presentation in the Temple",
   "family": "Manuscript",
   "place": "Flanders, Bruges",
@@ -17640,6 +17645,7 @@
  },
  {
   "key": "cma-166699",
+  "alt": "A cut through a large building shows people gathered in the central courtyard, roof framing above and a row of chambers below.",
   "name": "Cross Section of the Hôtel de Ville Seen in Perspective Showing the Decoration and Illumination of the Courtyard and Rooms Created on the Occasion of the Ball Given the Night of August 30 and 31, 1739",
   "family": "Drawing",
   "place": "France",

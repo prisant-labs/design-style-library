@@ -22,6 +22,8 @@ The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a t
 
 ## Design index
 
+For an individually reviewed museum work, add an `alt` description of visible features to its record in [objects.json](objects.json). Use `wholeCard: true` for an Explore card when cropping hides an essential edge. Keep the original title, credit, license and source. Inspect the phone and desktop cards both at rest and on hover, then open the full work. Other records use their titles and the default crop.
+
 Keep [the vocabulary](lexicon.json), [the connections](connections.json) and [object records](objects.json) separate. A connection cites one work and one field. Use `technique` for the medium, `title` for the work’s `name` or `culture` for `place`. Check the wording against the museum record. Each work currently has at most one connection. Shared language alone cannot establish the attribution of an object.
 
 The [opening selection](index-picks.json) lists six linked term keys in display order with crop positions. Run `node tools/gallery.cjs --missing` with Sharp for new thumbnails or regenerate covers for crop changes. Check [the previews](../assets/index) against their CC0 sources and retain the credits on the object records.

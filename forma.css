@@ -116,6 +116,8 @@ main{min-height:80vh;padding-bottom:70px}
 .art .p2,.art .p3{top:-100.85%}
 .cover .art{transition:transform .45s cubic-bezier(.23,.8,.3,1)}
 .cover:hover .art{transform:scale(1.04)}
+.cover .art.wholeCard img{object-fit:contain}
+.cover:hover .art.wholeCard{transform:none}
 .cover:after{position:absolute;inset:0;content:"";border-radius:inherit;box-shadow:inset 0 0 0 1px #2016050e;pointer-events:none}
 .cover{position:relative}
 .meta{align-items:flex-start;margin-top:13px;gap:6px}
