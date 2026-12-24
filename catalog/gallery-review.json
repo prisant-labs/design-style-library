@@ -3541,6 +3541,546 @@
       "signature": "ec6be87f9777523b388396b23078ca890475f854733eb27483cc85c55d72a056",
       "checked": "2026-12-24"
     },
+    "illuminate/anchor": {
+      "signature": "fd8d15b3d65db6149e0b337a3577f94822e8e512e31f92bcea77195a506bbc50",
+      "checked": "2026-12-24"
+    },
+    "illuminate/variation": {
+      "signature": "8803aedd32fbdede771e2df89b59c67e1f04d388b9f52d56e6a4de327107c771",
+      "checked": "2026-12-24"
+    },
+    "illuminate/transfer": {
+      "signature": "bfe68029da376f9ebd55a9a665d7fa9b77df8de782ca37b4d1fb015fc517a0b3",
+      "checked": "2026-12-24"
+    },
+    "illuminate/miss": {
+      "signature": "f04feced28137eb86513bfbf6730426e3c4f90f6ead0ffc851c96077c4375cb7",
+      "checked": "2026-12-24"
+    },
+    "illuminate/repair": {
+      "signature": "fedb68a51ffb99921ba8114f3e99bc4a7b3ff8934003c69ba3ad5decc585bd46",
+      "checked": "2026-12-24"
+    },
+    "tile/anchor": {
+      "signature": "4e310855c28ab205ee93127113a0917c55a75fb58ad050114bb4279516fe68ef",
+      "checked": "2026-12-24"
+    },
+    "tile/variation": {
+      "signature": "7529990dda866c6f9b09a0308223fcc231ceaf803ca8be79aedd8d9de415efc1",
+      "checked": "2026-12-24"
+    },
+    "tile/transfer": {
+      "signature": "e4fcd6134114dde13de6624ba0e87bc0e6744ff7a7a59a2bd9110c5413ee0216",
+      "checked": "2026-12-24"
+    },
+    "tile/miss": {
+      "signature": "03a70b8ca183e2bdfdb5d24328697ec0ea66b2acd7b94f770116f727ea4e2cce",
+      "checked": "2026-12-24"
+    },
+    "tile/repair": {
+      "signature": "877a60966ef49a63ac45fec7209f8ac01d64d15c3c0dfea013521199e516c85f",
+      "checked": "2026-12-24"
+    },
+    "shamsa/anchor": {
+      "signature": "6ad8a84ec38c99e5e5d637219e581b54b02f39780e57dc82daaa60b8fd7a761e",
+      "checked": "2026-12-24"
+    },
+    "shamsa/variation": {
+      "signature": "4e5c744745e1d9c00ca2ebc380477c4422d21790122e3692d6d254378ab5b87c",
+      "checked": "2026-12-24"
+    },
+    "shamsa/transfer": {
+      "signature": "a1afc45182cec36cd9aee7ab93888940f835bef6c14ef34b06e5fa889514a336",
+      "checked": "2026-12-24"
+    },
+    "shamsa/miss": {
+      "signature": "1417b7cdea1cf086d5880de968e6298503b111fca8c7fcb55c1b2099c3927794",
+      "checked": "2026-12-24"
+    },
+    "shamsa/repair": {
+      "signature": "98b3d32dfb0051fb70f8763a39b48584376894b1d197990635e9b3a84b72d5b1",
+      "checked": "2026-12-24"
+    },
+    "iznik/anchor": {
+      "signature": "5dab43b83294d79a39c7a3fc1c30f9304ef0a3af8c3b6f4d107d0a4fdf00dde2",
+      "checked": "2026-12-24"
+    },
+    "iznik/variation": {
+      "signature": "391cf18a9e29280d72401ab7d3f6ddb25d508d772182e2fc758aecf4b6f6dc4c",
+      "checked": "2026-12-24"
+    },
+    "iznik/transfer": {
+      "signature": "5aed3b1a2ce392ed61409f05ca2242b9c3a4d942f9a1a41a815e4ec9c9677e13",
+      "checked": "2026-12-24"
+    },
+    "iznik/miss": {
+      "signature": "11593bcda024200fab50579bae8a1ddc89f38f4e35fa0c90e1434c6d1b3150a3",
+      "checked": "2026-12-24"
+    },
+    "iznik/repair": {
+      "signature": "989eaee02a35574d5fec8a751f352555d76626ce2ed8ddb278bb162e20b7f603",
+      "checked": "2026-12-24"
+    },
+    "pochoir/anchor": {
+      "signature": "358f5e31a57755eb11abf4fb72ee922c3022c14abe93e206cb727a54998419c4",
+      "checked": "2026-12-24"
+    },
+    "pochoir/variation": {
+      "signature": "e98844c5b60011aa43d01de079d7a0fbc016597926e7815350a6c58acc67c904",
+      "checked": "2026-12-24"
+    },
+    "pochoir/transfer": {
+      "signature": "152f2ec41994799a7aa6e266d042afa60c09c1d15e256d6dc7e0a6acfaf5652d",
+      "checked": "2026-12-24"
+    },
+    "pochoir/miss": {
+      "signature": "17de807173f5b860c56eeffffd540326d949d11903417f24141c1495b544b845",
+      "checked": "2026-12-24"
+    },
+    "pochoir/repair": {
+      "signature": "9917dfd224d8536130bdce431e0b835dcb6dfa6a8b684f12c39fad80f8741f32",
+      "checked": "2026-12-24"
+    },
+    "imari-porcelain/anchor": {
+      "signature": "5bf438011c894a92d908d99a6d5034d1272c57976df0e65f42eb9c8b7398f1f8",
+      "checked": "2026-12-24"
+    },
+    "imari-porcelain/variation": {
+      "signature": "80291a7d35a1d7019ee499b4219c6203d06255638ffa767726d78530357e5901",
+      "checked": "2026-12-24"
+    },
+    "imari-porcelain/transfer": {
+      "signature": "a1abcda320f4c2a4b6d68a2ffdc0c3a77d44da246ec00ce746f993390a887cb8",
+      "checked": "2026-12-24"
+    },
+    "imari-porcelain/miss": {
+      "signature": "72b4fbee340e647924b60743add423df14b9355519f020918de312a9a5b55a30",
+      "checked": "2026-12-24"
+    },
+    "imari-porcelain/repair": {
+      "signature": "a6a45c945624be151be2cb938a7eb9a9ca430b73bdbca09b29981081d0b30c77",
+      "checked": "2026-12-24"
+    },
+    "pith/anchor": {
+      "signature": "1beecccac07e206deb24141bdeaa986853b9997035e4719019baeba14ea21ecb",
+      "checked": "2026-12-24"
+    },
+    "pith/variation": {
+      "signature": "390c554496f198bda0dba992cd40983e8921213461d3841a55ba0f9448d85084",
+      "checked": "2026-12-24"
+    },
+    "pith/transfer": {
+      "signature": "5c505587003d344041650bee79d8efe1b9ea8d85bb7319c605ab2e96aa6caac8",
+      "checked": "2026-12-24"
+    },
+    "pith/miss": {
+      "signature": "434c2f85184b0ab97c3317cd71f840dfc05e21e35c23b0c94caac256bc8bb2b5",
+      "checked": "2026-12-24"
+    },
+    "pith/repair": {
+      "signature": "58b6ef081aea63fd239b6ca7422523b34ef916eb91a211b8d887fbdcb2bf9278",
+      "checked": "2026-12-24"
+    },
+    "bamboo/anchor": {
+      "signature": "af4d2dd0fbf76fde15c85af4c81088ac91cdbb706b428066b4d5af1c6beebc41",
+      "checked": "2026-12-24"
+    },
+    "bamboo/variation": {
+      "signature": "c6f95fea17d7ba8ed60a3d92598a58a73170118531b6e174e791495223508923",
+      "checked": "2026-12-24"
+    },
+    "bamboo/transfer": {
+      "signature": "9d4ec8cce4da52a8027ead90b74d4c81f9cc780a3f9ba92d23f86d1b015d10cb",
+      "checked": "2026-12-24"
+    },
+    "bamboo/miss": {
+      "signature": "dbd5efac2524b0fc56185d5ca1d28cf5c2ead59290cf5bee49ba2dff82eabaa5",
+      "checked": "2026-12-24"
+    },
+    "bamboo/repair": {
+      "signature": "d6ac41a9d0fd9b5bd017c559032c62799eb38b89cee71025aa1c52b5335b4d2c",
+      "checked": "2026-12-24"
+    },
+    "album/anchor": {
+      "signature": "5b45e79576b311bba984b889a9821cf409a7bf9b7cf5291e38d5bfcf24f4bf54",
+      "checked": "2026-12-24"
+    },
+    "album/variation": {
+      "signature": "1683ac5e3a53fd89ee7b972cb6031fdf13ca88f24b1c2d53c523b20ac94db23c",
+      "checked": "2026-12-24"
+    },
+    "album/transfer": {
+      "signature": "fe1005d3813775ca8abc3fcee47e1a722d7ba1166f707e122172b3517bf0a00f",
+      "checked": "2026-12-24"
+    },
+    "album/miss": {
+      "signature": "981a2dc8aae4c4fcf97bec5d673e7477326f5929419f31e6ffebe7f0f30bd960",
+      "checked": "2026-12-24"
+    },
+    "album/repair": {
+      "signature": "86c454c155bd0444ba6f10a6c46673c54cbec1ee590439317b4c12c2e7abb725",
+      "checked": "2026-12-24"
+    },
+    "procession/anchor": {
+      "signature": "c3dfec93683387b11e397a671c05dad1c946309e5a85eee2312fcdb68acabf86",
+      "checked": "2026-12-24"
+    },
+    "procession/variation": {
+      "signature": "3fe011bb6c5051d43d538afea8ab14bcf387b8549a6d7c1a8889ca1d1613f484",
+      "checked": "2026-12-24"
+    },
+    "procession/transfer": {
+      "signature": "cb8e8459b534340c18f6f9dbf23f053d940d299422a2fa3dc3d66a5088f0b9f6",
+      "checked": "2026-12-24"
+    },
+    "procession/miss": {
+      "signature": "1b3aebbd968e928396acaa1bda7b93caabd1e45430e266f94b0bfc53fa47d183",
+      "checked": "2026-12-24"
+    },
+    "procession/repair": {
+      "signature": "84844342f07f1ac80b08a1bdfc37e2f00c31cbe9c608689c1c7db2aec0d98402",
+      "checked": "2026-12-24"
+    },
+    "colorfield/anchor": {
+      "signature": "cedaee73d4a7c3dede3112a1e95968080779ca8181fc0a79f50ff2983ddef969",
+      "checked": "2026-12-24"
+    },
+    "colorfield/variation": {
+      "signature": "d449e724e3ae1f887364e657045e1ff871f112977afe4e20c912258c55630bbf",
+      "checked": "2026-12-24"
+    },
+    "colorfield/transfer": {
+      "signature": "7a6bc1c538f4bc99ac28115d179deddbf2bf922953a552897c9a05946b8ad7a3",
+      "checked": "2026-12-24"
+    },
+    "colorfield/miss": {
+      "signature": "abbf06c75b656eb43bfbfb0640864f1b1be1c36e5e281ea7ab135e33bbfa1f46",
+      "checked": "2026-12-24"
+    },
+    "colorfield/repair": {
+      "signature": "f00f56be7ac2f1f37724c281bd417db6ba86dd2de5a8c8f878dd9fe1eb44a5b2",
+      "checked": "2026-12-24"
+    },
+    "tinted-daguerreotype/anchor": {
+      "signature": "5ddb64229a3dab911e75a4b6bf157c645947358dd9d4296bef61b3550f671f6f",
+      "checked": "2026-12-24"
+    },
+    "tinted-daguerreotype/variation": {
+      "signature": "35742d76be0d7c769b4c2497030f8cd8816499d399fcb51cf493ddff7b9e68b8",
+      "checked": "2026-12-24"
+    },
+    "tinted-daguerreotype/transfer": {
+      "signature": "b72f07d01c13c37ba9bda663cde7bd0cccdfea7f7aea8d7e3afcf55dfb174c74",
+      "checked": "2026-12-24"
+    },
+    "tinted-daguerreotype/miss": {
+      "signature": "43403c69186bd3f106e3cb825a81a26e04749d362064926add9bf0c64173bf84",
+      "checked": "2026-12-24"
+    },
+    "tinted-daguerreotype/repair": {
+      "signature": "2b1127b946cdfd677e655547d6e1827e8acc4e9f9f7978989eac9d865d370ad8",
+      "checked": "2026-12-24"
+    },
+    "lotto/anchor": {
+      "signature": "cc3af352a9e24cfb143a9604e1c37ac1b52f48a25073f5f345dd92cb599ad8fc",
+      "checked": "2026-12-24"
+    },
+    "lotto/variation": {
+      "signature": "7f485b6ee7baba3cb63036182076ac1b14eb23139d7ac17f69289e1ea034bb8c",
+      "checked": "2026-12-24"
+    },
+    "lotto/transfer": {
+      "signature": "04ea5160d06678381060de6452f4234e8027191c8fd26e5381d63f869ee4c344",
+      "checked": "2026-12-24"
+    },
+    "lotto/miss": {
+      "signature": "edc31e93ee91c12571adc831e73983c8e41ebafb35b375fdff8cd1aa60e6c0f7",
+      "checked": "2026-12-24"
+    },
+    "lotto/repair": {
+      "signature": "f219f04f9fcf2aaa2d1fe933174314829e6e5a8915bcf0226418818d24a01d8e",
+      "checked": "2026-12-24"
+    },
+    "millefleurs/anchor": {
+      "signature": "92733f1864b4366d914f4f38bff8288569c5246b5283336138df2b52a343490c",
+      "checked": "2026-12-24"
+    },
+    "millefleurs/variation": {
+      "signature": "ccfbfcf8e228a16564f73ed03357b25d49c9ed537ba21247c53fadee4eac5856",
+      "checked": "2026-12-24"
+    },
+    "millefleurs/transfer": {
+      "signature": "0941f5b7cb11f2a34c323fb716fdcbeb91c406a4661ee0fd8215a1da7614237e",
+      "checked": "2026-12-24"
+    },
+    "millefleurs/miss": {
+      "signature": "b5bdc27bcb42698294330c1362b70a50664f59cdd5d89ea18abe9f48b3a1dd52",
+      "checked": "2026-12-24"
+    },
+    "millefleurs/repair": {
+      "signature": "dd394a2b840909e647765f01e7cfaa35decc8d40a2df8954d30b3fb4e8cc6091",
+      "checked": "2026-12-24"
+    },
+    "boteh/anchor": {
+      "signature": "c0fa0a2a763e377a703a71a5f0af2741d4c3588a38c1daf317959e8d192c04ec",
+      "checked": "2026-12-24"
+    },
+    "boteh/variation": {
+      "signature": "865c5f5564f17fd8828fb8c04ece9d6c099d2cf4b57a1aa370b07735212fdfa1",
+      "checked": "2026-12-24"
+    },
+    "boteh/transfer": {
+      "signature": "2e664678d2c2cdbd053aecddd3e2de5bf2664f2f1c7067ba027fba6130d88d74",
+      "checked": "2026-12-24"
+    },
+    "boteh/miss": {
+      "signature": "99466150d283b959e08075fbbc83c0b82d47c3e061585e92686fc5811de41a1b",
+      "checked": "2026-12-24"
+    },
+    "boteh/repair": {
+      "signature": "dcd0a05f62c7f7b0dc6c410f94863f68cb684319a510a76e4e3f6f71f1fff5f2",
+      "checked": "2026-12-24"
+    },
+    "chintz/anchor": {
+      "signature": "8be87a3018555cdb99582a441596907fc7359aca093fd4d9a73e3c140601786c",
+      "checked": "2026-12-24"
+    },
+    "chintz/variation": {
+      "signature": "fa864d39c2fdc39b110a159b1072361f1487722ee3f0e2af71abd5de2df58819",
+      "checked": "2026-12-24"
+    },
+    "chintz/transfer": {
+      "signature": "25763d43ca6df3f958d684c8864f39079025475627f0b1c097f75b30088ef7a4",
+      "checked": "2026-12-24"
+    },
+    "chintz/miss": {
+      "signature": "c45efd378dba12157a7374c6304c5a03850006750b7ff65b4562aa13a9abc0f6",
+      "checked": "2026-12-24"
+    },
+    "chintz/repair": {
+      "signature": "834d32aab2432d68ebd312198defa882d0dd48c7d5396bf13ffc172a3781d6d6",
+      "checked": "2026-12-24"
+    },
+    "fish-repeat/anchor": {
+      "signature": "c475a38f8a86736178919ac41aae4793286e16ede18609b5291971aa953c707d",
+      "checked": "2026-12-24"
+    },
+    "fish-repeat/variation": {
+      "signature": "732149bb7294a27ed7739cf19cf40747f95c756a637c93b0fd21e2d7445b34d0",
+      "checked": "2026-12-24"
+    },
+    "fish-repeat/transfer": {
+      "signature": "4f7e8607cd6513c605c33ada8ee4290ee962088a2ba742f6da22e408a4d30bc0",
+      "checked": "2026-12-24"
+    },
+    "fish-repeat/miss": {
+      "signature": "66b1c10889754976cb4a6b5605ac25b062b34f7a024bffe976aea97f5f51b40a",
+      "checked": "2026-12-24"
+    },
+    "fish-repeat/repair": {
+      "signature": "c36b28cdc4755c81f9510db7db47c015d57f29955a97fe7141f02463bfa826ad",
+      "checked": "2026-12-24"
+    },
+    "bogolanfini/anchor": {
+      "signature": "1a03670b89b9c6eb9f7c8e1d6cb1220fda25201719b9964a7a6690c76e81e222",
+      "checked": "2026-12-24"
+    },
+    "bogolanfini/variation": {
+      "signature": "17edbaedbf4cf26ffdb63b87d384f6fef5b7de89d45d0642ab556a061cc6195c",
+      "checked": "2026-12-24"
+    },
+    "bogolanfini/transfer": {
+      "signature": "ad69836d36ca9ce5d5b547a8fdf0f351e640479c50f37d23a905effc2f96470f",
+      "checked": "2026-12-24"
+    },
+    "bogolanfini/miss": {
+      "signature": "7732e4b0473f2609b75e24189d2f7155f3f2ccd2537b12d1ad3beab80f02fc74",
+      "checked": "2026-12-24"
+    },
+    "bogolanfini/repair": {
+      "signature": "404db1311bb457993d325c526636fffac46483ca411b1fb8e48f7a531bc9340e",
+      "checked": "2026-12-24"
+    },
+    "coral/anchor": {
+      "signature": "f366de936e2b2589df4eb30c412a0373f20a96d917fb7cb0c774528381027427",
+      "checked": "2026-12-24"
+    },
+    "coral/variation": {
+      "signature": "a4b07968b010c97c5ed6372afaec242c7332e3e46fd2a98952b8abd290b3e4d3",
+      "checked": "2026-12-24"
+    },
+    "coral/transfer": {
+      "signature": "9c9fe5bb12c21109b676dea201b628c79fefa1494e2b04b9e64ef29377bc89d8",
+      "checked": "2026-12-24"
+    },
+    "coral/miss": {
+      "signature": "f6e763c0fae5225e73362bafa3a4bf3b7dffd5bd91cb71cdda87e95d63bbf671",
+      "checked": "2026-12-24"
+    },
+    "coral/repair": {
+      "signature": "c32e3ddb492a7d9d14c8194b6589ef4dd7d2395202660d41ed3967e564386879",
+      "checked": "2026-12-24"
+    },
+    "lacquer/anchor": {
+      "signature": "d7a9f8f598dd9a336ab5de52485be2a33e40bb3f873398a4799e329d77d1b25d",
+      "checked": "2026-12-24"
+    },
+    "lacquer/variation": {
+      "signature": "867d7cd6b7a73c32f90b70358f07ae26bcdd8bf3b96f8cd2a42fe316aa2d54d7",
+      "checked": "2026-12-24"
+    },
+    "lacquer/transfer": {
+      "signature": "497e8c3de61e1d72aa00b29b9b6d94dc14e087c87cc074d137a48c0c48c26767",
+      "checked": "2026-12-24"
+    },
+    "lacquer/miss": {
+      "signature": "e11bff4bb0e6353d581d6566b10a3846cedec5377bb1da54d658dea1e2c000d2",
+      "checked": "2026-12-24"
+    },
+    "lacquer/repair": {
+      "signature": "f9b6821e52541e893cf5737666aa51d471f6851a0fad868ef8c1f3a879a1d504",
+      "checked": "2026-12-24"
+    },
+    "black-figure/anchor": {
+      "signature": "8b91762138f6a48c51410c0042a36116c7d19c8006e0f771567f9c2e95cccc8e",
+      "checked": "2026-12-24"
+    },
+    "black-figure/variation": {
+      "signature": "70a7c1eac8cb4c049d3ff55ef373dade3ad4945e5079008c9a8842add461aea2",
+      "checked": "2026-12-24"
+    },
+    "black-figure/transfer": {
+      "signature": "f3c475aac6e0d76ce17433a448dfd1b69307ff7a09ce7eaed536a19bd7638779",
+      "checked": "2026-12-24"
+    },
+    "black-figure/miss": {
+      "signature": "b10ed1e30e6b1e941c88294f538bb0a6cf48a3167960c11e4a55650a2856e6ef",
+      "checked": "2026-12-24"
+    },
+    "black-figure/repair": {
+      "signature": "3c5c26c7bfcbd460452ec8b83c03132d1eddb8ad3a1e06969a6c00c8499a6151",
+      "checked": "2026-12-24"
+    },
+    "red-figure/anchor": {
+      "signature": "38814abd53117314be7a850f217c3ece64907619437accb87903d2d4572e853b",
+      "checked": "2026-12-24"
+    },
+    "red-figure/variation": {
+      "signature": "59c7250ca4d039912df2b4dc21ff682e33d64c9f130d5ce74a8d69818e0e7a1e",
+      "checked": "2026-12-24"
+    },
+    "red-figure/transfer": {
+      "signature": "4465154f4c61609093fb4b92bce1c87edf0c473655cc2c7d4ceba5344f652aa8",
+      "checked": "2026-12-24"
+    },
+    "red-figure/miss": {
+      "signature": "56852117b3863b75596ee94505398ff1534f8d8fc1e647d70e12c3c7e3a1b9b4",
+      "checked": "2026-12-24"
+    },
+    "red-figure/repair": {
+      "signature": "e0274df5c63dd92401244861f96341d2d0e3db8442f31e770ddf3b2624171c6f",
+      "checked": "2026-12-24"
+    },
+    "filete/anchor": {
+      "signature": "dbba6f9ce521a53151f457c3bcca068ccca9092cade2cecbe343749c3ee19044",
+      "checked": "2026-12-24"
+    },
+    "filete/variation": {
+      "signature": "2d85da6f1f6c10cb00345b4715c6d1a0193bf6fc0d8bd6297ebe019992a42856",
+      "checked": "2026-12-24"
+    },
+    "filete/transfer": {
+      "signature": "94fa27d2fb09b12c5c20f0fc29e42413cf95e817617d6417576c25ef0d57ad13",
+      "checked": "2026-12-24"
+    },
+    "filete/miss": {
+      "signature": "9fb015b67906de6554619cd5551020b33debb21913ead7f56fd5650682aaf81c",
+      "checked": "2026-12-24"
+    },
+    "filete/repair": {
+      "signature": "9d1ee62b3fc944bb4bd8df06ff55d0b75674b7cac19050d78d2e50b247539742",
+      "checked": "2026-12-24"
+    },
+    "chicha/anchor": {
+      "signature": "70df0368f6b8c02538703b50e85b53edc07e73d295199fe430589336eb252a08",
+      "checked": "2026-12-24"
+    },
+    "chicha/variation": {
+      "signature": "601a583df75c53216e997a3e6d8b4558153163fb8cebdbf946332b31e8b81bf8",
+      "checked": "2026-12-24"
+    },
+    "chicha/transfer": {
+      "signature": "8e18d868a6c3f82c0386c868c559493c269ef3040124985864c431f450573ed1",
+      "checked": "2026-12-24"
+    },
+    "chicha/miss": {
+      "signature": "951e2874d4c2af665b3eb1cb2530a367010f382fd50e9075814ff9ce8adb41ef",
+      "checked": "2026-12-24"
+    },
+    "chicha/repair": {
+      "signature": "05720af5b86b1687b8f2ce9a49c5254965410f1b84893336a4171495247afec5",
+      "checked": "2026-12-24"
+    },
+    "rotulo/anchor": {
+      "signature": "51d09f05143cb8d60e771798abdc6eb81463e0bd8330c3fad848efce5d425cfe",
+      "checked": "2026-12-24"
+    },
+    "rotulo/variation": {
+      "signature": "c71d0aedcf894fa2c61a4f68f4272c198f51355e92eb5398d5195ca07434a366",
+      "checked": "2026-12-24"
+    },
+    "rotulo/transfer": {
+      "signature": "355eede108a63ae6f3651d5bf01a28a9212726ff611eedeb43d1e29da21493f4",
+      "checked": "2026-12-24"
+    },
+    "rotulo/miss": {
+      "signature": "9e4084ac01d2493ac5466a031a75aac9afe38029f05173f108942f01f18173d2",
+      "checked": "2026-12-24"
+    },
+    "rotulo/repair": {
+      "signature": "88e5d4dd79ff4b1516f1b5ab83bba4c88db4866c322b966e2fc7a3671883f72a",
+      "checked": "2026-12-24"
+    },
+    "truck/anchor": {
+      "signature": "5433fd72c7e3ae9693a622861cea8b6aac23ebdb1eb756d9e17d0ac48d1b8533",
+      "checked": "2026-12-24"
+    },
+    "truck/variation": {
+      "signature": "740919f78bbaa10574fd3fd451ba9bb5296ada00d9f65b8bdb0ee6f499e2a74d",
+      "checked": "2026-12-24"
+    },
+    "truck/transfer": {
+      "signature": "6a71e35725a06ae6a3e6885d22d57c6a061492ad6f3d1615f8fd98267b1998ea",
+      "checked": "2026-12-24"
+    },
+    "truck/miss": {
+      "signature": "e86bf843d06c65bc0f82580c82c440ba3e5f0bd93ace9b1631fbe4927bd7a6b7",
+      "checked": "2026-12-24"
+    },
+    "truck/repair": {
+      "signature": "985505ef8ad510c1863efd7847d3cceb6742d2fdbd7c073ee85ce3a584a8ab27",
+      "checked": "2026-12-24"
+    },
+    "ghana-cinema/anchor": {
+      "signature": "e679a40cb73294db193d80126b0d8e1f252c90433b54ec7e41f40dda1ac6e475",
+      "checked": "2026-12-24"
+    },
+    "ghana-cinema/variation": {
+      "signature": "1cddb4013509c65ff5ba15d8879991dc7680b62f1b92a4d2fe20fc49afa8553f",
+      "checked": "2026-12-24"
+    },
+    "ghana-cinema/transfer": {
+      "signature": "f9fcebf1be28fe76e3a85c0be012763676e211c9399742c94fd587982ce44e8a",
+      "checked": "2026-12-24"
+    },
+    "ghana-cinema/miss": {
+      "signature": "e2cdd7cbd539108651e120ef2d5bc6e99fe499400308f2638dafa15db8ef2c4f",
+      "checked": "2026-12-24"
+    },
+    "ghana-cinema/repair": {
+      "signature": "3955cda7023ab2fd1d5b6e44c1df5d18b47baa0e7895425c2078851c8327ef6a",
+      "checked": "2026-12-24"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"

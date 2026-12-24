@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Follow one design decision in every guide
+
+- All 204 guides now have five teaching pictures apiece. The last 135 examples show how to place a name on a wall, carry a branch across a book fold or fit ornament to the curve of a vessel.
+- Open **See five examples** to compare the first idea, a variation and a different use. Switch between **Miss** and **Repair** to spot one change. These 1,020 illustrations have their own credits, separate from the museum collection.
+- Several dense textile and tile patterns start with words. Use **Show pattern** to reveal the pictures for that visit.
+
 ### Compare a stroke, a fold or a stitch
 
 - Explore five examples each in 24 more guides. Try a chalk portrait beside a deep night scene, compare two ways of laying out a folding book or follow a change in a woven pattern.

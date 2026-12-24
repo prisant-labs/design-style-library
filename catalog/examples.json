@@ -6635,5 +6635,1025 @@
         "alt": "The wind rotor stands inside the fifth leaf of the same strip. Its blades now clear both folds."
       }
     ]
+  },
+  "illuminate": {
+    "rule": "Set one initial across the first three lines. Read the sentence aloud from that letter and keep the next paragraph clear of the vine.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A bird over the first line",
+        "caption": "Start with the gold B and follow the text beside it. The bird perches just above the first line, and the two vines leave a clear channel for the words.",
+        "alt": "A large gold B on blue opens “Birds sing above the orchard. The trees are still.” A small red bird perches above the text."
+      },
+      {
+        "key": "variation",
+        "title": "Reeds along the margin",
+        "caption": "The upright stems echo the long stroke of the L. The small fish sits beyond the end of the second sentence.",
+        "alt": "A gold L on red stands beside reeds. The lines read “Long reeds brush the water. A fin flashes.” A blue fish faces right below."
+      },
+      {
+        "key": "transfer",
+        "title": "A panel with brass clasps",
+        "caption": "The W fits the same three lines inside a framed panel. A little boat and a row of crests take the place of the lower vine.",
+        "alt": "Two clasps hold a panel with a painted W. The passage reads “Waves spill onto the sand. A sail rises.” A red boat floats above blue waves."
+      },
+      {
+        "key": "miss",
+        "title": "The opening letter appears twice",
+        "caption": "Read straight across from the large F. The small F beside it makes the first word start with a double letter.",
+        "alt": "A large gold F and a small F produce “FFoxgloves fill the garden. One bell opens.” Flowering vines frame the page."
+      },
+      {
+        "key": "repair",
+        "title": "Let the initial begin the word",
+        "caption": "Remove only the second F. Read from the large letter into the first line, then follow the stem as it bends below the next sentence.",
+        "alt": "A single gold F starts the passage “Foxgloves fill the garden. One bell opens.” Blue and red vines curl away from the words."
+      }
+    ]
+  },
+  "tile": {
+    "rule": "Turn one square against another to make a star. Carry the same proportions through the repeat, even where its edges disappear behind a frame.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Corners become diamonds",
+        "caption": "Look between the dark stars in this fictional floor study. Four tile corners meet to make each small diamond outlined in navy.",
+        "alt": "Green and navy squares form cream-edged stars around a plaque reading The Court and Floor study. Parts of the pattern continue off the page."
+      },
+      {
+        "key": "variation",
+        "title": "Turn the whole repeat",
+        "caption": "The square pattern turns through 45 degrees. The arch cuts across the repeat while the stars keep their proportions.",
+        "alt": "An orange vase stands in a recessed arch. A diagonal pattern of cream, blue and teal squares follows the opening. The wall reads Atrium and South wall."
+      },
+      {
+        "key": "transfer",
+        "title": "A clothbound tile index",
+        "caption": "Inspect the corners of the cover. The pattern ends at the binding and the trim, leaving the printed units the same size.",
+        "alt": "An angled blue and teal book lies beside a pencil. Brass fittings fasten a cover labeled Index and Tile book."
+      },
+      {
+        "key": "miss",
+        "title": "The wall pulls the stars wide",
+        "caption": "Compare the little gold diamond above the title with the diamonds in the panel. Stretching the pattern sideways makes them much wider than they are tall.",
+        "alt": "Court and Wall panel sit below a small diamond at left. The framed repeat at right contains broad, flattened stars and diamonds."
+      },
+      {
+        "key": "repair",
+        "title": "Crop a square repeat",
+        "caption": "Restore equal scale in both directions and keep the frame fixed. Extra stars now fit beside the middle one, with parts cut away at the edges.",
+        "alt": "The same Court wall panel now contains stars with equal spans across and down. The little diamond above the title stays unchanged."
+      }
+    ]
+  },
+  "shamsa": {
+    "rule": "Center a short title in a disc. Place four marks around it for alignment and leave the corners of the page open.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Four points around spring",
+        "caption": "Follow the two lines between opposite tips. They cross in the word Spring, leaving open paper around the disc.",
+        "alt": "A cream disc with blue and gold rings carries Book one, Spring and April on three centered lines. Four blue points extend toward the page edges."
+      },
+      {
+        "key": "variation",
+        "title": "A dark opening page",
+        "caption": "The word Glow stays level. Four copper shapes occupy the diagonals and leave the fine upright and horizontal marks visible.",
+        "alt": "Four copper drops and four gold points surround a dark teal disc. Its three lines read Plate two, Glow and Dusk."
+      },
+      {
+        "key": "transfer",
+        "title": "A hanging index tag",
+        "caption": "Four red diamonds mark the axes on the rim. The upper diamond sits directly beneath the hole for the cord.",
+        "alt": "An ivory tag hangs from a gold loop on a muted green ground. A dark circular center reads Index, Oak and Leaf. Four red diamonds mark the rim."
+      },
+      {
+        "key": "miss",
+        "title": "Too many equal points",
+        "caption": "Try to pick out the marks that align the disc with the page. Eight more points of the same shape and weight surround them.",
+        "alt": "A navy disc reading Album, Dawn and May has twelve identical pointed rays. Small cream dots sit inside the rays."
+      },
+      {
+        "key": "repair",
+        "title": "Keep the four guides",
+        "caption": "Remove the eight intermediate points. The remaining pairs show the vertical and horizontal axes of the same title.",
+        "alt": "The Dawn disc now has four points, one above, one below and one to either side. The text and rings are unchanged."
+      }
+    ]
+  },
+  "iznik": {
+    "rule": "Mirror a dark curve across the tile edges. Keep the green accents inside the turns and check the joint where four corners meet.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "One branching stem",
+        "caption": "Follow the central line into the tall bud. Curved stems repeat on either side, with muted green inside the leaves. The palette is approximate.",
+        "alt": "A cream square labeled Stem and One tile has a dark blue stalk, paired curling stems, small flowers and green leaf centers."
+      },
+      {
+        "key": "variation",
+        "title": "A mirrored arcade",
+        "caption": "Trace the curve that meets the middle seam. The second tile reflects the first so the line continues at the same height.",
+        "alt": "Two cream panels show mirrored dark blue vines with green details. Flowers flank the seam above the words Arcade and Two tiles."
+      },
+      {
+        "key": "transfer",
+        "title": "A hanging courtyard sign",
+        "caption": "Narrow tile panels turn the stem upright. The dark blue of their outlines repeats in the name between them.",
+        "alt": "Two loops suspend an arched sign marked Fern Court. Tall panels of green and blue foliage flank the lettering beneath a small central flower."
+      },
+      {
+        "key": "miss",
+        "title": "A quarter in the wrong corner",
+        "caption": "Start at the four-way joint. A quarter of the ring sits against the right border, leaving a gap in the middle.",
+        "alt": "A panel labeled Ivy and Four tiles has a gap at the center. The upper right tile shows a blue and green quarter-circle against the outer edge."
+      },
+      {
+        "key": "repair",
+        "title": "One turn completes the join",
+        "caption": "Rotate the upper right tile by a quarter-turn. Its curved corner closes the central ring and its pointed leaf faces outward with the other three.",
+        "alt": "The four Ivy tiles now form a complete green and blue ring at the joint. Four leaves extend diagonally from the center."
+      }
+    ]
+  },
+  "pochoir": {
+    "rule": "Start with the broad blue shapes. Add the red bands, then check the smaller gold marks against both edges of each band.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Dress and bag",
+        "caption": "The blue silhouette holds the skirt together. Follow the red hem around the curve, then compare the gold belt buckle with the smaller clasp on the bag.",
+        "alt": "A blue dress and bag share red bands and gold fastenings. The numbered swatches beside them show blue first, red second and gold third."
+      },
+      {
+        "key": "variation",
+        "title": "A cape in the rain",
+        "caption": "The red pass follows the cape hem and fills one umbrella panel. Five gold dots follow the hem while three diamonds run down the umbrella.",
+        "alt": "A blue cape with a red collar and hem stands beside a blue and red umbrella. Three numbered swatches show blue, red and gold in order."
+      },
+      {
+        "key": "transfer",
+        "title": "A wardrobe card",
+        "caption": "Both boots use the same three passes. The gold diamonds follow the angle of each cuff even when the second boot tilts.",
+        "alt": "A punched card labeled Stage boots shows two blue boots with red cuffs and soles. Gold diamonds and buckles match the last of three swatches."
+      },
+      {
+        "key": "miss",
+        "title": "The last pass slips",
+        "caption": "Look at the buckle on the hat and the clasp on the case. Both gold details have drifted right of their red patches.",
+        "alt": "On a plate marked Hat and case, a gold buckle sits to the right of a red tab and the gold clasp falls on the blue case. The key lists blue, red and gold."
+      },
+      {
+        "key": "repair",
+        "title": "Move the gold marks together",
+        "caption": "Slide the gold pass to the left. The buckle now fits inside the hat tab and the clasp meets the red patch on the case.",
+        "alt": "The hat buckle and case clasp now sit within their red patches. The blue forms, red bands, registration crosses and numbered color key stay fixed."
+      }
+    ]
+  },
+  "imari-porcelain": {
+    "rule": "Keep the blue flowers the same height and narrow them toward the sides of the vessel. Leave the pale front open for one red flowering branch.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A band across the shoulder",
+        "caption": "Compare the middle flower with the two at the outer edges. Their narrower petals help the row turn away from view above the red branch.",
+        "alt": "A tall pale jar carries a band of seven six-petal blue flowers. A red flowering branch fills the open front. The labels read Tall jar and Shoulder."
+      },
+      {
+        "key": "variation",
+        "title": "Under the bowl rim",
+        "caption": "The row of blue flowers dips toward the center with the rim. A smaller branch fits in the shallow space above the foot.",
+        "alt": "A wide serving bowl has an oval opening. Eleven blue flowers curve below the lip, above a small branch with red blossoms."
+      },
+      {
+        "key": "transfer",
+        "title": "A pattern card beside the jar",
+        "caption": "Compare the flat strip with the shoulder of the jar. On paper each flower keeps the same width. Around the jar the outer petals turn into narrow slivers.",
+        "alt": "Five equal blue flowers appear on a card labeled Pattern and Flat strip. Beside it, a jar carries seven blue flowers and a red branch."
+      },
+      {
+        "key": "miss",
+        "title": "The pattern looks flat",
+        "caption": "Look along the curved band on the shoulder. Keeping all seven blue flowers equally wide makes the decoration look like a flat strip.",
+        "alt": "Seven equally wide blue flowers form a band on a vessel labeled Round jar. A red branch sits on the pale body below them."
+      },
+      {
+        "key": "repair",
+        "title": "Narrow the outer petals",
+        "caption": "Narrow the flowers progressively on each side of the middle one. Keep the seven heights and centers fixed, along with the red branch.",
+        "alt": "The same seven flowers now narrow toward both sides of the round jar. The middle flower remains broad and the red branch is unchanged."
+      }
+    ]
+  },
+  "pith": {
+    "rule": "Follow the pale paper around a crowded bouquet. Keep a narrow strip between every tip and the red frame.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The last ribbon end",
+        "caption": "Trace the cream path from the highest bloom to the knot at the bottom. It has to pass the leaf tips and the two loose ribbon ends without breaking.",
+        "alt": "A red rectangle encloses a tied bunch of red, cream and yellow flowers. A thin strip of pale paper separates the top petals and the bow from the frame."
+      },
+      {
+        "key": "variation",
+        "title": "Across the corners",
+        "caption": "Follow the branch up from the lower left, then check the leaf hanging nearest the bottom edge. The tightest gap can move away from the largest flower.",
+        "alt": "Purple blossoms follow a curved branch toward the upper right of a wide red frame. One dark leaf hangs close to the lower rule. An orange butterfly hovers at left."
+      },
+      {
+        "key": "transfer",
+        "title": "Garden Day",
+        "caption": "Keep the invitation title outside the red rule. That leaves the same pale margin under the cut stems that you can see above the petals.",
+        "alt": "A cream invitation on a green table shows a pink flower between two yellow blooms. Garden Day appears in dark serif letters below the red border. Loose petals lie nearby."
+      },
+      {
+        "key": "miss",
+        "title": "Through a petal",
+        "caption": "Find the flower at the far right. The red line cuts through the red petals, making it hard to tell where the flower ends and the frame begins.",
+        "alt": "A branch with five flowers spans a cream sheet. The right side of a red rectangle passes through the last bloom, with several petals sticking out."
+      },
+      {
+        "key": "repair",
+        "title": "A sliver of cream",
+        "caption": "Extend the right edge of the frame until a strip of cream reappears. Look at the lowest purple flower to check that the branch stayed put.",
+        "alt": "All five flowers keep their places. The right edge of the red rectangle moves beyond the last red petal, leaving a narrow light gap."
+      }
+    ]
+  },
+  "bamboo": {
+    "rule": "Balance a climbing diagonal with a narrow column of information. Leave enough blank paper between them for both shapes to read.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Rain log",
+        "caption": "Start at the rock and follow the leaves upward. Cover the stalk with a hand and check how the slim date column divides the remaining sheet.",
+        "alt": "Dark bamboo shoots cross a cream hanging scroll above a low rock. A fine vertical rule separates the leaves from Rain, 12 and MAY at the upper right."
+      },
+      {
+        "key": "variation",
+        "title": "Gust log",
+        "caption": "Join the small kite to the large one with your eye. The upright line alongside the date gives you a steady edge against which to read their tilt.",
+        "alt": "An orange kite rises below a larger blue kite on a brown-edged scroll. Strings angle toward low hills. The right column reads Gust, 08 and JUL."
+      },
+      {
+        "key": "transfer",
+        "title": "Four dates in June",
+        "caption": "Use the curl of a feather to lead into the first date on a desk calendar. Evenly spaced entries keep the right side steady as the feather tapers.",
+        "alt": "A tilted desk calendar has June in white on a dark green band. A long green feather points toward a column marked 04, 11, 18 and 25."
+      },
+      {
+        "key": "miss",
+        "title": "Flight interrupted",
+        "caption": "Read the date, then try to follow the nearest bird from tail to beak. The paper behind the date covers the middle of that flight path.",
+        "alt": "A column reading Fog, 26 and NOV sits near the center of a pale hanging scroll. Only the left part of a large bird remains visible above distant hills."
+      },
+      {
+        "key": "repair",
+        "title": "Room to fly",
+        "caption": "Slide the date column toward the right edge. The largest bird now reaches toward a slim strip of empty paper before the ruled line.",
+        "alt": "The Fog, 26 and NOV column has moved right. A whole dark bird sweeps diagonally above four small birds and a misty row of hills."
+      }
+    ]
+  },
+  "album": {
+    "rule": "Give each facing page a subject of its own. Let a single line reach the fold at the same height from both directions.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Pear and songbird",
+        "caption": "Hide each page in turn. A hanging pear and a perched bird each have a piece of branch to themselves. Open the spread to see the two pieces meet.",
+        "alt": "A yellow pear hangs from a brown branch on the left page of an open album. A small bird perches on the right. The branch runs through the fold."
+      },
+      {
+        "key": "variation",
+        "title": "Beneath one surface",
+        "caption": "Trace the dark edge of the water across the gutter. Its curves join even though the two red fish swim at different depths.",
+        "alt": "Two red fish face each other under a wavy blue line on facing pages. The fish on the right swims lower. A few bubbles rise near the seam."
+      },
+      {
+        "key": "transfer",
+        "title": "A harbor at dusk",
+        "caption": "Repeat a short title at the outer edges of a travel journal. Check whether the boat and the lamp still share a horizon when you cover the binding.",
+        "alt": "Dusk appears in both outer corners of an open journal. A boat floats on the left and a tall lamp stands on the right bank beneath a pale sun."
+      },
+      {
+        "key": "miss",
+        "title": "A step at the fold",
+        "caption": "Follow the red beetle’s branch to the center. The green beetle still has a perch, but it starts much lower down the facing page.",
+        "alt": "Two beetles stand among green leaves in an open album. The branch under the red beetle stops at the fold, well above the start of the right branch."
+      },
+      {
+        "key": "repair",
+        "title": "A bridge for two beetles",
+        "caption": "Lift the entire right drawing until the two cut ends line up. Cover the seam with a finger and see if you can still trace the branch across it.",
+        "alt": "The green beetle, its leaves and its branch move up together. The two halves of the brown branch meet at the fold and rise toward the upper right."
+      }
+    ]
+  },
+  "procession": {
+    "rule": "Use a shared ground line to give a row of figures a steady beat. Open a wider gap before the leader while keeping everyone at the same scale.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Morning ride",
+        "caption": "Count the wheel contacts along the road. The first three riders sit close together. A wider gap gives the rider in front a clear lead.",
+        "alt": "Four cyclists ride to the right above a dark road line. The first three from the left are evenly spaced. A wider stretch of road precedes the last cyclist."
+      },
+      {
+        "key": "variation",
+        "title": "Between the sails",
+        "caption": "Follow the bottoms of the hulls along one waterline. The sail colors change, but the longer gap before the rightmost boat still marks the lead.",
+        "alt": "Four sailboats line up on blue water. A rust sail, a gold sail and a green one stand close together. The boat with two bright sails sits farther right."
+      },
+      {
+        "key": "transfer",
+        "title": "Three movements",
+        "caption": "Set the cues under the dancers’ feet on a program. Cover the numbers above them and see if the extra space still sets up the final bow.",
+        "alt": "A cream program shows three dancers on one dark line. Numbers 01, 02 and 03 sit above them. The words OPEN, TURN and BOW sit below."
+      },
+      {
+        "key": "miss",
+        "title": "Words off the ground",
+        "caption": "Trace the lower edge from left to right. The two readers step along the ground while the red bars under the words stop short of it.",
+        "alt": "BOOKS and POEMS alternate with two walking readers. Red bars under the words hang above a dark horizontal line touched by the readers’ shoes."
+      },
+      {
+        "key": "repair",
+        "title": "Words in step",
+        "caption": "Lower both red bars until they meet the line under the shoes. Read across again and tap once for each bar and once for each reader.",
+        "alt": "The red bars under BOOKS and POEMS now rest on the same dark line as the two readers. The words and the walking figures stay in place."
+      }
+    ]
+  },
+  "colorfield": {
+    "rule": "Keep the subjects small and the horizon thin. Let a broad red plane separate the two.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "An afternoon pause",
+        "caption": "Look from the thin row of hills down to the picnic rug. Notice how far you cross unbroken red before you reach the basket and dog.",
+        "alt": "A yellow sky and a narrow ridge run along the top of a broad red field. Two people, a basket and a small dark dog share a striped rug low on the left."
+      },
+      {
+        "key": "variation",
+        "title": "Two boats at night",
+        "caption": "Follow the pale moon toward the boats. A few short ripples gather around the hulls, leaving the wide reach of red water above them still.",
+        "alt": "A cream moon hangs over a dark ridge at the top of a red expanse. Two small fishing boats and a buoy sit low on the right among scattered reflections."
+      },
+      {
+        "key": "transfer",
+        "title": "Interval",
+        "caption": "Put a single line of type in the upper band of a playbill. Leave the space below it empty until the two performers lift their mask into view.",
+        "alt": "A small red playbill reads Interval in a dark strip across the top. Two figures raise a gold mask between them on a tiny oval platform near the foot."
+      },
+      {
+        "key": "miss",
+        "title": "A second field",
+        "caption": "Compare the height of the sky with the red space above the umbrella. The two large bands compete for attention while the empty chairs sit low in the frame.",
+        "alt": "Blue sky stretches almost halfway down the picture. A striped parasol, two folding chairs and a ball occupy a small patch of red ground below."
+      },
+      {
+        "key": "repair",
+        "title": "A longer pause",
+        "caption": "Raise the horizon while leaving the sun, umbrella and chairs fixed. Compare the distance across the red now with the height of the parasol.",
+        "alt": "Only a thin strip of blue remains at the top. A much taller sweep of red separates the horizon from the same parasol, folding chairs and ball."
+      }
+    ]
+  },
+  "tinted-daguerreotype": {
+    "rule": "Draw the sitter and clothing in gray first. Add color to one small feature, keeping the light and shadow underneath visible.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Nell’s pendant",
+        "caption": "Compare the gray pendant with the one on Nell’s collar. A copper tint added to this fictional illustration leaves the bright facet beside the dark one.",
+        "alt": "A drawing labeled Nell and Illustration shows a front-facing sitter with a dark bob and white collar. A copper tint covers the stone. Gray detail marks a larger untinted view."
+      },
+      {
+        "key": "variation",
+        "title": "Hale’s pocket square",
+        "caption": "Count the peaks in the folded cloth, then find the shadows between them. The added blue in this illustration leaves the creases legible.",
+        "alt": "A gray portrait labeled Hale and Illustration shows a fictional sitter with glasses and a white beard. A blue-tinted pocket square appears again in gray above the words Gray detail."
+      },
+      {
+        "key": "transfer",
+        "title": "Nia’s album page",
+        "caption": "Set the name and enlarged gray scarf on the facing leaf. Compare the pointed fold under Nia’s chin with the same fold before the gold tint was added.",
+        "alt": "An album reads Nia, Illustration and Gray detail on the left beside an untinted scarf study. On the right a fictional sitter in profile wears the scarf with an added gold tint."
+      },
+      {
+        "key": "miss",
+        "title": "A bow without folds",
+        "caption": "Check the knot in the gray detail, then look at Miro’s collar. Opaque red added to the illustration hides the knot and turns the bow into a flat shape.",
+        "alt": "The words Miro, Illustration and Gray detail appear beside a smiling fictional sitter with curly hair. The gray bow has folds. The bow at the collar is solid red."
+      },
+      {
+        "key": "repair",
+        "title": "Light through the ribbon",
+        "caption": "Reduce the opacity of the added red. Follow the gray reference from the knot into either loop and find the same shadows in Miro’s tinted bow.",
+        "alt": "The same drawing labeled Miro and Illustration shows a translucent red bow with a knot, highlights and dark creases. The separate Gray detail remains unchanged."
+      }
+    ]
+  },
+  "lotto": {
+    "rule": "Count the branching units in the center and the marks along the edge. Use fewer edge marks to give the border a slower beat.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Six branches, four diamonds",
+        "caption": "Follow the six gold junctions across the upper row. The navy band above spans the same distance with just four large diamonds.",
+        "alt": "Two rows of six branching gold units cover a red rug. Four large red diamonds repeat on each navy border above and below."
+      },
+      {
+        "key": "variation",
+        "title": "A fold across the branches",
+        "caption": "Trace one pale spine across the dark fold. Its junctions come closer together than the large diamonds along the left edge.",
+        "alt": "A close view of a green textile at an angle. Linked yellow branches cross a shaded fold beside a navy border with widely spaced diamonds."
+      },
+      {
+        "key": "transfer",
+        "title": "Night Garden",
+        "caption": "Start at the three diamonds on the spine. The lattice on the cover repeats more often and stops at a clear strip for the title.",
+        "alt": "A red book has gold branches across its cover, three diamonds on its blue spine and NIGHT GARDEN on a plain dark panel."
+      },
+      {
+        "key": "miss",
+        "title": "One mark per junction",
+        "caption": "Count the marks in the dark strip. Each lines up with a gold junction, so both rows give the eye the same six stops.",
+        "alt": "A red panel reads CHAPTERS above six connected branches. Six short cream marks sit directly below their centers."
+      },
+      {
+        "key": "repair",
+        "title": "Four stops along the edge",
+        "caption": "Reduce the count to four without shrinking the marks. The edge now divides the same run of branches into longer intervals.",
+        "alt": "The CHAPTERS panel still has six branching units. Four evenly spaced cream marks occupy the same dark strip."
+      }
+    ]
+  },
+  "millefleurs": {
+    "rule": "Scatter small, muted marks across the field. Reserve the two palest shapes for subjects or choices that have equal importance.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Two hares in a meadow",
+        "caption": "Find the flowers in the narrow space between the noses. They keep the field continuous without competing with the pale animals.",
+        "alt": "Two matching cream hares face each other on a dark green field. Small red, blue and gold flowers fill the space around and between them."
+      },
+      {
+        "key": "variation",
+        "title": "The night branch",
+        "caption": "Find the two pale faces at the same height. Each owl has its own cluster of leaves above it and shares the branch below.",
+        "alt": "Two cream owls with round eyes sit on one branch. Small flowers and leaves spread over the burgundy background."
+      },
+      {
+        "key": "transfer",
+        "title": "A choice of menus",
+        "caption": "Compare the size of the cards and the weight of their type. The sun and moon distinguish the menus while both keep equal space.",
+        "alt": "A pale Lunch card with a sun and a pale Supper card with a crescent rest side by side on a dark floral cloth."
+      },
+      {
+        "key": "miss",
+        "title": "A third destination",
+        "caption": "Step back until the names blur. A large pale flower above the signs forms a triangle of equally bright patches.",
+        "alt": "Cream circles marked Lake and Hill sit on a green floral field. A large cream flower with a gold center stands between and above them."
+      },
+      {
+        "key": "repair",
+        "title": "Two paths stand out",
+        "caption": "Darken the petals of the large flower. The water lines and the peak now belong to the only two bright patches.",
+        "alt": "A green flower blends into the field above two pale circles. Lake has a wave symbol and Hill has a peak."
+      }
+    ]
+  },
+  "boteh": {
+    "rule": "Gather the largest curls at the two ends. Join the ends with a fine line so the middle can hold an uninterrupted view or title.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Open blue",
+        "caption": "Count three curls down one end, then follow the narrow top band to the other end. Most of the blue remains open.",
+        "alt": "A wide blue cloth has fringed ends. Each red end band contains three curled forms. Thin lines of pale diamonds link the bands."
+      },
+      {
+        "key": "variation",
+        "title": "An arc between two curls",
+        "caption": "Open a straight border into a fan. One large curl anchors each end and the small diamonds carry the eye across the pleats.",
+        "alt": "A burgundy folding fan has a gold-edged curl with a flower at either side. Pale diamonds follow the outer arc above the open ribs."
+      },
+      {
+        "key": "transfer",
+        "title": "A book of views",
+        "caption": "Follow the narrow top edge across the sky. The curls stay beyond the mountain slopes, leaving room for the water and its reflection.",
+        "alt": "A panoramic book cover shows a sun above dark mountains and a lake. Red bands of curls flank the view, with thin trim above and below."
+      },
+      {
+        "key": "miss",
+        "title": "The border enters the title",
+        "caption": "Two broad red bands pass behind the letters. Notice the change of background halfway down each line of type.",
+        "alt": "A blue cover reads OPEN WATER in cream. Two thick red bands connect the curled end borders and run behind parts of both words."
+      },
+      {
+        "key": "repair",
+        "title": "Room for open water",
+        "caption": "Thin both connecting bands. The blue behind each word now stays continuous, while a fine line still joins the ends.",
+        "alt": "The same OPEN WATER title sits entirely on blue. Narrow red lines above and below it join the two patterned ends."
+      }
+    ]
+  },
+  "chintz": {
+    "rule": "Give the main opening a high point over the lead image. Repeat the same profile in smaller frames to organize the supporting details.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Under the tallest point",
+        "caption": "Start at the top of the central opening and look straight down to the large flower. Smaller blooms sit under six shorter points.",
+        "alt": "A red cloth frames a flowering pot inside a tall cream arch. A column of three small pointed arches with red blooms stands on each side."
+      },
+      {
+        "key": "variation",
+        "title": "Moon over the water",
+        "caption": "The two side points rise only partway up the night sky. The highest point aligns the moon with the bright lines on the water.",
+        "alt": "A crescent hangs above a lake and mountains in a tall dark arch. Two smaller arches flank it, each framing one red flower."
+      },
+      {
+        "key": "transfer",
+        "title": "Bloom index",
+        "caption": "Read the title across the level line below the flower. The three chapter numbers share one baseline under smaller pointed tops.",
+        "alt": "A red poster has one tall cream opening with a flower and the word Bloom. Three blue arches below it read 01, 02 and 03."
+      },
+      {
+        "key": "miss",
+        "title": "A separate column",
+        "caption": "Compare the bird’s pointed frame with the three flat tops to the right. The feathers look like a separate list.",
+        "alt": "A green bird with an orange breast perches inside a large pointed arch. Three cream rectangles on a dark side strip each hold a feather."
+      },
+      {
+        "key": "repair",
+        "title": "The point returns",
+        "caption": "Give each small frame a peak. The repeated profile links the feathers to the bird, which keeps the largest opening.",
+        "alt": "The same bird remains in the tall arch. The three feather frames now echo its pointed top at a smaller scale."
+      }
+    ]
+  },
+  "fish-repeat": {
+    "rule": "Move every other row by half the distance between fish. Check both a printed body and the empty space beside it where two sheets meet.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The gaps change rows",
+        "caption": "Find the gap between one fish’s nose and the next tail. The middle of a fish in the row below lines up with that gap.",
+        "alt": "Brown fish with small pale scales face right across tan cloth. Each row shifts sideways so bodies sit above gaps in the next row."
+      },
+      {
+        "key": "variation",
+        "title": "Above the waves",
+        "caption": "Start at the raised fin of a pale fish. Look down between the next two fins to find the offset again, even with the colors reversed.",
+        "alt": "Pale flying fish point right above blue wave lines. Large gold fins stand out against dark blue in staggered rows."
+      },
+      {
+        "key": "transfer",
+        "title": "A clear strip on the tin",
+        "caption": "Trace the two rows above the title. Each fish sits between two in the other row. The name has a straight band of its own.",
+        "alt": "A silver pull-tab tin has dark blue fish on a cream lid. A rust-colored strip across the center reads TIDE."
+      },
+      {
+        "key": "miss",
+        "title": "Half a fish at the join",
+        "caption": "Find the line between the triangles. The first row loses the front of a fish at the seam. The second loses the tail.",
+        "alt": "Two printed sheets meet along a line marked by pale triangles. The rust-colored fish break off at the join in alternating rows."
+      },
+      {
+        "key": "repair",
+        "title": "A repeat that crosses the seam",
+        "caption": "Move the right sheet half a repeat to the left. A whole fish crosses the seam in one row and an open gap crosses it in the next.",
+        "alt": "The two prints now line up. The marked join cuts through complete fish in the first and third rows and through gaps in the other two."
+      }
+    ]
+  },
+  "bogolanfini": {
+    "rule": "Follow a stitched seam through a pale object. In these invented studies, the dark field around the object also defines the openings inside it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Watering the garden",
+        "caption": "Trace a seam through the upper handle. The same dark brown appears above the arch and inside the opening it forms.",
+        "alt": "A pale watering can with a sprig on its side pours three drops to the left. Vertical seams cross the can and both dark handle openings."
+      },
+      {
+        "key": "variation",
+        "title": "Through the spokes",
+        "caption": "Look through a wheel and then through the basket. The same ground separates both the fine spokes and the wider bars.",
+        "alt": "A cream bicycle with a front basket stretches across narrow dark strips. Vertical seams cross the circular wheels, spokes and frame."
+      },
+      {
+        "key": "transfer",
+        "title": "The pottery sign",
+        "caption": "Find the clay-colored openings inside the bowl and the pitcher handle. The seams stop above the plain panel carrying the name.",
+        "alt": "A hanging sign shows a pale bowl and pitcher against stitched rust-colored strips. A separate cream panel below reads CLAY."
+      },
+      {
+        "key": "miss",
+        "title": "A handle without an opening",
+        "caption": "Compare the cup’s handle with the round patch on the right of the pot. The cup has a clear loop. The patch is harder to name.",
+        "alt": "A pale teapot and cup sit on a dark stitched field. The cup handle has a dark opening, while the pot has a solid round extension."
+      },
+      {
+        "key": "repair",
+        "title": "The ground comes through",
+        "caption": "Bring the brown ground inside the large loop. One vertical seam now crosses pale cloth, the opening and pale cloth again.",
+        "alt": "The same teapot has a dark opening inside its round handle. The cup and the stitched lines remain in place."
+      }
+    ]
+  },
+  "coral": {
+    "rule": "Trace one unbroken edge against the glaze. Compare it with the highlights. The highlights follow the light, while the rim tells you exactly where the opening is.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional object studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "White on red",
+        "caption": "A broad reflection stretches down the left shoulder. The slim white band takes a different route, all the way around the mouth.",
+        "alt": "A tall coral-red vase with rounded shoulders and a narrow base stands against dark blue. A white oval traces the top.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Look down into blue",
+        "caption": "From above, the stripe almost draws the whole object. Hide the shadow on the cloth and see how much of the dish you can still read.",
+        "alt": "A white lip encircles a low cobalt dish. Window light and a curved shadow cross the pink linen beneath it.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Turn the edge downward",
+        "caption": "Follow the white line below the green surface. The rim separates the shade from the warm light spilling toward the wall.",
+        "alt": "A green bell-shaped pendant has a narrow white lower lip. An amber pool of light falls on the dark wall below.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A quiet opening",
+        "caption": "At thumbnail size the red rim blends into the shoulder. The small highlight at left can draw your eye away from the opening.",
+        "alt": "A wide red jar against deep blue has a dark red interior and a rim the same red as its body. A short pale reflection sits at left."
+      },
+      {
+        "key": "repair",
+        "title": "One continuous line",
+        "caption": "Only the color of the rim changes. Now you can follow the whole oval without relying on the short reflection to describe the curve.",
+        "alt": "The same jar has a cream rim around its dark interior. The highlight, body and shadow have not moved."
+      }
+    ]
+  },
+  "lacquer": {
+    "rule": "Trace the gold line to the edge of a panel. Look for the first mark on the next panel and ask whether it continues in the same direction. The objects here are invented.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional object studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A branch crosses two doors",
+        "caption": "The ginkgo stem nearly levels out at the join. Look at the short stretch between the two middle leaves to see how the line picks up again.",
+        "alt": "Four fan-shaped gold leaves rise across two black cabinet doors. A fine vertical seam crosses the branch at the center.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Two lines across three panels",
+        "caption": "Start with the winding line below the peaks. Each fold changes how wide the river looks. The mountain ridge gives you a second crossing to check.",
+        "alt": "A red folding screen stands on a wood floor. Fine gold lines trace mountains and a winding river across all three leaves.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "From side to side, then up",
+        "caption": "The drawers turn the joins sideways. Follow the central shaft from the lowest drawer to the top one before looking at the feather’s fine barbs.",
+        "alt": "A fine gold feather runs diagonally across three dark teal drawer fronts. Two pencils lie on the desk.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A sudden drop",
+        "caption": "Begin at the left edge. When the gold line reaches the central seam, it has to jump downward to find the next piece.",
+        "alt": "Two illustrated doors are closed. The line on the right door begins below the end of the branch on the left."
+      },
+      {
+        "key": "repair",
+        "title": "Match the two ends",
+        "caption": "Lift the decoration on the right without moving the door. The two ends now meet at the same height. The handles stay put.",
+        "alt": "The gold branch now continues across the center seam. Two leaves sit on each side and two gold knobs sit below."
+      }
+    ]
+  },
+  "black-figure": {
+    "rule": "Start with a dark silhouette on a warm ground. Cut a line back into it where two parts meet. These invented emblems use that visual device in a drawing.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional object studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Wing over body",
+        "caption": "Follow the curved orange stroke below the feathers. Without it the raised wing and the long back would meet in one dark mass.",
+        "alt": "A black waterbird with a raised wing and long bill flies over three waves. Thin orange cuts mark the feathers and the base of the wing."
+      },
+      {
+        "key": "variation",
+        "title": "A curl in the horn",
+        "caption": "Follow one warm line inward from the crown. It turns a dark bump into a coiled horn while keeping the head and shoulder joined.",
+        "alt": "A dark ram faces right. A thin orange spiral shows the horn. One orange dot marks its eye."
+      },
+      {
+        "key": "transfer",
+        "title": "Shrink the bird",
+        "caption": "The small round label keeps a gap between the wing and the body. Cover the word and check whether the flight still reads.",
+        "alt": "The dark bird appears above MARSH on a round orange label. A narrow ribbon with black chevrons lies beside it."
+      },
+      {
+        "key": "miss",
+        "title": "Hidden in the body",
+        "caption": "Find the two round eyes, then try to follow the folded wing. The outside curve gives no clue where it begins.",
+        "alt": "A dark owl with two eyes and a triangular beak perches on a branch. The chest and wings form a single dark area."
+      },
+      {
+        "key": "repair",
+        "title": "Cut one arc",
+        "caption": "The new line starts under the eye and curves down toward the foot. It separates one folded wing without outlining every feather.",
+        "alt": "A single warm arc separates the wing on the right from the owl’s chest. The pose and branch stay the same."
+      }
+    ]
+  },
+  "red-figure": {
+    "rule": "Follow the warm figures across the dark strip. Look at the narrow cuts between limbs, then at the wider gaps between poses. The spaces suggest timing in these invented sequences.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional object studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Across the stone",
+        "caption": "Start with the folded hind leg. Trace its dark curve through the first three poses. The animal stretches above the obstacle and folds again as it lands.",
+        "alt": "Four warm silhouettes show a hare rising, stretching over a rock and coming down. Dark curved marks separate the legs from the body."
+      },
+      {
+        "key": "variation",
+        "title": "A long stride",
+        "caption": "Look for the wedge of dark ground between the skates. It opens out under the middle figure, then narrows as the feet draw together.",
+        "alt": "A band of three orange figures shows a skater’s feet together, then apart in a long stride, then close again."
+      },
+      {
+        "key": "transfer",
+        "title": "A ticket to the rink",
+        "caption": "The last two strides have different lengths. A single title underneath lets you read the legs against uninterrupted dark ground.",
+        "alt": "A tilted card on a wooden background shows three warm skating figures over the title Glide on ice."
+      },
+      {
+        "key": "miss",
+        "title": "Even beats at the bank",
+        "caption": "The four poses are nearly evenly spaced. Cover the water. Can you still tell where the leap had to be longest?",
+        "alt": "Four orange hares are spread almost evenly above two banks and a short strip of waves."
+      },
+      {
+        "key": "repair",
+        "title": "Give the leap more room",
+        "caption": "Move the middle poses apart without changing their height. The widest gap now spans the water. Read the tight groups on the banks as takeoff and landing.",
+        "alt": "The same four silhouettes gather in pairs on opposite banks, leaving a wider dark interval above the waves."
+      }
+    ]
+  },
+  "filete": {
+    "rule": "Follow a painted word uphill. Keep the dark edge short enough to read the gap between strokes. Turn the leaves back in toward the name.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional illustrations and lettering studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Catch the final stroke",
+        "caption": "Start at the tail of the B. Follow the red edge under the cream face, then trace the gold curl back to the A.",
+        "alt": "Cream BRISA letters rise over a green panel with red relief and gold foliage at both ends.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Loop below the name",
+        "caption": "Find where the blue L changes direction. Its return stroke sets a second curve for the red flowers to follow.",
+        "alt": "A blue script Luna on a cream cart panel has a long underline between two sprays of red flowers.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Paint the lid",
+        "caption": "Use the curved corners of the tin to turn the leaves. Check that the gold strokes leave room for the name.",
+        "alt": "A green tin on a wooden bench reads NIDO in dark gold-edged letters with red blossoms above and below.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "One dark block",
+        "caption": "Look between the A and L. The long cast shadow reaches across the green gap and crowds the next stroke.",
+        "alt": "On a green ALBA sign, a broad near-black shadow fills the gap between the first two cream letters."
+      },
+      {
+        "key": "repair",
+        "title": "Trim the shadow",
+        "caption": "Shorten only the cast shadow. Watch the strip of green reappear between the strokes while the red relief stays put.",
+        "alt": "The same ALBA panel has a narrow cast shadow and a clear green space beside the L."
+      }
+    ]
+  },
+  "chicha": {
+    "rule": "In this study of Peruvian chicha posters for live music, draw the act as a tight sloping shape. Keep place and time on a separate line.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional illustrations and lettering studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Fit the tail of the R",
+        "caption": "Follow the long stroke under the A and Y. Cover the shadow to see how the letters still fit together.",
+        "alt": "RAYO rises in orange and yellow letters with a pink shadow above the green line LIMA 8 PM.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Carry a color through",
+        "caption": "Trace the orange across the base of the letters. Look for a thin black edge between each face and its turquoise shadow.",
+        "alt": "CHISPA in pink and orange spans a purple poster above a yellow strip reading CALLAO 9 PM.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Stop before the tear",
+        "caption": "Find the perforation. Check that both the act and the time stay on the ticket when the stub comes off.",
+        "alt": "A cream ticket reads ONDA in green with an orange shadow and CUSCO 7 PM in black to the left of a perforated stub.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Time in the shadow",
+        "caption": "Try to read the place and hour where they run across the bottom of the name. The empty strip below still takes up space.",
+        "alt": "PUNO 8 PM in dark ink disappears in the shadow under PULSO. A turquoise band below is blank."
+      },
+      {
+        "key": "repair",
+        "title": "Give the hour a line",
+        "caption": "Lower just the details into the blank strip. Cover the headline and check that you can still read the city and time.",
+        "alt": "A dark PUNO 8 PM line now sits inside the turquoise band below the sloping PULSO lettering."
+      }
+    ]
+  },
+  "rotulo": {
+    "rule": "Use the edges of a wall to place one word and one painted clue to the trade. Check both from across the street.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional illustrations and lettering studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Draw around the loaf",
+        "caption": "Compare the arch of the letters to the crust. See how the window and doorway set the width of the painting.",
+        "alt": "Cream PAN letters curve over a painted concha on a turquoise wall between a window and doorway.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Share a narrow strip",
+        "caption": "Follow the line from the bicycle tires to the red underline. The two halves of the sign share one base.",
+        "alt": "A dark blue bicycle and the word BICI sit side by side on a low yellow wall above a blue shutter.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Let the panel travel",
+        "caption": "Trace the curve under the word. The watermelon fills that space while both wheels stay outside the painted panel.",
+        "alt": "A turquoise cart has a cream panel with the red word FRUTA above a painted slice of watermelon.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Lose the wall inside the A",
+        "caption": "Look at the triangle inside the A and at the gaps beside it. The red shadow fills them and runs into the steam.",
+        "alt": "A red block behind the word CAFÉ covers the yellow inside the A and meets the steam above a painted cup."
+      },
+      {
+        "key": "repair",
+        "title": "Find the wall again",
+        "caption": "Cut back the red shadow. Check how much yellow comes back inside the A before looking at the steam.",
+        "alt": "A slim red shadow leaves a yellow triangle inside the A and separates the word CAFÉ from the cup below."
+      }
+    ]
+  },
+  "truck": {
+    "rule": "Follow the changes in scale from painted landscape to flowers to glints at the edges. These invented panels study framing in Pakistani truck art.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional illustrations and lettering studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "From hull to fringe",
+        "caption": "Start with the small boat. Cross the yellow line, the flower band and the blue frame to reach the hanging metal trim.",
+        "alt": "A boat floats under snowy peaks inside a red floral border. Silver shapes sit on the turquoise rim and hang below.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Bring the glints inward",
+        "caption": "Find where the metal dots turn. Their oval follows the valley and leaves four orange corners for flowers.",
+        "alt": "A ring of silver studs encloses a sunset over a river and field. Pink flowers sit outside it, above a blue fringe.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Make room for the latches",
+        "caption": "Follow the top of the sunrise scene. Its narrow border clears both latches, leaving the lid free to open.",
+        "alt": "A turquoise toolbox has a painted mountain sunrise below two silver latches, with red flowers and studs around the scene.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Across the sky",
+        "caption": "Try to follow the mountain ridge to the sun. Rows of silver circles cut across the painted scene.",
+        "alt": "Rows of pale studs cross blue mountains and the mast of a sailboat inside a red flower frame."
+      },
+      {
+        "key": "repair",
+        "title": "Return to the rim",
+        "caption": "Move just the studs to the outer metal strip. Trace the ridge again and follow the sail down to the hull.",
+        "alt": "The same studs now sit outside the flower border, leaving the sailboat and mountains unobstructed."
+      }
+    ]
+  },
+  "ghana-cinema": {
+    "rule": "Enlarge a single clue above a small journey. These fictional screenings explore shifts in scale in Ghanaian hand-painted cinema posters.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional illustrations and lettering studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Lead with the key",
+        "caption": "Cover the sky and follow the orange path into the tree. Reveal the key and ask what might be behind the blue door.",
+        "alt": "A brass key fills the sky above a tiny house under a tree. The title TURN sits on a red band.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Put a compass in the sky",
+        "caption": "Compare the sailing boat with the glowing disk above it. Check whether you read the image as a voyage or a search.",
+        "alt": "A small sailing boat rides a wave below a huge compass. ADRIFT appears in cream on dark blue.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Shrink the whole invitation",
+        "caption": "Look at the card from a distance. Follow the path of white smoke toward the red plane, then compare it to the feather.",
+        "alt": "An invitation on red fabric shows a huge gold feather over a red biplane and the title SOAR.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Hide the clue in plain sight",
+        "caption": "Start at the bright door and try to find the small gold key. How much of the sky do you cross before you notice it?",
+        "alt": "A little key floats above a dark ridge to the left of a glowing doorway. THE LOCK appears below the path."
+      },
+      {
+        "key": "repair",
+        "title": "Let the clue take over",
+        "caption": "Enlarge just the key. Check how the door changes meaning when the key stretches across most of the sky.",
+        "alt": "The same gold key dominates the sky over the path and doorway. The title THE LOCK stays in place."
+      }
+    ]
   }
 }
