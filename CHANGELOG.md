@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Take a working example with you
+
+- In twelve guided sets, choose **Four formats**. Select a film, find a specimen or change trains. Keep the selection while switching between Website, Phone, Desktop and Print.
+- **Open example** opens a separate tab. **Download HTML** saves a complete offline copy of the starting example. Each file has a keyboard exercise and a printable page or register. Your Forma project stays separate.
+- The Transit Atlas comparison uses the same dashed blue Hill line and solid red Tide branch as the station picture and route example.
+
 ### Paper labels, display readings and rooms
 
 - Try **Five examples** on nine more guides. Fit a name onto a luggage label, line up a return stamp, read a timer through its glow or make room for a doorway.

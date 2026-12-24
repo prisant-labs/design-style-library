@@ -1,0 +1,42 @@
+<div class="cinema">
+  <div class="poster">
+    <svg class="tower" viewBox="0 0 640 218" aria-hidden="true">
+      <defs>
+        <pattern id="lines" width="7" height="2" patternUnits="userSpaceOnUse"><path d="M1 0V2" stroke="currentColor" opacity=".35"/></pattern>
+        <g id="wing">
+          <path class="shadows" d="M0 214V179H40V149H91V121H147V90H200V61H266V42H310V214Z"/>
+          <path d="M0 214V179H40V149H91V121H147V90H200V61H266V42H310" stroke-width="4" fill="none" stroke="currentColor"/>
+          <path fill="url(#lines)" d="M1 214V186H48V158H99V129H155V98H208V69H274V50H310V214Z"/>
+          <path d="M52 207V164H96M105 207V136H153M162 207V105H205M216 207V77H270M281 207V56H307" fill="none" stroke="currentColor" stroke-width="3"/>
+        </g>
+        <g id="fan">
+          <path d="M320 204L145 188L320 180L151 145L320 180L169 107L320 180L202 73L320 180L251 41L320 180L286 16L320 180Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+          <path d="M320 178L305 36L314 12L320 0Z" fill="currentColor"/>
+        </g>
+      </defs>
+      <use href="#wing"/><use href="#wing" transform="translate(640 0) scale(-1 1)"/>
+      <circle class="disc" cx="320" cy="190" r="165" stroke-width="2.5" stroke="currentColor"/>
+      <use href="#fan"/><use href="#fan" transform="translate(640 0) scale(-1 1)"/>
+      <path d="M191 215V183H218V153H247V125H284V102H300V81H340V102H356V125H393V153H422V183H449V215Z" class="shadows" stroke="currentColor" stroke-width="5"/>
+      <path d="M204 216V195H231V165H260V137H297V113H343V137H380V165H409V195H436V216M320 90V212M306 157V213M334 157V213" stroke="currentColor" stroke-width="4" fill="none"/>
+    </svg>
+    <div class="smallCrown" aria-hidden="true"><svg viewBox="0 0 320 50"><path d="M0 45H64V27H117V9H203V27H256V45H320M0 49H69V32H122V14H198V32H251V49H320" stroke="currentColor" fill="none" stroke-width="2"/><path d="M158 15H162V45H158ZM149 24H153V45H149ZM167 24H171V45H167Z" fill="currentColor"/></svg></div>
+    <h2>Rialto</h2>
+    <div class="date">Saturday films</div>
+    <div class="ticket" aria-live="polite" aria-atomic="true">
+      <span>Screen one</span>
+      <div class="feature"></div>
+      <span class="chosenTime"></span>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="mast"><h3>Program</h3><span>Four films<br>One screen</span></div>
+    <div class="shows" role="group" aria-label="Choose a screening">
+      <button type="button" aria-pressed="false"><time datetime="11:00">11.00</time><span>Morning Tide</span></button>
+      <button type="button" aria-pressed="false"><time datetime="14:15">14.15</time><span>A Two-Step</span></button>
+      <button type="button" aria-pressed="true"><time datetime="17:30">17.30</time><span>The Last Ferry</span></button>
+      <button type="button" aria-pressed="false"><time datetime="21:00">21.00</time><span>Night Signal</span></button>
+    </div>
+    <div class="baseRule">Rialto cinema</div>
+  </div>
+</div>

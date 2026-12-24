@@ -1,0 +1,73 @@
+<div class="lunar">
+ <div class="instrumentTop"><h2>Lunar View <span>04</span></h2><p class="instrumentMode"></p></div>
+ <figure class="scope">
+  <svg viewBox="0 0 460 330" role="img" aria-label="Fictional moon with a ringed crater near the middle." class="sky">
+   <defs>
+    <clipPath id="disk"><circle r="127"/></clipPath>
+    <pattern id="graticule" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="var(--grid)" stroke-width="1.5"/></pattern>
+    <pattern id="scan" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H6" stroke="var(--space)" stroke-width="1"/></pattern>
+    <radialGradient id="terra" cx=".68" cy=".22" r=".85">
+     <stop stop-color="var(--ice)"/><stop offset=".62" stop-color="var(--rock)"/><stop offset="1" stop-color="var(--deep)"/>
+    </radialGradient>
+    <g id="bowl">
+     <ellipse rx="21" ry="18" fill="var(--ice)"/>
+     <ellipse rx="20" ry="17" cy="-2" fill="var(--deep)"/>
+     <path d="M-16 0Q-7 9 1 2T16 -7A17 15 0 0 1 -16 0Z" fill="var(--rock)"/>
+     <path d="M-10 2L-5 -7L3 -5L7 -10L14 -3L4 2L-2 0Z" fill="var(--sea)"/>
+     <path d="M-19 -3Q-13 -18 1 -17" fill="none" stroke="var(--space)" stroke-width="3"/>
+    </g>
+    <g id="star"><path d="M-4 0H4M0 -4V4" stroke="var(--ice)" stroke-width="1.4"/></g>
+   </defs>
+   <rect width="460" height="330" fill="var(--space)"/>
+   <rect width="460" height="330" fill="url(#graticule)"/>
+   <g class="stars"></g>
+   <g class="world" transform="translate(230 165)">
+    <circle r="132" fill="none" stroke="var(--grid)" stroke-width="2"/>
+    <g clip-path="url(#disk)">
+     <circle r="127" fill="url(#terra)"/>
+     <path d="M-130 -55L-97 -58L-84 -31L-60 -19L-49 7L-56 24L-23 52L-38 80L-14 116L-35 138H-140Z" fill="var(--sea)"/>
+     <path d="M-29 -127L-45 -100L-28 -80L-37 -63L-7 -54L2 -39L35 -56L28 -71L53 -105L39 -124Z" fill="var(--rock)"/>
+     <path d="M66 -98L76 -77L62 -44L80 -31L60 -8L45 -2L32 27L36 51L62 55L89 31L128 28L133 -18L114 -34L108 -83Z" fill="var(--sea)"/>
+     <path d="M-24 121L-22 83L4 70L1 46L42 65L76 54L86 99L51 125Z" fill="var(--sea)"/>
+     <g class="rays" stroke="var(--ice)" fill="none" opacity=".68"/>
+     <g class="craters"></g>
+     <path d="M10 -132Q-142 10 -19 138H-156V-144Z" fill="var(--space)" opacity=".58"/>
+     <rect x="-135" y="-134" width="270" height="270" fill="url(#scan)" opacity=".48"/>
+    </g>
+    <circle r="127" fill="none" stroke="var(--ice)" stroke-width="1.4"/>
+   </g>
+   <g class="trackCross" transform="translate(230 165)" fill="none" stroke="var(--accent)" stroke-width="3.5">
+    <circle r="61" stroke-dasharray="5 8"/><path d="M-80 0H-46M46 0H80M0 -80V-46M0 46V80"/>
+   </g>
+   <path d="M16 54V17H54M406 17H444V54M16 276V313H54M406 313H444V276" fill="none" stroke="var(--ice)" stroke-width="3"/>
+  </svg>
+  <figcaption class="readout"><b id="moonView">NORTH VIEW</b><span id="moonScale">SCALE 1X</span></figcaption>
+ </figure>
+ <div class="console">
+  <div class="logTitle"><h3>Command log</h3><span class="micro" aria-hidden="true" id="entryCount"></span></div>
+  <ol id="transcript"></ol>
+  <div class="entry noPrint">
+   <label class="commandField"><span aria-hidden="true">&gt;</span><span class="typing"><input id="commandInput" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="New command" aria-describedby="usage" enterkeyhint="send"><i class="block" aria-hidden="true"></i></span></label>
+   <button type="button" id="send">Send</button>
+  </div>
+  <p id="usage" class="noPrint">Press Enter to send up to 24 characters. Submitted text prints.</p>
+ </div>
+ <div class="keys noPrint" role="group" aria-label="Lunar commands">
+  <button type="button" data-command="OPEN MOON">OPEN MOON<span>NORTH VIEW</span></button>
+  <button type="button" data-command="TRACK">TRACK<span>MOON 04</span></button>
+  <button type="button" data-command="ZOOM">ZOOM<span>SCALE 2X</span></button>
+  <button type="button" data-command="RESET">RESET<span>SCALE 1X</span></button>
+ </div>
+ <div class="manual">
+  <h3>Command key</h3>
+  <dl>
+   <div><dt>OPEN MOON</dt><dd>NORTH VIEW</dd></div>
+   <div><dt>TRACK</dt><dd>MOON 04</dd></div>
+   <div><dt>ZOOM</dt><dd>SCALE 2X</dd></div>
+   <div><dt>RESET</dt><dd>SCALE 1X</dd></div>
+  </dl>
+ </div>
+ <p class="explanation"></p>
+ <section class="prediction"><h3>What happens next?</h3><p>Pick a command from the key and predict the reply.</p><div class="testRow"><span>Command</span><span>Reply</span></div></section>
+ <p class="vocal" role="status" aria-atomic="true"></p>
+</div>

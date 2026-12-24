@@ -1,0 +1,78 @@
+#stage{font-family:"Helvetica Neue",Arial,sans-serif}
+#stage :is(h2,h3,p){overflow-wrap:anywhere}
+#stage button{text-align:left}
+#stage [role=radio]:focus-visible{outline-offset:2px}
+#stage svg{display:block;max-width:100%;height:auto}
+#stage .masters{position:absolute;pointer-events:none;width:0;height:0}
+#stage .visuallyHidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+@media(forced-colors:active){
+ #stage [role=radio][aria-checked=true]{outline:2px solid Highlight}
+ #stage svg{forced-color-adjust:none}
+}
+@page{size:A4 portrait;margin:15mm}
+@media print{
+ #stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage button:focus-visible{outline:none;box-shadow:none}
+}
+#stage{--navy:#132f42;--paper:#fff2d6;--verm:#bf3d21;color:var(--navy)}
+.story{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"wide info" "wide pilot";gap:clamp(18px,2.65cqi,32px);align-items:center}
+.story>*{min-width:0}
+.bookInfo{grid-area:info;align-self:end}
+.imprint{font-size:clamp(13px,1.15cqi,16px);text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.bookTitle{font:400 clamp(36px,5.45cqi,68px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.046em;text-wrap:balance;margin-top:.19em}
+.blurb,.description,.depth{font-size:clamp(16px,1.68cqi,18px);line-height:1.42;letter-spacing:-.013em}
+.blurb{margin-top:16px}
+.sourceView{grid-area:wide}
+.jacket{grid-area:cover;min-width:0;container:jacket / inline-size}
+.cover{border:1px solid var(--navy);background:var(--paper)}
+.stock{display:grid;grid-template-columns:9.09091% minmax(0,1fr)}
+.binding{background:var(--navy);color:#f4b269;display:grid;align-items:center;justify-items:center}
+.binding i{width:38%;aspect-ratio:1;background:currentColor;transform:rotate(45deg)}
+.lettering{padding:7cqi 6cqi;text-align:center;align-self:center}
+.lettering:after{content:"";display:block;width:13cqi;margin:5cqi auto 0;background:var(--verm);height:clamp(3px,.8cqi,5px)}
+.lettering .bookTitle{font-size:clamp(32px,11cqi,57px);line-height:1.03;margin-top:.25em}
+.lettering .imprint{font-size:clamp(12px,3.7cqi,16px)}
+.view{width:100%}
+.story figcaption{font-weight:700;font-size:16px;padding:0 0 8px;letter-spacing:-.02em}
+.pilot{grid-area:pilot;align-self:start}
+.boatSet{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+#stage .boatSet button{flex:1 1 auto;border:1px solid var(--navy);font-weight:600;font-size:clamp(14px,1.6cqi,16px);text-align:center;padding:8px 6px}
+.boatSet [aria-checked=true]{color:var(--paper);background:var(--navy)}
+.boatSet button:hover{text-decoration:underline;text-underline-offset:.15em}
+.description{border-top:1px solid;margin-top:17px;padding-top:15px}
+.boatTitle{display:block;margin-bottom:.3em;letter-spacing:-.035em;font-size:1.18em}
+.depth{grid-area:depth}
+[data-mode=w] :is(.jacket,.depth,figcaption),[data-mode=m] :is(.bookInfo,.sourceView,figcaption),[data-mode=d] .bookInfo{display:none}
+[data-mode=m] .story{grid-template-columns:minmax(0,1fr);grid-template-areas:"cover" "pilot" "depth"}
+[data-mode=m] .depth{padding-top:14px;border-top:1px solid}
+[data-mode=d] .story{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"wide cover" "pilot cover" "depth depth";align-items:start}
+[data-mode=d] .depth{border-top:1px solid;padding-top:16px}
+[data-mode=p] .story{grid-template-columns:48% 52%;grid-template-areas:"info cover" "wide cover" "pilot pilot" "depth depth";gap:0;max-width:810px;margin:auto}
+[data-mode=p] .bookInfo{padding:7%;align-self:stretch;background:var(--paper);border:1px solid var(--navy);border-width:1px 0 0 1px;display:flex;flex-direction:column;justify-content:end}
+[data-mode=p] .bookInfo .bookTitle{display:none}
+[data-mode=p] .sourceView{align-self:stretch;background:var(--paper);padding:7%;border:1px solid var(--navy);border-width:0 0 1px 1px}
+[data-mode=p] .story figcaption{display:none}
+[data-mode=p] .jacket{align-self:stretch;display:flex;flex-direction:column}
+[data-mode=p] .cover{flex:auto;display:grid;grid-template-rows:1fr auto}
+[data-mode=p] .pilot{margin-block:22px 12px}
+[data-mode=p] .depth{padding-top:15px;border-top:1px solid}
+@container (max-width:800px){
+ [data-mode=w] .story{grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "wide" "pilot"}
+ [data-mode=w] .blurb{display:none}
+ [data-mode=d] .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"wide cover" "pilot pilot" "depth depth"}
+}
+@container (max-width:580px){
+ [data-mode=d] .story{grid-template-columns:minmax(0,1fr);grid-template-areas:"wide" "pilot" "cover" "depth"}
+ [data-mode=p] .story{grid-template-columns:minmax(0,1fr);grid-template-areas:"cover" "pilot" "info" "wide" "depth"}
+ [data-mode=p] .bookInfo,[data-mode=p] .sourceView{border-right-width:1px}
+ [data-mode=p] .depth{border:none}
+}
+@media print{
+ [data-mode=p] .story{max-width:none;grid-template-columns:48% 52%;grid-template-areas:"info cover" "wide cover" "pilot pilot" "depth depth"}
+ [data-mode=p] .bookInfo,[data-mode=p] .sourceView{border-right-width:0}
+ [data-mode=p] .pilot{margin-block:7mm 4mm}
+ .imprint,.lettering .imprint{font-size:10pt}
+ .lettering .bookTitle{font-size:28pt}
+ .blurb,.description,.depth{font-size:12pt}
+ .boatSet button{min-height:9mm}
+}

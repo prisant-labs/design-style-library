@@ -289,7 +289,7 @@ const profiles=(()=>{
    if(!comparisonLoading){
     comparisonLoading=new Promise(resolve=>{
      const script=document.createElement('script')
-     script.src='controlled-studies.js?v=1'
+     script.src='controlled-studies.js?v=2'
      script.onload=script.onerror=()=>{
       script.remove()
       resolve(window.FormaControlledStudies)
@@ -318,10 +318,47 @@ const profiles=(()=>{
    'background-position:'+100*left/(100-width)+'% '+100*top/(100-height)+'%'
   return '<details class="pfMagnify"><summary>View the detail</summary><div aria-hidden="true" style="'+style+'"></div></details>'
  }
+ function workedInfo(){
+  const data=notes.get(key)?.worked
+  return data&&typeof data.title==='string'&&data.title.trim()&&typeof data.intro==='string'&&data.intro.trim()&&
+   typeof data.version==='string'&&/^[a-f0-9]{12}$/.test(data.version)?data:null
+ }
+ function workedPanel(){
+  const {title,intro,version}=workedInfo()
+  const url='assets/examples/'+key+'/worked.html?v='+version
+  return '<div role="status"><h3>'+e(title)+'</h3><p>'+e(intro)+'</p></div>'+
+   '<div class="pfWorkedLinks"><a href="'+url+'" target="_blank" rel="noopener noreferrer">Open example <span aria-hidden="true">↗</span></a>'+
+    '<a href="'+url+'" download="forma-'+key+'.html">Download HTML</a></div>'+
+   '<small class="pfWorkedNote">Opens in a new tab. Try the same content on the web, phone, desktop and paper. The download works offline and starts with the original settings.</small>'
+ }
+ // A file URL has an opaque origin. Chromium can navigate away instead of honoring download.
+ // Load the same compiled document as a classic script only on an offline save.
+ function enableLocalSave(body){
+  if(location.protocol!=='file:')return
+  const a=$('.pfWorkedLinks [download]',body)
+  const url=a.getAttribute('href').replace('worked.html?','download.js?')
+  a.addEventListener('click',event=>{
+   event.preventDefault()
+   if(a.hasAttribute('aria-busy'))return
+   const script=document.createElement('script')
+   script.src=url
+   a.setAttribute('aria-busy','true')
+   script.onload=script.onerror=()=>{
+    script.remove()
+    a.removeAttribute('aria-busy')
+    if(!a.isConnected)return
+    if(typeof script.formaWorked==='string')download(a.download,script.formaWorked,'text/html')
+    else toast('File unavailable. Keep the assets folder beside Forma and try the download again.')
+   }
+   document.head.append(script)
+  })
+ }
  function studyBar(box,study){
   if(!study||$('.pfStudy',box))return
   const {kind,setting,scope,ingredient,reuse}=study.context
-  const buttons=['Look closer','Try it'].map((label,i)=>control('Study',label,i?'task':'details','',selected(false)+' aria-controls="pfStudyBody"')).join('')
+  const tabs=[['details','Look closer'],['task','Try it']]
+  if(workedInfo())tabs.push(['worked','Four formats'])
+  const buttons=tabs.map(([id,label])=>control('Study',label,id,'',selected(false)+' aria-controls="pfStudyBody"')).join('')
   const steps=study.details.map(({label},i)=>btn('pfRegion',String(i+1),'',String(i),'Detail '+(i+1)+' · '+label,selected(false))).join('')
   $('.pfExampleNote',box).insertAdjacentHTML('beforebegin',
    '<div class="pfStudy"><div class="pfStudyBar">'+buttons+
@@ -353,7 +390,7 @@ const profiles=(()=>{
  }
  function showStudy(mode,index){
   const box=$('.pfExamples',modal),study=notes.get(key)?.study
-  if(!box||!study||!['task','details'].includes(mode))return
+  if(!box||!study||!['task','details','worked'].includes(mode)||(mode==='worked'&&!workedInfo()))return
   const active=$('[data-act=pfStudy][data-id="'+mode+'"]',box)
   if(!active)return
   if(index===undefined&&active.getAttribute('aria-pressed')==='true')return clearStudy(box)
@@ -363,11 +400,14 @@ const profiles=(()=>{
   const detail=study.details[i]
   if(!detail)return
   clearStudy(box)
-  chooseExample(task?study.reading.role:detail.role)
+  if(mode!=='worked')chooseExample(task?study.reading.role:detail.role)
   active.setAttribute('aria-pressed','true')
   const body=$('#pfStudyBody',box)
   body.hidden=false
-  if(task){
+  if(mode==='worked'){
+   body.innerHTML=workedPanel()
+   enableLocalSave(body)
+  }else if(task){
    body.innerHTML='<div role="status"><h3>'+e(study.task.exercise)+'</h3></div>'+
     '<details><summary>Read the picture as text</summary><p>'+e(study.reading.text)+'</p></details>'+
     '<details><summary>Check your answer</summary><p>'+e(study.task.check)+'</p></details>'+
@@ -606,7 +646,7 @@ const profiles=(()=>{
   const active=$('[data-act=pfStudy][aria-pressed=true]',panel)
   const region=$('[data-act=pfRegion][aria-pressed=true]',panel)
   return {mode:active?.dataset.id,region:region?.dataset.id,
-   opens:$$('details',panel).map(d=>d.open),target:$$('button,summary',panel).indexOf(focus)}
+   opens:$$('details',panel).map(d=>d.open),target:$$('button,summary,a',panel).indexOf(focus)}
  }
  function restoreReading(position){
   const panel=$('.pfStudy',modal)
@@ -614,7 +654,7 @@ const profiles=(()=>{
   const {mode,region,opens,target}=position
   if(mode)showStudy(mode,region===undefined?undefined:Number(region))
   $$('details',panel).forEach((d,i)=>d.open=!!opens[i])
-  const focus=$$('button,summary',panel)[target]
+  const focus=$$('button,summary,a',panel)[target]
   if(focus){
    focus.focus({preventScroll:true})
    if(focus.getBoundingClientRect().top<$('.pfBar',modal).getBoundingClientRect().bottom||

@@ -86,6 +86,10 @@ def check(p,k,study,w):
     assert diagram.locator('.fcStudy').get_attribute('data-side')=='1'
     assert p.url==current and box.get_attribute('data-active')=='variation'
     assert diagram.locator('svg desc').text_content()==diagram.locator('.fcRead p').text_content()
+    if k=='map':
+        assert 'Dashed blue Hill line' in diagram.locator('svg desc').text_content()
+        assert diagram.locator('svg path[stroke="#185485"]').count()
+        assert diagram.locator('svg path[stroke="#b12821"]').count()
     assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
     if w in (390,1440) and k in ('art-deco','riso','cabinet'):
         diagram.scroll_into_view_if_needed()

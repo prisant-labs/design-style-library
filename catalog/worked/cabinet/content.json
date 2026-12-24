@@ -1,0 +1,15 @@
+{
+  "TITLE": "The Lantern register",
+  "GUIDE": "Museum After Hours",
+  "HEAD": "Find a moth in 200 places",
+  "INTRO": "Lantern sits at 038. Move past the empty mount at 042 and back again. Every address stays fixed, even when the lights go down.",
+  "CHALLENGE": "Dim the pictures",
+  "CREDIT": "The Lantern collection follows the illustrated register in the guide. All names and specimen drawings are invented.",
+  "TRANSFER": "Number the places in a collection you know. Leave one empty, then find its neighbor using only the address. Try again with the pictures dimmed.",
+  "GUIDANCE": {
+    "w": "Look across two rows of three. An empty place keeps its slip and the next drawer keeps its number.",
+    "m": "Read the address above the mount. Pick another from the short list and check the drawer number as you move.",
+    "d": "Focus a row and use ↑ or ↓. The twelve rows track the selection under fixed headings. End reaches 200.",
+    "p": "Each sheet holds up to five drawers. Look for the double frame and the word Selected. Print / PDF includes all seven sheets."
+  }
+}

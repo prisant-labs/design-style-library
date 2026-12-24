@@ -1,0 +1,15 @@
+{
+  "TITLE": "The shell drawer",
+  "GUIDE": "Natural History Illustration",
+  "HEAD": "Which shell belongs on the card?",
+  "INTRO": "Choose a shell for a drawing class. Match the shape to the two details, then print a reference card to take to the table.",
+  "CHALLENGE": "Compare silhouettes",
+  "CREDIT": "These shells and their numbers are invented. The drawings have no measured scale.",
+  "TRANSFER": "Draw a seed pod for a field notebook. Give the whole pod the most room. Name a second view and one surface detail. Say whether any scale is known.",
+  "GUIDANCE": {
+    "w": "Pick a shell. Follow the two letters on the drawing to the smaller views. Can you still find the same shell by its outline?",
+    "m": "Use the numbered tabs to find the broadest lip. Switch to silhouettes to check its shape.",
+    "d": "Move through the drawer with the arrow keys. Follow A to the spiral and B to the raised ridge.",
+    "p": "Print the selected shell as a reference card. Leave silhouettes on for a shape exercise or turn them off for color."
+  }
+}

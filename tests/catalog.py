@@ -133,6 +133,10 @@ example_details=read('example-details')
 assert set(example_details)<=set(examples)
 assert set(built['examples'])==set(examples)
 note_files=set()
+work_dirs={p.name for p in Path('catalog/worked').iterdir() if p.is_dir()}
+assert work_dirs and work_dirs <= set(example_details)
+assert {p.parent.name for p in Path('assets/examples').rglob('worked.html')}==work_dirs
+assert {p.parent.name for p in Path('assets/examples').rglob('download.js')}==work_dirs
 for key,entry in examples.items():
     note_index=built['examples'][key]
     assert set(note_index)=={'rule','version'} and note_index['rule']==entry['rule']
@@ -145,6 +149,14 @@ for key,entry in examples.items():
     expected={'key':key,'version':note_index['version'],**entry}
     if key in example_details:
         expected['study']=example_details[key]
+    if key in work_dirs:
+        info=json.loads((Path('catalog/worked')/key/'content.json').read_text('utf8'))
+        html=note.with_name('worked.html').read_text('utf8')
+        expected['worked']={'title':info['TITLE'],'intro':info['INTRO'],'version':sha256(html.encode('utf8')).hexdigest()[:12]}
+        assert 'form-action \'none\'' in html and '<script>' in html and 'Forma contributors' in html
+        helper=note.with_name('download.js').read_text('utf8').strip()
+        assert helper.startswith('document.currentScript.formaWorked=') and helper.endswith(';')
+        assert json.loads(helper.split('=',1)[1][:-1])==html
     assert json.loads(script[len(prefix):-2])==expected
 assert set(Path('assets/examples').rglob('notes.js'))==note_files
 sample_files=set()

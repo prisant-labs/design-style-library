@@ -1,0 +1,15 @@
+{
+  "TITLE": "Lunar View 04",
+  "GUIDE": "Phosphor Terminal",
+  "HEAD": "Can you zoom in two ways?",
+  "INTRO": "A visitor to the lunar kiosk can use a keyboard or a command key. Type ZOOM and press Enter, then press the ZOOM key. Each route should return SCALE 2X.",
+  "CHALLENGE": "Include a TARK typo in the log",
+  "CREDIT": "All commands and lunar features are invented. The scale refers to the picture.",
+  "TRANSFER": "Design a map kiosk with a button for each typed command. Let both routes return the same reply. Try a misspelling and keep the failed input in the log.",
+  "GUIDANCE": {
+    "w": "Type ZOOM or press its matching key. The block marks an empty prompt. Tab to a key and look for its outline.",
+    "m": "Touch TRACK, then ZOOM. Find both replies below the picture. RESET returns to the full view.",
+    "d": "Use the arrow keys across commands. Compare each key’s listed reply with its line in the log.",
+    "p": "Compare the current view with the command log. Your submitted commands print with the key. Drafts stay off the sheet."
+  }
+}

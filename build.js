@@ -136,6 +136,7 @@ for(const [key,record] of Object.entries(studyNotes)){
      !secureLink(source.url)||(source.termsUrl!==null&&!secureLink(source.termsUrl))||source.linkOnly!==true)bad('source')
  }
 }
+const worked=require('./tools/worked.cjs')({read,load,output,guides,notes:studyNotes})
 for(const [key,set] of Object.entries(examples)){
  if(!/^[a-z0-9-]+$/.test(key)||!guides.some(g=>g.key===key)||!Array.isArray(set?.examples)||set.examples.length!==roles.length||
     ![set.rule,set.credit,set.rights].every(hasText)||
@@ -152,6 +153,7 @@ for(const [key,set] of Object.entries(examples)){
  }
  // Classic scripts work on file URLs. Only a short rule and cache key travel with the initial gallery.
  const content=studyNotes[key]?{...set,study:studyNotes[key]}:set
+ if(worked[key])content.worked=worked[key]
  const version=require('node:crypto').createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0,12)
  exampleIndex[key]={rule:set.rule,version}
  const record=JSON.stringify({key,version,...content})

@@ -183,18 +183,18 @@
   })
 
  register('map','Transit Atlas','Where to change','When the train moves, which station keeps the interchange?',
-  'Hill line to Ridge. The stops are Mill, Park, Market, Elm and Ridge. A double ring marks a change of lines. A red triangle marks the current stop.',
+  'Dashed blue Hill line to Ridge. The solid red branch leads to Tide. The stops are Mill, Park, Market, Elm and Ridge. A double ring marks a change of lines. A red triangle marks the current stop.',
   [['At Market','The triangle points to the double ring at Market.','Both signs name Market for different reasons. Look for the ring again after moving one stop.'],
    ['At Elm','The triangle has reached Elm. The double ring stays at Market.','Only Market has a connecting route. The train has passed the interchange by one stop.']],
   (id,b)=>{
-   const k='#132537',paper='#fffbeb',green='#08765e',red='#c22d1f'
+   const k='#132537',paper='#fffbeb',blue='#185485',red='#b12821'
    const ring=(x,y,r=1)=>shift(x,y,dot(0,0,15,paper,k,4)+dot(0,0,8,paper,k,3),r)
    const pointer=path('M-11 -26L11 -26L0 -7Z',red,k,1.3)
    const xs=[31,98,171,242,323]
    return field(paper)+rect(0,0,360,43,k)+text(18,29,'Hill line',23,paper,750)+
     text(340,28,'To Ridge',18,paper,540,'end')+line('M203 21H238M230 14L238 21L230 28',paper,2.5)+
-    line('M-5 116H368',green,10)+path('M171 116 L204 151 Q212 159 221 159 H366','none',k,7)+
-    line('M224 159h16m16 0h16m16 0h16m16 0h16m16 0h16',paper,3)+
+    line('M-5 116H368',blue,10)+seq(14,i=>line('M'+(i*27-2)+' 116h13',paper,3))+
+    path('M171 116 L204 151 Q212 159 221 159 H366','none',red,7)+
     seq(5,i=>text(xs[i],74,['Mill','Park','Market','Elm','Ridge'][i],18,k,700,'middle')+
      (i===2?ring(xs[i],116):dot(xs[i],116,8,paper,k,3.6)))+
     change(pointer,'translate('+(b?242:171)+' 103)')+

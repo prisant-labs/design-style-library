@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Warp Notes · Warp Ikat study · Forma</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--base:#f6f4ee;--ink:#1e211e;--edge:#cccac1;--link:#19443b}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:44px;line-height:1.28;background:none;border:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #034acc;outline-offset:3px;box-shadow:0 0 0 4px white}
+header.shell,footer.shell,.page{max-width:1180px;margin:auto;padding-inline:clamp(14px,4vw,60px)}
+header.shell{display:flex;align-items:center;gap:14px;min-height:76px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--edge)}
+.brand{letter-spacing:-.065em;font-weight:800;font-size:1.6rem}
+.brand svg{vertical-align:-3px;margin-right:7px}
+.kicker{font-size:14px;letter-spacing:-.01em;line-height:1.24}
+.tools{margin-left:auto}
+.print{border:1px solid var(--ink);border-radius:24px;font-size:.9rem;padding:10px 17px;font-weight:600}
+.print:hover{background:white}
+.page{margin-block:clamp(24px,3.5vw,52px)}
+h1{font-size:clamp(30px,4vw,50px);font-weight:650;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.intro{font-size:clamp(16px,1.8vw,20px);max-width:58ch;line-height:1.4;margin-top:12px}
+.modes{display:flex;margin-top:26px;gap:5px;flex-wrap:wrap}
+.modes button{flex:auto;min-width:0;padding:10px 5px;border:1px solid var(--edge);border-radius:6px;font-size:clamp(.83rem,1.6vw,1rem);font-weight:570}
+.modes button:hover{border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.notes{display:flex;align-items:flex-start;gap:20px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+#cue{max-width:60ch}
+.option{display:flex;align-items:center;font-size:15px;min-height:40px;padding:0 3px;gap:9px;font-weight:600;cursor:pointer}
+.option input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+#stage{margin-inline:auto;position:relative;max-width:100%;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+[data-mode=m] #stage{max-width:380px}
+.credit{margin-block:16px;font-size:13px;line-height:1.42;max-width:75ch}
+footer.shell{border-top:1px solid var(--edge);padding-block:20px 42px;font-size:15px;color:#454844}
+footer.shell b{display:block;font-weight:700}
+footer.shell p{max-width:75ch}
+@media(max-width:600px){header.shell{gap:8px}.brand{font-size:22px}.kicker{max-width:8em;font-size:13px}.print{padding:8px 10px}.notes{gap:4px}.modes{gap:4px}.modes button{padding:8px 2px}.page{margin-block:22px}.intro{font-size:16px}}
+@media(max-width:360px){.kicker{max-width:6.8em}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid ButtonText}}
+[hidden]{display:none!important}
+/* On small screens the cue stays beside the choice and the longer brief follows the example. */
+@media screen and (max-width:600px){
+ .page{display:flex;flex-direction:column;margin-block:14px}
+ .page>h1{font-size:1.58rem;line-height:1.1}
+ header.shell{min-height:60px;padding-block:6px}
+ #stage{width:100%}
+ .intro{order:1;margin-top:16px}
+ .credit{order:2}
+ .modes{margin-top:12px}
+ .notes{margin:10px 0;gap:2px}
+ #cue{font-size:.95rem;line-height:1.4}
+ .kicker span{display:none}
+}
+@media screen and (max-width:360px){
+ header.shell{gap:6px}
+ .print{padding-inline:8px}
+ .brand{font-size:20px}
+ .kicker{max-width:7.2em}
+}
+#stage{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#stage svg{display:block;max-width:100%;height:auto}
+#stage :is(h2,h3){line-height:1.08}
+#stage button{touch-action:manipulation}
+#stage :where(div,figure,article,aside,section,span,ul,dl){min-width:0}
+#stage .vocal{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#stage .micro{font:600 .8rem/1.28 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+#stage :focus-visible{outline:3px solid #1845d8;outline-offset:3px;box-shadow:0 0 0 6px white;z-index:3}
+#stage button[role=radio]{position:relative;text-align:left}
+#stage .selectedMark{display:none}
+#stage button[aria-checked=true] .selectedMark{display:inline}
+#stage button[role=radio] .mark{width:1.35em;height:1.35em;min-width:1.35em;border:1.7px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:1.04rem;font-weight:800}
+@media(forced-colors:active){
+ #stage button{border:1px solid ButtonText}
+ #stage button[aria-checked=true]{border:3px double Highlight}
+ #stage :focus-visible{outline:3px solid Highlight;box-shadow:none}
+ #stage svg{forced-color-adjust:none}
+}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ #stage{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage button{cursor:default}
+ .credit{border-top:1pt solid #666;padding-top:3mm}
+}
+#stage{--charcoal:#212626;--accent:#84341c;--brass:#b1a18f;color:var(--charcoal)}
+.workshop{background:#fcfbf7;padding:clamp(12px,2.6cqi,29px);border:1px solid var(--brass)}
+.bindHead,.proof figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:7px 16px}
+.bindHead{border-top:6px solid var(--charcoal);padding:clamp(14px,2.1cqi,23px) 0}
+#stage .bindHead h2{font-size:clamp(1.9rem,4.7cqi,3.5rem);font-weight:730;letter-spacing:-.06em}
+.bindHead .micro,.direction,.binderNotes .micro{color:var(--accent)}
+.workbench{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:'book list' 'book thread';gap:24px clamp(19px,3cqi,34px)}
+.clothList{grid-area:list}
+#stage .workbench h3{font-size:1.1rem;letter-spacing:-.03em;margin-bottom:13px}
+.bunch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bunch button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #8d887e;border-radius:4px;padding:5px 4px 9px;gap:5px;background:#fffefa}
+.bunch button[aria-checked=true]{background:#f2e8d2;box-shadow:inset 0 0 0 2px currentColor;border-color:currentColor}
+.bunch button:hover{border-color:#222;background:#eee9df}
+.sample{width:100%}
+.sample svg{margin:auto;max-height:100px}
+.swatchNumber{font:700 1rem/1.2 ui-monospace,Consolas,monospace}
+.swatchName{font-size:.9rem;font-weight:600}
+#stage .bunch .mark{height:1.3em;width:1.3em;min-width:1.3em;font-size:.94rem}
+.proof{grid-area:book;align-self:start;position:relative}
+.proof figcaption{color:#222;padding:13px 0;border-bottom:1px solid var(--brass);gap:6px 14px}
+#clothTitle{font:700 1.24rem/1.1 ui-monospace,Consolas,monospace}
+#stage .direction{display:inline-flex;align-items:center;gap:5px;letter-spacing:.05em}
+.direction span{font-size:1.42rem}
+#notebook{overflow:hidden;background:#ddd4c4;border-radius:2px}
+#notebook>svg{margin:auto;max-height:655px}
+.closeup{grid-area:thread;align-self:start;border-top:1px solid var(--brass);padding-top:19px}
+.closeup figure{display:grid;gap:13px}
+#loupe svg{margin:auto;max-height:216px}
+#edgeState{font-size:1rem}
+.closeup p{font-size:1rem;line-height:1.42;max-width:48ch}
+.closeup .caption{margin-top:9px}
+.binderNotes{display:none}
+[data-mode=d] #notebook,[data-mode=p] #notebook{background:#ebe6db;padding:clamp(9px,1.8cqi,20px)}
+[data-mode=p] #stage{max-width:830px}
+[data-mode=p] .binderNotes{display:block;margin-top:21px;border-top:1px solid;padding-top:14px}
+[data-mode=p] .binderNotes div{height:58px;background:repeating-linear-gradient(to top,#b9b7b0 0 1px,transparent 1px 29px)}
+[data-mode=p] .bindHead{border-top:0}
+@container(min-width:868px){
+ [data-mode=d] .workbench{grid-template-columns:19% 44% 31%;grid-template-areas:'list book thread';grid-template-rows:auto;gap:3%}
+ [data-mode=d] .bunch{grid-template-columns:1fr}
+ [data-mode=d] .bunch button{display:grid;grid-template-columns:46px auto 1fr auto;gap:8px;padding:6px}
+ [data-mode=d] .sample svg{max-height:72px}
+ [data-mode=d] .closeup{border-top:none;padding-top:0}
+ [data-mode=d] .closeup .caption{border-top:1px solid var(--brass);padding-top:17px;margin-top:17px}
+}
+@container(max-width:867px){
+ .workbench{grid-template-columns:1.18fr 1fr;gap:17px}
+ .bunch button{gap:4px}
+ .closeup p{font-size:.95rem}
+ .closeup figure{gap:10px}
+ #stage .workbench h3{font-size:1rem}
+}
+@container(max-width:750px){
+ .workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:'list' 'book' 'thread'}
+ .proof{width:min(100%,460px);justify-self:center}
+ .closeup{border-top:0;padding-top:0}
+ .closeup .caption{margin-top:8px}
+ #notebook>svg{max-height:none}
+ .sample svg{max-height:72px}
+ #stage .workbench h3{margin-bottom:10px}
+ [data-mode=m] .bindHead .micro{display:none}
+ [data-mode=m] .clothList h3{display:none}
+ [data-mode=m] .sample svg{max-height:44px}
+}
+@container(max-width:430px){
+ .swatchName{font-size:.8rem}
+ .bunch{gap:5px}
+ .bunch button{padding:5px 3px 7px;gap:4px}
+ .proof figcaption{padding-block:10px;gap:4px 6px}
+ #clothTitle{font-size:1rem}
+ #stage .direction{font-size:.72rem}
+}
+@container(max-width:18rem){.swatchName{display:none}}
+@media print{
+ #stage .workshop{background:#fff;border:0;padding:0}
+ #stage .workbench{grid-template-columns:58% 38%;grid-template-areas:'book thread' 'list list';grid-template-rows:auto auto;gap:4mm 4%}
+ .clothList{display:block}
+ #swatchTitle{display:none}
+ .bunch button{display:grid;grid-template-columns:9mm auto auto;gap:0 4px;border:1px solid #908879;padding:1.4mm 1mm;border-radius:2px}
+ #stage .bunch button:focus-visible{outline:none;box-shadow:none}
+ #stage .bunch button[aria-checked=true]{box-shadow:none;outline:1pt solid currentColor;outline-offset:-1pt}
+ .bunch button .sample{grid-row:1/3}
+ .bunch button .swatchName{grid-column:2/4;display:block;font-size:10pt}
+ .bunch button .swatchNumber{font-size:10.5pt}
+ .bunch button .mark{grid-column:3;grid-row:1}
+ .bunch .sample svg{max-height:14mm}
+ #stage #notebook{padding:0;background:none}
+ #stage .proof{width:100%}
+ .closeup{padding:0;border:0}
+ #stage .closeup p,#edgeState{font-size:11pt}
+ .bindHead{padding:0 0 6mm}
+ #stage .direction,#stage .bindHead .micro,#stage .binderNotes .micro{font-size:9.5pt}
+ #stage .binderNotes{margin-top:4mm;padding-top:3mm}
+ #stage .binderNotes div{height:18mm;background:repeating-linear-gradient(to top,#b9b7b0 0 1px,transparent 1px 9mm)}
+}
+@media print{
+ .shell,.page>h1,.intro,.modes,.notes,.noPrint{display:none!important}
+ html,body,.page{margin:0;padding:0;width:auto;max-width:none;background:white;color:black}
+ body{font-size:10pt}
+ #stage{max-width:none!important}
+ .credit{font-size:9pt;margin-top:4mm;max-width:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-mode="w">
+<header class="shell"><span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zm12 0h10L13 11zM1 13h10L1 23z" fill="currentColor"/><circle cx="18" cy="18" r="5" fill="#ae431d"/></svg>Forma</span><span class="kicker">Warp Ikat<span><br>Worked example</span></span><div class="tools"><button type="button" class="print" id="print">Print / PDF</button></div></header>
+<main class="page">
+<h1>Which cloth will cover the notebook?</h1>
+<p class="intro">Choose a cover for a drawing notebook. See where the cream color ends on each thread. The spine, side stripes and title stay straight as you change the cloth.</p>
+<nav class="modes" aria-label="See this example in four formats">
+<button type="button" data-view="w" aria-pressed="true">Website</button><button type="button" data-view="m" aria-pressed="false">Phone</button><button type="button" data-view="d" aria-pressed="false">Desktop</button><button type="button" data-view="p" aria-pressed="false">Print</button>
+</nav>
+<div class="notes"><p id="cue" role="status"></p><label class="option"><input id="challenge" type="checkbox">Align the dye edges</label></div>
+<section id="stage" aria-label="Warp Notes"><article class="workshop">
+ <header class="bindHead">
+  <h2>Warp Notes</h2><span class="micro" id="format"></span>
+ </header>
+ <div class="workbench">
+  <div class="clothList">
+   <h3 id="swatchTitle">Choose cloth</h3>
+   <div class="bunch" role="radiogroup" aria-label="Cover cloth">
+    <button type="button" role="radio" aria-label="01 Plum" aria-checked="true" tabindex="0" data-number="01"><span class="sample"></span><span class="swatchNumber">01</span><span class="swatchName">Plum</span><span class="mark" aria-hidden="true"><span class="selectedMark">✓</span></span></button>
+    <button type="button" role="radio" aria-label="02 Teal" aria-checked="false" tabindex="-1" data-number="02"><span class="sample"></span><span class="swatchNumber">02</span><span class="swatchName">Teal</span><span class="mark" aria-hidden="true"><span class="selectedMark">✓</span></span></button>
+    <button type="button" role="radio" aria-label="03 Rust" aria-checked="false" tabindex="-1" data-number="03"><span class="sample"></span><span class="swatchNumber">03</span><span class="swatchName">Rust</span><span class="mark" aria-hidden="true"><span class="selectedMark">✓</span></span></button>
+    <button type="button" role="radio" aria-label="04 Ink" aria-checked="false" tabindex="-1" data-number="04"><span class="sample"></span><span class="swatchNumber">04</span><span class="swatchName">Ink</span><span class="mark" aria-hidden="true"><span class="selectedMark">✓</span></span></button>
+    <button type="button" role="radio" aria-label="05 Moss" aria-checked="false" tabindex="-1" data-number="05"><span class="sample"></span><span class="swatchNumber">05</span><span class="swatchName">Moss</span><span class="mark" aria-hidden="true"><span class="selectedMark">✓</span></span></button>
+   </div>
+  </div>
+  <figure class="proof">
+   <div id="notebook"></div>
+   <figcaption><span id="clothTitle"></span><span class="micro direction"><span aria-hidden="true">↑</span> Warp along spine</span></figcaption>
+  </figure>
+  <section class="closeup">
+   <h3 id="topic">Thread detail</h3>
+   <figure><div id="loupe"></div><figcaption><b id="edgeState"></b><p id="edgeCaption"></p></figcaption></figure>
+   <p class="caption">Two unbroken stripes frame the pattern. A plain paper label keeps the title clear.</p>
+  </section>
+ </div>
+ <footer class="binderNotes"><span class="micro">Cover notes</span><div aria-hidden="true"></div></footer>
+ <p class="vocal" role="status" aria-atomic="true"></p>
+</article></section>
+<p class="credit">Warp Ikat · Warp Notes · Forma contributors · Original fictional design · MIT where rights exist. Original cover and simulated threads. The drawing makes no claim about a textile’s origin or manufacture.</p>
+</main>
+<footer class="shell"><b>Try it on your own</b><p>Draw a wrap for a box. Run the warp parallel to the fold. Let the color end at different heights on neighboring threads. Keep the name on a plain label.</p></footer>
+<script>
+'use strict'
+const stage=document.querySelector('#stage'),challenge=document.querySelector('#challenge')
+const buttons=[...document.querySelectorAll('[data-view]')]
+const guidance={"w":"Try 02 Teal. Follow either stripe beside the diamonds from top to bottom. Align the dye edges to see which parts change.","m":"Pick a number to try that cover. Trace the cloth up the spine and check the edge of the title label.","d":"Press the arrow keys in the swatch list. Compare the cream tip in the detail with the ones on the cover.","p":"Print one cover proof with its swatch number and edge detail. Use the space below to mark a change."}
+let mode='w'
+const find=selector=>stage.querySelector(selector)
+const options=[...stage.querySelectorAll('[role=radio]')]
+let chosen=options.findIndex(button=>button.getAttribute('aria-checked')==='true')
+function mark(){
+ options.forEach((button,i)=>{
+  button.setAttribute('aria-checked',String(i===chosen))
+  button.tabIndex=i===chosen?0:-1
+ })
+ stage.dataset.choice=options[chosen].dataset.number
+}
+function select(index){
+ chosen=index
+ refresh()
+ const button=options[index]
+ button.focus({preventScroll:true})
+ const bounds=button.getBoundingClientRect()
+ if(bounds.top<5||bounds.bottom>innerHeight-5)button.scrollIntoView({block:'center'})
+}
+options.forEach((button,i)=>{
+ button.addEventListener('click',()=>select(i))
+ button.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=options.length,next=(i+1)%n,prev=(i+n-1)%n
+  const index=({ArrowUp:prev,ArrowLeft:prev,ArrowDown:next,ArrowRight:next,Home:0,End:n-1})[event.key]
+  if(index===undefined)return
+  event.preventDefault()
+  select(index)
+ })
+})
+const palette=[
+ ['#452044','#68325c','#de5739','#faaa54','#ffedc7'],
+ ['#063e41','#126461','#d85c31','#56c1a6','#ffefca'],
+ ['#7a2d23','#b0482c','#13394c','#f2a152','#fff0cb'],
+ ['#142444','#274675','#ca5246','#c8d5ed','#fff5d4'],
+ ['#354325','#556030','#aa3721','#e2bc5e','#fff0c9']
+]
+const shifts=[3,-4,12,3,-6,5,1,-7,2,9,-3,6,-11,-4,2,7,-4,4,-7,8,-3,4,-9,3,5,-5,7,-1,4,-7,3,7]
+function times(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
+function weave(i,id,straight){
+ const [shadow,base,detail,accent,cream]=palette[i]
+ // Each mark belongs to a single three-unit strand. Its x never changes.
+ const marks=times(32,j=>{
+  const r=Math.abs(15.5-j),x=3*j
+  const shift=straight?0:shifts[j]
+  const extent=Math.round((84-5.25*r)/3)*3
+  const layers=[[extent,cream],[extent-33,base],[extent-39,detail],[extent-66,accent]]
+  return `<g transform="translate(${x} ${96+shift})">${layers.map(([h,fill])=>h>0?`<path fill="${fill}" d="M0 -${h}h3.25v${h*2}H0Z"/>`:'').join('')}</g>`
+ })
+ return `<pattern id="${id}tile" width="96" height="192" patternUnits="userSpaceOnUse">
+ <rect width="96" height="192" fill="${base}"/>${marks}
+ </pattern>
+ <pattern id="${id}yarn" width="12" height="6" patternUnits="userSpaceOnUse">
+ <path d="M.7 0v6M3.7 0v6M6.7 0v6M9.7 0v6" stroke="${cream}" opacity=".26" stroke-width=".73"/>
+ <path d="M2.5 0v6M5.5 0v6M8.5 0v6M11.5 0v6" stroke="${shadow}" opacity=".42" stroke-width=".78"/>
+ <path d="M0 1h3m3 0h3M3 4h3m3 0h3" stroke="${cream}" opacity=".32" stroke-width=".87"/>
+ <path d="M3 1h3m3 0h3M0 4h3m3 0h3" stroke="${shadow}" opacity=".3" stroke-width=".75"/>
+ </pattern>`
+}
+function fillets(i,dist,height){
+ const [shadow,base,detail,accent,cream]=palette[i]
+ return `<g class="sideBands" fill="${accent}"><rect x="3" y="0" width="7" height="${height}"/><rect x="${dist-10}" y="0" width="7" height="${height}"/></g>
+ <path d="M13 0v${height}M${dist-13} 0v${height}" stroke="${cream}" stroke-width="1.5"/>`
+}
+function sample(i,id,straight,close,name){
+ const [shadow,base]=palette[i]
+ const desc=close?`role="img" aria-label="Tip of a cream diamond between two continuous vertical stripes on ${name}. ${straight?'The color follows a regular staircase.':'The color ends at uneven heights from one thread to the next.'}"`:'aria-hidden="true"'
+ return `<svg width="100%" viewBox="0 0 132 ${close?78:192}" ${desc}>
+ <defs>${weave(i,id,straight)}</defs>
+ <rect width="132" height="192" fill="${shadow}"/>
+ <svg aria-hidden="true" x="18" width="96" height="192"><rect height="192" width="96" fill="url(#${id}tile)"/></svg>
+ ${fillets(i,132,192)}
+ <rect width="132" height="192" fill="url(#${id}yarn)"/>
+ </svg>`
+}
+function bindery(thread){
+ return `<rect width="548" height="636" fill="#dbccb5"/>
+ <rect width="548" height="636" fill="url(#wood)"/>
+ <g transform="translate(61 72) rotate(9)">
+ <path d="M-8 0H8V218L0 251L-8 218Z" fill="#f1dec2"/>
+ <path d="M-2 242H2L0 251Z" fill="#181916"/>
+ <path d="M-8 0H8V218H-8Z" fill="#9d3c20"/>
+ <path d="M-3 0H4V218H-3Z" fill="#ce5c27"/>
+ <rect x="-8" width="16" height="22" fill="#523529"/><path d="M-8 21H8M-8 32H8" stroke="#ddb269" stroke-width="4"/>
+ </g>
+ <g transform="translate(507 172) rotate(-18)">
+ <path d="M-37 -52H37V52H-37Z" fill="${thread}"/>
+ ${times(43,j=>`<path d="M-37 ${-49+j*2.3}q40 ${4*Math.sin(j*.7)} 74 0" stroke="${j%2?'#fff9db':'#25120c'}" fill="none" opacity=".4"/>`)}
+ <rect x="-37" y="-52" width="74" height="104" fill="url(#wrap)"/>
+ <rect x="-46" y="-61" width="92" height="14" rx="6" fill="#955d36"/>
+ <rect x="-46" y="47" width="92" height="14" rx="6" fill="#98582e"/>
+ <path d="M-39 -56H36M-39 52H36" stroke="#d79f67" stroke-width="5"/>
+ <path d="M-14 18C78 57 -92 128 -20 172S33 255 -12 290" stroke="${thread}" stroke-width="3.7" fill="none"/>
+ </g>
+ <g transform="translate(38 462) rotate(9)">
+ <path d="M-11 34Q-17 -81 14 -151Q9 2 2 34ZM13 34Q20 -74 -14 -151Q-11 -58 -4 34Z" stroke="#4c574f" fill="#9d9f93" stroke-width="1.8"/>
+ <path d="M-11 34L-18 68M13 34L19 68" fill="none" stroke="#835827" stroke-width="8"/>
+ <g fill="none" stroke="#99692b" stroke-width="8"><ellipse cx="-23" cy="100" rx="21" ry="35"/><ellipse cx="23" cy="100" rx="21" ry="35"/></g>
+ <g fill="none" stroke="#f0c578" stroke-width="2"><ellipse cx="-23" cy="100" rx="21" ry="35"/><ellipse cx="23" cy="100" rx="21" ry="35"/></g>
+ <circle r="7" fill="#ecc475" stroke="#473523" stroke-width="2"/><path d="M-2 -3L2 3" stroke="#473523" stroke-width="2"/>
+ </g>`
+}
+function book(i,straight,name){
+ const [shadow,base,detail,accent,cream]=palette[i]
+ const photo=mode==='w'||mode==='m'
+ const label=`Warp Notes in dark type on a cream label. ${name} cover. ${straight?'Regular stepped edges.':'Staggered dye edges.'} Vertical side stripes run parallel to the spine.`
+ const box=mode==='w'?'0 0 548 636':mode==='m'?'53 24 443 592':'80 48 388 530'
+ return `<svg width="100%" role="img" aria-label="${label}" viewBox="${box}">
+ <defs>
+ ${weave(i,'book',straight)}
+ <pattern id="wood" patternUnits="userSpaceOnUse" width="282" height="78">
+ ${times(15,j=>`<path d="M0 ${j*5}Q136 ${j*5-19+23*Math.cos(j*70)} 282 ${j*5}" stroke="${j%2?'#fffdf1':'#624125'}" stroke-width="${j%3?1:2.2}" fill="none" opacity=".1"/>`)}
+ </pattern>
+ <linearGradient id="wrap"><stop stop-opacity=".3"/><stop offset=".37" stop-color="white" stop-opacity=".2"/><stop offset=".7" stop-opacity=".02"/><stop offset="1" stop-opacity=".47"/></linearGradient>
+ <linearGradient id="hinge"><stop stop-opacity=".75"/><stop offset=".32" stop-color="${cream}" stop-opacity=".12"/><stop offset=".73" stop-opacity=".27"/><stop offset=".88" stop-opacity=".55"/><stop offset="1" stop-opacity="0"/></linearGradient>
+ <clipPath id="clothCut"><rect width="384" height="528" rx="10"/></clipPath>
+ </defs>
+ ${photo?bindery(detail):''}
+ <g transform="translate(82 49)">
+ ${photo?`${times(10,k=>`<rect x="${k*1.55}" y="${19+k*2.4}" width="390" height="529" rx="16" fill="#53341b" opacity=".055"/>`)}
+ <rect x="1" y="22" width="384" height="525" rx="11" fill="${shadow}"/>
+ <rect x="8" y="29" width="372" height="512" rx="5" fill="#f4e6c2"/>
+ ${times(4,j=>`<path d="M15 ${527+j*3}h361" stroke="#a39070" stroke-width="1"/>`)}
+ <path d="M323 533h23v43l-12 -9 -11 9Z" fill="${detail}"/>`:''}
+ <g clip-path="url(#clothCut)">
+ <rect width="384" height="528" fill="${shadow}"/>
+ <g transform="translate(60 0)">
+ <rect width="96" height="528" fill="url(#booktile)"/>
+ <rect x="96" y="-96" width="96" height="650" transform="translate(0 96)" fill="url(#booktile)"/>
+ <rect x="192" width="96" height="528" fill="url(#booktile)"/>
+ </g>
+ <g transform="translate(42)">${fillets(i,324,528)}</g>
+ <rect width="384" height="528" fill="url(#bookyarn)"/>
+ <rect width="34" height="528" fill="url(#hinge)"/>
+ <path d="M12 0v528" stroke="${cream}" stroke-opacity=".33" stroke-dasharray="4 4" stroke-width="1.7"/>
+ <path d="M375 0v528" stroke="${shadow}" stroke-opacity=".53" stroke-width="5"/>
+ </g>
+ <g class="paperTitle" transform="translate(79 135)">
+ <rect x="3" y="6" width="250" height="205" fill="#190e0c" opacity=".32"/>
+ <rect width="250" height="205" fill="#fff6dc"/>
+ <rect x="8" y="8" width="234" height="189" stroke="#202321" stroke-width="1.7" fill="none"/>
+ <g fill="#202321" font-family="system-ui,sans-serif" text-anchor="middle">
+ <text x="125" y="84" font-size="63" font-weight="750" letter-spacing="-3">Warp</text>
+ <text x="125" y="142" font-size="63" font-weight="750" letter-spacing="-3">Notes</text>
+ <path d="M62 169h38m50 0h38" stroke="#202321" stroke-width="2"/>
+ <path d="M125 155l8 14 -8 14 -8 -14Z"/>
+ </g></g>
+ </g></svg>`
+}
+function refresh(){
+ mark()
+ const straight=challenge.checked,button=options[chosen]
+ const name=button.querySelector('.swatchName').textContent
+ const title=button.dataset.number+' '+name
+ stage.dataset.aligned=String(straight)
+ find('#format').textContent=({w:'Cover workshop',m:'Pocket proof',d:'Swatch desk',p:'Cover proof'})[mode]
+ find('#swatchTitle').textContent=mode==='p'?'Cover samples':'Choose cloth'
+ find('#clothTitle').textContent=title
+ find('#notebook').innerHTML=book(chosen,straight,name)
+ find('#loupe').innerHTML=sample(chosen,'detail',straight,true,name)
+ options.forEach((btn,i)=>{btn.querySelector('.sample').innerHTML=sample(i,'swatch'+i,straight,false)})
+ const edge=straight?'Aligned dye edges':'Staggered dye edges'
+ const caption=straight?'The cream follows regular steps up to the tip. Turn off alignment to let the ends vary along the warp.':'On neighboring strands, the cream ends a little higher or lower. Follow the same tip up the cover.'
+ find('#edgeState').textContent=edge
+ find('#edgeCaption').textContent=mode==='p'&&straight?'The cream follows even steps. Compare the regular outline with the two straight stripes.':caption
+ find('.vocal').textContent=title+' cover. '+edge+'. The title stays on a plain label.'
+}
+function render(){
+ document.body.dataset.mode=mode
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ document.getElementById('cue').textContent=guidance[mode]
+ refresh()
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{mode=b.dataset.view;render()})
+ b.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[event.key]
+  if(n===undefined)return
+  event.preventDefault()
+  buttons[n].focus()
+  buttons[n].click()
+ })
+})
+challenge.addEventListener('change',render)
+document.getElementById('print').addEventListener('click',()=>window.print())
+let fromPrint
+window.addEventListener('beforeprint',()=>{if(fromPrint)return;fromPrint=mode;mode='p';render()})
+window.addEventListener('afterprint',()=>{if(!fromPrint)return;mode=fromPrint;fromPrint=null;render()})
+render()
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "TITLE": "Port Glass · Hill line",
+  "GUIDE": "Transit Atlas",
+  "HEAD": "Where do you change trains?",
+  "INTRO": "Move one stop past Market. The triangle travels with you. The double ring stays where the Hill and Tide lines meet.",
+  "CHALLENGE": "Use one ink",
+  "CREDIT": "Port Glass, the network and its stops are invented. This diagram gives no real travel directions.",
+  "TRANSFER": "Draw a stop list for a route you know. Choose a different mark for an interchange and for your location. Move forward one stop and check both marks in black and white.",
+  "GUIDANCE": {
+    "w": "Select a stop on Hill. Read the same location in the route list and the full network.",
+    "m": "Follow the stops in travel order. Look for the words “Change here” even when your own marker moves.",
+    "d": "Check the carriage sign against the stop codes. Reverse direction to see which labels stay attached to each station.",
+    "p": "Use the two halves together or fold the sheet. The route strip and pocket map both mark your current location."
+  }
+}

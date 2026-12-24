@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Lunar View 04 · Phosphor Terminal study · Forma</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--base:#f6f4ee;--ink:#1e211e;--edge:#cccac1;--link:#19443b}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:44px;line-height:1.28;background:none;border:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #034acc;outline-offset:3px;box-shadow:0 0 0 4px white}
+header.shell,footer.shell,.page{max-width:1180px;margin:auto;padding-inline:clamp(14px,4vw,60px)}
+header.shell{display:flex;align-items:center;gap:14px;min-height:76px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--edge)}
+.brand{letter-spacing:-.065em;font-weight:800;font-size:1.6rem}
+.brand svg{vertical-align:-3px;margin-right:7px}
+.kicker{font-size:14px;letter-spacing:-.01em;line-height:1.24}
+.tools{margin-left:auto}
+.print{border:1px solid var(--ink);border-radius:24px;font-size:.9rem;padding:10px 17px;font-weight:600}
+.print:hover{background:white}
+.page{margin-block:clamp(24px,3.5vw,52px)}
+h1{font-size:clamp(30px,4vw,50px);font-weight:650;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.intro{font-size:clamp(16px,1.8vw,20px);max-width:58ch;line-height:1.4;margin-top:12px}
+.modes{display:flex;margin-top:26px;gap:5px;flex-wrap:wrap}
+.modes button{flex:auto;min-width:0;padding:10px 5px;border:1px solid var(--edge);border-radius:6px;font-size:clamp(.83rem,1.6vw,1rem);font-weight:570}
+.modes button:hover{border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.notes{display:flex;align-items:flex-start;gap:20px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+#cue{max-width:60ch}
+.option{display:flex;align-items:center;font-size:15px;min-height:40px;padding:0 3px;gap:9px;font-weight:600;cursor:pointer}
+.option input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+#stage{margin-inline:auto;position:relative;max-width:100%;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+[data-mode=m] #stage{max-width:380px}
+.credit{margin-block:16px;font-size:13px;line-height:1.42;max-width:75ch}
+footer.shell{border-top:1px solid var(--edge);padding-block:20px 42px;font-size:15px;color:#454844}
+footer.shell b{display:block;font-weight:700}
+footer.shell p{max-width:75ch}
+@media(max-width:600px){header.shell{gap:8px}.brand{font-size:22px}.kicker{max-width:8em;font-size:13px}.print{padding:8px 10px}.notes{gap:4px}.modes{gap:4px}.modes button{padding:8px 2px}.page{margin-block:22px}.intro{font-size:16px}}
+@media(max-width:360px){.kicker{max-width:6.8em}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid ButtonText}}
+[hidden]{display:none!important}
+/* On small screens the cue stays beside the choice and the longer brief follows the example. */
+@media screen and (max-width:600px){
+ .page{display:flex;flex-direction:column;margin-block:14px}
+ .page>h1{font-size:1.58rem;line-height:1.1}
+ header.shell{min-height:60px;padding-block:6px}
+ #stage{width:100%}
+ .intro{order:1;margin-top:16px}
+ .credit{order:2}
+ .modes{margin-top:12px}
+ .notes{margin:10px 0;gap:2px}
+ #cue{font-size:.95rem;line-height:1.4}
+ .kicker span{display:none}
+}
+@media screen and (max-width:360px){
+ header.shell{gap:6px}
+ .print{padding-inline:8px}
+ .brand{font-size:20px}
+ .kicker{max-width:7.2em}
+}
+#stage{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#stage svg{display:block;max-width:100%;height:auto}
+#stage :is(h2,h3){line-height:1.08}
+#stage button{touch-action:manipulation}
+#stage :where(div,figure,article,aside,section,span,ul,dl){min-width:0}
+#stage .vocal{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#stage .micro{font:600 .8rem/1.28 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+#stage :focus-visible{outline:3px solid #1845d8;outline-offset:3px;box-shadow:0 0 0 6px white;z-index:3}
+#stage button[role=radio]{position:relative;text-align:left}
+#stage .selectedMark{display:none}
+#stage button[aria-checked=true] .selectedMark{display:inline}
+#stage button[role=radio] .mark{width:1.35em;height:1.35em;min-width:1.35em;border:1.7px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:1.04rem;font-weight:800}
+@media(forced-colors:active){
+ #stage button{border:1px solid ButtonText}
+ #stage button[aria-checked=true]{border:3px double Highlight}
+ #stage :focus-visible{outline:3px solid Highlight;box-shadow:none}
+ #stage svg{forced-color-adjust:none}
+}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ #stage{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage button{cursor:default}
+ .credit{border-top:1pt solid #666;padding-top:3mm}
+}
+#stage{--space:#061d24;--grid:#143943;--screen:#0b3037;--ice:#b1ffed;--deep:#236772;--rock:#66c6c3;--sea:#388289;--inklight:#f0fff8;--accent:#ffda84;--mono:ui-monospace,Consolas,"Courier New",monospace}
+.lunar{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(14px,2.4cqi,30px);background:var(--space);color:var(--ice);border-radius:18px;padding:clamp(16px,3.25cqi,42px);align-items:start;border:2px solid var(--grid)}
+.instrumentTop,.logTitle,.readout{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.instrumentTop{grid-column:1/-1}
+.instrumentTop h2{font:700 clamp(25px,4.8cqi,55px)/1.05 var(--mono);letter-spacing:-.065em}
+.instrumentTop h2 span,.instrumentMode,.logTitle span{color:var(--accent)}
+.instrumentMode{font:600 clamp(13px,1.6cqi,17px)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.scope{border:1px solid var(--sea);background:var(--space);border-radius:8px;overflow:hidden}
+.sky{width:100%}
+#stage[data-tracked=false] .trackCross{display:none}
+.readout{border-top:1px solid var(--sea);background:var(--screen);font:600 clamp(15px,2.1cqi,23px)/1.2 var(--mono);padding:12px 14px}
+.console{display:flex;flex-direction:column;align-self:stretch}
+.logTitle{padding:5px 0 12px;border-bottom:1px solid var(--sea)}
+.logTitle h3,.manual h3{font:600 1rem/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#transcript{margin:14px 0;list-style:none;padding:0;display:grid;gap:9px;font:500 clamp(16px,2.05cqi,22px)/1.22 var(--mono);text-shadow:0 0 9px #64ffcd42}
+#transcript span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.typed{color:var(--inklight);padding-left:2ch;text-indent:-2ch}
+.typed:before{content:"> ";color:var(--ice)}
+.answer{padding-left:2ch;color:var(--ice)}
+.error .answer{color:var(--accent)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:auto}
+.commandField{min-height:48px;background:var(--screen);border:1px solid var(--sea);border-radius:6px;padding:7px 11px;display:flex;min-width:0;align-items:center;gap:9px;font:500 18px/1.3 var(--mono);cursor:text}
+.typing{position:relative;flex:1;min-width:0}
+#commandInput{font:inherit;line-height:1.45;background:transparent;border:0;color:var(--inklight);padding:0;width:100%;caret-color:transparent}
+#commandInput:focus-visible{box-shadow:none;outline:none}
+.commandField:focus-within,#stage .lunar button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:none}
+.block{position:absolute;left:0;top:2px;width:.63em;bottom:2px;background:var(--ice);pointer-events:none}
+#commandInput:has(+.block[hidden]){caret-color:var(--inklight)}
+#send,.keys button{border:1.5px solid var(--ice);border-radius:6px;min-height:48px;font-weight:690;padding:10px 14px}
+#send{background:var(--ice);color:var(--space)}
+#send:disabled{background:var(--grid);color:var(--ice);cursor:default;border-color:var(--sea)}
+#usage,.explanation{font-size:.9rem;color:#c3dcdd;line-height:1.4}
+#usage{margin-top:11px}
+.keys{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.keys button{font:700 clamp(15px,2.2cqi,22px)/1.25 var(--mono);background:var(--screen)}
+.keys button:hover{color:var(--space);background:var(--ice)}
+.keys button span{display:none}
+.explanation{grid-column:1/-1}
+.manual{display:none}
+[data-mode=m] .lunar{grid-template-columns:1fr;gap:14px}
+[data-mode=m] .sky{max-height:173px}
+[data-mode=m] .instrumentTop h2{font-size:21px}
+[data-mode=m] .keys{grid-template-columns:repeat(2,1fr);gap:10px}
+[data-mode=m] .keys button{padding:8px}
+[data-mode=m] .logTitle{display:none}
+[data-mode=m] #transcript{margin-top:0;gap:5px}
+[data-mode=d] .lunar{grid-template-columns:1.1fr 1fr .65fr;border-radius:5px;padding:clamp(14px,2.3cqi,30px);gap:clamp(15px,2cqi,24px)}
+[data-mode=d] .keys{grid-column:auto;grid-template-columns:1fr}
+[data-mode=d] .keys button{display:grid;gap:5px;text-align:left;font-size:1rem;padding:13px 9px}
+[data-mode=d] .keys button span{display:block;font:normal .89rem/1.3 var(--mono)}
+[data-mode=d] .instrumentTop h2{font-size:1.7rem}
+[data-mode=d] #transcript{font-size:1rem}
+[data-mode=p] .lunar{--space:#fff;--ice:#12292c;--rock:#387079;--sea:#71898c;--deep:#d1dfdf;--grid:#d7dedb;--accent:#76330c;--inklight:#12292c;--screen:#ecf5f2;gap:20px;border-radius:0;padding:22px;border-color:#193537}
+[data-mode=p] .instrumentTop{padding-bottom:16px;border-bottom:3px double currentColor}
+[data-mode=p] .instrumentTop h2{font-size:clamp(22px,5cqi,40px)}
+[data-mode=p] #transcript{font-size:1rem;text-shadow:none}
+[data-mode=p] .manual{display:block;grid-column:1/-1;padding-top:18px;border-top:2px solid}
+[data-mode=p] .manual dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+[data-mode=p] .manual div{border-left:2px solid;padding:4px 0 4px 10px;font:600 .9rem/1.45 var(--mono)}
+[data-mode=p] .manual dd{margin:0;font-weight:400}
+[data-mode=p] :is(.explanation,#usage){color:#2a4649}
+@container(max-width:850px){
+ [data-mode=d] .lunar{grid-template-columns:1fr 1fr}
+ [data-mode=d] .keys{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+}
+@container(max-width:650px){
+ #stage .lunar{grid-template-columns:1fr;padding:14px}
+ #stage .keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #stage .keys button{padding:8px 3px}
+ #stage .manual dl{grid-template-columns:1fr 1fr}
+ #stage .readout{padding-inline:9px}
+ [data-mode=d] .keys button{text-align:center;font-size:15px}
+ #stage .sky{max-height:280px}
+ [data-mode=m] #stage .sky{max-height:165px}
+}
+@media(forced-colors:active){
+ #stage .lunar :focus-visible,.commandField:focus-within{outline-color:Highlight}
+ #stage .block{background:CanvasText}
+ #stage .commandField,#stage .keys button{border-color:ButtonText}
+}
+@media print{
+ [data-mode=p] .lunar{padding:6mm;gap:7mm 4mm;grid-template-columns:1fr 1fr}
+ [data-mode=p] #transcript{margin:3mm 0 0;gap:2mm;font-size:10.5pt}
+ [data-mode=p] .manual div{font-size:10pt}
+ [data-mode=p] .readout{font-size:10.5pt}
+}
+.prediction{display:none;grid-column:1/-1;border-top:2px solid currentColor;padding-top:16px}
+[data-mode=p] .prediction{display:block}
+.prediction h3{font:700 1rem/1.3 var(--mono);text-transform:uppercase}
+.prediction p{font-size:.92rem;margin-top:6px}
+.testRow{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-block:15px}
+.testRow span{display:block;min-height:4em;border-bottom:1px solid;font:600 .98rem/1.3 var(--mono)}
+@container(max-width:450px){.testRow{grid-template-columns:1fr;gap:10px}}
+@media print{.prediction p{font-size:10pt}.testRow span{font-size:11pt}.testRow{padding-bottom:0}}
+@media print{
+ .shell,.page>h1,.intro,.modes,.notes,.noPrint{display:none!important}
+ html,body,.page{margin:0;padding:0;width:auto;max-width:none;background:white;color:black}
+ body{font-size:10pt}
+ #stage{max-width:none!important}
+ .credit{font-size:9pt;margin-top:4mm;max-width:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-mode="w">
+<header class="shell"><span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zm12 0h10L13 11zM1 13h10L1 23z" fill="currentColor"/><circle cx="18" cy="18" r="5" fill="#ae431d"/></svg>Forma</span><span class="kicker">Phosphor Terminal<span><br>Worked example</span></span><div class="tools"><button type="button" class="print" id="print">Print / PDF</button></div></header>
+<main class="page">
+<h1>Can you zoom in two ways?</h1>
+<p class="intro">A visitor to the lunar kiosk can use a keyboard or a command key. Type ZOOM and press Enter, then press the ZOOM key. Each route should return SCALE 2X.</p>
+<nav class="modes" aria-label="See this example in four formats">
+<button type="button" data-view="w" aria-pressed="true">Website</button><button type="button" data-view="m" aria-pressed="false">Phone</button><button type="button" data-view="d" aria-pressed="false">Desktop</button><button type="button" data-view="p" aria-pressed="false">Print</button>
+</nav>
+<div class="notes"><p id="cue" role="status"></p><label class="option"><input id="challenge" type="checkbox">Include a TARK typo in the log</label></div>
+<section id="stage" aria-label="Lunar View 04"><div class="lunar">
+ <div class="instrumentTop"><h2>Lunar View <span>04</span></h2><p class="instrumentMode"></p></div>
+ <figure class="scope">
+  <svg viewBox="0 0 460 330" role="img" aria-label="Fictional moon with a ringed crater near the middle." class="sky">
+   <defs>
+    <clipPath id="disk"><circle r="127"/></clipPath>
+    <pattern id="graticule" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="var(--grid)" stroke-width="1.5"/></pattern>
+    <pattern id="scan" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H6" stroke="var(--space)" stroke-width="1"/></pattern>
+    <radialGradient id="terra" cx=".68" cy=".22" r=".85">
+     <stop stop-color="var(--ice)"/><stop offset=".62" stop-color="var(--rock)"/><stop offset="1" stop-color="var(--deep)"/>
+    </radialGradient>
+    <g id="bowl">
+     <ellipse rx="21" ry="18" fill="var(--ice)"/>
+     <ellipse rx="20" ry="17" cy="-2" fill="var(--deep)"/>
+     <path d="M-16 0Q-7 9 1 2T16 -7A17 15 0 0 1 -16 0Z" fill="var(--rock)"/>
+     <path d="M-10 2L-5 -7L3 -5L7 -10L14 -3L4 2L-2 0Z" fill="var(--sea)"/>
+     <path d="M-19 -3Q-13 -18 1 -17" fill="none" stroke="var(--space)" stroke-width="3"/>
+    </g>
+    <g id="star"><path d="M-4 0H4M0 -4V4" stroke="var(--ice)" stroke-width="1.4"/></g>
+   </defs>
+   <rect width="460" height="330" fill="var(--space)"/>
+   <rect width="460" height="330" fill="url(#graticule)"/>
+   <g class="stars"></g>
+   <g class="world" transform="translate(230 165)">
+    <circle r="132" fill="none" stroke="var(--grid)" stroke-width="2"/>
+    <g clip-path="url(#disk)">
+     <circle r="127" fill="url(#terra)"/>
+     <path d="M-130 -55L-97 -58L-84 -31L-60 -19L-49 7L-56 24L-23 52L-38 80L-14 116L-35 138H-140Z" fill="var(--sea)"/>
+     <path d="M-29 -127L-45 -100L-28 -80L-37 -63L-7 -54L2 -39L35 -56L28 -71L53 -105L39 -124Z" fill="var(--rock)"/>
+     <path d="M66 -98L76 -77L62 -44L80 -31L60 -8L45 -2L32 27L36 51L62 55L89 31L128 28L133 -18L114 -34L108 -83Z" fill="var(--sea)"/>
+     <path d="M-24 121L-22 83L4 70L1 46L42 65L76 54L86 99L51 125Z" fill="var(--sea)"/>
+     <g class="rays" stroke="var(--ice)" fill="none" opacity=".68"/>
+     <g class="craters"></g>
+     <path d="M10 -132Q-142 10 -19 138H-156V-144Z" fill="var(--space)" opacity=".58"/>
+     <rect x="-135" y="-134" width="270" height="270" fill="url(#scan)" opacity=".48"/>
+    </g>
+    <circle r="127" fill="none" stroke="var(--ice)" stroke-width="1.4"/>
+   </g>
+   <g class="trackCross" transform="translate(230 165)" fill="none" stroke="var(--accent)" stroke-width="3.5">
+    <circle r="61" stroke-dasharray="5 8"/><path d="M-80 0H-46M46 0H80M0 -80V-46M0 46V80"/>
+   </g>
+   <path d="M16 54V17H54M406 17H444V54M16 276V313H54M406 313H444V276" fill="none" stroke="var(--ice)" stroke-width="3"/>
+  </svg>
+  <figcaption class="readout"><b id="moonView">NORTH VIEW</b><span id="moonScale">SCALE 1X</span></figcaption>
+ </figure>
+ <div class="console">
+  <div class="logTitle"><h3>Command log</h3><span class="micro" aria-hidden="true" id="entryCount"></span></div>
+  <ol id="transcript"></ol>
+  <div class="entry noPrint">
+   <label class="commandField"><span aria-hidden="true">&gt;</span><span class="typing"><input id="commandInput" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="New command" aria-describedby="usage" enterkeyhint="send"><i class="block" aria-hidden="true"></i></span></label>
+   <button type="button" id="send">Send</button>
+  </div>
+  <p id="usage" class="noPrint">Press Enter to send up to 24 characters. Submitted text prints.</p>
+ </div>
+ <div class="keys noPrint" role="group" aria-label="Lunar commands">
+  <button type="button" data-command="OPEN MOON">OPEN MOON<span>NORTH VIEW</span></button>
+  <button type="button" data-command="TRACK">TRACK<span>MOON 04</span></button>
+  <button type="button" data-command="ZOOM">ZOOM<span>SCALE 2X</span></button>
+  <button type="button" data-command="RESET">RESET<span>SCALE 1X</span></button>
+ </div>
+ <div class="manual">
+  <h3>Command key</h3>
+  <dl>
+   <div><dt>OPEN MOON</dt><dd>NORTH VIEW</dd></div>
+   <div><dt>TRACK</dt><dd>MOON 04</dd></div>
+   <div><dt>ZOOM</dt><dd>SCALE 2X</dd></div>
+   <div><dt>RESET</dt><dd>SCALE 1X</dd></div>
+  </dl>
+ </div>
+ <p class="explanation"></p>
+ <section class="prediction"><h3>What happens next?</h3><p>Pick a command from the key and predict the reply.</p><div class="testRow"><span>Command</span><span>Reply</span></div></section>
+ <p class="vocal" role="status" aria-atomic="true"></p>
+</div></section>
+<p class="credit">Phosphor Terminal · Lunar View 04 · Forma contributors · Original fictional design · MIT where rights exist. All commands and lunar features are invented. The scale refers to the picture.</p>
+</main>
+<footer class="shell"><b>Try it on your own</b><p>Design a map kiosk with a button for each typed command. Let both routes return the same reply. Try a misspelling and keep the failed input in the log.</p></footer>
+<script>
+'use strict'
+const stage=document.querySelector('#stage'),challenge=document.querySelector('#challenge')
+const buttons=[...document.querySelectorAll('[data-view]')]
+const guidance={"w":"Type ZOOM or press its matching key. The block marks an empty prompt. Tab to a key and look for its outline.","m":"Touch TRACK, then ZOOM. Find both replies below the picture. RESET returns to the full view.","d":"Use the arrow keys across commands. Compare each key’s listed reply with its line in the log.","p":"Compare the current view with the command log. Your submitted commands print with the key. Drafts stay off the sheet."}
+let mode='w'
+const find=s=>stage.querySelector(s)
+const keys=[...stage.querySelectorAll('[data-command]')]
+const entry=find('#commandInput')
+const recent=[]
+let tracked=false,scale=1,sequence=0
+let seed=71
+function next(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function drawMoon(){
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ find('.stars').innerHTML=repeat(79,()=>'<use href="#star" transform="translate('+(18+next()*423)+' '+(15+next()*300)+') scale('+(next()*.8+.25)+')"/>')
+ find('.rays').innerHTML=repeat(40,i=>'<path transform="rotate('+(9*i+next()*7)+')" d="M0 -18L'+(next()*9-4)+' -'+(31+next()*72)+'"/>')
+ const wells=[[0,0,1.18],[56,-61,.73],[-37,-81,.48],[78,-34,.41],[-49,11,.61],[20,73,.8],[79,58,.65],[-41,-40,.35],[43,27,.32]]
+ for(let i=0;i<139;i++){
+  const angle=next()*6.283,r=29+next()*97
+  wells.unshift([r*Math.cos(angle),r*Math.sin(angle),next()*.21+.06])
+ }
+ find('.craters').innerHTML=wells.map(([x,y,n])=>'<use href="#bowl" transform="translate('+x+' '+y+') rotate('+Math.round(next()*44-22)+') scale('+n+')"/>').join('')
+}
+function logRow([cmd,reply]){
+ const row=document.createElement('li')
+ const input=document.createElement('span'),answer=document.createElement('span')
+ input.className='typed'
+ answer.className='answer'
+ input.textContent=cmd
+ answer.textContent=reply
+ row.classList.toggle('error',reply.startsWith('UNKNOWN '))
+ row.append(input,answer)
+ return row
+}
+function refresh(){
+ stage.dataset.scale=String(scale)
+ stage.dataset.tracked=String(tracked)
+ find('.instrumentMode').textContent={w:'Visitor kiosk',m:'Pocket viewer',d:'Operator desk',p:'Observation sheet'}[mode]
+ const log=[['OPEN MOON','NORTH VIEW']]
+ if(challenge.checked)log.push(['TARK','UNKNOWN TARK'])
+ log.push(...recent)
+ find('#transcript').replaceChildren(...log.map(logRow))
+ find('#entryCount').textContent=log.length+(log.length===1?' entry':' entries')
+ find('.world').setAttribute('transform','translate(230 165) scale('+scale+')')
+ find('#moonView').textContent=tracked?'MOON 04':'NORTH VIEW'
+ find('#moonScale').textContent='SCALE '+scale+'X'
+ const summary=(tracked?'Moon 04 with a target ring':'North view')+' at '+scale+'×'
+ find('.sky').setAttribute('aria-label',summary+'. Invented crater map with a large hollow near the center.')
+ find('.explanation').textContent=mode==='p'?'The frame shows '+summary+'. The log keeps the opening view and up to three recent commands.':
+  'The log keeps the opening view and up to three recent commands. Use sample text. Drafts stay off paper.'
+ if(challenge.checked){
+  document.querySelector('#cue').textContent='TARK fails. Compare its spelling with TRACK. '+guidance[mode]
+ }
+}
+function run(raw){
+ const command=raw.trim().toUpperCase()
+ if(!command){
+  find('.vocal').textContent='Enter a command first.'
+  entry.focus()
+  return
+ }
+ let answer
+ switch(command){
+ case 'OPEN MOON':scale=1;tracked=false;answer='NORTH VIEW';break
+ case 'TRACK':tracked=true;answer='MOON 04';break
+ case 'ZOOM':scale=2;answer='SCALE 2X';break
+ case 'RESET':scale=1;tracked=false;answer='SCALE 1X';break
+ default:answer='UNKNOWN '+raw
+ }
+ recent.push([raw,answer])
+ if(recent.length>3)recent.shift()
+ refresh()
+ find('.vocal').textContent='Step '+(++sequence)+'. '+raw+'. '+answer+'.'
+}
+function typing(){
+ find('.block').hidden=entry.value.length!==0
+ find('#send').disabled=!entry.value.trim()
+}
+function send(){
+ const command=entry.value
+ if(!command.trim()){entry.focus();return}
+ entry.value=''
+ typing()
+ run(command)
+ entry.focus({preventScroll:true})
+}
+entry.addEventListener('input',typing)
+entry.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&!event.isComposing){
+  event.preventDefault()
+  send()
+ }
+})
+find('#send').addEventListener('click',send)
+keys.forEach((button,i)=>{
+ button.addEventListener('click',()=>run(button.dataset.command))
+ button.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const index=({ArrowLeft:(i+3)%4,ArrowUp:(i+3)%4,ArrowRight:(i+1)%4,ArrowDown:(i+1)%4,Home:0,End:3})[event.key]
+  if(index===undefined)return
+  event.preventDefault()
+  keys[index].focus()
+ })
+})
+drawMoon()
+typing()
+function render(){
+ document.body.dataset.mode=mode
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ document.getElementById('cue').textContent=guidance[mode]
+ refresh()
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{mode=b.dataset.view;render()})
+ b.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[event.key]
+  if(n===undefined)return
+  event.preventDefault()
+  buttons[n].focus()
+  buttons[n].click()
+ })
+})
+challenge.addEventListener('change',render)
+document.getElementById('print').addEventListener('click',()=>window.print())
+let fromPrint
+window.addEventListener('beforeprint',()=>{if(fromPrint)return;fromPrint=mode;mode='p';render()})
+window.addEventListener('afterprint',()=>{if(!fromPrint)return;mode=fromPrint;fromPrint=null;render()})
+render()
+</script>
+</body></html>

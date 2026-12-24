@@ -1,0 +1,15 @@
+{
+  "TITLE": "Form Forum",
+  "GUIDE": "Swiss Modernism",
+  "HEAD": "Which date goes with East wing?",
+  "INTRO": "Choose an event. Then make the venue longer and remove the red ink. Follow the left edge of the venue back to its date.",
+  "CHALLENGE": "Double the venue length and remove red",
+  "GUIDANCE": {
+    "w": "Read across from 28.08, then down to East wing. Both lines should start at the same edge.",
+    "m": "Check the space under the date. Every extra line belongs under the venue, leaving this space open.",
+    "d": "Trace the two vertical guides. Scan down the times, then read across to find the closing talk.",
+    "p": "Cover the event names and read the two dates. Uncover them and check which event has three timed talks."
+  },
+  "CREDIT": "The extended venue is an invented length test.",
+  "TRANSFER": "Make a schedule for a festival you know. Reserve one column for dates, then add a venue twice as long as its neighbor. Read each event aloud in a single pass."
+}

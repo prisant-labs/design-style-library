@@ -86,6 +86,14 @@ For a reviewed teaching set, add one record under its guide key in [example-deta
 - In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to a Forma example. Do not import the source image into a teaching record.
 - A comparison changes one variable. Give both states independent descriptions, keyboard access, a visible text alternative and a simulated or fictional label where appropriate. A crop, highlighted area or alternate setting does not add a new picture to the gallery.
 
+### Worked examples
+
+A working application follows one concrete decision across four formats. Keep these fictional exercises independent of the visitor's project. In [worked](worked) use the existing guide key with `content.json`, `stage.html`, `layout.css` and `interact.js`. The guide needs a record in [example-details.json](example-details.json). The builder checks the key, displayed name, copy, four guidance strings, script syntax and self-contained document. The markup, CSS and script are reviewed source code. Keep them free of external resources and storage. Use a prewritten sample and explain which choice the printout carries.
+
+[The template](../tools/worked.html) handles keyboard switching, the challenge control, print and return. Supply a `refresh()` function. Use the selected mode (`w`, `m`, `d`, `p`) and the challenge checkbox without resetting the selection. Preserve reading order, visible focus, a text alternative and credits. Keep the printed example useful on paper. Review A4 and narrow screens.
+
+Run `node build.js`. [The compiler](../tools/worked.cjs) produces a standalone `worked.html` and a matching `download.js` in the guide's example folder. Local file links can open instead of saving in Chromium. The local download action reads the companion script only on request to save the same document. The hosted page downloads the HTML directly. Both files must travel with the folder. [The download test](../tests/worked_examples.py) opens a real saved copy offline and checks the selection and printed page count. Add a nondefault case there for every new study.
+
 ### Three-dimensional examples
 
 The Radio, Sconce and Fabric views are original Forma renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.
