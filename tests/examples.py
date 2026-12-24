@@ -97,6 +97,14 @@ with sync_playwright() as pw:
         for key,group in groups.items():
             prefix=base+'index.html#style/'+key+'/example-'
             p.goto(prefix+'anchor')
+            if key=='op-art':
+                p.locator('.pfExamples[data-active=anchor]').wait_for()
+                reveal=p.locator('[data-act=pfPattern]')
+                assert p.locator('.pfExampleArt').is_hidden()
+                assert p.locator('.pfPatternAlt').inner_text()==group['examples'][0]['alt']
+                assert reveal.get_attribute('aria-expanded')=='false'
+                reveal.press('Enter')
+                assert reveal.get_attribute('aria-expanded')=='true'
             example(key,'anchor')
             assert p.locator('.pfIntro p').text_content()==group['rule']
             assert p.locator('.pfDo > button:first-child').get_attribute('data-id')=='examples'
@@ -115,6 +123,16 @@ with sync_playwright() as pw:
             assert p.evaluate('window.lastCopy')==public+key+'/example-repair'
             assert project()==before
             assert p.evaluate("!JSON.stringify([history.state,location.href]).includes('Private title')")
+            if key=='op-art':
+                reveal.press('Space')
+                assert p.locator('.pfExampleArt').is_hidden()
+                assert p.locator('.pfPatternAlt').inner_text()==entry['alt']
+                assert p.evaluate("document.activeElement.dataset.act==='pfPattern'")
+                reveal.tap()
+                p.reload()
+                p.locator('.pfExamples[data-active=repair]').wait_for()
+                assert p.locator('.pfExampleArt').is_hidden()
+                assert p.locator('.pfPatternAlt').inner_text()==entry['alt']
         p.goto(base+'index.html#style/art-deco/example-repair')
         example('art-deco','repair')
         p.screenshot(path=out/'examples-phone.png')

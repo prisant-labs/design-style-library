@@ -204,6 +204,23 @@ const profiles=(()=>{
   }
   document.head.append(script)
  }
+ // A shared link can open a dense striped print. Keep its description available
+ // without displaying the stripes. The choice lasts only in the open example set.
+ function exampleArt(g){
+  const image='<img class="pfExampleArt" width="900" height="600" loading="lazy" decoding="async" alt="">'
+  if(g.key!=='op-art')return image
+  return '<div class="pfOptical"><div class="pfOpticalBar"><span>High-contrast stripes</span>'+
+   control('Pattern','Show pattern','','outline','aria-expanded="false" aria-controls="pfPattern"')+
+   '</div><div id="pfPattern" class="pfOpticalFrame">'+image+'<div class="pfPatternAlt"></div></div></div>'
+ }
+ function revealPattern(){
+  const box=$('.pfOptical',modal)
+  if(!box)return
+  const show=box.classList.toggle('isRevealed')
+  const b=$('[data-act=pfPattern]',box)
+  b.textContent=show?'Hide pattern':'Show pattern'
+  b.setAttribute('aria-expanded',String(show))
+ }
  function exampleSection(g){
   const set=exampleSet(g.key)
   if(!set)return ''
@@ -212,7 +229,7 @@ const profiles=(()=>{
    <div class="pfHeading"><h2 id="pfExampleHeading">${e(g.name)} in practice</h2><small>5 examples</small></div>
    <div class="pfExampleGrid">
     <p class="pfExampleRule">${e(set.rule)}</p>
-    <img class="pfExampleArt" width="900" height="600" loading="lazy" decoding="async" alt="">
+    ${exampleArt(g)}
     <div>
      <div class="pfExampleChoices" role="group" aria-label="Choose an example">${buttons}</div>
      <div class="pfExampleNote" aria-live="polite" aria-atomic="true"></div>
@@ -239,6 +256,8 @@ const profiles=(()=>{
   box.removeAttribute('aria-busy')
   const entry=set.examples.find(v=>v.key===role),image=$('img',box)
   box.dataset.active=role
+  const description=$('.pfPatternAlt',box)
+  if(description)description.textContent=entry.alt
   image.alt=entry.alt
   image.src='assets/examples/'+key+'/'+entry.key+'.webp'
   for(const [i,b] of choices.entries()){
@@ -649,6 +668,6 @@ const profiles=(()=>{
   scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
-  actions:{pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
+  actions:{pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
    pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

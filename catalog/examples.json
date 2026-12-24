@@ -800,5 +800,458 @@
         "alt": "The same port with the pin over the striped beacon. Pier, Beacon and Crane remain in the same order, with Beacon selected."
       }
     ]
+  },
+  "op-art": {
+    "rule": "Change the space between stripes to suggest depth. Give words a clear field and offer a quieter picture.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Original static patterns and fictional exhibition designs.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Two folds in a sheet",
+        "caption": "Compare a broad white stripe on the left with the thin ones in the bend to its right. The gradual change in width makes a flat sheet look folded.",
+        "alt": "Black stripes billow across an ivory field in two rounded masses, higher on the left and lower on the right."
+      },
+      {
+        "key": "variation",
+        "title": "A tunnel of rings",
+        "caption": "Compare the gaps above and below the black disk. Shifting each oval a little moves the far end of the tunnel toward the upper right.",
+        "alt": "Nested black and ivory ovals converge on a small black disk above and right of center. The bands are widest near the lower edge."
+      },
+      {
+        "key": "transfer",
+        "title": "A quieter exhibition view",
+        "caption": "On the right, three straight bars replace the curved stripes. Fold and Gallery 3 stay in the same places, so switching the picture leaves the reading order intact.",
+        "alt": "Two phone screens show Fold in Gallery 3 at North Hall. The left has wavy stripes and Quiet view off. The right has three upright bars and Quiet view on."
+      },
+      {
+        "key": "miss",
+        "title": "Rings behind the time",
+        "caption": "Follow a black arc across the ticket. It joins the strokes of Fold and cuts into the digits below, making the start time hard to read.",
+        "alt": "A cream admission ticket with black rings sweeping across Hall B, Fold and 18:45. A perforated stub at the right reads 0274."
+      },
+      {
+        "key": "repair",
+        "title": "A straight stop for the pattern",
+        "caption": "Only the right edge of the pattern moves. It stops before Hall B, leaving one clear area for the title and time without shrinking the rings.",
+        "alt": "The same ticket with black rings confined to the left. Hall B, Fold and 18:45 stand clear on cream paper beside stub 0274."
+      }
+    ]
+  },
+  "de-stijl": {
+    "rule": "Join unequal white fields with black seams. Let one small area of color draw attention and leave the words clear.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional publication, exhibition space and signs.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "An open corner",
+        "caption": "Follow the long vertical seam. A low bar stops on its left and a high bar starts on its right. The small red corner balances the open field below the title.",
+        "alt": "A cream cover with vlak in heavy lowercase and 08 above the word edition at lower right. Black rules frame a red rectangle at the upper right."
+      },
+      {
+        "key": "variation",
+        "title": "A seam turns the corner",
+        "caption": "Trace the high black rail around the back corner. It joins two unequal walls above a red cabinet, leaving most of the floor open around the bench.",
+        "alt": "An overhead drawing of a cutaway room. Black rails, white shelves, a red cabinet and a low bench divide the space into rectangles."
+      },
+      {
+        "key": "transfer",
+        "title": "Find your floor",
+        "caption": "The red block uses only part of the wide left column. Cover it and the word “Here” still lines up with floor 02.",
+        "alt": "A North Hall screen lists 03 Prints, 02 Objects and 01 Books. A white arrow on red points to Here beside 02 Objects."
+      },
+      {
+        "key": "miss",
+        "title": "A rule attached to the O",
+        "caption": "Look at the right edge of the O. Its curve runs into the vertical rule, giving the letter a long upright stroke.",
+        "alt": "A hanging Gallery 4 sign reads VORM. A heavy black vertical line meets the O while a blue block sits at the lower right."
+      },
+      {
+        "key": "repair",
+        "title": "Use the edge of the blue",
+        "caption": "Move just the vertical rule to the left edge of the blue rectangle. The O regains its round outline, and the line now joins two fields.",
+        "alt": "The same VORM sign with a clear space after the M. The black rule extends down to the left edge of the blue rectangle."
+      }
+    ]
+  },
+  "seed-packet": {
+    "rule": "Crop flowers into one window. Give the variety name a separate strip of paper with room at both ends.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional seed house and digitally illustrated flowers.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A packet of poppies",
+        "caption": "The frame cuts through petals and leaves but keeps the dark flower centers in view. The red of the petals appears again in the name below.",
+        "alt": "A Hazelbank packet of 120 poppy seeds on dark green beside a cut poppy and brass-handled scissors. Three red blooms fill a yellow window above POPPY."
+      },
+      {
+        "key": "variation",
+        "title": "Three packets on a shelf",
+        "caption": "The seed house name and oval stay in the same places. Compare how the tall red letters of POPPY give way to smaller blue ones for CORNFLOWER.",
+        "alt": "Poppy, cornflower and sunflower packets stand on a wooden shelf. Each has the Hazelbank name above an oval of red, blue or gold flowers."
+      },
+      {
+        "key": "transfer",
+        "title": "A marker for the garden",
+        "caption": "The tall packet has become a wide marker. Cropping the sunflowers to a shallow strip leaves room for the name and the same S 18 code.",
+        "alt": "A cream plant marker among green seedlings. Three yellow sunflower heads fill a narrow picture above SUNFLOWER and Hazelbank S 18."
+      },
+      {
+        "key": "miss",
+        "title": "Ornaments on the letters",
+        "caption": "Try reading the name from either end. The green ornaments touch the C and R, while the smaller seed count below has room to spare.",
+        "alt": "A detail of a cornflower packet. Green ornaments cover parts of the first and last letters of CORNFLOWER beneath three blue blooms."
+      },
+      {
+        "key": "repair",
+        "title": "Space at both ends",
+        "caption": "Only the ornaments move outward. The long name keeps its size, and a strip of cream paper separates each end from the decoration.",
+        "alt": "The same blue cornflower label with a clear gap between the name and each green ornament. The bottom line reads Hazelbank, C 03 and 70 seeds."
+      }
+    ]
+  },
+  "aero": {
+    "rule": "Reflect the blue sky and green horizon in a clear surface. Give the action a solid place to sit.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A hill inside a button",
+        "caption": "Follow the hill across the lower half of the sphere. The horizon bends inside the glass, while the white play symbol keeps a sharp edge.",
+        "alt": "A clear play button floats over bright green grass. Blue sky, curved hills and a ribbon of water fill the sphere."
+      },
+      {
+        "key": "variation",
+        "title": "Light below the surface",
+        "caption": "Look through the bubble on the left. A blade of grass stays visible through its center. A white crescent and a second bright rim give the bubble volume.",
+        "alt": "Two orange fish swim beneath a bright surface. Clear bubbles with white glints overlap long green leaves."
+      },
+      {
+        "key": "transfer",
+        "title": "The hillside forecast",
+        "caption": "Shrink the landscape to fit the round dial. The temperature sits on a pale panel and Forecast has its own blue button.",
+        "alt": "A white weather display with a glossy landscape dial, a Hillside reading of 22 degrees and a blue Forecast button."
+      },
+      {
+        "key": "miss",
+        "title": "A reflection across the label",
+        "caption": "Try to read the two words at a glance. The bright reflection runs through the white letters and the arrow.",
+        "alt": "A glass button over green hills and water. The white Open bay label and arrow fade into the bright reflected sky."
+      },
+      {
+        "key": "repair",
+        "title": "A solid center",
+        "caption": "Cover just the area beneath Open bay with deep blue. The words and arrow stay white. The outer rim still catches the light.",
+        "alt": "The same glass button with a solid navy oval behind the white Open bay label and arrow."
+      }
+    ]
+  },
+  "solar": {
+    "rule": "Show what supports the garden. Lead the eye from planting to a pipe, panel or water level that someone could inspect.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The terrace line",
+        "caption": "Trace the orange pipe up the nearest tower. It turns between planted balconies and reaches a glass roof edged with solar panels.",
+        "alt": "An orange tram passes garden towers in front of a yellow sun. Glass roofs, solar panels and two wind turbines rise above the foliage."
+      },
+      {
+        "key": "variation",
+        "title": "A market on wheels",
+        "caption": "Start at the bike wheel, follow the frame under the fruit box, then find the cable from the panel canopy to the little green box.",
+        "alt": "A cargo bicycle carries fruit and sunflowers in a box marked Sun cart. A cable links the solar canopy to a box beside the produce."
+      },
+      {
+        "key": "transfer",
+        "title": "A garden water check",
+        "caption": "Six of the ten segments are green. The example holds 480 litres against an 800-litre target. Both numbers are fictional.",
+        "alt": "Courtyard tank display with example values of 480 L today and an 800 L target. Pipes connect a greenhouse, tank and planting bed."
+      },
+      {
+        "key": "miss",
+        "title": "A gap in the water route",
+        "caption": "Start at the round fitting on the tank. There is a second fitting by the planters, but no pipe spans the gap.",
+        "alt": "Two planted tiers under a solar panel stand apart from a water tank. The pipe above the beds has no connection to the tank."
+      },
+      {
+        "key": "repair",
+        "title": "Join the two fittings",
+        "caption": "Follow the new pipe around its two bends. It meets the same two fittings, leaving the tank, water level and planters in place.",
+        "alt": "The same garden with one teal pipe running between the tank fitting and the pipe feeding both beds."
+      }
+    ]
+  },
+  "metabolism": {
+    "rule": "Keep the shared support in sight. Give each room a short label and show where it meets the structure.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Reef, a harbor residence",
+        "caption": "Look between the two stacks of portholes. The six rooms sit at different heights, but their short brackets reach the same dark tower.",
+        "alt": "Six cream rooms with round windows project from opposite sides of a blue tower marked Reef. A yellow sun rises over the harbor."
+      },
+      {
+        "key": "variation",
+        "title": "Inside room B2",
+        "caption": "Locate the two gold plates on the right side of the room. Each joins a short arm leading back to the blue frame.",
+        "alt": "Cutaway of B2 with a bed, desk and round window. Two dark arms join its ochre side to a vertical steel frame."
+      },
+      {
+        "key": "transfer",
+        "title": "The missing instrument",
+        "caption": "Find the blank marked 04. The gold socket above it reserves a place on the same rail as the five installed instruments.",
+        "alt": "A console marked Deck 06 has five numbered instruments above and below one blue rail. An empty outline marked 04 sits beneath a gold socket."
+      },
+      {
+        "key": "miss",
+        "title": "Six separate rooms",
+        "caption": "Follow the beds around the plan. Each yellow threshold faces the hub, but the gap makes the rooms look detached.",
+        "alt": "Six numbered rooms form a ring. Blue space separates every doorway from the central circle marked H."
+      },
+      {
+        "key": "repair",
+        "title": "A short passage to each door",
+        "caption": "Follow one blue passage from the hub to a yellow threshold. All six doors keep their positions as the shared connection appears.",
+        "alt": "The same radial floor plan with six short blue passages linking the hub to every numbered room."
+      }
+    ]
+  },
+  "ikat": {
+    "rule": "Let neighboring threads carry the color a little higher or lower. Keep the long stripes and the lettering steady.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "An edge made of threads",
+        "caption": "Follow the cream edge up one long lozenge. The color ends a little higher on one strand than on the next. This drawing simulates the weave.",
+        "alt": "A plum textile study with staggered rows of elongated cream and red lozenges between narrow gold stripes."
+      },
+      {
+        "key": "variation",
+        "title": "Two lengths on a rail",
+        "caption": "Compare the small rust diamonds with the larger blue ones. The repeat changes scale, but the fine streaks in both fabrics run down toward the fringe.",
+        "alt": "Two overlapping lengths of rust and teal cloth hang from a brass rail. Cream diamonds form vertical bands above the loose ends."
+      },
+      {
+        "key": "transfer",
+        "title": "A clothbound notebook",
+        "caption": "Trace a colored edge up to the cream label. The irregular strands stop at its border, leaving the title sharp enough to read.",
+        "alt": "A plum notebook titled Warp Notes sits beside scissors, two spools of thread and a narrow rust-colored swatch."
+      },
+      {
+        "key": "miss",
+        "title": "Color slips sideways",
+        "caption": "Look at the second sample. The cream tips spread left and right across the teal bands, breaking the long lines down the cloth.",
+        "alt": "Five numbered dye trials. Horizontal streaks cut across the colored stripes and diamond shapes in every swatch."
+      },
+      {
+        "key": "repair",
+        "title": "Turn the slip along the warp",
+        "caption": "Keep the five swatches and their numbers fixed. Move the dye along the threads and the long side stripes become continuous again.",
+        "alt": "The same five samples with short vertical streaks at their dyed edges. The narrow stripes now run from top to bottom."
+      }
+    ]
+  },
+  "katagami": {
+    "rule": "Trace the paper left between the openings. A small bridge can hold a whole shape in place.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Dragonflies over reeds",
+        "caption": "Compare the four sprays along the top. The pale ripple marks repeat, with slim brown strips of paper left between them.",
+        "alt": "A brown stencil pinned over a pale backing. Four sprays of reeds and dragonflies repeat above four more facing the other way."
+      },
+      {
+        "key": "variation",
+        "title": "A fan of ripples",
+        "caption": "Find the reed tips again, this time as pale marks on indigo. Each spray turns with the fan, and the ripples form an arc above the ribs.",
+        "alt": "An open indigo fan with pale dragonflies, reeds and ripples. Narrow tan ribs meet at a red pivot with a tassel."
+      },
+      {
+        "key": "transfer",
+        "title": "A patterned tea tin",
+        "caption": "Follow the reeds around the foot of the tin. The solid label leaves a broad clear space for Reed Bay above the smaller product name.",
+        "alt": "An indigo tea tin edged in gold, with cream reed borders and a label reading Reed Bay and Green Tea. A cup and leafy twig sit beside it."
+      },
+      {
+        "key": "miss",
+        "title": "A loose center",
+        "caption": "Follow the pale ring all the way around the flower. It cuts the brown center free. There is no paper left to hold it in place.",
+        "alt": "A brown paper flower stencil. A complete ring of openings isolates the small dark rosette in the center."
+      },
+      {
+        "key": "repair",
+        "title": "Four paper bridges",
+        "caption": "Leave four narrow diagonal strips across the ring. Trace one from the little rosette to the large petals without crossing an opening.",
+        "alt": "The same stencil with four brown strips joining the center to the surrounding paper. The pale ring is now four separate arcs."
+      }
+    ]
+  },
+  "split-flap": {
+    "rule": "Align every hinge across the row. Leave enough of each letter above and below the split to recognize it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Ferries from Pier 3",
+        "caption": "Compare Lakeview with Bay. Five empty flaps keep the shorter name from pulling the boarding column to the left. Hold stays under Open.",
+        "alt": "A Pier 3 board lists three ferries. The 09:12 to Lakeview and 09:40 to Red Hill are open. The 09:28 to Bay shows Hold in amber."
+      },
+      {
+        "key": "variation",
+        "title": "The bedside clock",
+        "caption": "Follow the hinge across the zero and eight. Carry that line between the orange dots and it meets the split in the four and two.",
+        "alt": "An orange desk clock showing 08:42. A fine horizontal joint splits four ivory numbers on separate dark flaps."
+      },
+      {
+        "key": "transfer",
+        "title": "West wing keys",
+        "caption": "The three room numbers share one reading line. Below it, a single amber Out plaque marks the hook with no key.",
+        "alt": "Wooden rack with split room numbers 04, 05 and 06. Brass keys hang at both ends and Out marks the empty middle hook."
+      },
+      {
+        "key": "miss",
+        "title": "The missing crossbars",
+        "caption": "Cover the cook’s hat and try to read the sign. A deep black seam swallows the middle strokes of H, E and F.",
+        "alt": "Four dark flaps beneath a cook’s hat. The thick split leaves two separate uprights in the second letter and gaps in the last two."
+      },
+      {
+        "key": "repair",
+        "title": "A narrower hinge",
+        "caption": "Narrow just the joint. The strokes above and below it bring back the crossbars, so the tiles read Chef.",
+        "alt": "The same four flaps now spell CHEF clearly. A narrow seam crosses the letters between small metal pins."
+      }
+    ]
+  },
+  "prairie": {
+    "rule": "Run a low roof beyond the wall. Echo its length at the windows and sill, then interrupt the run with a single upright.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional designs and buildings.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A room in winter",
+        "caption": "Trace the dark eave from the tree on the left to the entry on the right. It shelters a narrower band of amber windows.",
+        "alt": "A low red brick reading room in snow with lit windows and a wide roof. A lone chimney rises at the right.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "A second roof",
+        "caption": "Follow the roof on the left to the chimney. A lower eave picks up the line again, farther to the right.",
+        "alt": "An autumn print with low red roofs, a tall square chimney, dark oaks and yellow reeds beside a pond.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "From eave to tabletop",
+        "caption": "Look just below the overhanging top. Four panels of amber glass take the place of the high windows.",
+        "alt": "A wide oak sideboard has brass pulls and four glass panels above its drawers. Its thin projecting top holds a tall green vase.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A roof as wide as the wall",
+        "caption": "Follow the two corners of the brick wall up to the ends of the roof. All three horizontal bands stop together.",
+        "alt": "A colored elevation marked Prairie, A Reading Room. The roof stops at both ends of a long window band between two trees."
+      },
+      {
+        "key": "repair",
+        "title": "A longer shadow line",
+        "caption": "Compare the roof tips with the unchanged windows. The eaves now reach into the trees, tying the room to its surroundings.",
+        "alt": "The same elevation with the roof extended well beyond both walls. The rising sun, window band, trees and brickwork stay in place."
+      }
+    ]
+  },
+  "surrealism": {
+    "rule": "Keep the room ordinary enough to measure. Let one impossible change of scale interrupt it.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional designs and buildings.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "An occupied room",
+        "caption": "Use the shoes and the door handle to judge the size of the moon. Every line of the hallway continues toward the far window.",
+        "alt": "Brown shoes sit outside a closed door in a tiled corridor. Opposite them a cratered moon fills an open doorway.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Waiting for the ferry",
+        "caption": "Compare the pear with the bench beside it. The fruit casts its shadow across the slats just as an ordinary pendant light might.",
+        "alt": "An enormous yellow pear hangs from a hook in a wooden shelter by the sea. A long jetty recedes to the left.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A shell in the orchestra",
+        "caption": "Start with the miniature seats. Against those small red rows, a familiar shell could fill an entire theatre.",
+        "alt": "A model opera house with gold arches, a red curtain and a large spiral shell filling the orchestra pit.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A distant light",
+        "caption": "The small disc above the horizon could be a sunset. The spot of shadow on the tiles is easy to miss.",
+        "alt": "A wooden chair in a room beside the sea. A small yellow disc floats high in the arched opening, with a tiny oval shadow on the floor."
+      },
+      {
+        "key": "repair",
+        "title": "Too big for the sky",
+        "caption": "The orange sphere blocks the horizon. Its larger shadow lands in front of the threshold. That puts the apparent sun inside the room.",
+        "alt": "The chair and tiled floor stay in place. A large golden sphere now crowds the arch and a broad oval darkens the tiles."
+      }
+    ]
+  },
+  "craft": {
+    "rule": "Repeat paired leaves around a plain panel. Leave a strip of unprinted paper between the pattern and the words.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional designs and buildings.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Woodland Library",
+        "caption": "Follow the stem around the corner. Its leaves turn with the frame while the two lines of type stay level.",
+        "alt": "A cream bookplate marked Woodland Library. A green oak border has acorns, red flowers and two ochre birds facing inward.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Two birds and a trellis",
+        "caption": "The paired leaves now meet the next pair. Each opening frames two birds and a flower against a dark ground.",
+        "alt": "A fabric pattern with pairs of ochre birds, cream flowers and curved green leaves on indigo.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A writing box",
+        "caption": "Trace the inner gold lines. A plain field of leather replaces the paper panel, while the paired leaves still follow the outer edge.",
+        "alt": "A wooden writing box with an inset green lid. Acorns and red berries alternate among gold-edged leaves around an empty panel.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "The title gets tangled",
+        "caption": "Compare the spaces inside the letters A and C. The extra vine meets the type and divides the word into small, competing shapes.",
+        "alt": "A cover reading The Wildflower Almanac, A Field Companion. A row of flowers cuts through the large green letters."
+      },
+      {
+        "key": "repair",
+        "title": "The vine stays at the edge",
+        "caption": "The border and the size of the lettering stay the same. Remove one row of leaves and the title reads across the full width.",
+        "alt": "The same almanac cover with leaves confined to the deep green border. The title now sits on plain cream paper."
+      }
+    ]
   }
 }

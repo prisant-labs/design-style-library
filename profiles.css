@@ -58,6 +58,15 @@ dialog.pfDock{
 /* Miss and repair swap in one fixed frame. The controls stay before the variable caption. */
 .pfExampleGrid{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(26px,4.2cqi,84px);align-items:start}
 .pfExampleRule{margin:0;line-height:1.32;letter-spacing:-.025em;font-size:clamp(18px,1.7cqi,26px);color:var(--ink)}
+.pfExamples .line{column-gap:20px;row-gap:0;flex-wrap:wrap}
+.pfOptical{grid-column:1;grid-row:1/3;min-width:0}
+.pfOpticalBar{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.pfOpticalBar button{min-height:44px}
+.pfOpticalFrame{display:grid;align-items:stretch;border-radius:10px;background:var(--soft)}
+.pfOpticalFrame .pfExampleArt,.pfPatternAlt{grid-area:1/1}
+.pfPatternAlt{align-self:center;color:var(--ink);max-width:36em;margin:auto;padding:clamp(14px,5cqi,40px);line-height:1.5;font-size:clamp(15px,2cqi,19px)}
+.pfOptical:not(.isRevealed) .pfExampleArt{visibility:hidden}
+.pfOptical.isRevealed .pfPatternAlt{display:none}
 .pfExampleArt{grid-column:1;grid-row:1/3;display:block;background:var(--soft);width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:10px}
 .pfExampleChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .pfExampleChoices button{display:flex;flex-direction:column;gap:2px;min-height:55px;line-height:1.3;font-size:14px;border:1px solid var(--line);border-radius:8px;font-weight:600}

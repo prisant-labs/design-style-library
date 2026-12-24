@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Learn from a visual change
+
+- Compare five pictures each for twelve more guides, from a patterned seed packet to a Prairie School reading room. Explore a printed page, an object or an interface that uses the same idea.
+- The new Op Art examples start with a text description. Choose **Show pattern** to see the high-contrast stripes, or stay with the descriptions. **Hide pattern** returns to text.
+
 ### Six illustrated studies of tone, structure and scale
 
 - Build an Aquatint sky one tone at a time or see a tinted rosette disappear from a fictional daguerreotype portrait.

@@ -68,6 +68,8 @@ Export still images without EXIF or XMP metadata. Keep an untouched master separ
 
 Edit the JSON source and run `node build.js` to create the small `notes.js` file beside each set. Include it with the pictures. The build also writes the short rule and a version for those notes into `data.js`. Never edit the generated notes by hand. Keep measurements, reading order and any intentional mistakes explicit. Distinguish a graphic simulation from an observation about a physical object.
 
+If a picture uses dense high-contrast patterns, check the Op Art examples in [profiles.js](../profiles.js). These open with text and let the reader reveal or hide the stripes while keeping the example buttons available. Test a shared link and a reload at phone width. Keep the description useful without the artwork.
+
 Put five distinct landscape WebPs in [assets/examples](../assets/examples) at `<guide-key>/<key>.webp` with a 3:2 aspect ratio. Keep these keys stable for public links such as [the Art Deco near miss](../index.html#style/art-deco/example-miss). Run `node build.js`, then `python tests/catalog.py` and `python tests/examples.py`. Run `node tools/example-proof.cjs` for an offline contact sheet in `_local/verification/example-review.html`. Hide labels for a thumbnail pass. Reveal the notes to check the alt text, credit and rights. Expand **Check alignment** and move the divider with the arrow keys. Compare the last pair at phone width and full size. Confirm the same details line up, each caption describes the final picture and every displayed credit and reuse notice is correct.
 
 ### Three-dimensional examples
