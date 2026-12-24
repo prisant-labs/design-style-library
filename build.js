@@ -203,7 +203,7 @@ for(const [view,label] of Object.entries({directory:'Style directory',wall:'Mood
  const shell=read('index.html').replace('<html lang="en">','<html lang="en" data-library="'+view+'">')
   .replace('Forma · Design Style Library',label+' · Forma')
   .replace('</head>','<link rel="stylesheet" href="directory.css?v=7">\n'+(view==='directory'?'<link rel="stylesheet" href="clues.css">\n':'')+'</head>')
-  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=3"></script>\n':'')+'<script src="directory.js?v=24"></script>\n<script src="app.js')
+  .replace('<script src="app.js',(view==='directory'?'<script src="clues.js?v=3"></script>\n':'')+'<script src="directory.js?v=25"></script>\n<script src="app.js')
  output(view+'.html',shell)
 }
 console.log({guides:guides.length,media:Object.keys(media),aliases:guides.flatMap(s=>s.aliases).length,works:works.length,index:dictionary.length,models:new Set(guides.map(s=>s.layout)).size})

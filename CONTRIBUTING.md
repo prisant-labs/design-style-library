@@ -10,6 +10,8 @@ Run `python tests/search.py` after changes to guide search. Check every title an
 
 Run `python tests/result_paths.py` to check both titles for every picture shared by a study and a museum work. Check totals and filters, then use **↓** and **Skip to results** for a picture-index term, a spelling suggestion and a direct guide match.
 
+Run `python tests/keyboard_journey.py` to follow a filtered library from example to Mixer. Check the applied style and format, visible focus on Back and Escape, the split and full profile layouts, reduced motion and the 200% equivalent viewport. On a paged list, use **Skip to end of results** to reach **Show more** or the lower switch. With automatic loading paused, Tab from the lower switch should reach the footer.
+
 Run `python tests/storage.py` for changes to saving and bookmarks. Verify a working browser and a blocked write, bookmark focus after a filtered redraw, failure recovery, collection download contents, reload, and protection of unreadable data. A collection export omits project text, studio drafts and searches.
 
 Run `python tests/portable_saves.py` for backup, storage, saved search filters or import changes. It uses synthetic data in fresh offline contexts, two intercepted origins and a direct HTML copy. Check malformed files, older collection exports, the exact default field list, optional text, stale keys, collisions, storage failures and undo. Keep backups out of source control.

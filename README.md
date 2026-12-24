@@ -43,6 +43,10 @@ The library layouts keep their shared filters. Grid explains which settings it c
 
 ### Infinite scroll
 
+To pass a long list by keyboard, Tab to **Skip to end of results**. Press Enter to reach **Show more**, the lower scrolling switch or the final count. Tab again to continue past the results.
+
+Applying a style focuses the Mixer heading. Browser Back returns to Apply in the guide. Escape returns to the style or row you opened.
+
 Turn on **Infinite scroll** just above the first results or beside **Show more**. The next batch appears as you approach the end. The counter shows how much of the current list has loaded. Use **Pause** to keep what’s on the page and return to manual loading, or the up arrow to reach the filters. The switch starts off and stays in this browser when storage is available. It has no effect on shared links.
 
 The same setting works in Directory, Moodboard, Explore, the design index, Find by image and Mixer’s ingredient picker. Catalog already shows the full list. Find five still shows up to five results.

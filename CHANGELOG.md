@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Keep keyboard focus on the task
+
+- From the start of a paged list, use **Skip to end of results** to reach **Show more**, pause automatic loading or move on to the footer.
+- Apply a style to focus the Mixer heading. Back returns to the Apply button, including when you started on a Catalog row. The selected example stays focused when zoom changes the split layout.
+
 ### See the whole silhouette
 
 - Explore shows the entire Gothic Revival chair and manuscript leaf, including on hover. Four museum pictures now have visual descriptions beside their titles.

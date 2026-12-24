@@ -572,7 +572,7 @@ const library=(()=>{
  }
  function chooseRow(key){
   if(innerWidth<800||profiles.split()){
-   if(applicationFor(item(key)))paging.inspect(key,$('.rowName[data-value="'+key+'"]'))
+   if(item(key)?.art)paging.inspect(key,$('.rowName[data-value="'+key+'"]'))
    showDetail(key);return
   }
   selected=key

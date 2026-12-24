@@ -2,6 +2,7 @@
 .flowTop,.flowEnd,.flowDock,.flowToggle{display:flex;align-items:center;gap:12px}
 .flowTop,.flowEnd{color:inherit;font-size:13px}
 .flowTop{margin:0 0 14px;min-height:30px}
+.flowTop .skip{color:var(--ink)}
 .flowTop progress{flex:1;width:0;height:2px;appearance:none;border:0;background:var(--line);color:currentColor;accent-color:currentColor}
 .flowTop progress::-webkit-progress-bar{background:#918d8033}
 .flowTop progress::-webkit-progress-value{background:currentColor}

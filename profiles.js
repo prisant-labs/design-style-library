@@ -473,7 +473,8 @@ const profiles=(()=>{
  }
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
-  const keepExample=showing()&&visibleExample()
+  // Zoom can move a focused example outside the old dock before this redraw.
+  const keepExample=showing()&&(document.activeElement.matches('.pfExampleChoices button')||visibleExample())
   const card=focusCard?.isConnected?focusCard:null
   const before=card?.getBoundingClientRect().top
   const flip=modal.open&&dock===modal.matches(':modal')
@@ -507,14 +508,15 @@ const profiles=(()=>{
  }
  function remember(){
   if(!source||source.id!==history.state?.flowDetail||!showing())return
-  Object.assign(source,{key,wide,scene,sample,format,top:scrollY,y:modal.scrollTop})
+  const applying=document.activeElement.matches('.pfLaunch [data-act=remix]')
+  Object.assign(source,{key,wide,scene,sample,format,top:scrollY,y:modal.scrollTop,applying})
  }
  function open(g,extra,direct=false){
   const same=showing()||!!parent
   if(!same||document.activeElement?.closest('#content [data-act=detail]'))previous.length=0
   if(!same)wide=direct||!hosted()
   if(!modal.open)restoring=document.activeElement
-  if(document.activeElement?.closest('#content [data-act=detail]')){
+  if(document.activeElement?.closest('#content [data-act=detail],#content .rowName')){
    focusCard=document.activeElement
    restoring=focusCard
   }else focusCard=null
@@ -531,7 +533,7 @@ const profiles=(()=>{
   reference=pictures(g)
   embedded=extra
   if(history.state?.flowDetail&&source?.id!==history.state.flowDetail){
-   source={id:history.state.flowDetail,root:page}
+   source={id:history.state.flowDetail,root:page,row:!!focusCard?.matches('.rowName')}
   }
   layOut(g,extra)
   if(applied?.example||!applied&&page==='explore'&&filters.Features==='Five examples'&&exampleSet(g.key))jump('examples')
@@ -579,14 +581,16 @@ const profiles=(()=>{
    section=saved.section;filterOpen=saved.filterOpen;shuffled=saved.shuffled
    draw()
   }
-  const card=$('[data-act=detail][data-id="'+saved.key+'"]',content)
+  const card=(saved.row&&$('.rowName[data-value="'+saved.key+'"]',content))||
+   $('[data-act=detail][data-id="'+saved.key+'"]',content)
   showDetail(saved.key,saved.wide)
   if(card){restoring=card;paging.reconnect(card)}
   scene=saved.scene;sample=saved.sample;format=saved.format
   change()
   window.scrollTo(0,saved.top)
   modal.scrollTop=saved.y
-  visibleExample()?.focus({preventScroll:true})
+  if(saved.applying)$('.pfLaunch [data-act=remix]',modal)?.focus()
+  else visibleExample()?.focus({preventScroll:true})
   remember()
   return true
  }
@@ -705,7 +709,15 @@ const profiles=(()=>{
  return {open,direct,showing,split,fragment,example,closed,compare,child,leave,restore,
   scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
-  launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
+  launch(){
+   const applied=item(key).name+' applied · '+mediumNames[format]
+   S.case=startCase();S.medium=format;setMix(getMix(key))
+   const heading=$('.title h1',content)
+   if(!heading)return
+   heading.tabIndex=-1
+   heading.setAttribute('aria-description',applied)
+   heading.focus({preventScroll:true})
+  },
   actions:{pfRetryImage:retryPicture,pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
    pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

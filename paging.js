@@ -55,7 +55,8 @@ const paging=(()=>{
   if(!first||total<=initial)return
   const summary='<span data-flow-count></span>'
   const switcher=supported?toggle():''
-  first.insertAdjacentHTML('beforebegin','<div class="flowTop">'+switcher+'<progress aria-label="Results shown" max="'+total+'"></progress>'+summary+'</div>')
+  const skip=inDialog?'':'<button type="button" class="skip" data-flow-end>Skip to end of results</button>'
+  first.insertAdjacentHTML('beforebegin','<div class="flowTop">'+skip+switcher+'<progress aria-label="Results shown" max="'+total+'"></progress>'+summary+'</div>')
   host.insertAdjacentHTML('beforeend','<div class="load flowEnd"><div class="flowMore">'+manual+'</div><span role="status">'+summary+'<span data-flow-done> · All shown</span></span>'+switcher+'</div>'+
    '<div class="flowDock" hidden>'+summary+'<button type="button" data-flow-pause>Pause</button><button type="button" aria-label="Back to results" data-flow-top>↑</button></div>')
   const start=first.previousElementSibling,end=$('.flowEnd',host),bar=$('.flowDock',host)
@@ -73,9 +74,28 @@ const paging=(()=>{
    persist()
    for(const current of [main,dialog,picture])if(current?.end.isConnected)sync(current)
   }
+  if(!inDialog)$('[data-flow-end]',start).onclick=()=>{
+   const target=endTarget()
+   target.focus({preventScroll:true})
+   end.scrollIntoView({block:'center'})
+  }
+  function endTarget(){
+   if(feed.count<feed.total)return $(enabled()?'input':'.flowMore button',end)
+   const summary=$('[role=status]',end)
+   summary.tabIndex=-1
+   return summary
+  }
   for(const input of [start,end].flatMap(n=>$$('input',n))){
    input.onchange=()=>{
-    if(input.checked&&end.contains(input))input.blur()
+    if(input.checked&&end.contains(input)){
+     // Keyboard users need a visible destination when this switch disappears.
+     if(input.matches(':focus-visible')){
+      preference(true)
+      advance(feed,false)
+      return
+     }
+     input.blur()
+    }
     preference(input.checked)
    }
   }

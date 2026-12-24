@@ -53,7 +53,7 @@ const portableSaves=(()=>{
   if(typeof library==='undefined'){
    if(!filters)filters=new Promise(resolve=>{
     const script=document.createElement('script')
-    script.src='directory.js?v=24'
+    script.src='directory.js?v=25'
     script.onload=()=>resolve(true)
     script.onerror=()=>{script.remove();filters=null;resolve(false)}
     document.head.appendChild(script)
