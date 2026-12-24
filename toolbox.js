@@ -75,7 +75,7 @@ const toolbox=(()=>{
    id:'graphic',variants:['left','offset','center'],name:'Graphic design',try:'Try three alignments',task:'Design a poster',guide:'swiss-style',start:0,
    tools:'compose print-room inks bindery mixer program five pairs',
    title:'Move the type on a poster',
-   step:'The layout opens with your current title. Move the Grid column slider, then choose Study & save for SVG or PNG.',
+   step:'Try “River Light” as the title. Check the caption too. Under Swiss Modernism, choose Study & save, then Editable SVG to keep both fields editable.',
    path:n=>'compose/swiss-style/'+n+'-30-61/color',
    options:[
     [0,'Left edge','The red leaves stretch off the page. The headline has almost the full width to itself.'],
@@ -87,7 +87,7 @@ const toolbox=(()=>{
    id:'interiors',variants:['paper','petal','leaf'],colors:['#FBEED2','#E4B0AD','#366D51'],name:'Interiors',try:'Try three wall colors',task:'Choose a wall color',guide:'cma-680376',start:2,
    tools:'room night picture atlas clues diagrams drift index',
    title:'Bring a painting into a room',
-   step:'Choose Wall and sample another spot in the painting. Save board keeps the room, palette and art credit in one PNG.',
+   step:'Compare Petal and Paper here. In the room, Save board makes a flat PNG with swatches and the art credit. Copy link keeps the pins editable.',
    path:xy=>'room/cma-680376/'+xy+'-794-653-551-496',
    options:[
     ['259-145','Paper','The wall picks up the paper around the flowers. Notice how clearly the green chair stands out.'],
@@ -99,7 +99,7 @@ const toolbox=(()=>{
    id:'objects',variants:['tapered','round','wide'],name:'Physical objects',try:'Try three silhouettes',task:'Shape a bottle',guide:'bottle-form',start:1,
    tools:'vessel bindery diagrams pairs picture index drift night',
    title:'Give a bottle its silhouette',
-   step:'Change Body under Widths and check At scale against the ruler. Export the model as OBJ or the section as SVG.',
+   step:'Under Widths, move Body all the way right or press End. Choose Export, then Section · SVG for the outline. Copy link keeps the form editable.',
    path:n=>'vessel/bottle-form/iron.0.240.11/0,0,'+n+',0,0/scale',
    options:[
     [-24,'Tapered','The sides turn inward above the base. The bottle looks weighted toward the foot.'],
@@ -111,7 +111,7 @@ const toolbox=(()=>{
    id:'painting',variants:['sky','bridge','figures'],name:'Painting',try:'See three painting steps',task:'Sketch in three tones',guide:'sky-shape',start:2,
    tools:'values layers inks night picture atlas diagrams index',
    title:'Paint the space between trees',
-   step:'Choose Paint to sketch, then Overlay my sketch to compare. Export your drawing alone or beside the study as SVG or PNG.',
+   step:'Choose 03 Let light through to see all three passes. Export → Editable SVG keeps each pass in its own group.',
    path:n=>'values/sky-shape/study/'+n,
    options:[
     [1,'Sky','Cut a light shape into a middle tone. The dark edges of two trees appear without a single branch.'],

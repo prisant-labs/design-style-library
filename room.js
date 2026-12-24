@@ -132,7 +132,7 @@ const readingRoom=(()=>{
   }
   ctx.fillText(line,498,row,1060)
   ctx.font='24px Arial'
-  ctx.fillText([work.artist,work.date].filter(Boolean).join(' · '),498,row+41,1060)
+  ctx.fillText([work.artist||work.place,work.date].filter(Boolean).join(' · '),498,row+41,1060)
   ctx.font='21px Arial'
   ctx.fillText('Cleveland Museum of Art   /   '+work.accession+'   /   CC0   /   '+work.credit,48,h+473,w-96)
   ctx.fillText(work.url,48,h+508,690)

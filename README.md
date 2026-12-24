@@ -6,6 +6,8 @@
 
 The [14-stop tour](https://projects.prisantlabs.com/design-style-library/tour.html#stops) lets you start with a task. [Print an Atlas field sheet](https://projects.prisantlabs.com/design-style-library/tour.html#atlas), [filter a shortlist](https://projects.prisantlabs.com/design-style-library/tour.html#libraries) or [edit a poster](https://projects.prisantlabs.com/design-style-library/tour.html#tools). App links from the tour include the stop name so **Back to the tour** returns you to that example. Close any open dialog to reach the link.
 
+**Want to make something?** [Try four short projects](#try-four-projects) with a poster, room, bottle or bridge.
+
 **Working on Forma?** Read the [architecture map](ARCHITECTURE.md), [catalog authoring guide](catalog/README.md), [contributor checks](CONTRIBUTING.md) or [agent checklist](AGENTS.md).
 
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 204 illustrated guides, including 60 close studies of museum objects and 60 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.
@@ -85,14 +87,18 @@ The book and record sleeve are Forma design concepts. These examples reuse libra
 
 [Open the visual tool finder](https://projects.prisantlabs.com/design-style-library/#tools) from Explore or any library. Search by what you want to do, then narrow by output. Try **transparent icon**, **brochure** or **night palette**. Use **T** to jump to Tools from the app, **/** to search and **Enter** to open the first match.
 
-Start with a project and switch between three examples before opening an editor. **Copy variation link** shares the illustrated starting point. Your title, drawings and searches stay out of that link.
+### Try four projects
 
-| Project | Try changing | Take away |
+The links open starting designs on the website. Offline, open `tour.html` in the unzipped folder and choose **Try a project**. In either version, **Copy variation link** shares just the starting design. To return from an editor, close any dialog and go Back.
+
+| Start | Make one change | Save and check |
 | --- | --- | --- |
-| [Graphic design](https://projects.prisantlabs.com/design-style-library/#tools/project/graphic/offset) | Slide a title along a Swiss poster grid | An editable SVG, PNG or printable folio |
-| [Interiors](https://projects.prisantlabs.com/design-style-library/#tools/project/interiors/petal) | Borrow pink from a flower for a wall and leave the chair green | A PNG board with palette and source |
-| [Physical objects](https://projects.prisantlabs.com/design-style-library/#tools/project/objects/wide) | Widen the body of a bottle and check it beside a ruler | An OBJ model, SVG section or PNG view |
-| [Painting](https://projects.prisantlabs.com/design-style-library/#tools/project/painting/bridge) | Build a bridge from three tones and compare it with your sketch | An SVG or PNG drawing |
+| [Poster · Off center](https://projects.prisantlabs.com/design-style-library/#tools/project/graphic/offset) | **Open in Poster Bench**. Set **Title** to “River Light”. Check **Caption** too. The file includes both fields. | Under **Swiss Modernism**, choose **Study & save** → **Editable SVG**. Edit the lettering and leaves in `forma-swiss-style-poster.svg`. |
+| [Room · Petal](https://projects.prisantlabs.com/design-style-library/#tools/project/interiors/petal) | Switch to **Paper**, then **Open in Reading room**. The pink wall turns cream. The chair stays green. | **Save board** gives you `forma-room-cma-680376.png`, a flat image with swatches and the art credit. Use **Copy link** in the room to revisit the pins. |
+| [Bottle · Wide](https://projects.prisantlabs.com/design-style-library/#tools/project/objects/wide) | **Open in Vessel studio**. Under **Widths**, move **Body** all the way right or press End. The height stays 240 mm. | **Export** → **Section · SVG**. Edit the outline in `forma-bottle-form.svg`. Use **Copy link** in the studio to reshape the 3D form. |
+| [Painting · Bridge](https://projects.prisantlabs.com/design-style-library/#tools/project/painting/bridge) | **Open in Value studio**. Choose **03 Let light through**. Find the triangle of sky beneath the bridge. | **Export** → **Editable SVG**. In `forma-sky-shape-pass-3.svg` each of the three passes is a separate group of shapes. |
+
+Open any download in a browser to check it offline. To change the text or paths in an SVG, use a vector editor.
 
 Each project suggests eight tools from the same collection. Search within the project or choose **All design tools** for the full list. Back returns to your variation.
 

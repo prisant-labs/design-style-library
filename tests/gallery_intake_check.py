@@ -45,6 +45,14 @@ with TemporaryDirectory() as directory:
         broken['art-deco']['examples'][0][field] = value
         reject(reason, intake.collect, base, broken, studies)
     broken = deepcopy(studies)
+    del broken['art-deco']['evidence']
+    reject('supporting evidence', intake.collect, base, groups, broken)
+    for absent in (None, [], 'link'):
+        broken['art-deco']['evidence'] = absent
+        reject('supporting evidence', intake.collect, base, groups, broken)
+    # A gallery can still stand on its own without a teaching record.
+    assert not intake.collect(base, groups, {})[1]
+    broken = deepcopy(studies)
     evidence = broken['art-deco']['evidence']
     evidence.append(dict(evidence[0], url=evidence[0]['url']+'#detail'))
     reject('Repeated reference', intake.collect, base, groups, broken)

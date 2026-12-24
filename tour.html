@@ -11,6 +11,7 @@ header .wrap,section,.hero{display:flex;align-items:center;justify-content:space
 header .wrap{height:78px}
 .hero{padding:54px 0}
 .hero>div{width:56%}
+.hero .black{margin-right:18px}
 .hero h1{font-size:clamp(52px,6.6vw,92px);letter-spacing:-.073em;line-height:.97}
 .hero h1 em{color:#ec4b1e;font:italic 1em Georgia;letter-spacing:-.08em}
 .hero p{font-size:18px;max-width:43ch;margin:22px 0 26px}
@@ -27,12 +28,27 @@ section small,.hero small{font:12px DMMono;display:block;letter-spacing:.025em;t
 section div a{min-height:28px;margin:6px 14px 6px 0;border-bottom:1px solid;font-size:15px}
 footer{margin-top:20px}
 @media(max-width:760px){.hero,section{display:grid;gap:28px;padding:30px 0}.hero>div,section>a,.hero>img{width:100%}.hero>img{aspect-ratio:1.5}section:nth-of-type(even)>a{order:0}.logo{font-size:24px}section p{font-size:16px}}
-.pickStop{margin:10px 0 10px 18px;text-decoration:underline;text-underline-offset:4px}
+.heroLinks{display:inline-flex;gap:20px;flex-wrap:wrap;vertical-align:middle}
+.pickStop{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 #stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 18px;padding:10px 0 40px}
 #stops a{justify-content:flex-start;min-height:44px;border-top:1px solid #d2d0ca}
 #stops span{font:12px DMMono;color:#8c3417}
 #stops a:hover,.allStops:hover{color:#963211}
 #stops,section{scroll-margin-top:12px}
+#projects{padding:40px 0 18px;border-top:1px solid #d2d0ca;scroll-margin-top:12px}
+#projects h2{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.06em}
+#projects>p{font-size:16px;margin:14px 0 24px}
+.starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.starts a{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-size:20px;font-weight:650;letter-spacing:-.04em;text-decoration:underline;text-underline-offset:4px}
+.starts img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.starts img[src="tour/graphic-1.png"]{object-fit:contain;padding:9px 0;background:linear-gradient(125deg,#bbb5a9,#e6e1d6)}
+.starts article{display:flex;flex-direction:column}
+.starts p{font-size:16px;margin:12px 0 0}
+.starts b{color:var(--ink)}
+.starts code{display:block;margin-top:auto;padding-top:12px;overflow-wrap:anywhere;font:13px/1.45 DMMono,monospace;color:#843212}
+#projects .allStops{min-height:44px;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.starts{grid-template-columns:1fr}}
 section:target small{color:#963211;font-weight:bold}
 section .allStops{display:flex;width:fit-content;margin:18px 0 0;font-size:14px;color:#55534c}
 .routeCards{display:grid;align-items:stretch;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:55% 1fr;aspect-ratio:1.55;background:#fff;padding:5px;gap:5px}
@@ -43,7 +59,6 @@ section .allStops{display:flex;width:fit-content;margin:18px 0 0;font-size:14px;
 @media(max-width:760px){
  #stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:0 0 30px}
  #stops a{font-size:13px}
- .pickStop{margin:14px 10px 0 0}
  .routeCards{padding:3px;gap:3px}
 }
 @media(prefers-reduced-motion:reduce){section>a:hover{transform:none}}
@@ -52,7 +67,7 @@ section .allStops{display:flex;width:fit-content;margin:18px 0 0;font-size:14px;
 <body>
 <header><div class="wrap"><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="32">Forma</a><a class="outline" href="index.html">Open the library ↗</a></div></header>
 <main class="wrap">
-<div class="hero"><div><small>An illustrated tour · 14 stops</small><h1>Start with<br>a <em>feeling.</em></h1><p>A drawer of beetles, a synth dial, the way a newspaper folds. Pick one detail and see where it leads.</p><a class="black" href="index.html?tour=trails#trail/0">Walk the night trail →</a><a class="pickStop" href="#stops">Choose a stop ↓</a></div><img alt="Four original design studies of a synthesizer, a newspaper, a map and an insect drawer" src="assets/plates/4.webp"></div>
+<div class="hero"><div><small>An illustrated tour · 14 stops</small><h1>Start with<br>a <em>feeling.</em></h1><p>A drawer of beetles, a synth dial, the way a newspaper folds. Pick one detail and see where it leads.</p><a class="black" href="index.html?tour=trails#trail/0">Walk the night trail →</a><span class="heroLinks"><a class="pickStop" href="#stops">Choose a stop ↓</a><a class="pickStop" href="#projects">Try a project ↓</a></span></div><img alt="Four original design studies of a synthesizer, a newspaper, a map and an insect drawer" src="assets/plates/4.webp"></div>
 <div id="stops" role="navigation" aria-label="Tour stops" tabindex="-1">
 <a href="#explore"><span>01</span>Explore</a>
 <a href="#drift"><span>02</span>Drift</a>
@@ -170,7 +185,38 @@ section .allStops{display:flex;width:fit-content;margin:18px 0 0;font-size:14px;
 <small>14 &nbsp; / &nbsp; Tools</small><h2>Read your poster from the train.</h2>
 <p>Replace the title in Poster Bench. Watch the same words fit a Swiss grid, a floral frame and a landscape.</p>
 <p>Choose <b>Platform test</b> to see all three posters across the tracks. Which title can you read first?</p>
-<a href="index.html?tour=tools#compose">Edit the three posters ↗</a><a href="index.html?tour=tools#tools">Browse all tools ↗</a>
+<a href="index.html?tour=tools#compose">Edit the three posters ↗</a><a href="index.html?tour=tools#tools">Browse all tools ↗</a><a href="#projects">Try a project ↓</a>
 <a class="allStops" href="#stops">↑ All 14 stops</a></div>
 <a href="index.html?tour=tools#compose"><img src="tour/composition.png" width="1129" height="618" loading="lazy" alt="Three Hidden Flora posters on a tiled station wall show a red leaf, a floral frame and a blue lake."></a></section>
+<aside id="projects" tabindex="-1" aria-labelledby="projectTitle">
+<h2 id="projectTitle">Try a project.</h2>
+<p>Make one change, then open your download in a browser. Use a vector editor to change an SVG.</p>
+<div class="starts">
+<article>
+<h3><a href="index.html?tour=projects#tools/project/graphic/offset"><img src="tour/graphic-1.png" alt="" loading="lazy">Poster · Off center ↗</a></h3>
+<p><b>Open in Poster Bench</b>. Set <b>Title</b> to “River Light”. Check <b>Caption</b> too. The file includes both fields.</p>
+<p>Under <b>Swiss Modernism</b>, choose <b>Study &amp; save</b> → <b>Editable SVG</b>. The lettering and leaves stay editable.</p>
+<code>forma-swiss-style-poster.svg</code>
+</article>
+<article>
+<h3><a href="index.html?tour=projects#tools/project/interiors/petal"><img src="tour/interiors-1.jpg" alt="" loading="lazy">Room · Petal ↗</a></h3>
+<p>Switch to <b>Paper</b>, then <b>Open in Reading room</b>. The pink wall turns cream. The chair stays green.</p>
+<p><b>Save board</b> makes a flat PNG with swatches and the art credit. Use <b>Copy link</b> in the room to revisit the pins.</p>
+<code>forma-room-cma-680376.png</code>
+</article>
+<article>
+<h3><a href="index.html?tour=projects#tools/project/objects/wide"><img src="tour/objects-2.jpg" alt="" loading="lazy">Bottle · Wide ↗</a></h3>
+<p><b>Open in Vessel studio</b>. Under <b>Widths</b>, move <b>Body</b> all the way right or press End. The height stays 240 mm.</p>
+<p>Choose <b>Export</b> → <b>Section · SVG</b> for an editable outline. Use <b>Copy link</b> in the studio to reshape the 3D form.</p>
+<code>forma-bottle-form.svg</code>
+</article>
+<article>
+<h3><a href="index.html?tour=projects#tools/project/painting/bridge"><img src="tour/painting-1.png" alt="" loading="lazy">Painting · Bridge ↗</a></h3>
+<p><b>Open in Value studio</b>. Choose <b>03 Let light through</b>. Find the triangle of sky beneath the bridge.</p>
+<p>Choose <b>Export</b> → <b>Editable SVG</b>. Each of the three passes is a separate group of shapes.</p>
+<code>forma-sky-shape-pass-3.svg</code>
+</article>
+</div>
+<a class="allStops" href="#stops">↑ All 14 stops</a>
+</aside>
 </main><footer class="wrap"><span>Forma · Local edition</span><a href="index.html">Return to the library ↗</a><a href="examples/night-archive.html">Open the night register ↗</a></footer></body></html>

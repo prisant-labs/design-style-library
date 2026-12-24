@@ -110,6 +110,9 @@ def collect(root, groups, studies):
             rows[key] = dict(record, key=key, asset=asset, credit=credit, rights=rights,
                              rule=group['rule'], focus=regions or [[0, 0, 100, 100]],
                              alteration='Uncropped gallery image, encoded as WebP', **info)
+        if guide in studies:
+            require(isinstance(study.get('evidence'), list) and study['evidence'],
+                    f'{guide} needs supporting evidence')
         for source in study.get('evidence', []):
             present(source, 'title creator date institution url rights observation relation', guide)
             require(source.get('linkOnly') is True and not any(f in source for f in ('image', 'asset', 'src')),

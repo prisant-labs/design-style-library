@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Try four projects offline
+
+- Follow a poster, room, bottle or bridge from the README or illustrated tour. Each walkthrough names the starting variation, one change, the download and what you can edit afterward.
+- Reading room boards now carry the same place shown in the studio when a painting has no named artist.
+- Trace a cinema picture from the reference to the profile in the catalog guide. The review check now rejects a teaching record missing its evidence.
+
 ### Contrast a detail across five pictures
 
 - Explore five examples each for 27 more guides. Read the spaces in a bentwood chair, trace the light through a landscape or compare the labels on a counting board.

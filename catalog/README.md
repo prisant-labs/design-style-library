@@ -84,6 +84,18 @@ The preview joins the authoring records into a private `inventory.json`. A pictu
 
 After review, run `python tools/gallery_intake.py --record` and inspect the diff of [gallery-review.json](gallery-review.json). A record binds the review date to both the actual file and its description. A changed file, caption, focus box or source requires a new preview. Unchanged entries keep their dates. Use `python tools/gallery_intake.py` for a read-only check and `python tests/gallery_intake_check.py` for rejection cases. The register covers the five-picture galleries and their linked evidence. The checks verify identity and completeness. They cannot certify ownership, historical accuracy or visitor comprehension.
 
+### Follow one picture from a source to a profile
+
+Start with [The ticket office](../index.html#style/art-deco/example-anchor). The goal is to make a specific comparison possible. Trace the two stepped sides of the cinema roof, then check where the ticket booth sits.
+
+1. In [example-details.json](example-details.json), find `art-deco` and its first evidence entry. The [Met record for Paul T. Frankl’s Skyscraper](https://www.metmuseum.org/art/collection/search/482533) is a link. The observation describes uneven steps in a bookcase. The relation explains the change to matching steps on the cinema. Keep the source, rights and `linkOnly` flag together. The source photograph stays off the page.
+2. In [examples.json](examples.json), follow `art-deco` to `anchor`. This is a separate [AI-generated cinema](../assets/examples/art-deco/anchor.webp). Its credit overrides the group credit. Check the caption against the light above the booth and the alt text against the whole scene. In the detail record, `[13, 1, 74, 51]` marks the roof by left edge, top, width and height as percentages. The marker adds no new picture.
+3. From a clean checkout, run `node build.js` and `node tools/gallery.cjs --markdown`. The build joins these records in [the notes for Art Deco](../assets/examples/art-deco/notes.js). Check the entry in [the catalog](gallery.md) and run `git diff --exit-code`. Rebuilding unchanged sources should produce no tracked changes. Make changes in the authoring records.
+4. Open the profile offline, select the first picture and inspect the roof marker. Step to the program in the near miss, then the repair. Find the 17.30 showtime in each. Check the changing descriptions and the source links. Try the same path with the keyboard at phone width. For a changed set, follow the review steps above before recording it.
+5. Run `python tests/gallery_intake_check.py`, `python tests/guided_examples.py` and the complete `python tests/verify.py`. The intake test removes the evidence from a temporary copy. That copy must fail even with all five local pictures intact. A source with an embedded image also fails. New examples need a plain description of the visible change in the [changelog](../CHANGELOG.md).
+
+See [architecture](../ARCHITECTURE.md) for the owners of the build, profile and export code and [project instructions](../AGENTS.md) for the release checks.
+
 ### Reading and comparing an example
 
 For a reviewed teaching set, add one record under its guide key in [example-details.json](example-details.json). Regenerate with `node build.js`. The detail record travels with those five captions. The optional [interactive drawings](../controlled-studies.js) load only when a comparison is opened.

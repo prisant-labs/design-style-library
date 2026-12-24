@@ -43,7 +43,7 @@ const orientation=(()=>{
   ['explore','Explore'],['drift','Drift'],['studies','Object studies'],['trails','Trails'],
   ['compare','Compare'],['mixer','Mixer'],['index','Index'],['vessel','Vessel studio'],
   ['values','Value studio'],['profiles','Style profiles'],['media','Across media'],
-  ['atlas','Atlas'],['libraries','Libraries'],['tools','Tools']
+  ['atlas','Atlas'],['libraries','Libraries'],['tools','Tools'],['projects','Projects']
  ].find(([id])=>id===source)
  const back=stop?'<a class="wayBack" href="tour.html#'+stop[0]+'">← Back to the tour · '+stop[1]+'</a>':''
  const examples='<div class="wayExamples" role="navigation" aria-label="Illustrated tour examples">'+
