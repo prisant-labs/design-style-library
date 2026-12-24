@@ -27,6 +27,166 @@
       "key": "luggage-label",
       "note": "The aircraft and peaks share the same small circle on a luggage label.",
       "title": "Baggage label"
+    },
+    {
+      "key": "news",
+      "example": "anchor",
+      "note": "A double rule separates the paper’s name from the opening story and the glasshouse picture.",
+      "title": "Front page"
+    },
+    {
+      "key": "zine",
+      "example": "transfer",
+      "note": "A moth fills the top of a clipped event pass. The date and studio share one line below.",
+      "title": "Print swap pass"
+    },
+    {
+      "key": "new-wave-typo",
+      "example": "anchor",
+      "note": "A tilted band carries GRID across the poster. Date and venue stay level along the bottom.",
+      "title": "Type show poster"
+    },
+    {
+      "key": "op-art",
+      "example": "repair",
+      "note": "Black rings stop short of the show title and time. A separate strip holds the stub number.",
+      "title": "Gallery ticket"
+    },
+    {
+      "key": "seed-packet",
+      "example": "variation",
+      "note": "Three packets keep the same title and name strips around different flower pictures.",
+      "title": "Seed packet series"
+    },
+    {
+      "key": "isotype",
+      "example": "anchor",
+      "note": "One plane stands for one flight. Rows grow from two to five to eight beneath the title.",
+      "title": "Flight totals"
+    },
+    {
+      "key": "blue",
+      "example": "anchor",
+      "note": "Two yellow arrows mark the span between the mounts beneath the vessel.",
+      "title": "Submersible plan"
+    },
+    {
+      "key": "topo",
+      "example": "anchor",
+      "note": "A red cross marks Beacon where green contours crowd together on the north slope.",
+      "title": "Island map"
+    },
+    {
+      "key": "teletext",
+      "example": "transfer",
+      "note": "Two rows pair times with destinations and quay numbers above a blocky white ferry.",
+      "title": "Ferry departures"
+    },
+    {
+      "key": "cabinet",
+      "example": "variation",
+      "note": "The selected tab repeats the moth’s code. A circular inset enlarges one mark on the wing.",
+      "title": "Specimen plate"
+    },
+    {
+      "key": "press",
+      "note": "Two lines of dense red and black type give the festival name the full width of the sheet.",
+      "title": "Festival lettering"
+    },
+    {
+      "key": "executive",
+      "note": "The report title occupies a deep green wedge beside the rising edge of an office facade.",
+      "title": "Report cover"
+    },
+    {
+      "key": "mag",
+      "note": "The portrait interrupts the pink masthead while the letters still span the cover.",
+      "title": "Magazine cover"
+    },
+    {
+      "key": "menu",
+      "note": "A chain of red figures turns the corner above the open writing area beside the heading.",
+      "title": "Menu page"
+    },
+    {
+      "key": "filete",
+      "note": "Gold letters rise above the green ground between curls ending in red flowers.",
+      "title": "Shop sign"
+    },
+    {
+      "key": "geological-section",
+      "note": "Trace a dotted band through the folded layers and match its texture to the legend below.",
+      "title": "Geological diagram"
+    },
+    {
+      "key": "chicha",
+      "note": "Two rows of bright tilted letters fill the sheet. Time and venue share a narrow band below.",
+      "title": "Dance bill"
+    },
+    {
+      "key": "rotulo",
+      "note": "The large red shop name and the picture of a bun occupy separate panels below the awning.",
+      "title": "Bakery sign"
+    },
+    {
+      "key": "planisphere",
+      "note": "Two circular grids hold separate fields of stars. A small sun sits between the discs.",
+      "title": "Imagined sky chart"
+    },
+    {
+      "key": "apothecary",
+      "note": "A stag sits between leafy sprays above the red name on a cream tag tied to a green bottle.",
+      "title": "Bottle tag"
+    },
+    {
+      "key": "gis-layout",
+      "note": "The key at left repeats the colors and hatching of the blocks along the river.",
+      "title": "District map"
+    },
+    {
+      "key": "exploded-axonometric",
+      "note": "Dashed lines connect the five parts. Short numbered labels name them from lid to case.",
+      "title": "Compass diagram"
+    },
+    {
+      "key": "wood-type-broadside",
+      "note": "The letters in BOOK fill the same width as the much narrower letters in SATURDAY.",
+      "title": "Market broadside"
+    },
+    {
+      "key": "library-checkout",
+      "note": "A red circle singles out one date among two ruled columns on the book slip.",
+      "title": "Due date slip"
+    },
+    {
+      "key": "nautical-chart",
+      "note": "Depth labels interrupt the curved lines of a blue bank beside smaller tilted numbers.",
+      "title": "Fictional chart"
+    },
+    {
+      "key": "ghana-cinema",
+      "note": "An enormous eye hangs over a tiny train. The yellow film title spans the bottom edge.",
+      "title": "Cinema poster"
+    },
+    {
+      "key": "matchbox-label",
+      "note": "A red telephone fills the small frame. The short name fits into a strip below the dial.",
+      "title": "Matchbox label"
+    },
+    {
+      "key": "vienna-secession",
+      "note": "Six red blossoms line up with the six letters of SPRING above and GARDEN below.",
+      "title": "Garden title"
+    },
+    {
+      "key": "rubric",
+      "note": "Red entries break up the columns of dark lettering beside the narrow date column.",
+      "title": "Calendar page"
+    },
+    {
+      "key": "punch-card",
+      "note": "Each printed digit heads a narrow column. The dark slot below it lands on the matching row.",
+      "title": "Survey card"
     }
   ],
   "Interiors": [
@@ -55,6 +215,60 @@
       "example": "transfer",
       "note": "The clock, arrow and door sign guide someone through the hall to room B.",
       "title": "Workshop signs"
+    },
+    {
+      "key": "iso",
+      "example": "variation",
+      "note": "Find the press in the middle of the room between the drawing desk and the drying rack.",
+      "title": "Print shop"
+    },
+    {
+      "key": "de-stijl",
+      "example": "variation",
+      "note": "Black rails continue around the corner. A low bench leaves open floor by the red cabinet.",
+      "title": "Open corner"
+    },
+    {
+      "key": "metabolism",
+      "example": "variation",
+      "note": "The desk and bed fit side by side in one narrow room with a round window.",
+      "title": "Capsule room"
+    },
+    {
+      "key": "architectural-cutaway",
+      "note": "A coral outline separates the studio with its easel from the sofa and shelves below.",
+      "title": "Two floors"
+    },
+    {
+      "key": "shaker-peg-rail",
+      "note": "A basket, an apron and a brush hang on alternate pegs. The gaps keep their edges apart.",
+      "title": "Wall storage"
+    },
+    {
+      "key": "conversation-pit",
+      "note": "Three steps lead from the pale floor down to the orange seats around a low round table.",
+      "title": "Sunken seating"
+    },
+    {
+      "key": "atomic",
+      "note": "An orange chair sits below a pendant light. A low cabinet balances the room on the right.",
+      "title": "Seating corner"
+    },
+    {
+      "key": "arcade",
+      "note": "Repeated arches narrow toward a small opening. The columns frame a clear path down the aisle.",
+      "title": "Arched aisle"
+    },
+    {
+      "key": "museum",
+      "note": "Side windows light the floor and the raised plinth under a looping sculpture.",
+      "title": "Gallery lighting"
+    },
+    {
+      "key": "surrealism",
+      "example": "anchor",
+      "note": "Door frames and floor tiles lead to the far window past a moon filling one doorway.",
+      "title": "Moonlit doorway"
     }
   ],
   "Physical objects": [
@@ -86,6 +300,168 @@
       "scene": "radio",
       "note": "The oval case, display and small dial repeat the same rounded shape on a pocket radio.",
       "title": "Pocket radio"
+    },
+    {
+      "key": "gothic-chair",
+      "note": "Three pointed openings divide the tall wooden back above a straight green seat.",
+      "title": "Pointed chair back"
+    },
+    {
+      "key": "tubular-seating",
+      "note": "Trace the steel tube from the floor under the orange seat and up behind the backrest.",
+      "title": "Steel chair"
+    },
+    {
+      "key": "bentwood-seating",
+      "note": "One broad loop rises from the back legs. A smaller arch sits just above the woven seat.",
+      "title": "Loop-backed chair"
+    },
+    {
+      "key": "marquetry",
+      "note": "On the front of the box, the grain changes direction from one pale fan segment to the next.",
+      "title": "Inlaid box"
+    },
+    {
+      "key": "cloisonne",
+      "note": "Fine gold lines divide each wing into colored cells inside the round pendant.",
+      "title": "Moth pendant"
+    },
+    {
+      "key": "leaded-lampshade",
+      "note": "Follow the zigzag rows of blue and green panes around the flared shade below the amber crown.",
+      "title": "Glass table lamp"
+    },
+    {
+      "key": "repousse-granulation",
+      "note": "Small beads follow the oval rim. A tighter circle gathers the raised petals at the center.",
+      "title": "Oval relief"
+    },
+    {
+      "key": "imari-porcelain",
+      "note": "A pale panel frames blue leaves and red blossoms. Smaller motifs turn around the shoulder.",
+      "title": "Floral jar"
+    },
+    {
+      "key": "coral",
+      "note": "The red curve tapers to a low foot. A thin pale rim opens onto a white interior.",
+      "title": "Porcelain bowl"
+    },
+    {
+      "key": "lacquer",
+      "note": "A gilded scene runs across the drawer seams between the curved legs and the pale top.",
+      "title": "Chest of drawers"
+    },
+    {
+      "key": "red-figure",
+      "note": "Two handles flank the band of figures around the widest part of the dark vessel.",
+      "title": "Handled vessel"
+    },
+    {
+      "key": "bottle-form",
+      "note": "The long straight neck turns sharply out into a nearly round body of deep blue.",
+      "title": "Blue bottle vase"
+    },
+    {
+      "key": "low-jar",
+      "note": "Thin horizontal bands curl around the body just above a short foot and below a tiny neck.",
+      "title": "Squat jar"
+    },
+    {
+      "key": "trumpet-mouth",
+      "note": "A projecting rim tops the narrow neck. Vertical grooves widen over the green body.",
+      "title": "Flared vase"
+    },
+    {
+      "key": "pedestal-form",
+      "note": "Pale bands draw the eye down the rounded body to a short support that flares at the foot.",
+      "title": "Footed vessel"
+    },
+    {
+      "key": "stem-cup",
+      "note": "The bowl stretches between two handles above a thin dark stem and a wide flat foot.",
+      "title": "Handled cup"
+    },
+    {
+      "key": "natural",
+      "example": "transfer",
+      "note": "One blue feather crosses the lid from corner to corner. Three small studies fit beside it.",
+      "title": "Feather tin"
+    },
+    {
+      "key": "wood",
+      "example": "transfer",
+      "note": "The pine branch crosses several folds of the fan. The ribs converge below the water.",
+      "title": "Landscape fan"
+    },
+    {
+      "key": "ikat",
+      "example": "transfer",
+      "note": "The jagged edges of the plum pattern stop at the straight cream label on the notebook.",
+      "title": "Clothbound book"
+    },
+    {
+      "key": "googie",
+      "example": "transfer",
+      "note": "A narrow red fin climbs above the long grille and the two turquoise tuning knobs.",
+      "title": "Fin radio"
+    },
+    {
+      "key": "solar",
+      "example": "variation",
+      "note": "The bicycle frame extends below the fruit box. A canopy of solar panels spans the load.",
+      "title": "Market bicycle"
+    },
+    {
+      "key": "art-deco",
+      "scene": "sconce",
+      "note": "A fan of luminous blades narrows to a stepped brass fitting below the center of the lamp.",
+      "title": "Wall light"
+    },
+    {
+      "key": "prairie",
+      "example": "transfer",
+      "note": "A narrow row of glass panels runs below the long projecting top and above the drawers.",
+      "title": "Oak sideboard"
+    },
+    {
+      "key": "split-flap",
+      "example": "variation",
+      "note": "A slim hinge line splits the four numerals inside a rounded orange case.",
+      "title": "Desk clock"
+    },
+    {
+      "key": "craft",
+      "example": "transfer",
+      "note": "A border of leaves and berries turns each corner of the green panel set into the wooden lid.",
+      "title": "Writing box"
+    },
+    {
+      "key": "memphis",
+      "example": "variation",
+      "note": "A checkerboard wraps the ankle of a mint skate. Bright rings pick out the wheels.",
+      "title": "Roller skate"
+    },
+    {
+      "key": "cyano",
+      "example": "transfer",
+      "note": "Pale leaves cross the deep blue cover. A line of white stitches runs down the spine.",
+      "title": "Stitched notebook"
+    },
+    {
+      "key": "katagami",
+      "example": "transfer",
+      "note": "Pale reed borders follow the curve of the tin above and below the cream label.",
+      "title": "Patterned tea tin"
+    },
+    {
+      "key": "seven-segment",
+      "note": "A dark window nearly fills the cream clock case. Four glowing digits flank a pair of dots.",
+      "title": "Digital clock"
+    },
+    {
+      "key": "concertina-panorama",
+      "note": "The riverbanks cross the folded pages. The lighthouse stands clear of the first crease.",
+      "title": "Folding book"
     }
   ],
   "Painting": [
@@ -113,6 +489,41 @@
       "key": "pith",
       "note": "A thin gap keeps the edge of a leaf separate from the flower on pith paper.",
       "title": "Pith painting"
+    },
+    {
+      "key": "album",
+      "note": "Follow the stem from the broad pink rose across the fold to a second, partly hidden bloom.",
+      "title": "Rose album leaf"
+    },
+    {
+      "key": "procession",
+      "note": "A rider on a rearing dark horse breaks the gap between two groups inside a red border.",
+      "title": "Mounted procession"
+    },
+    {
+      "key": "colorfield",
+      "note": "A broad field of red opens above two figures reaching toward a dark form between them.",
+      "title": "Tempera on red"
+    },
+    {
+      "key": "collage",
+      "note": "A scalloped edge cuts into a dark diagonal in this painting made with oil, sand and collage.",
+      "title": "Mixed-media still life"
+    },
+    {
+      "key": "rinpa",
+      "note": "In this screen study, a branch spans gold folds. Shorter sprays leave the pale moon clear.",
+      "title": "Screen study"
+    },
+    {
+      "key": "grisaille-gold",
+      "note": "Shades of gray turn the pear from light to shadow. Only the leaf picks up a gold accent.",
+      "title": "Grisaille study"
+    },
+    {
+      "key": "pointillism",
+      "note": "Pale dots form a winding path between rows of violet. Trace it back to the red roof.",
+      "title": "Dotted landscape"
     }
   ]
 }

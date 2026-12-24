@@ -384,3 +384,7 @@ button.libMore{display:none}
  #libTools .lToolsRight .ib{width:34px}
  .libTitle .findFive{min-width:75px;padding:0 8px}
 }
+/* Keep edge labels visible on the full discipline picture, including narrow cards. */
+.lOpen[data-application]{aspect-ratio:3/2}
+.lOpen[data-application] img{object-fit:contain}
+.lOpen[data-application]:hover img{transform:none}

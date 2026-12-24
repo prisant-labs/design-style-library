@@ -93,7 +93,7 @@ for(const [discipline,records] of Object.entries(LIBRARY.disciplines)){
   applications.get(key).push({discipline,title,note,example,scene,path,href})
  }
 }
-const disciplineScope='Pilot · '+applications.size+' of '+guides.length+' guides tagged by discipline. Unmarked guides may also fit.'
+const disciplineScope='Pilot · '+applications.size+' of '+guides.length+' guides tagged. The other '+(guides.length-applications.size)+' are unclassified and may also fit.'
 function searchFields(g){
  const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
  const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}

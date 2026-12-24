@@ -2,19 +2,60 @@
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 import json
+import sys
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
+hosted = len(sys.argv) > 1
+base = sys.argv[1] if hosted else root.as_uri() + '/'
 groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
 expected = {
-    'Graphics': {'swiss-style', 'riso', 'map', 'sachplakat', 'luggage-label'},
-    'Interiors': {'liminal', 'ma', 'organic', 'space', 'bauhaus'},
-    'Physical objects': {'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k'},
-    'Painting': {'sky-shape', 'lost-edge', 'night-reserve', 'bamboo', 'pith'},
+    'Graphics': {
+        'swiss-style', 'riso', 'map', 'sachplakat', 'luggage-label',
+        'news', 'zine', 'new-wave-typo', 'op-art', 'seed-packet', 'isotype', 'blue',
+        'topo', 'teletext', 'cabinet', 'press', 'executive', 'mag', 'menu', 'filete',
+        'geological-section', 'chicha', 'rotulo', 'planisphere', 'apothecary', 'gis-layout',
+        'exploded-axonometric', 'wood-type-broadside', 'library-checkout', 'nautical-chart',
+        'ghana-cinema', 'matchbox-label', 'vienna-secession', 'rubric', 'punch-card',
+    },
+    'Interiors': {
+        'liminal', 'ma', 'organic', 'space', 'bauhaus',
+        'iso', 'de-stijl', 'metabolism', 'architectural-cutaway', 'shaker-peg-rail',
+        'conversation-pit', 'atomic', 'arcade', 'museum', 'surrealism',
+    },
+    'Physical objects': {
+        'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
+        'gothic-chair', 'tubular-seating', 'bentwood-seating', 'marquetry', 'cloisonne',
+        'leaded-lampshade', 'repousse-granulation', 'imari-porcelain', 'coral', 'lacquer',
+        'red-figure', 'bottle-form', 'low-jar', 'trumpet-mouth', 'pedestal-form', 'stem-cup',
+        'natural', 'wood', 'ikat', 'googie', 'solar', 'art-deco', 'prairie', 'split-flap',
+        'craft', 'memphis', 'cyano', 'katagami', 'seven-segment', 'concertina-panorama',
+    },
+    'Painting': {
+        'sky-shape', 'lost-edge', 'night-reserve', 'bamboo', 'pith',
+        'album', 'procession', 'colorfield', 'collage', 'rinpa', 'grisaille-gold', 'pointillism',
+    },
 }
+# Positives and unclassified controls all qualify for the same mood and medium.
+# Establish this independently before checking the discipline intersection.
+cross_checks = (
+    ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'stipple', 'rinpa'),
+    ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'lighthouse', 'iso'),
+    ('Physical objects', 'ornate', 'p', 'PDF', {
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain',
+    }, 'iznik', 'art-deco'),
+    ('Graphics', 'technical', 'd', 'Desktop app', {
+        'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
+    }, 'weather-station', 'blue'),
+)
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
-assert all(len(rows) == 5 for rows in groups.values())
+assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
+assert len(samples) == sum(map(len, expected.values())) == 97
+assert samples['iso'].get('example') == 'variation'
+assert samples['blue'].get('example') == 'anchor'
+assert samples['art-deco'].get('scene') == 'sconce'
+assert not ({'scene', 'example'} & set(samples['rinpa']))
 errors = []
 
 
@@ -26,7 +67,7 @@ def href(key):
 
 def visit(view, fragment=''):
     p.goto('about:blank')
-    p.goto((root / (view + '.html')).as_uri() + fragment)
+    p.goto(base + view + '.html' + fragment)
     p.locator('#query,#libSearch').first.wait_for()
     p.evaluate('document.fonts.ready')
 
@@ -68,18 +109,42 @@ def verify_evidence(key):
             assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == 'original'
     p.locator(selector).first.evaluate('el=>el.decode()')
     assert p.evaluate('current') == key
+    if key == 'op-art':
+        reveal = p.locator('.pfOptical [data-act=pfPattern]')
+        assert reveal.get_attribute('aria-expanded') == 'false'
+        reveal.press('Enter')
+        assert reveal.get_attribute('aria-expanded') == 'true'
+        reveal.press('Enter')
+        assert reveal.get_attribute('aria-expanded') == 'false'
     assert not errors, errors
 
 
 def verify_link_set(discipline):
+    if p.locator('#query').count() and len(expected[discipline]) > 32:
+        # Exercise the second page of a filtered result before checking all links.
+        more = p.locator('[data-act=more]:visible')
+        assert len(keys()) == 32
+        more.press('Enter')
+        p.wait_for_function('expected=>queue.length===expected', arg=len(expected[discipline]))
     check_results(expected[discipline])
     records = p.locator('a[data-application]').evaluate_all("""nodes=>nodes.map(a=>[
-        a.dataset.id,a.dataset.application,a.getAttribute('href'),a.getAttribute('aria-label')
+        a.dataset.id,a.dataset.application,a.getAttribute('href'),a.getAttribute('aria-label'),
+        a.querySelector('img')?.getAttribute('src')
     ])""")
     assert {row[0] for row in records} == expected[discipline]
-    for key, label, target, alt in records:
+    # The room name and the ends of a diagram must survive mobile or masonry crops.
+    assert p.locator('.lOpen[data-application] img').evaluate_all("""imgs=>imgs.every(i=>{
+        const box=i.getBoundingClientRect()
+        return getComputedStyle(i).objectFit==='contain' && (!box.width || Math.abs(box.width / box.height - 1.5)<.03)
+    })"""), discipline
+    for key, label, target, alt, picture in records:
         assert label == discipline and target == href(key) and samples[key]['note'] in alt
-    assert 'pilot (5)' in p.inner_text('#libTags' if p.locator('#libTags').count() else '[data-act=clearDiscipline]')
+        if picture:  # Catalog rows can also have an icon link.
+            record = samples[key]
+            path = (f"examples/{key}/{record['example']}" if 'example' in record else
+                    f"transfers/{record['scene']}" if 'scene' in record else f"covers/{key}")
+            assert picture == f'assets/{path}.webp'
+    assert f'pilot ({len(expected[discipline])})' in p.inner_text('#libTags' if p.locator('#libTags').count() else '[data-act=clearDiscipline]')
 
 
 def inspect_and_return(key):
@@ -98,35 +163,38 @@ def inspect_and_return(key):
 
 
 def run():
-    p.set_default_timeout(8000)
+    p.set_default_timeout(30000 if hosted else 8000)
     p.on('pageerror', lambda exc: errors.append(str(exc)))
     # Replacing the Moodboard feed can cancel its still-pending lazy artwork.
     p.on('requestfailed', lambda req: errors.append((req.url.rsplit('/', 1)[-1], req.failure))
          if req.failure != 'net::ERR_ABORTED' else None)
     visit('index')
     assert p.evaluate('LIBRARY.disciplines') == groups
-    assert p.evaluate('applications.size') == 20
-    assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length===guides.length-20')
-    assert p.evaluate("searchFields(item('prairie')).Discipline.length===0")
-    assert p.evaluate("searchFields(item('art-deco')).Discipline.length===0")
+    assert p.evaluate('applications.size') == len(samples)
+    assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length') == p.evaluate('guides.length') - len(samples)
+    for *_, withheld, _ in cross_checks:
+        assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
+    for key in ('prairie', 'art-deco'):
+        assert p.evaluate("key=>searchFields(item(key)).Discipline", key) == ['Physical objects']
     assert p.evaluate("!('Discipline' in searchFields(works[0]))")
     p.locator('button[data-act=filters]').press('Enter')
+    assert str(p.evaluate("guides.length") - len(samples)) + ' are unclassified' in p.inner_text('#disciplineInfo')
     for discipline in groups:
         filter_grid('Discipline', discipline)
         verify_link_set(discipline)
     filter_grid('Discipline', 'Physical objects')
     filter_grid('Features', '3D examples')
-    check_results({'y2k'})
-    assert 'pilot (1)' in p.inner_text('[data-act=clearDiscipline]')
+    check_results({'y2k', 'natural', 'art-deco'})
+    assert 'pilot (3)' in p.inner_text('[data-act=clearDiscipline]')
     inspect_and_return('y2k')
     filter_grid('Features', '')
     filter_grid('Discipline', 'Interiors')
     inspect_and_return('bauhaus')
     filter_grid('Mood', 'quiet')
     filter_grid('Medium', 'p')
-    check_results({'ma', 'organic'})
+    check_results({'ma', 'organic', 'museum'})
     p.fill('#neg', 'organic')
-    check_results({'ma'})
+    check_results({'ma', 'museum'})
     p.fill('#query', 'Organic modern')
     check_results(set())
     assert 'pilot' in p.inner_text('.searchEmpty')
@@ -135,6 +203,17 @@ def run():
     assert p.evaluate("document.activeElement.id==='query'&&filters.Medium==='p'&&filters.Mood==='quiet'")
     assert p.input_value('#query') == 'Organic modern'
     check_results({'organic'})
+
+    for discipline, mood, medium, _, positives, withheld, sample in cross_checks:
+        visit('index')
+        p.locator('button[data-act=filters]').press('Enter')
+        filter_grid('Mood', mood)
+        filter_grid('Medium', medium)
+        assert positives | {withheld} <= keys()
+        filter_grid('Discipline', discipline)
+        check_results(positives)
+        inspect_and_return(sample)
+        check_results(positives)
 
     # Details toggle events are queued. A keyboard user can act before one arrives.
     visit('directory')
@@ -157,7 +236,9 @@ def run():
         panel = p.locator('#modal details[data-group=Discipline]')
         if not panel.evaluate('n=>n.open'):
             panel.locator('summary').press('Enter')
-        assert panel.locator('.lCheck small').all_text_contents() == ['5'] * 4
+        for label, positives in expected.items():
+            option = panel.locator(f'.lCheck:has([data-check="Discipline|{label}"]) small')
+            assert option.text_content() == str(len(positives)), (view, label, option.text_content())
         panel.locator('[data-check="Discipline|Interiors"]').press('Space')
         assert p.evaluate("document.activeElement.dataset.check==='Discipline|Interiors'")
         p.locator('#drawerApply').press('Enter')
@@ -167,14 +248,24 @@ def run():
         for discipline in groups:
             visit(view, library_url(Discipline=discipline))
             verify_link_set(discipline)
+        for discipline, mood, _, medium, positives, withheld, sample in cross_checks:
+            visit(view, library_url(set='guides', Mood=mood.title(), Medium=medium))
+            assert positives | {withheld} <= keys()
+            visit(view, library_url(Discipline=discipline, Mood=mood.title(), Medium=medium))
+            check_results(positives)
+            inspect_and_return(sample)
+            check_results(positives)
         visit(view, library_url(Discipline='Physical objects', Features='Five examples'))
-        check_results({'concrete', 'art-nouveau', 'streamline', 'y2k'})
+        check_results({
+            'concrete', 'art-nouveau', 'streamline', 'y2k', 'natural', 'wood', 'ikat', 'googie',
+            'solar', 'art-deco', 'prairie', 'split-flap', 'craft', 'memphis', 'cyano', 'katagami',
+        })
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
-        check_results({'y2k'})
+        check_results({'y2k', 'natural', 'art-deco'})
         visit(view, library_url(Discipline='Painting', Features='Value studio'))
         check_results({'sky-shape', 'lost-edge', 'night-reserve'})
         visit(view, library_url(Discipline='Interiors', Mood='Quiet', Medium='PDF', omit='organic'))
-        check_results({'ma'})
+        check_results({'ma', 'museum'})
         p.fill('#libSearch', 'Organic modern')
         check_results(set())
         assert 'pilot' in p.inner_text('.searchEmpty')
@@ -239,13 +330,13 @@ def run():
     p.locator('[data-lib=remove][data-value="Discipline|Painting"]').press('Enter')
     check_results(expected['Interiors'])
     assert p.evaluate("document.activeElement.id==='libSearch'")
-    print('Illustrated discipline pilot passed offline in all four views.')
+    print('Illustrated discipline pilot passed in all four views.')
 
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     try:
-        p = browser.new_page(offline=True, viewport={'width': 320, 'height': 850}, reduced_motion='reduce')
+        p = browser.new_page(offline=not hosted, viewport={'width': 320, 'height': 850}, reduced_motion='reduce')
         run()
     finally:
         browser.close()

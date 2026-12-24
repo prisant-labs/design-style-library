@@ -71,7 +71,8 @@
 
 ### Find a discipline
 
-- The **Discipline** pilot in Filters links to five illustrated applications each for graphics, interiors, physical objects and painting. Combine it with search, mood, output medium or guide features. The pilot covers 20 guides. Other uses remain unclassified.
+- The **Discipline** pilot in Filters now links to 97 illustrated guides. Try a dotted landscape in Painting, a print shop in Interiors, a wall light in Physical objects or an island map in Graphics. Combine a discipline with search, mood, output medium or guide features. Another 107 guides remain unclassified.
+- Discipline pictures retain their full width in Directory and Moodboard so small labels at the edges stay visible on phones.
 
 ### More examples, smaller initial catalog
 
