@@ -278,7 +278,7 @@
    "paper",
    "ink"
   ],
-  "exercise": "Use the same scale reference across a series. Show the specimen and its number first, then let a reader flip between silhouettes and annotated details without losing the selection.",
+  "exercise": "Use a consistent scale for measured specimens. Mark invented drawings as unmeasured. Show the specimen and its number first, then let a reader flip between silhouettes and annotated details without losing the selection.",
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
@@ -318,7 +318,7 @@
     "note": "Look at the guidance on registration and trapping. Ask the printer about tolerances for a particular job."
    },
    {
-    "name": "University of Illinois · Riso print guide",
+    "name": "University of Illinois · Risograph Printing Guide, page 4",
     "url": "https://web.faa.illinois.edu/app/uploads/sites/6/2021/05/riso_print_guide.pdf#page=4",
     "note": "See how individual grayscale files describe the coverage of each ink."
    },
@@ -395,7 +395,7 @@
      "Look at the guidance on registration and trapping. Ask the printer about tolerances for a particular job."
     ],
     [
-     "University of Illinois · Riso print guide",
+     "University of Illinois · Risograph Printing Guide, page 4",
      "https://web.faa.illinois.edu/app/uploads/sites/6/2021/05/riso_print_guide.pdf#page=4",
      "See how individual grayscale files describe the coverage of each ink."
     ]
@@ -796,7 +796,7 @@
    "gold",
    "glass"
   ],
-  "exercise": "Trace an unbroken curve from a stem into a letter terminal. Open the loop at the next reading point. Test the longest translated title before drawing the second side.",
+  "exercise": "Trace the curve of the R in IRIS. Echo the curve in a stem, leaving a visible gap between letter and stem. Test the longest translated title before drawing the second side.",
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
@@ -1236,7 +1236,7 @@
   "refs": [
    {
     "name": "The Met · Skyscraper bookcase",
-    "url": "https://www.metmuseum.org/exhibitions/listings/2000/american-modern/photo-gallery",
+    "url": "https://www.metmuseum.org/art/collection/search/482533",
     "note": "Find the bookcase from about 1927. Read its staggered heights from left to right."
    },
    {
@@ -1319,7 +1319,7 @@
    "sources": [
     [
      "The Met · Skyscraper bookcase",
-     "https://www.metmuseum.org/exhibitions/listings/2000/american-modern/photo-gallery",
+     "https://www.metmuseum.org/art/collection/search/482533",
      "Find the bookcase from about 1927. Read its staggered heights from left to right."
     ],
     [

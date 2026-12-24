@@ -104,6 +104,38 @@ const exampleIndex={}
 const roles=['anchor','variation','transfer','miss','repair']
 const hasText=value=>typeof value==='string'&&value.trim().length
 if(!examples||typeof examples!=='object'||Array.isArray(examples))throw Error('Expected a map of guide examples')
+// Teaching notes belong to individual examples, never to the museum catalog.
+const studyNotes=load('catalog/example-details.json')
+const exactFields=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&
+ Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k))
+const secureLink=value=>{
+ try{return typeof value==='string'&&value.startsWith('https://')&&new URL(value).protocol==='https:'}
+ catch{return false}
+}
+if(!studyNotes||Array.isArray(studyNotes)||typeof studyNotes!=='object')throw Error('Expected a map of example details')
+for(const [key,record] of Object.entries(studyNotes)){
+ const bad=field=>{throw Error('Invalid '+field+' in example details for '+key)}
+ if(!Object.hasOwn(examples,key)||!exactFields(record,['details','reading','task','evidence','context']))bad('guide')
+ const {details,reading,task,evidence,context}=record
+ if(!exactFields(context,['kind','setting','scope','ingredient','reuse'])||!Object.values(context).every(hasText))bad('context')
+ if(!Array.isArray(details)||details.length!==3)bad('details')
+ for(const region of details){
+  if(!exactFields(region,['role','box','label','note'])||!roles.includes(region.role)||
+     ![region.label,region.note].every(hasText)||!Array.isArray(region.box)||region.box.length!==4||
+     !region.box.every(Number.isFinite))bad('detail')
+  const [x,y,w,h]=region.box
+  if(x<0||y<0||w<=0||h<=0||x+w>100||y+h>100)bad('region')
+ }
+ if(!exactFields(reading,['role','title','text'])||!hasText(reading.text)||!hasText(reading.title)||
+    examples[key].examples.find(v=>v.key===reading.role)?.title!==reading.title)bad('reading')
+ if(!exactFields(task,['exercise','transfer','check'])||!Object.values(task).every(hasText))bad('exercise')
+ if(!Array.isArray(evidence)||!evidence.length)bad('sources')
+ for(const source of evidence){
+  if(!exactFields(source,['title','creator','institution','date','url','termsUrl','rights','observation','relation','linkOnly'])||
+     ![source.title,source.creator,source.institution,source.date,source.rights,source.observation,source.relation].every(hasText)||
+     !secureLink(source.url)||(source.termsUrl!==null&&!secureLink(source.termsUrl))||source.linkOnly!==true)bad('source')
+ }
+}
 for(const [key,set] of Object.entries(examples)){
  if(!/^[a-z0-9-]+$/.test(key)||!guides.some(g=>g.key===key)||!Array.isArray(set?.examples)||set.examples.length!==roles.length||
     ![set.rule,set.credit,set.rights].every(hasText)||
@@ -119,9 +151,10 @@ for(const [key,set] of Object.entries(examples)){
   if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Expected WebP image at '+file)
  }
  // Classic scripts work on file URLs. Only a short rule and cache key travel with the initial gallery.
- const version=require('node:crypto').createHash('sha256').update(JSON.stringify(set)).digest('hex').slice(0,12)
+ const content=studyNotes[key]?{...set,study:studyNotes[key]}:set
+ const version=require('node:crypto').createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0,12)
  exampleIndex[key]={rule:set.rule,version}
- const record=JSON.stringify({key,version,...set})
+ const record=JSON.stringify({key,version,...content})
  output('assets/examples/'+key+'/notes.js','window.FORMA_NOTES?.('+record+');\n')
 }
 // Each discipline is an editorial selection of specific, inspectable applications.

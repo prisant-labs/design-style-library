@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Look closer at twelve guides
+
+- In a five-picture set, choose **Look closer** to trace three details. Use **Try it** for a question, a text reading, an answer and a task in another format.
+- Open **Compare one change** to switch between two original drawings. Move a venue onto the right line, inspect overlapping ink or see why closing an empty drawer slot gives a specimen the wrong address.
+- **Context and sources** connects observations to the original records. Each note separates the source from the example you see in Forma.
+
 ### Keep keyboard focus on the task
 
 - From the start of a paged list, use **Skip to end of results** to reach **Show more**, pause automatic loading or move on to the footer.

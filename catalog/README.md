@@ -74,6 +74,16 @@ If a picture uses dense high-contrast patterns, check the Op Art examples in [pr
 
 Put five distinct landscape WebPs in [assets/examples](../assets/examples) at `<guide-key>/<key>.webp` with a 3:2 aspect ratio. Keep these keys stable for public links such as [the Art Deco near miss](../index.html#style/art-deco/example-miss). Run `node build.js`, then `python tests/catalog.py` and `python tests/examples.py`. Run `node tools/example-proof.cjs` for an offline contact sheet in `_local/verification/example-review.html`. Hide labels for a thumbnail pass. Reveal the notes to check the alt text, credit and rights. Expand **Check alignment** and move the divider with the arrow keys. Compare the last pair at phone width and full size. Confirm the same details line up, each caption describes the final picture and every displayed credit and reuse notice is correct.
 
+### Reading and comparing an example
+
+For a reviewed teaching set, add one record under its guide key in [example-details.json](example-details.json). Regenerate with `node build.js`. The detail record travels with those five captions. The optional [interactive drawings](../controlled-studies.js) load only when a comparison is opened.
+
+- Give `details` three regions. Each has a role, short label, observation in `note` and `box` with left, top, width and height in percentages of the entire picture. Keep markers off the words they identify. Multiple regions can belong to the same image.
+- Match `reading.role` and `reading.title` to one picture. Supply a text equivalent for that question. The `task` contains an exercise, a specific answer in `check` and a separate transfer to a different format.
+- Use `context` for the kind of study, setting, limits of interpretation, ingredient and practical advice. Keep the source date separate from the date or imagined setting of a fictional design.
+- In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to a Forma example. Do not import the source image into a teaching record.
+- A comparison changes one variable. Give both states independent descriptions, keyboard access, a visible text alternative and a simulated or fictional label where appropriate. A crop, highlighted area or alternate setting does not add a new picture to the gallery.
+
 ### Three-dimensional examples
 
 The Radio, Sconce and Fabric views are original Forma renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.

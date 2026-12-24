@@ -129,6 +129,8 @@ built=json.loads(Path('data.js').read_text('utf8').split('=',1)[1].strip().rstri
 assert built['guides']==guides and built['works']==works
 assert built['pairs']==pairs
 examples=read('examples')
+example_details=read('example-details')
+assert set(example_details)<=set(examples)
 assert set(built['examples'])==set(examples)
 note_files=set()
 for key,entry in examples.items():
@@ -140,7 +142,10 @@ for key,entry in examples.items():
     script=note.read_text('utf8').strip()
     prefix='window.FORMA_NOTES?.('
     assert script.startswith(prefix) and script.endswith(');')
-    assert json.loads(script[len(prefix):-2])=={'key':key,'version':note_index['version'],**entry}
+    expected={'key':key,'version':note_index['version'],**entry}
+    if key in example_details:
+        expected['study']=example_details[key]
+    assert json.loads(script[len(prefix):-2])==expected
 assert set(Path('assets/examples').rglob('notes.js'))==note_files
 sample_files=set()
 sample_hashes=set()

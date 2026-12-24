@@ -46,6 +46,8 @@ For [style profiles](profiles.js), run `python tests/profiles.py` and `python te
 
 For [five examples in a profile](catalog/README.md#five-examples-in-a-profile), run `python tests/examples.py`. Check a pasted example link, Back from a filtered library and the near miss alongside its repair at phone width.
 
+For [guided examples](catalog/README.md#reading-and-comparing-an-example), run `python tests/guided_examples.py`. Inspect each marked region against its picture, read the text alternative, and check the answer and both drawing states by keyboard. Verify that an unavailable drawing leaves the five pictures usable and that the attribution distinguishes the original study from the linked source.
+
 For [3D examples](catalog/README.md#three-dimensional-examples) run `python tests/transfers.py`. Open a render, toggle the trace and inspect the alignment at both sizes. Try every variant, copy a link and check a download with the network disabled. The generated SVGs and their copies in the offline export kit should agree. Keep the fold of the textile and the positions of the three center lines in mind when changing artwork.
 
 To rebuild the original scenes, use Blender 5.1 and Node with Sharp. The texture command creates the original tile and an ignored render input. Render from the repository root, inspect the four WebP files under `_local/verification` and copy those four files to `assets/transfers`. Verify the alignment of the overlays before publishing. The standard tests run without Blender or Sharp.

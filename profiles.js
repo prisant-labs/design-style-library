@@ -183,7 +183,15 @@ const profiles=(()=>{
   if(!index||index.version!==record.version||!Array.isArray(record.examples))return
   const items=record.examples
   if(items.length!==5||!Object.keys(roles).every((id,i)=>items[i]?.key===id&&items[i].alt&&items[i].title&&items[i].caption))return
-  notes.set(record.key,record)
+  // A missing teaching supplement must leave the original five captions usable.
+  const study=record.study
+  if(study&&(!study.context||!study.task||!study.reading||!Object.hasOwn(roles,study.reading.role)||
+    !Array.isArray(study.details)||study.details.length!==3||
+    !study.details.every(d=>d&&Object.hasOwn(roles,d.role)&&d.note&&Array.isArray(d.box)&&d.box.length===4&&d.box.every(Number.isFinite))||
+    !Array.isArray(study.evidence)||!study.evidence.length||
+    !study.evidence.every(s=>s?.title&&s.url?.startsWith?.('https://')&&(!s.termsUrl||s.termsUrl.startsWith?.('https://'))))){
+   notes.set(record.key,{...record,study:null})
+  }else notes.set(record.key,record)
  }
  function loadNotes(id){
   if(loading.has(id))return
@@ -269,6 +277,121 @@ const profiles=(()=>{
   $('.pfExampleChoices [aria-pressed=true]',box)?.focus({preventScroll:true})
   loadPicture(box,entry)
  }
+ // A detail can be on a different example, or several can share one image.
+ // Only an explicit request adds a marker. Selecting a picture clears it.
+ let comparisonLoading
+ function bindComparison(box){
+  const toggle=$('.pfOneChange',box)
+  if(!toggle)return
+  const host=$('.pfOneMount',toggle)
+  const load=()=>{
+   if(!toggle.open||host.dataset.ready)return
+   if(!comparisonLoading){
+    comparisonLoading=new Promise(resolve=>{
+     const script=document.createElement('script')
+     script.src='controlled-studies.js?v=1'
+     script.onload=script.onerror=()=>{
+      script.remove()
+      resolve(window.FormaControlledStudies)
+     }
+     document.head.append(script)
+    })
+   }
+   host.textContent='Loading drawing…'
+   comparisonLoading.then(drawings=>{
+    if(!drawings)comparisonLoading=null
+    if(!host.isConnected||!toggle.open||host.dataset.ready)return
+    host.textContent=''
+    if(drawings?.mount(host,key))host.dataset.ready='true'
+    else host.textContent='Drawing unavailable. Keep the script with this edition, then close and reopen this comparison.'
+   })
+  }
+  toggle.addEventListener('toggle',load)
+ }
+ function inset(role,box){
+  const [x,y,w,h]=box
+  if(w>=54||h>=56)return ''
+  const left=Math.max(0,x-1),top=Math.max(0,y-1)
+  const width=Math.min(100,x+w+1)-left,height=Math.min(100,y+h+1)-top
+  const style='aspect-ratio:'+width*1.5+'/'+height+';max-width:'+Math.min(580,380*width/height)+'px;'+
+   'background-image:url(assets/examples/'+key+'/'+role+'.webp);background-size:'+10000/width+'% auto;'+
+   'background-position:'+100*left/(100-width)+'% '+100*top/(100-height)+'%'
+  return '<details class="pfMagnify"><summary>View the detail</summary><div aria-hidden="true" style="'+style+'"></div></details>'
+ }
+ function studyBar(box,study){
+  if(!study||$('.pfStudy',box))return
+  const {kind,setting,scope,ingredient,reuse}=study.context
+  const buttons=['Look closer','Try it'].map((label,i)=>control('Study',label,i?'task':'details','',selected(false)+' aria-controls="pfStudyBody"')).join('')
+  const steps=study.details.map(({label},i)=>btn('pfRegion',String(i+1),'',String(i),'Detail '+(i+1)+' · '+label,selected(false))).join('')
+  $('.pfExampleNote',box).insertAdjacentHTML('beforebegin',
+   '<div class="pfStudy"><div class="pfStudyBar">'+buttons+
+   '<div class="pfSteps" hidden role="group" aria-label="Picture details">'+steps+'</div></div>'+
+   '<div id="pfStudyBody" hidden></div></div>')
+  $('.pfExampleGrid',box).insertAdjacentHTML('afterend',
+   '<details class="pfOneChange"><summary>Compare one change</summary><div class="pfOneMount"></div>'+
+   '<small>Forma contributors · Original interactive drawing · MIT where rights exist</small></details>'+
+   '<details class="pfEvidence"><summary>Context and sources</summary>'+
+   '<p class="pfStudyOrigin"><b>'+e(kind)+'</b> · '+e(setting)+'</p><p>'+e(scope)+'</p>'+
+   '<p><b>'+e(ingredient)+'</b><br>'+e(reuse)+'</p>'+
+   '<p>Forma interpretations · Reviewed December 2026. The linked records open separately and keep their own reuse terms.</p><div>'+
+   html(study.evidence,s=>'<article><h3>'+external(s.url,s.title)+'</h3>'+
+    '<small>'+[s.creator,s.institution,s.date].map(e).join(' · ')+'</small>'+
+    '<p>'+e(s.observation)+'</p><p><b class="pfHere">In Forma</b> '+e(s.relation)+'</p>'+
+    '<small>'+e(s.rights)+(s.termsUrl?' '+external(s.termsUrl,'Reuse terms'):'')+'</small></article>')+
+   '</div></details>')
+  bindComparison(box)
+ }
+ function clearStudy(box){
+  const bar=$('.pfStudy',box)
+  if(!bar)return
+  $('.pfRegion',box)?.remove()
+  for(const button of $$('button',bar))button.setAttribute('aria-pressed','false')
+  $('.pfSteps',bar).hidden=true
+  const body=$('#pfStudyBody',bar)
+  body.replaceChildren()
+  body.hidden=true
+ }
+ function showStudy(mode,index){
+  const box=$('.pfExamples',modal),study=notes.get(key)?.study
+  if(!box||!study||!['task','details'].includes(mode))return
+  const active=$('[data-act=pfStudy][data-id="'+mode+'"]',box)
+  if(!active)return
+  if(index===undefined&&active.getAttribute('aria-pressed')==='true')return clearStudy(box)
+  const task=mode==='task'
+  const first=study.details.findIndex(detail=>detail.role===box.dataset.active)
+  const i=index??Math.max(0,first)
+  const detail=study.details[i]
+  if(!detail)return
+  clearStudy(box)
+  chooseExample(task?study.reading.role:detail.role)
+  active.setAttribute('aria-pressed','true')
+  const body=$('#pfStudyBody',box)
+  body.hidden=false
+  if(task){
+   body.innerHTML='<div role="status"><h3>'+e(study.task.exercise)+'</h3></div>'+
+    '<details><summary>Read the picture as text</summary><p>'+e(study.reading.text)+'</p></details>'+
+    '<details><summary>Check your answer</summary><p>'+e(study.task.check)+'</p></details>'+
+    '<details><summary>Try another format</summary><p>'+e(study.task.transfer)+'</p></details>'
+  }else{
+   $('.pfSteps',box).hidden=false
+   $('[data-act=pfRegion][data-id="'+i+'"]',box).setAttribute('aria-pressed','true')
+   const [x,y,w,h]=detail.box
+   $('.pfPictureFrame',box).insertAdjacentHTML('beforeend','<span class="pfRegion" aria-hidden="true" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></span>')
+   body.innerHTML='<div role="status"><h3>'+e(detail.label)+'</h3><p>'+e(detail.note)+'</p></div>'+inset(detail.role,detail.box)
+  }
+  const focus=index===undefined?active:$('[data-act=pfRegion][data-id="'+i+'"]',box)
+  focus.focus({preventScroll:true})
+  // Prefer the whole example in view. Keep the control visible in a short window.
+  const top=$('.pfBar',modal).getBoundingClientRect().bottom+9
+  const frame=$('.pfPictureFrame',box).getBoundingClientRect()
+  const button=focus.getBoundingClientRect()
+  const end=body.querySelector('[role=status]').getBoundingClientRect().bottom
+  const slide=Math.max(0,end-innerHeight+14)
+  if(frame.top<top||slide>0||button.bottom>innerHeight){
+   modal.scrollTop+=Math.max(button.bottom-innerHeight+14,Math.min(frame.top-top,slide))
+  }
+  if(focus.getBoundingClientRect().top<top)modal.scrollTop+=focus.getBoundingClientRect().top-top
+ }
  function paintExample(){
   if(!exampleSet(key))return
   const box=$('.pfExamples',modal)
@@ -285,6 +408,8 @@ const profiles=(()=>{
   }
   box.removeAttribute('aria-busy')
   const entry=set.examples.find(v=>v.key===role)
+  clearStudy(box)
+  studyBar(box,set.study)
   box.dataset.active=role
   const description=$('.pfPatternAlt',box)
   if(description)description.textContent=entry.alt
@@ -300,7 +425,10 @@ const profiles=(()=>{
  function chooseExample(id){
   if(!validExample(id))return
   const box=$('.pfExamples',modal)
-  if(box?.dataset.active===id&&box.dataset.picture==='error')return retryPicture()
+  if(box?.dataset.active===id){
+   clearStudy(box)
+   if(box.dataset.picture==='error')return retryPicture()
+  }
   sample=id
   paintExample()
   updateLink()
@@ -471,9 +599,32 @@ const profiles=(()=>{
   if(card&&split())card.classList.add('pfCurrent')
   return card
  }
+ function readingPosition(){
+  const focus=document.activeElement
+  const panel=focus?.closest('.pfStudy')
+  if(!panel)return null
+  const active=$('[data-act=pfStudy][aria-pressed=true]',panel)
+  const region=$('[data-act=pfRegion][aria-pressed=true]',panel)
+  return {mode:active?.dataset.id,region:region?.dataset.id,
+   opens:$$('details',panel).map(d=>d.open),target:$$('button,summary',panel).indexOf(focus)}
+ }
+ function restoreReading(position){
+  const panel=$('.pfStudy',modal)
+  if(!panel)return
+  const {mode,region,opens,target}=position
+  if(mode)showStudy(mode,region===undefined?undefined:Number(region))
+  $$('details',panel).forEach((d,i)=>d.open=!!opens[i])
+  const focus=$$('button,summary',panel)[target]
+  if(focus){
+   focus.focus({preventScroll:true})
+   if(focus.getBoundingClientRect().top<$('.pfBar',modal).getBoundingClientRect().bottom||
+      focus.getBoundingClientRect().bottom>innerHeight)focus.scrollIntoView({block:'center'})
+  }
+ }
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
   // Zoom can move a focused example outside the old dock before this redraw.
+  const reading=showing()&&readingPosition()
   const keepExample=showing()&&(document.activeElement.matches('.pfExampleChoices button')||visibleExample())
   const card=focusCard?.isConnected?focusCard:null
   const before=card?.getBoundingClientRect().top
@@ -502,7 +653,8 @@ const profiles=(()=>{
   modal.scrollTop=0
   scalePreview()
   const first=focus?$('.pfSize',modal):$('[data-act=close]',modal)
-  if(keepExample)jump('examples')
+  if(reading){jump('examples');restoreReading(reading)}
+  else if(keepExample)jump('examples')
   else first?.focus({preventScroll:true})
   remember()
  }
@@ -718,6 +870,6 @@ const profiles=(()=>{
    heading.setAttribute('aria-description',applied)
    heading.focus({preventScroll:true})
   },
-  actions:{pfRetryImage:retryPicture,pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
+  actions:{pfStudy:mode=>showStudy(mode),pfRegion:id=>showStudy('details',Number(id)),pfRetryImage:retryPicture,pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
    pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()
