@@ -42,9 +42,9 @@ def follow(project, filename):
         page.wait_for_selector('#rmDownload:enabled')
         assert page.locator('.rmRole code').all_text_contents() == ['#FBEED2', '#366D51', '#8C1E36']
         page.locator('[data-act=rmLink]').press('Enter')
-        # Three (x, y) sample points on the painting, in thousandths.
-        points = [(259, 145), (794, 653), (551, 496)]
-        coordinates = '-'.join(str(value) for point in points for value in point)
+        # Painting sample points in the same order and range (0 to 999) as the room tool.
+        wall, chair, vase = (259, 145), (794, 653), (551, 496)
+        coordinates = '-'.join(str(value) for point in (wall, chair, vase) for value in point)
         assert page.evaluate('window.shared').endswith('#room/cma-680376/' + coordinates)
         # Capture the attribution line painted on the board before PNG encoding.
         credit = page.locator('.rmCredit p').inner_text()
