@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Keep the design credit on paper
+
+- New **Working HTML** downloads print the guide name or mix with the chosen lesson settings. A museum source gets a short credit on paper. The full title and source link stay in the HTML.
+
 ### Look closer at twelve guides
 
 - In a five-picture set, choose **Look closer** to trace three details. Use **Try it** for a question, a text reading, an answer and a task in another format.

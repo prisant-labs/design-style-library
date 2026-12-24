@@ -84,10 +84,27 @@ function fetchKit(){
  })
  return pendingKit
 }
+// Print a short direction once. Full titles, credits and source links stay in the interactive file.
+function printDirection(mix,scenario){
+ const single=new Set(mix).size===1
+ const records=parts.record(mix)
+ const names=(single?records.slice(0,1):records).map(r=>{
+  const g=mixItem(r.key),work=g.image?g:item(g.art.work)
+  const source=work?'Cleveland Museum of Art '+work.accession+' · CC0':''
+  const name=g.image?source:r.name+(source?' · '+source:'')
+  return single?name:r.label+' from '+name
+ })
+ if(scenario==='Museum register')names.push('Works from Cleveland Museum of Art · CC0')
+ return 'Forma · '+names.join(' / ')
+}
 async function exportPrototype(mix,m,sample=null){
  const kit=await fetchKit(),p=sample?.p||project(),scenario=sample?.scenario||S.case
- const selected=sample?.selected??(S.selected<p.records.length?S.selected:0)
+ const requested=sample?.selected??S.selected
+ const selected=Number.isInteger(requested)&&requested>=0&&requested<p.records.length?requested:0
  const drawer=mixItem(mix[2]).drawer
+ const register=p.records.length>12||!!drawer&&p.records.length>0
+ const direction=e(printDirection(mix,scenario))
+ const credit='<span class="printDirection">'+direction+'</span>'
  const states={},images={}
  for(let medium of Object.keys(media)){
   let frame,leads=[]
@@ -107,14 +124,18 @@ async function exportPrototype(mix,m,sample=null){
     }
    }
    leads.push(lead.outerHTML)
-   if(!i){lead.innerHTML='';frame=fragment.innerHTML}
+   if(!i){
+    lead.innerHTML=''
+    if(!register&&medium==='p')$('.folio',root).insertAdjacentHTML('afterbegin',credit)
+    frame=(!register&&medium!=='p'?credit:'')+fragment.innerHTML
+   }
   }
   states[medium]={frame,leads}
  }
  // Long indexes have no fixed page count. Print each record once under repeating headings.
- const register=p.records.length>12||!!drawer&&p.records.length>0
  const ink=tokens(mix)
  const printed=register?`<table class="printRegister" style="--display:${ink.display};--reading:${ink.reading};--accent:${ink.accent}">
+ <caption class="printDirection">${direction}</caption>
  <colgroup><col style="width:${drawer?21:12}%"><col style="width:${drawer?37:46}%"><col style="width:42%"></colgroup><thead><tr><th colspan="3">${e(p.title)}<small>${e(p.subtitle)} · ${p.records.length} records</small></th></tr>
  <tr><th scope="col">${drawer?'Drawer':'No.'}</th><th scope="col">Record</th><th scope="col">Notes</th></tr></thead>
  <tbody>${html(p.records,([name,meta,note],i)=>'<tr><th scope="row">'+(drawer?nightRegister.code(i):pad(i))+'</th><td><strong>'+e(name)+'</strong><small>'+e(meta||'Details pending')+'</small></td><td>'+e(note||'')+'</td></tr>')}</tbody>
@@ -127,10 +148,14 @@ async function exportPrototype(mix,m,sample=null){
  <style>${kit.css}
  body{padding:2vw;background:#eeede8}#view,.controls{max-width:1040px;margin:20px auto}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls strong{margin-right:auto}.printonly{display:none!important}
  @media print{body{padding:0;margin:0}.controls{display:none}#view{margin:0}.m-p .proof{display:block;font-size:12pt}.m-p .page,.printonly{display:flex!important;break-after:page;padding:6%;box-shadow:none;min-height:0}.m-p .page:last-child{break-after:auto}.page .visual{max-width:84%;margin:auto}.m-p .page .pHead{break-after:avoid}.m-p .entry{break-inside:avoid}.m-p .folio{margin-top:1em}}
- .paper-ref,.fieldpad{display:none}
+ .paper-ref,.fieldpad,.printDirection{display:none}
  @page{size:A5;margin:0}
  @media print{
  html{scrollbar-gutter:auto}
+ .printDirection{display:block;font:8.5pt/1.3 DM,sans-serif;color:#37332e;text-align:left;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;text-wrap:balance;break-inside:avoid}
+ .printRegister caption.printDirection{display:table-caption;padding-bottom:5pt}
+ .m-p .page .folio:has(.printDirection){flex-wrap:wrap;gap:3pt 9pt;break-inside:avoid}
+ .folio .printDirection{margin-right:auto}
  .m-p .proof{font-size:10.5pt;border:none;outline:0;box-shadow:none}
  .m-p .page,.printonly{min-height:calc(100vh - 1px);padding:7.2% 7.5% 6%;background:#f6efdd;color:#2c2721;border-inline:2.5mm solid #824c2e;border-block:none!important}
  .m-p .page.screen-detail{display:none!important}
