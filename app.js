@@ -55,14 +55,28 @@ function card(g,why=''){
  </article>`
 }
 const grid=(list,why=()=>'',cls='')=>`<div class="grid ${S.small?'compact':''} ${cls}">${html(list,g=>card(g,why(g)))}</div>`
-const search=(placeholder)=>`<div class="search">${icon('search')}<input type="search" id="query" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${page==='explore'&&(!modal.open||profiles.split())?ib('picture','picture','Find by image'):''}</div>`
+const jumpResults=btn('firstResult','Skip to results','skip')
+function firstResult(){
+ const list=$('#results,#libList,#indexRows',content)
+ if(!list)return
+ const target=$('.card .cover,.lOpen,.rowName,.term .name,.wordCard .cover',list)||
+  $('.fiveOffer button,.empty button,.wordWait button',list)
+ if(!target)return
+ target.scrollIntoView({block:'center'})
+ target.focus({preventScroll:true})
+}
+function skipContent(){
+ content.focus({preventScroll:true})
+ content.scrollIntoView({block:'start'})
+}
+const search=(placeholder,results=false)=>`<div class="search">${icon('search')}<input type="search" id="query" ${results?'aria-keyshortcuts="ArrowDown"':''} autocomplete="off" spellcheck="false" aria-label="Search" placeholder="${e(placeholder)}" value="${e(q)}"><kbd>/</kbd>${results?jumpResults:''}${page==='explore'&&(!modal.open||profiles.split())?ib('picture','picture','Find by image'):''}</div>`
 const sizeButtons=()=>`<div class="seg sizes">${ib('size','grid','Large thumbnails','large',!S.small?'on':'')}${ib('size','compact','Small thumbnails','small',S.small?'on':'')}</div>`
 const pickFilter=k=>`<label class="drop ${filters[k]?'chosen':''}">${e(filters[k]?(k==='Medium'?mediumNames[filters[k]]:cap(filters[k])):k)}${icon('down')}<select data-filter="${k}" aria-label="${k}">${options([['','Any '+k.toLowerCase()],...filterItems[k]],filters[k])}</select></label>`
 function explore(){
  return `<div class="title"><h1>Explore styles</h1><div class="line">
  ${btn('tryBridge','<span class="bridgeTaste">'+thumb(item('swan'))+thumb(item('y2k'))+'</span> Bridge two images','outline enterBridge')}
  ${btn('surprise',icon('dice')+'Surprise me','black')}</div></div>
- <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…'):search(matchMedia('(max-width:600px)').matches?'Search styles or moods…':'Search styles, moods, or describe a feeling…')}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
+ <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…',true):search(matchMedia('(max-width:600px)').matches?'Search styles or moods…':'Search styles, moods, or describe a feeling…',true)}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
  ${section==='works'?btn('randomWork',icon('dice')+' Random work','outline'):btn('filters',icon('filters')+'Filters'+(Object.values(filters).filter(Boolean).length?' ('+Object.values(filters).filter(Boolean).length+')':''),'outline '+(filterOpen?'chosen':''))}${sizeButtons()}</div>
  ${filterOpen?`<div class="filterwell"><div class="line">${Object.keys(filterItems).map(pickFilter).join('')}<input id="neg" aria-label="Exclude" value="${e(filters.Exclude||'')}" placeholder="Exclude e.g. neon, glass">${btn('reset','Clear all','text')}</div>
  <div class="line"><span>Try a brief</span>${btn('preset','Museum after hours','soft','cabinet')}${btn('preset','Newspaper × synth × transit','soft','fusion')}</div></div>`:''}
@@ -112,7 +126,7 @@ function termRow(t){
 function indexPage(){
  return `<div class="title"><h1>Design index</h1>${btn('about','Sources & credits '+icon('out'),'outline')}</div>
  <p class="intro wordIntro">${number(LIBRARY.researchIndex.count)} terms from the Getty Art &amp; Architecture Thesaurus. Search by word, artwork or maker.</p>
- <div class="tools">${search('Try herringbone, woodcut or a name…')}<label class="only"><input type="checkbox" id="illustrated" ${illustrated?'checked':''}> With artwork</label><select id="refGroup" aria-label="Index group">${options([['','All categories'],...opt(LIBRARY.researchIndex.groups)],refGroup)}</select>${btn('randomTerm',icon('dice')+'<span>Random term</span>','outline','','Random term')}</div><div id="indexRows"></div>`
+ <div class="tools">${search('Try herringbone, woodcut or a name…',true)}<label class="only"><input type="checkbox" id="illustrated" ${illustrated?'checked':''}> With artwork</label><select id="refGroup" aria-label="Index group">${options([['','All categories'],...opt(LIBRARY.researchIndex.groups)],refGroup)}</select>${btn('randomTerm',icon('dice')+'<span>Random term</span>','outline','','Random term')}</div><div id="indexRows"></div>`
 }
 const showTerms=research.render
 function savedPage(){
@@ -156,6 +170,33 @@ function trails(){
 function trailPool(){
  let pool=rank('',{Exclude:[...parse(q).neg,filters.Exclude].filter(Boolean).join(' ')}).map(r=>r.g)
  return pool.length>=5?pool:guides
+}
+// Keep private search terms and generated trails in this document only.
+// Browser entries carry a short-lived handle, never the query or filters.
+const trailVisits=new Map()
+let trailSerial=0
+function trailEntry(){
+ const active=trailVisits.get(history.state?.trailVisit)
+ if(active)active.path=trail // Replacing stops does not create another Back step.
+ if(page!=='explore'||location.hash!=='#explore')return {}
+ const id=performance.timeOrigin+'-'+(++trailSerial)
+ const trigger=!trail?'a[href="#trails"]':document.activeElement?.dataset.act==='surprise'?'[data-act=surprise]':'.match [data-act=branch]'
+ trailVisits.set(id,{q,filters:{...filters},limit,filterOpen,section,shuffled,illustrated,refGroup,trigger,top:scrollY,path:trail})
+ if(trailVisits.size>32)trailVisits.delete(trailVisits.keys().next().value)
+ history.replaceState({...history.state,trailSource:id},'')
+ return {trailVisit:id}
+}
+function restoreTrailSource(){
+ const prior=trailVisits.get(history.state?.trailSource)
+ if(!prior||page!=='trails'||location.hash!=='#explore')return false
+ hide()
+ page='explore';trail=null;q=prior.q;filters={...prior.filters};limit=prior.limit
+ filterOpen=prior.filterOpen;section=prior.section;shuffled=prior.shuffled;illustrated=prior.illustrated;refGroup=prior.refGroup
+ draw()
+ const origin=$(prior.trigger)||$('#query',content)
+ origin.focus({preventScroll:true})
+ window.scrollTo(0,prior.top)
+ return true
 }
 function journey(g,hold=''){
  let pool=page==='trails'&&trail?.pool||trailPool()
@@ -363,10 +404,11 @@ function go(dest){
  }
  if(dest.startsWith('lesson/')&&item(dest.split('/')[1])?.lesson){lessons.open(dest.split('/')[1],true,inkPress.fromPath(dest)||playbill.fromPath(dest)||nightRegister.fromPath(dest));return}
  if(dest==='drift'){driftRoute(driftFrom,driftTo,lens,driftFilter);return}
+ const nextState=dest==='trails'?trailEntry():{}
  hide()
  if(dest!==page){q='';filters={};shuffled=null;refGroup='';limit=32;filterOpen=false;section='guides'}
  page=dest
- if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(style|lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState']({},'','#'+target)
+ if(location.hash!=='#'+target)history[location.hash.includes('/')&&!/^#(style|lesson|pair|layers|print-room|compose|recipe|bindery|room|vessel|values|atlas|index|tools)\//.test(location.hash)?'replaceState':'pushState'](nextState,'','#'+target)
  draw();window.scrollTo(0,0)
 }
 function urlChange(){
@@ -378,9 +420,15 @@ function urlChange(){
   pictureFinder.open(id)
   return
  }
- if(profiles.restore()||paging.restore())return
+ if(profiles.restore()||paging.restore()||restoreTrailSource())return
  if(page==='recipe'&&cutaway.resume())return
- if(location.hash==='#content'){content.focus();return}
+ if(location.hash==='#content'){
+  // A pasted legacy skip link still needs to render its owning view.
+  history.replaceState({},'',document.documentElement.dataset.library?location.href.split('#')[0]:'#explore')
+  urlChange()
+  skipContent()
+  return
+ }
  if(location.hash==='#tools'||location.hash.startsWith('#tools/'))return toolbox.open(location.hash.slice(1))
  if(page==='tools'&&toolbox.resume())return
  if(document.documentElement.dataset.library&&(!location.hash||location.hash.startsWith('#view?'))){
@@ -407,7 +455,7 @@ function urlChange(){
  if(r==='search'&&presets[id]){go('explore');reset(presets[id]);return}
  if(r==='mix'&&id==='instrument'){S.case='Field guide';actions.recipe('0');return}
  if(r==='trail'&&editorial[+id]){actions.curated(id);return}
- if(r==='trails')trail=null
+ if(r==='trails')trail=trailVisits.get(history.state?.trailVisit)?.path||null
  go(['mixer','compare','trails','saved'].includes(r)?r:'explore')
 }
 window.addEventListener('popstate',urlChange)
@@ -472,7 +520,7 @@ const actions={
   toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
  backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
- reset:()=>reset(),
+ firstResult,reset:()=>reset(),
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
  size:id=>{S.small=id==='small';persist();draw()},
@@ -538,7 +586,7 @@ const actions={
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
  json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:$('#briefPanel').draft.p,brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
- keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
+ keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['↓','Jump from search to results in Explore, Libraries or Index'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
  <h3>Design guides</h3><p>The collection includes original interpretations and ${guides.filter(g=>g.art.vector).length} editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The ${guides.filter(g=>g.look).length} object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
@@ -547,7 +595,12 @@ const actions={
 }
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a[href^="#"]')
- if(a&&a.hash!=='#content'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();if(a.hash==='#trails')trail=null;go(a.hash.slice(1));return}
+ if(a&&!ev.ctrlKey&&!ev.metaKey){
+  ev.preventDefault()
+  if(a.hash==='#content')return skipContent()
+  if(a.hash==='#trails')trail=null
+  go(a.hash.slice(1));return
+ }
  const b=ev.target.closest('[data-act]')
  if(b&&!b.disabled)actions[b.dataset.act]?.(b.dataset.id,b)
 })
@@ -581,6 +634,9 @@ document.addEventListener('submit',ev=>{
  if(!['compare','mixer','recipe'].includes(page))go('mixer');else draw()
 })
 document.addEventListener('keydown',ev=>{
+ if(ev.key==='ArrowDown'&&!ev.isComposing&&!ev.ctrlKey&&!ev.altKey&&!ev.shiftKey&&!ev.metaKey&&ev.target.matches('#content #query,#libSearch')){
+  ev.preventDefault();firstResult();return
+ }
  if(ev.target.matches('input,select,textarea,[contenteditable]'))return
  if(ev.ctrlKey||ev.metaKey){if(ev.key.toLowerCase()==='z'&&page==='mixer'&&!modal.open){ev.preventDefault();if(ev.shiftKey)actions.redo();else actions.undo()}return}
  if(ev.key==='?'&&!modal.open)actions.keys()

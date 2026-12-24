@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Finding a result and returning from a trail
+
+- Press **↓** from search or tab to **Skip to results** in Explore, Directory, Moodboard, Catalog and the design index.
+- **Back** from **Go further** in Explore restores your search, filters, position and keyboard focus. **Forward** reopens the same five stops. **Skip to content** no longer adds a step to browser history.
+
 ### Keeping your collection
 
 - A persistent **This visit only** notice explains when browser storage fails. Export saved items and mixes before leaving, and keep project briefs separately.

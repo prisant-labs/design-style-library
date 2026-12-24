@@ -31,6 +31,84 @@ def capture(name):
     p.screenshot(path=out/('paging-'+name+'.png'))
 
 
+def check_result_navigation():
+    for width in (1370,390):
+        p.set_viewport_size({'width':width,'height':844})
+        # A skip link should focus the page without entering browser history.
+        p.goto(base+'index.html#explore')
+        address = p.url
+        depth = p.evaluate('history.length')
+        if width == 390:
+            p.locator('a.skip').press('Enter')
+            assert p.evaluate('document.activeElement===content')
+            assert p.url == address and p.evaluate('history.length') == depth
+        p.locator('[data-act=filters]').press('Enter')
+        p.select_option('.filterwell [data-filter=Medium]','d')
+        p.fill('#neg','neon-only-here')
+        p.fill('#query','quiet dense desktop app no neon')
+        p.keyboard.press('Shift+ArrowDown')
+        assert p.evaluate("document.activeElement.id=='query'")
+        p.keyboard.press('ArrowDown')
+        assert p.locator('#results .card .cover').first.evaluate('e=>e===document.activeElement')
+        p.keyboard.press('/')
+        assert p.evaluate('document.activeElement.id')=='query'
+        p.keyboard.press('Tab')
+        assert p.evaluate('document.activeElement.innerText')=='Skip to results'
+        p.keyboard.press('Enter')
+        assert p.locator('#results .card .cover').first.evaluate('e=>e===document.activeElement')
+        branch = p.locator('.match [data-act=branch]')
+        branch.evaluate("e=>e.scrollIntoView({block:'center'})")
+        y = p.evaluate('scrollY')
+        before = keys()
+        branch.press('Enter')
+        p.wait_for_selector('.journey')
+        p.locator('[data-act=newTrail]').press('Enter')
+        chosen = keys()
+        assert len(set(chosen)) == 5 and chosen[0] == before[0]
+        assert p.url.endswith('#trails')
+        p.go_back()
+        branch.wait_for()
+        assert p.url == address and p.input_value('#query')=='quiet dense desktop app no neon'
+        assert p.input_value('#neg')=='neon-only-here' and p.input_value('.filterwell [data-filter=Medium]')=='d'
+        assert branch.evaluate('e=>e===document.activeElement')
+        assert abs(p.evaluate('scrollY')-y)<4 and keys()==before
+        assert p.evaluate("!JSON.stringify([history.state,localStorage,sessionStorage]).includes('neon')")
+        p.go_forward()
+        p.wait_for_selector('.journey')
+        assert keys()==chosen and p.evaluate("!JSON.stringify(history.state).includes('neon')")
+        p.go_back()
+        branch.wait_for()
+        assert keys()==before and p.input_value('#neg')=='neon-only-here'
+        p.go_forward()
+        p.wait_for_selector('.journey')
+        assert keys()==chosen
+        p.reload()
+        p.wait_for_selector('.paths')
+        assert not p.locator('.journey').count()
+        p.go_back()
+        p.wait_for_selector('#query')
+        assert not p.input_value('#query') and not p.locator('#neg').count()
+
+    # An old skip-link address must still render a real view in a fresh tab.
+    for route,field,target in [
+        ('index.html#content','#query','#results .card .cover'),
+        ('directory.html#content','#libSearch','#libList .lOpen'),
+        ('wall.html','#libSearch','#libList .lOpen'),
+        ('catalog.html','#libSearch','#libList .rowName'),
+        ('index.html#index','#query','#indexRows .term .name')
+    ]:
+        p.goto(base+route)
+        p.wait_for_selector(target)
+        p.locator(field).focus()
+        p.keyboard.press('Tab')
+        p.keyboard.press('Enter')
+        assert p.locator(target).first.evaluate('e=>e===document.activeElement'),route
+        p.fill(field,'zzzzzzqxyvwxyz')
+        p.keyboard.press('ArrowDown')
+        assert p.evaluate("document.activeElement.matches('.empty button')"),route
+    p.set_viewport_size({'width':1370,'height':855})
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     try:
@@ -38,6 +116,7 @@ with sync_playwright() as pw:
         p.on('pageerror', lambda err: errors.append(str(err)))
         p.on('response', lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
         p.set_default_timeout(16000 if base.startswith('https:') else 6000)
+        check_result_navigation()
         switch = p.locator('main .flowTop input')
         visit('directory.html')
         assert not switch.is_checked() and len(keys()) == 36

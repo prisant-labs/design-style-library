@@ -15,6 +15,12 @@ Start with a feeling, a picture or a museum object. Find a design direction and 
 
 Switch views to carry your filters along. Values in one group are alternatives unless you require every mood. Each additional group narrows the search. **All images** counts a museum work and its corresponding study once, for 715 distinct pictures. A filter link includes search and exclusion terms. Saved and recent filters refer to the reader’s own browser.
 
+### From search to the first result
+
+In Explore, Directory, Moodboard, Catalog and the design index, press **↓** in the search field to focus the first result. You can also press **Tab** and choose **Skip to results**. If nothing matches, the shortcut takes you to a way to reset or broaden your search. Press **/** from a result to return to search.
+
+Choose **Go further** in Explore to follow a five-stop trail. **Back** restores your search, filters and position in the results. **Forward** reopens the same five stops. These recent visits stay in page memory and clear on reload.
+
 ### Infinite scroll
 
 Turn on **Infinite scroll** just above the first results or beside **Show more**. The next batch appears as you approach the end. The counter shows how much of the current list has loaded. Use **Pause** to keep what’s on the page and return to manual loading, or the up arrow to reach the filters. The switch starts off and stays in this browser when storage is available. It has no effect on shared links.
