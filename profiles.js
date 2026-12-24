@@ -303,7 +303,7 @@ const profiles=(()=>{
   const sections=[['top','Overview'],['make','Recreate'],['related','Related'],['play','Play']]
   const jumps=html(sections,([name,label])=>control('Jump',label,name))
   return '<div class="pfBar"><div class="pfBarInner"><div class="pfLeft">'+options+'<div class="pfJumps">'+jumps+'</div></div>'+
-   '<div class="pfUtils">'+extra+ib('close','close','Close profile')+'</div></div></div>'
+   '<div class="pfUtils">'+extra+ib('close','close','Close profile')+'</div></div>'+storageHint+'</div>'
  }
  function mark(){
   for(const c of $$('.pfCurrent',content))c.classList.remove('pfCurrent')
@@ -321,6 +321,7 @@ const profiles=(()=>{
   modal.className='pfPage'+(dock?' pfDock':'')
   modal.setAttribute('aria-label',g.name+' · Style profile')
   modal.innerHTML=top(g,extra)+specimen(g)
+  updateBookmarks(g.key)
   if(!modal.open){
    if(dock)modal.show()
    else modal.showModal()

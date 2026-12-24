@@ -263,7 +263,7 @@ const threeClues=(()=>{
     S.saved=uniq([...matches.map(({g})=>g.key),...S.saved])
     persist();header()
     for(const b of $$('#clues .bookmark'))b.outerHTML=saveButton(b.dataset.id)
-    return toast('Matches saved to your collection')
+    return saveFeedback('Matches saved to your collection','Matches added to collection')
   }
   render()
  })

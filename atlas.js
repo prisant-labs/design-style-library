@@ -427,7 +427,7 @@ const atlas=(()=>{
   atlasCopy:()=>copy(publicLink(fragment())),
   atlasSave:()=>{
    S.saved=uniq([...stops,...S.saved]);persist();header();preview()
-   toast('Five guides saved')
+   saveFeedback('Five guides saved','Added five guides')
   },
   atlasSheet:paper,
   atlasUse:key=>setMix(getMix(key)),

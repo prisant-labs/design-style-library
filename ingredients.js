@@ -264,7 +264,7 @@ const parts=(()=>{
    S.mixes.unshift(S.mix.slice())
    S.mixLocks.unshift(S.locks.slice())
   }else S.mixLocks[index]=S.locks.slice()
-  persist();header();toast('Mix and locks saved')
+  persist();header();saveFeedback('Mix and locks saved','Mix and locks added')
  }
  function preview(before=false){
   const {g,i,mix}=proposal

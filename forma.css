@@ -132,6 +132,12 @@ footer span{margin-right:auto}
 footer,footer a,footer button{font-size:13px}
 #status{position:fixed;pointer-events:none;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--ink);color:white;border-radius:10px;font-size:14px;z-index:20;box-shadow:0 5px 18px #0002}
 #status:empty{display:none}
+#storageNotice,.storageHint{font-size:14px;line-height:1.4;color:#672f0f;background:#fff1d9}
+#storageNotice{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:9px 14px;border-left:3px solid #b05721}
+#storageNotice :is(button,a){color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:34px}
+.storageHint{display:none}
+.visitOnly .pfBar .storageHint,.visitOnly .dialogbar:has(.bookmark)+.storageHint{display:block;padding:8px 16px}
+@media print{#storageNotice,.storageHint{display:none!important}}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:var(--paper);color:var(--ink);width:min(640px,94vw);max-width:96vw;max-height:93dvh;overscroll-behavior:contain;padding:0;border:none;border-radius:19px;box-shadow:0 30px 100px #16130a3d}
 dialog[open]{animation:arrive .16s ease-out}

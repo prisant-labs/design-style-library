@@ -145,12 +145,32 @@ function artView(g,cls=''){
 }
 const colorBands=pal=>'<span class="bands">'+html(pal,c=>'<i style="background:'+c+'"></i>')+'</span>'
 const palette=pal=>'<div class="palette">'+html(pal,c=>btn('color','<i style="background:'+c+'"></i>'+c.toUpperCase(),'color',c,'Copy '+c))+'</div>'
+let storageUnreadable=false,visitOnly=false
 function stateRead(){
- try{return JSON.parse(localStorage.getItem('forma.v1'))||{}}catch{return {}}
+ try{
+  const data=JSON.parse(localStorage.getItem('forma.v1'))||{}
+  if(typeof data!=='object'||Array.isArray(data)||['saved','history','mixes','compare'].some(k=>k in data&&!Array.isArray(data[k])))throw new Error('Unreadable collection')
+  return data
+ }catch{
+  // Protect the original when reading storage fails, even if writes still work.
+  storageUnreadable=visitOnly=true
+  return {}
+ }
 }
 const defaultMix=['news','synth','map']
 const S={saved:[],compare:[],mix:defaultMix.slice(),locks:[false,false,false],medium:'m',case:'Field guide',selected:0,custom:{title:'',subtitle:'',list:'',brief:''},mixes:[],small:false,history:[],...stateRead()}
-function persist(){try{localStorage.setItem('forma.v1',JSON.stringify(S))}catch{toast('Storage blocked. Changes last for this visit only.')}}
+function persist(){
+ const limited=visitOnly
+ if(!storageUnreadable){
+  try{localStorage.setItem('forma.v1',JSON.stringify(S));visitOnly=false}
+  catch{visitOnly=true}
+ }
+ if(visitOnly||limited)storageNotice()
+ return !visitOnly
+}
+function saveFeedback(confirmed,temporary){
+ toast(visitOnly?temporary+' · This visit only':confirmed)
+}
 function toast(txt){
  let n=$('#status')
  if(!n)return

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Keeping your collection
+
+- A persistent **This visit only** notice explains when browser storage fails. Export saved items and mixes before leaving, and keep project briefs separately.
+- Bookmark controls retain keyboard focus after saving. Find five announces whether a set was saved or will last just for this visit.
+
 ### Customize a brief without changing Mixer
 
 - Edit a title, records or notes from **View design brief**. The export keeps the selected style and format. Your current Mixer project stays intact.

@@ -10,10 +10,34 @@ const filterItems={
  Family:opt(uniq(guides.map(g=>g.family)))
 }
 const saved=k=>S.saved.includes(k)
-const saveButton=k=>ib('save','book',(saved(k)?'Unsave ':'Save ')+allName(k),k,'bookmark'+(saved(k)?' saved':''),saved(k))
+const bookmarkLabel=k=>(saved(k)?'Unsave ':'Save ')+allName(k)
+const saveButton=k=>ib('save','book',bookmarkLabel(k),k,'bookmark'+(saved(k)?' saved':''),saved(k))
 const cmpButton=k=>ib('compare',S.compare.includes(k)?'check':'compare',(S.compare.includes(k)?'Remove from comparison · ':'Compare ')+allName(k),k,'cmp')
 const holdIcon=()=>icon('trail')
+function storageNotice(){
+ document.body.classList.toggle('visitOnly',visitOnly)
+ let bar=$('#storageNotice')
+ const setState=$('[data-set-state]')
+ if(setState)setState.textContent=visitOnly?'Set added · This visit only':'Set saved'
+ if(!visitOnly){bar?.remove();return}
+ if(!bar){
+  bar=document.createElement('div')
+  bar.id='storageNotice'
+  bar.className='wrap'
+  bar.setAttribute('role','status')
+  $('header').after(bar)
+ }
+ const reason=storageUnreadable?'Previous saves could not be read.':'Browser storage is unavailable.'
+ let take=''
+ if(page!=='saved'&&(S.saved.length||S.mixes.length)){
+  take=S.saved.some(k=>!item(k))?route('saved','Open Saved to export'):btn('backup','Export collection')
+ }
+ const message='<div><strong>This visit only.</strong> '+reason+' Export picks and mixes before leaving. Keep briefs separately.</div>'+take
+ if(bar.innerHTML!==message)bar.innerHTML=message
+}
+const storageHint='<div class="storageHint">This visit only. Export your collection from Saved before leaving.</div>'
 function header(){
+ if(visitOnly)storageNotice()
  pictureFinder.followPage()
  orientation.render(page)
  if(page==='library')return library.header()
@@ -100,7 +124,7 @@ function savedPage(){
  ${list.some(g=>!g.group)?'<h2>Visuals</h2>'+grid(list.filter(g=>!g.group)):''}
  ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}
  ${pending?research.wait():''}
- ${!pending&&!list.length&&!S.mixes.length?'<div class="empty">'+icon('book')+'<h2>Start a collection</h2><p>Bookmark a style, a museum work or an index entry. Your picks stay in this browser.</p>'+route('explore','Explore styles','black')+'</div>':''}
+ ${!pending&&!list.length&&!S.mixes.length?'<div class="empty">'+icon('book')+`<h2>Start a collection</h2><p>Bookmark a style, a museum work or an index entry. ${visitOnly?'Your picks last for this visit only.':'Your picks stay in this browser.'}</p>`+route('explore','Explore styles','black')+'</div>':''}
  ${S.history.length?'<h2>Recently viewed</h2>'+grid(S.history.map(item).filter(g=>g&&!g.group).slice(0,8)):''}`
 }
 
@@ -143,7 +167,7 @@ function show(title,body,cls='',extra=''){
  if($('#status',modal))document.body.append($('#status'))
  extra=profiles.child(cls)+extra
  modal.className=cls
- modal.innerHTML=`<div class="dialogbar"><h2 id="dialog-title">${e(title)}</h2><div class="line">${extra}${ib('close','close','Close')}</div></div><div class="inside">${body}</div>`
+ modal.innerHTML=`<div class="dialogbar"><h2 id="dialog-title">${e(title)}</h2><div class="line">${extra}${ib('close','close','Close')}</div></div>${storageHint}<div class="inside">${body}</div>`
  if(!modal.open){restoring=document.activeElement;modal.showModal()}
  modal.scrollTop=0
  $('[data-act="close"]',modal).focus({preventScroll:true})
@@ -391,11 +415,28 @@ function reset(v=''){q=v;filters={};limit=32;section='guides';shuffled=null;refG
 function setMix(mx){
  parts.update(mx);persist();go('mixer')
 }
+function updateBookmarks(k){
+ for(const b of $$('button[data-id="'+k+'"].bookmark')){
+  b.classList.toggle('saved',saved(k))
+  b.title=bookmarkLabel(k)
+  b.setAttribute('aria-label',b.title)
+  b.innerHTML=icon('book',saved(k))
+ }
+}
 function refreshMarks(k){
+ const focus=document.activeElement
+ const bookmarks=$$('.bookmark',content)
+ const index=bookmarks.indexOf(focus)
  persist();header()
  if(page==='library')library.updateMarks()
  if(page==='saved'||page==='compare')draw()
- $$('button[data-id="'+k+'"].bookmark').forEach(b=>b.outerHTML=saveButton(k))
+ updateBookmarks(k)
+ if(index>=0&&!focus.isConnected){
+  const list=$$('.bookmark',content)
+  const next=list.find(b=>b.dataset.id===k)||list[Math.min(index,list.length-1)]||content
+  next.focus({preventScroll:true})
+  next.scrollIntoView({block:'nearest'})
+ }
  $$('button[data-id="'+k+'"].cmp').forEach(b=>b.outerHTML=cmpButton(k))
 }
 function step(delta){
@@ -411,7 +452,8 @@ const actions={
  picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{if(!pictureFinder.inspect(key,button))paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
-  refreshMarks(k);toast(saved(k)?'Saved to your collection':'Removed from saved')
+  refreshMarks(k)
+  saveFeedback(saved(k)?'Saved to your collection':'Removed from saved',saved(k)?'Added to collection':'Removed from collection')
  },
  color:copy,
  compare:k=>{
@@ -448,7 +490,7 @@ const actions={
  curated:i=>{let [title,sub,keys,notes]=editorial[+i];trail={title,notes,steps:keys.split(' ').map(item)};go('trails')},
  trailsHome:()=>{trail=null;go('trails')},
  newTrail:()=>journey(trail.steps[0],trail.hold),
- saveTrail:()=>{S.saved=uniq([...trail.steps.map(x=>x.key),...S.saved]);persist();draw();toast('Trail saved as five styles')},
+ saveTrail:()=>{S.saved=uniq([...trail.steps.map(x=>x.key),...S.saved]);persist();draw();saveFeedback('Trail saved as five styles','Added five styles')},
  trailCompare:()=>{S.compare=[0,2,4].map(i=>trail.steps[i].key);persist();go('compare')},
  trailRecipe:()=>setMix([0,2,4].map(i=>trail.steps[i].key)),
  affinity,remix:k=>{

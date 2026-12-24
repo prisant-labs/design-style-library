@@ -379,7 +379,7 @@ const library=(()=>{
   const line=n===5?families+' '+(families===1?'family':'families')+(matches.length>5?' · Keep a favorite and change the rest.':' · All matches shown.'):'All your filters are still in place.'
   return '<div class="fiveHead"><div role="status"><h2>'+title+'</h2><p>'+line+'</p></div><div class="fiveButtons">'+
    (n===5&&list.every(g=>!g.image)?route('atlas/color/'+list[0].key+'/'+list.map(g=>g.key).join(','),icon('trail')+'Map five','outline'):'')+
-   (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+'Save set','outline'):n?'<small>Set saved</small>':'')+
+   (n&&list.some(g=>!saved(g.key))?command('saveFive',icon('book')+'Save set','outline'):n?'<small data-set-state tabindex="-1">'+(visitOnly?'Set added · This visit only':'Set saved')+'</small>':'')+
    (matches.length>5&&held.length<5?command('again',icon('shuffle')+(held.length?'Replace rest':'Another five'),'black'):'')+
    '</div></div>'+adjustment(alternatives)
  }
@@ -525,7 +525,7 @@ const library=(()=>{
   $('.lSpecimen').outerHTML=preview(item(key))
  }
  function shelves(){
-  show('Saved searches',`<p>Keep these filters in this browser and reopen them in any library view.</p>
+  show('Saved searches',`<p>${visitOnly?'These filters stay in this tab until reload.':'Keep these filters in this browser and reopen them in any library view.'}</p>
   <form id="libSave"><input name="title" aria-label="Search name" required maxlength="60" placeholder="Name this search"><button class="black">Save search</button></form>
   <div class="lBookmarks">${html(S.searches||[],(v,i)=>'<div>'+command('restore',e(v.name)+' '+icon('arrow'),'text',i)+mini('forget','close','Remove '+v.name,i)+'</div>')}</div>`)
   $('#libSave').onsubmit=event=>{
@@ -533,7 +533,7 @@ const library=(()=>{
    const name=new FormData(event.target).get('title').trim()
    if(!name)return
    S.searches=[{name,params:encode()},...(S.searches||[]).filter(v=>v.name!==name)]
-   persist();hide();toast('Search saved')
+   persist();hide();saveFeedback('Search saved','Search added')
   }
   $('#libSave input').focus()
  }
@@ -568,6 +568,11 @@ const library=(()=>{
    target='relax'
   }
   change(action==='five')
+  if(action==='saveFive'){
+   saveFeedback('Set saved','Set added')
+   const note=$('[data-set-state]')
+   if(note){note.focus({preventScroll:true});return}
+  }
   const controls=$$('[data-lib="'+target+'"]')
   const next=controls.find(b=>b.dataset.value===value)||controls[0]||$('[data-lib=five]')
   next?.focus({preventScroll:true})

@@ -172,7 +172,7 @@ const driftActions={
  endpoint:openEndpoint,setEndpoint:k=>choice==='from'?driftRoute(k,driftTo):driftRoute(driftFrom,k),
  leaveBridge:()=>driftRoute(driftFrom),moreDrift:()=>{const n=driftLimit;driftLimit+=18;draw();$$('.driftTile')[n]?.focus({preventScroll:true})},
  copyDrift:()=>copy(publicLink(location.hash)),mixCross:()=>setMix(bridgeRecipe(crossfade(item(driftFrom),item(driftTo),lens))),
- saveCross:()=>{S.saved=uniq([...crossfade(item(driftFrom),item(driftTo),lens).map(g=>g.key),...S.saved]);persist();draw();toast('Five pictures saved')},
+ saveCross:()=>{S.saved=uniq([...crossfade(item(driftFrom),item(driftTo),lens).map(g=>g.key),...S.saved]);persist();draw();saveFeedback('Five pictures saved','Added five pictures')},
  tryBridge:()=>driftRoute('swan','y2k','balance')
 }
 document.addEventListener('input',ev=>{if(ev.target.id==='endpointSearch')endpointOptions(ev.target.value)})
