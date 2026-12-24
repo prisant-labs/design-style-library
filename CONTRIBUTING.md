@@ -42,6 +42,8 @@ For [Poster Bench](catalog/README.md#poster-bench) run `python tests/composition
 
 For [Night Archive](catalog/README.md#night-archive) run `python tests/drawers.py`. Check a museum link, a dimly lit selection and a partial drawer. Inspect both `_local/verification/drawer-index.pdf` and `_local/verification/drawer-register.pdf`. Keep catalog order and project order separate.
 
+For gallery changes, [review the contact sheet](catalog/README.md#review-a-gallery-before-publishing) and record the checked images and evidence. Verify the staged register with `python tools/gallery_intake.py`.
+
 For cover loading, run `python tests/grid_covers.py`. Check initial requests, keyboard jumps to the last card, quick search changes, printing and fallback without an observer.
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.

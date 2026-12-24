@@ -26,6 +26,8 @@ def main():
     for script in sorted(ROOT.glob("*.js")):
         run("node", "--check", script.name)
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
+    run(sys.executable, "-X", "utf8", "tools/gallery_intake.py")
+    run(sys.executable, "-X", "utf8", "tests/gallery_intake_check.py")
     for name in ("check", "storage", "saved_compare", "portable_saves", "portable_credits", "search", "result_paths", "disciplines", "layouts", "directories", "five", "five_brief", "clues", "ingredients", "drift", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "projects", "orientation", "objects", "frames", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "grid_covers", "vessels", "finder", "values", "profiles", "strips", "keyboard_journey", "transfers", "examples", "guided_examples", "worked_examples"):
         run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
     run(sys.executable, "-X", "utf8", "-u", "tests/illustrations.py")

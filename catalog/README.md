@@ -76,6 +76,14 @@ If a picture uses dense high-contrast patterns, check the Op Art examples in [pr
 
 Put five distinct landscape WebPs in [assets/examples](../assets/examples) at `<guide-key>/<key>.webp` with a 3:2 aspect ratio. Keep these keys stable for public links such as [the Art Deco near miss](../index.html#style/art-deco/example-miss). Run `node build.js`, then `python tests/catalog.py` and `python tests/examples.py`. Run `node tools/example-proof.cjs` for an offline contact sheet in `_local/verification/example-review.html`. Hide labels for a thumbnail pass. Reveal the notes to check the alt text, credit and rights. Expand **Check alignment** and move the divider with the arrow keys. Compare the last pair at phone width and full size. Confirm the same details line up, each caption describes the final picture and every displayed credit and reuse notice is correct.
 
+### Review a gallery before publishing
+
+Run `python tools/gallery_intake.py --preview` after building. Open `_local/verification/gallery-intake/index.html` offline and jump to a changed guide. Check its pictures at phone size and open the full-size files. Match every title, caption, description and credit to the visible picture. Check small lettering and numbers, especially when only one feature changes. Keep the uncropped master outside the public directory.
+
+The preview joins the authoring records into a private `inventory.json`. A picture has one stable ID made from its guide key and role. The inventory includes a content hash, dimensions, credit, reuse note, alteration and focus boxes in percent. A full frame is the default. Linked records keep their source terms and direct URLs. Different references to the same source are grouped together. A link grants no permission to copy a picture. Resolve uncertain rights or keep the reference link-only.
+
+After review, run `python tools/gallery_intake.py --record` and inspect the diff of [gallery-review.json](gallery-review.json). A record binds the review date to both the actual file and its description. A changed file, caption, focus box or source requires a new preview. Unchanged entries keep their dates. Use `python tools/gallery_intake.py` for a read-only check and `python tests/gallery_intake_check.py` for rejection cases. The register covers the five-picture galleries and their linked evidence. The checks verify identity and completeness. They cannot certify ownership, historical accuracy or visitor comprehension.
+
 ### Reading and comparing an example
 
 For a reviewed teaching set, add one record under its guide key in [example-details.json](example-details.json). Regenerate with `node build.js`. The detail record travels with those five captions. The optional [interactive drawings](../controlled-studies.js) load only when a comparison is opened.

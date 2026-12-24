@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### More pictures to compare
+
+- Five examples each for 21 more guides. Follow a disappearing path in Pointillism, isolate one gold detail in Grisaille with Gold, or clear an interval in a Rinpa Folding Screen.
+- The print, interface, instrument and chart studies include readable alternatives. The pictured controls are still illustrations. The charts use invented data.
+- A new offline review sheet and file checks help keep gallery pictures, captions and credits together.
+
 ### Try one brief across five styles
 
 - Choose **Try one brief** on a Styles shortlist in Find five. Compare the same words and picture across layouts, lock a palette and take up to three finalists to Compare.

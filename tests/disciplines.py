@@ -270,8 +270,11 @@ def run():
         check_results({
             'swiss-style', 'map', 'riso', 'luggage-label', 'news', 'zine', 'new-wave-typo',
             'op-art', 'seed-packet', 'isotype', 'blue', 'topo', 'teletext', 'cabinet',
-            'library-checkout', 'matchbox-label',
+            'library-checkout', 'matchbox-label', 'sachplakat', 'apothecary', 'wood-type-broadside',
+            'press', 'mag', 'menu', 'punch-card', 'geological-section', 'planisphere',
         })
+        visit(view, library_url(Discipline='Painting', Features='Five examples'))
+        check_results({'pointillism', 'grisaille-gold', 'rinpa'})
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
         check_results({'y2k', 'natural', 'art-deco'})
         visit(view, library_url(Discipline='Painting', Features='Value studio'))

@@ -1937,5 +1937,791 @@
         "alt": "The same seven-peg rail with the bag moved to the middle. Clear strips of wall separate it from the basket and spoon."
       }
     ]
+  },
+  "sachplakat": {
+    "rule": "Give one object the space. Pair a short word with a shape that shows how the object works.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A curl at the blade",
+        "caption": "Cover SHARP and follow the shaving in from the left. Its curl points to the blade above the dark pencil opening.",
+        "alt": "A red pencil sharpener and one curling shaving fill a deep green poster beneath the cream word SHARP."
+      },
+      {
+        "key": "variation",
+        "title": "A hook in the rain",
+        "caption": "Trace the cream hook back up to the canopy. The short word DRY fits into the space under its left edge.",
+        "alt": "A tilted umbrella with navy, cream and gold panels opens over the word DRY on a red field."
+      },
+      {
+        "key": "transfer",
+        "title": "A key on a tag",
+        "caption": "The ring and the notches are enough to name the key. The little hole at the top belongs to the tag itself.",
+        "alt": "A cord runs through a navy tag marked KEY. A cream key angles down to the right, with a round hole and a stepped tip."
+      },
+      {
+        "key": "miss",
+        "title": "Five pairs to follow",
+        "caption": "Count the small pairs that touch the big pair. Their blades and loops interrupt the outline you need to follow.",
+        "alt": "The word SNIP sits above one large pair of red-handled scissors and four smaller pairs on dark blue."
+      },
+      {
+        "key": "repair",
+        "title": "Room for the blades",
+        "caption": "Remove the four small pairs. The word and the large scissors stay in place. Trace either blade straight to its handle.",
+        "alt": "The same SNIP poster shows a single pair of open scissors. Blue surrounds both cream blades and both red loops."
+      }
+    ]
+  },
+  "apothecary": {
+    "rule": "Set an emblem between two leafy sprays. Keep the name clear and separate the smaller description with a thick rule and a thin one.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A moon on a string",
+        "caption": "Follow the cord to the punched hole. The crescent sits just below it. Two rules separate the name from the contents.",
+        "alt": "A cream tag hangs against an amber jar of paper clips. A red crescent and stars sit between leafy sprays above Moon and PAPER CLIPS."
+      },
+      {
+        "key": "variation",
+        "title": "A seal for the letter packet",
+        "caption": "Find the feather on the band, then on the round seal. The little mark still works without the name.",
+        "alt": "A cream Quill label marked LETTER PAPER wraps across a dark band on a red envelope. A feather also appears on the loose red seal."
+      },
+      {
+        "key": "transfer",
+        "title": "A bookplate for a cover",
+        "caption": "Read the tower first, then the name. Even the stars on the cloth stay clear of the lettering on the paper.",
+        "alt": "A dark cloth sketchbook has a framed cream label with a red chess rook above Rook and SKETCH BOOK. A red pencil lies beside it."
+      },
+      {
+        "key": "miss",
+        "title": "Two suns in the drawer",
+        "caption": "Cover the numbers. The two suns leave no way to tell the middle packet from the one on its right by the label alone.",
+        "alt": "Three numbered packets of Folio note paper have the same frame. The first shows a sprig. Both the second and third show a sun."
+      },
+      {
+        "key": "repair",
+        "title": "The second packet gets a moon",
+        "caption": "Cover the numbers again. The crescent on the second packet has an open side that the solid sun lacks. Every word stays put.",
+        "alt": "The three Folio packets now have a sprig, a crescent with stars and a sun, in that order. The center packet is numbered 02."
+      }
+    ]
+  },
+  "wood-type-broadside": {
+    "rule": "Give each line the same width. Broaden the letters in short words and keep the openings clear as the words get longer.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Four, six and eight",
+        "caption": "Follow the left edge from BOOK to MARKET to SATURDAY. The letters get narrower as each line takes on two more.",
+        "alt": "A cream notice reads AT THE RIVER HALL, BOOK MARKET SATURDAY and DOORS AT TEN. The three large words share two straight edges."
+      },
+      {
+        "key": "variation",
+        "title": "A parade in the middle",
+        "caption": "The cream letters in PARADE sit inside a red band. Compare the broad O above them with the narrow B below.",
+        "alt": "A folded poster pinned to a plank reads TOWN SQUARE, SNOW PARADE DECEMBER and LANTERNS AT SIX. Snowflakes flank the small heading."
+      },
+      {
+        "key": "transfer",
+        "title": "Above the shopfront",
+        "caption": "Follow the sides of the hanging sign. OPEN needs only four broad letters to span the width of the eight in WORKSHOP.",
+        "alt": "A navy sign hangs from two chains. OPEN and WORKSHOP appear in cream above and below REPAIR in gold."
+      },
+      {
+        "key": "miss",
+        "title": "A short middle line",
+        "caption": "Compare the empty strips on either side of MARKET with the lines above and below it. The block pulls inward in the middle.",
+        "alt": "A park notice reads PARK, MARKET, SATURDAY and EAST GATE. The centered red word MARKET leaves wide gaps at both sides."
+      },
+      {
+        "key": "repair",
+        "title": "One measure for three words",
+        "caption": "Widen MARKET to meet both edges without making it taller. Check the small opening inside the R.",
+        "alt": "The red word MARKET now reaches the same left and right edges as PARK and SATURDAY. EAST GATE stays below."
+      }
+    ]
+  },
+  "radar": {
+    "rule": "Keep the sample time, its age and the displayed clock together. Give a colored status light a word that explains it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A name beside the sweep",
+        "caption": "Follow the thin amber line from the bracketed mark to KITE. The sample time is five seconds behind the clock. The word HELD explains why the picture stands still.",
+        "alt": "An invented Orbit Room screen shows three marks inside a circular sweep. KITE has an amber bracket. The times are 18:42:10 and 18:42:15, with age 05 s."
+      },
+      {
+        "key": "variation",
+        "title": "A held view of an orbit",
+        "caption": "Read FRAME 17 beside the drawing. The two times are two minutes and thirty seconds apart. The age field gives the same gap as 150 seconds.",
+        "alt": "A satellite sits on a cyan orbital path beside an invented amber planet. A side panel says HELD and shows a sample at 09:08:00, age 150 s and a clock at 09:10:30."
+      },
+      {
+        "key": "transfer",
+        "title": "The reef room",
+        "caption": "Count the two fish in the round window, then find the same number in the panel. Keeping the time below the count leaves room for the drawing.",
+        "alt": "A fictional exhibit shows two fish behind a brass porthole. The display reads 02 FISH and HELD. A sample at 14:20:45 is 15 seconds old at 14:21:00."
+      },
+      {
+        "key": "miss",
+        "title": "A light without a word",
+        "caption": "The sample is 90 seconds old. Can the amber light alone tell you what the display thinks of that delay?",
+        "alt": "A simulated Station Six panel shows a dim sweep beside an amber dot under FEED STATUS. The sample is at 12:04:00 and the clock reads 12:05:30."
+      },
+      {
+        "key": "repair",
+        "title": "The same light, now named",
+        "caption": "STALE gives the dot a meaning on this fictional screen. The sweep and both times stay in their original positions.",
+        "alt": "The Station Six panel now reads STALE beside the amber dot. The displayed sample age is still 90 seconds."
+      }
+    ]
+  },
+  "oscilloscope": {
+    "rule": "Put dashed lines through matching points on successive cycles. Label the time between them and keep the grid quieter than the trace.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Four spaces between the lines",
+        "caption": "Both dashed lines meet the rising side of the wave at the same height. Four spaces at two milliseconds each give the labeled interval of eight milliseconds.",
+        "alt": "A simulated bench display shows a bright green wave crossed by two dashed cyan lines. The label between them reads 8 ms. The scale is 2 ms/div."
+      },
+      {
+        "key": "variation",
+        "title": "A pulse in a pocket case",
+        "caption": "Find the two steep rises under the dashed lines. The gap now covers three divisions and each division stands for one millisecond.",
+        "alt": "A yellow handheld display shows an invented amber pulse with two marked rising edges, 3 ms apart at 1 ms/div."
+      },
+      {
+        "key": "transfer",
+        "title": "Two waves in the theater",
+        "caption": "Follow A and B from left to right. Their crests line up, so the same two dashed lines can mark a complete cycle on both.",
+        "alt": "A theater screen shows simulated green and cyan waves labeled A and B. The dashed lines span 8 ms at 2 ms/div above rows of empty seats."
+      },
+      {
+        "key": "miss",
+        "title": "When the grid competes",
+        "caption": "Watch the thin dashed lines where they meet the grid. Bright solid lines of nearly the same weight make the two markers harder to pick out.",
+        "alt": "A simulated Trace A display has a bright grid and a green wave. Cyan dashed lines enclose four spaces labeled 8 ms, with a scale of 2 ms/div."
+      },
+      {
+        "key": "repair",
+        "title": "The grid recedes",
+        "caption": "Only the grid gets dimmer. The two markers still cut the same rising slopes, and the four divisions between them remain visible.",
+        "alt": "The same wave and dashed lines stand out against a fainter grid. The interval remains 8 ms at 2 ms/div."
+      }
+    ]
+  },
+  "epaper": {
+    "rule": "Use a dark shape for a saved place and an explicit page count for progress. Keep the illustration’s texture away from the type.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A quiet crossing",
+        "caption": "Follow the broken marks across the water. They stop before the prose begins. The black bookmark sits at the top and the progress line is one quarter full.",
+        "alt": "A page drawn in four grays and titled A quiet crossing shows a ferry between hills. The text describes the last ferry turning east and a lamp blinking on the far bank. Page 12 of 48 is marked."
+      },
+      {
+        "key": "variation",
+        "title": "The same place in larger type",
+        "caption": "The body type grows by a third. Two lines become four. The words, the solid bookmark and page 12 of 48 stay the same.",
+        "alt": "A dark-framed reader shows the text of A quiet crossing in four large lines. The page number and filled bookmark repeat the illustrated page."
+      },
+      {
+        "key": "transfer",
+        "title": "An owl beside the text",
+        "caption": "The feather marks stay inside the illustration. Find the black bookmark above the text and the short progress line below it.",
+        "alt": "An illustrated field notebook shows an owl on the left. Owl watch reads “At dusk, a face appeared between the pines.” A black bookmark marks page 3 of 12."
+      },
+      {
+        "key": "miss",
+        "title": "A mark that almost disappears",
+        "caption": "Look at the upper right corner. The pale outline is hard to see against the page. The half-filled line below still tells you how far you have read.",
+        "alt": "A page titled The lantern shows a lighthouse and two gulls. A faint bookmark outline sits at the upper right. The page count is 18 of 36."
+      },
+      {
+        "key": "repair",
+        "title": "A solid bookmark",
+        "caption": "Fill the same outline with the darkest gray. The saved place now has a clear shape without changing the picture or the progress line.",
+        "alt": "The same lighthouse page has a dark, notched bookmark at the upper right. The words and the page count of 18 of 36 remain unchanged."
+      }
+    ]
+  },
+  "pointillism": {
+    "rule": "Step back from the marks. Group light colors along the path and let cooler, darker marks gather on either side.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Morning on the towpath",
+        "caption": "Look at the shadows across the path. Blue and purple marks run between the sunlit patches, but the path still reads as one pale ribbon.",
+        "alt": "A red sailboat is tied beside a river path. Dots of blue, violet and yellow form the water, trees and streaks of light.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Light among lemons",
+        "caption": "Compare the cool marks under the bowl with the warm marks on the fruit. Marks of similar size can make both a shadow and a highlight.",
+        "alt": "A blue bowl holds two lemons. A third sits beside it on a checked cloth in a pattern of small, distinct colored marks.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A path on water",
+        "caption": "Follow the pale reflection to the rowboat, then read the title. The separate navy strip lets the small marks stop before the letters begin.",
+        "alt": "A cloth book titled Night Row. A little white boat rests below a trail of gold and ivory dots on dark blue water.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A path lost in the rows",
+        "caption": "Try to trace the bend from the bottom edge. The violet marks in the path are almost as dark as the rows beside it.",
+        "alt": "A dotted sunset above a dark grove and purple fields. A winding violet track blends into the rows."
+      },
+      {
+        "key": "repair",
+        "title": "A lighter mix",
+        "caption": "Follow the curve toward the sun. Only the colors of the marks inside the path have changed. The trees, rows and dot size stay put.",
+        "alt": "The same field of dots, with yellow and peach marks now tracing a bright winding path between the purple rows."
+      }
+    ]
+  },
+  "grisaille-gold": {
+    "rule": "Build volume with light and dark grays. Reserve simulated gold for the small detail you want the eye to find.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A thread along the lip",
+        "caption": "Follow the gold around the opening. Across the rest of the shell, gray ridges catch enough light to describe the spiral.",
+        "alt": "A gray shell on draped cloth. A fine gold line follows the scalloped rim of the dark opening.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "One point of light",
+        "caption": "Find the gold bead at the top. The large white reflection on the body gives the pot its curve without another touch of color.",
+        "alt": "A tall gray pot, dark handle and small cup on a shelf. Only the round knob on the lid is gold.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "An acorn on a box",
+        "caption": "Look for the small cap just beneath the leaves. The gray shading makes the twig look raised, leaving the single gold patch to identify the acorn.",
+        "alt": "A pencil box with an oak twig drawn on its lid. Two gray leaves frame an acorn with a patterned gold cap.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Too many bands",
+        "caption": "Try to find the central gold lozenge. The rim, handles, bands and foot draw attention with the same metallic color.",
+        "alt": "A gray urn with curved handles, several gold rings and a row of pointed ornaments. The middle ornament is gold."
+      },
+      {
+        "key": "repair",
+        "title": "One gold lozenge",
+        "caption": "Look along the nine ornaments. The gold in the middle is unchanged. All the surrounding trim now takes its color from the gray vessel.",
+        "alt": "The same two-handled urn with gray rings and handles. A single gold shape stands out at the center."
+      }
+    ]
+  },
+  "rinpa": {
+    "rule": "Place a cluster of plants across several folds. Leave a wide interval of gold before a small echo of the motif. These are contemporary studies.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "One distant twig",
+        "caption": "Follow the flowering branch from the left until it runs out. The distance to the small twig at the lower right is part of the composition.",
+        "alt": "A six-panel gold screen with white blossoms on dark branches across the left half. A small twig appears across a wide gap.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "A narrowing stream",
+        "caption": "Trace the blue curves below the red leaves. The water narrows to a thread as the open gold area grows.",
+        "alt": "Red maple leaves hang above a winding blue stream. A few loose leaves at the far right balance the dense left side of a gold screen.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A screen in miniature",
+        "caption": "Count the bare folds between the tall irises and the single flower. The same spacing decision works on a small accordion card.",
+        "alt": "A standing folded gold card on a dark surface. Blue irises fill the left end, with one smaller bloom at the right.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A second canopy",
+        "caption": "Compare the weight of the two upper corners. Another mass of flowers fills the right side above the little hanging spray.",
+        "alt": "A flat six-panel design with two canopies of purple flowers meeting near the top. A single small cluster hangs at lower right."
+      },
+      {
+        "key": "repair",
+        "title": "A longer interval",
+        "caption": "Cover the upper right of the first version, then switch back. Removing that canopy leaves a long diagonal of gold before the last spray.",
+        "alt": "The same gold panels with the upper right canopy removed. Purple flowers hang at the upper left and a small spray remains at lower right."
+      }
+    ]
+  },
+  "os": {
+    "rule": "Give the front window the strongest title bar. Leave the selected item marked in the drawer behind it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A kite in two places",
+        "caption": "Find the small kite in the drawer and its large preview. The check tells you which file is open. The darker title bar tells you which window is in front.",
+        "alt": "A gray Sky drawer lists Petal, Kite and Leaf. Kite has a check. A blue-titled window in front shows a red and yellow kite against clouds."
+      },
+      {
+        "key": "variation",
+        "title": "A shelf of stones",
+        "caption": "The raised frame surrounds the whole shelf. A thin border and a check pick out just one stone inside it.",
+        "alt": "A beveled Stone shelf window shows three cut stones named Iris, Ember and Fern. A check and a pale panel mark Ember in the middle."
+      },
+      {
+        "key": "transfer",
+        "title": "A ticket at the counter",
+        "caption": "Follow the checked row to the picture beside it and the slip below the screen. The label Tram survives the move from a file pane to a kiosk.",
+        "alt": "A yellow and red ticket machine has a gray window listing Tram and Ferry. Tram is checked. An orange tram appears in the preview and on a printed ticket."
+      },
+      {
+        "key": "miss",
+        "title": "The drawer loses its place",
+        "caption": "The front window names the moth. Back in the file list, all three rows look alike. There is no selection mark to return to.",
+        "alt": "A Moth window overlaps a Print room drawer. An orange moth fills the preview. None of the Petal, Moth or Leaf rows is marked."
+      },
+      {
+        "key": "repair",
+        "title": "A check stays behind",
+        "caption": "A blue border and checked square now mark Moth in the drawer. The preview and both title bars stay in place.",
+        "alt": "The same Print room drawer now has a pale blue strip with a check beside Moth. Its orange moth preview is unchanged."
+      }
+    ]
+  },
+  "web1": {
+    "rule": "Frame a short list of underlined links. Mark a visit with a word and name the destination of each picture badge.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The comet’s destination",
+        "caption": "Sky atlas sits under the pixel comet. The word VISITED belongs to Sky diary across the page, where Home is also easy to find.",
+        "alt": "A starry Comet Club page has links for Home, Sky diary, Badge swap and Sky atlas. VISITED is printed below Sky diary. A pixel comet fills the right frame."
+      },
+      {
+        "key": "variation",
+        "title": "A clearing on the page",
+        "caption": "Three mushrooms share a single frame. The destination names form a line below the picture, with Home at the left.",
+        "alt": "A green Moss pages panel shows three red pixel mushrooms over underlined links named Home, Fungus guide and Fall notes."
+      },
+      {
+        "key": "transfer",
+        "title": "A tide pool in a tablet",
+        "caption": "A cream frame moves the star field onto a handheld screen. Fish index sits under its picture. Harbor map and Home have a separate column.",
+        "alt": "A cream tablet against orange stripes shows Tide pages. A yellow pixel fish sits above Fish index. Harbor map and Home appear to the right."
+      },
+      {
+        "key": "miss",
+        "title": "A badge with no address",
+        "caption": "The moon could be decoration or another destination. The underline under Star mail gives the neighboring text a clearer job.",
+        "alt": "On a Moon post page, Home and Star mail are underlined and Star mail is marked VISITED. The crescent and star on the right have no label."
+      },
+      {
+        "key": "repair",
+        "title": "A name for the moon",
+        "caption": "The words Moon diary now give the badge a destination. The crescent, the visit marker and the Home link stay still.",
+        "alt": "The same Moon post page now has an underlined Moon diary label below the yellow crescent and pink star."
+      }
+    ]
+  },
+  "raw": {
+    "rule": "Let heading size, reading order and ordinary underlines do the work. A link should still name its destination when read on its own.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A small table of contents",
+        "caption": "The first link and the heading below the rule both say Main hall. Roof garden carries a written visit marker as well as a color change.",
+        "alt": "A plain white River Hall page lists Main hall, Roof garden and Reading room. Roof garden says visited. The first section begins under a thin rule."
+      },
+      {
+        "key": "variation",
+        "title": "Two voices in a transcript",
+        "caption": "Follow the bold speakers down the left side. The second line of the Wind’s reply starts under its first word. Scene links sit below the exchange.",
+        "alt": "A page titled The paper sea shows Scene two. Boat asks who folded the waves. Wind answers that the same hands folded the boat. Scene one is marked visited."
+      },
+      {
+        "key": "transfer",
+        "title": "The program on paper",
+        "caption": "The title, times and events still make sense on a sheet without interactive links. Each bold time starts its own row.",
+        "alt": "A printed Hall program beside a pencil lists a puppet show at 10 am, a book swap at noon and paper boats at 3 pm."
+      },
+      {
+        "key": "miss",
+        "title": "Three links called Notes",
+        "caption": "Read just the underlined words. Even with the second part marked visited, its subject is missing.",
+        "alt": "A Reading list page has three rows labeled Part 1, Part 2 and Part 3. Each link says Notes. The second is marked visited."
+      },
+      {
+        "key": "repair",
+        "title": "Three different subjects",
+        "caption": "Paper boats, Puppet shows and Stage lights identify the destinations. The parts, visit marker and return link keep their positions.",
+        "alt": "The same Reading list now links to Paper boats, Puppet shows and Stage lights. Puppet shows is marked visited. All collections remains below."
+      }
+    ]
+  },
+  "material-design": {
+    "rule": "Put a pending decision on its own surface. Use one check to show the choice and one filled pill for the main action.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A visit above the garden",
+        "caption": "The flower image disappears behind the pale sheet. The check belongs to Sun room. The dark Save shape marks the pending action.",
+        "alt": "A lavender Paper garden screen shows a sheet reading “Save this visit?” over a flower illustration. Sun room has a check. Cancel is plain text and Save is a purple pill."
+      },
+      {
+        "key": "variation",
+        "title": "A route on a phone",
+        "caption": "The check sits inside the River bend row. The darker Add route pill has its own space underneath, clear of the plane illustration.",
+        "alt": "A phone titled Glider routes shows a paper plane above a checked River bend row and a dark teal Add route button."
+      },
+      {
+        "key": "transfer",
+        "title": "A choice at the gallery",
+        "caption": "A check sets Sun hall apart from the empty ring beside Sky hall. The small slip below the kiosk repeats the sun shape.",
+        "alt": "A yellow Light gallery kiosk shows a stylized sun, a selected Sun hall row, a Sky hall option and a red One ticket pill. A slip marked Sun appears below."
+      },
+      {
+        "key": "miss",
+        "title": "A pattern behind the question",
+        "caption": "Petals and stars show through the decision sheet. Their edges cross the question and make Cancel hard to distinguish.",
+        "alt": "A Pattern desk screen asks “Save pattern?” on a translucent panel. Pink petals is checked. The background shows through the words and Cancel."
+      },
+      {
+        "key": "repair",
+        "title": "An opaque place to decide",
+        "caption": "Only the sheet becomes opaque. The question, the checked pattern and the two actions stay put. The overlap remains clear without a shadow.",
+        "alt": "The same Pattern desk screen now has a solid pale panel. The question, the checked Pink petals row and both actions are clear of the pattern."
+      }
+    ]
+  },
+  "soft": {
+    "rule": "Pair a light upper edge with a darker lower edge. A firm outline, a label and a focus mark can carry information the shadows lose.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A raised knob inside a recess",
+        "caption": "The dark arc covers three quarters of the scale. The extra ring around the plus marks focus, a different job from the shading on the knob.",
+        "alt": "A pale blue Desk lamp control shows a sun on a raised dial, 75%, and separate minus and plus buttons. Only the plus has a second outline."
+      },
+      {
+        "key": "variation",
+        "title": "A moon and a switch",
+        "caption": "Look at the crescent, then the switch below. The crescent sits on a raised disk. A check and the word On carry the actual state.",
+        "alt": "A tall pale Night light panel has a moon and stars on a round control. On is checked beside Off in a recessed track."
+      },
+      {
+        "key": "transfer",
+        "title": "Time in a molded case",
+        "caption": "The digits sit inside a recess. The lighter upper edges on Lap and Pause make the two labeled controls appear raised.",
+        "alt": "A pale handheld Race clock lies at an angle on textured blue fabric. Its display reads 03:12 above Lap and Pause buttons."
+      },
+      {
+        "key": "miss",
+        "title": "Where the handle fades",
+        "caption": "The value and grip marks remain legible. The edges of the handle and track depend on the small change from light to shadow.",
+        "alt": "A pale Shade slider shows 50%, with a handle midway between Open and Closed. Soft shadows alone define the track and round handle."
+      },
+      {
+        "key": "repair",
+        "title": "A line around the relief",
+        "caption": "A narrow outline now follows both the track and handle. Their shadows, midpoint and labels stay the same.",
+        "alt": "The same Shade control has a dark blue outline around the track and handle. It still reads 50% between Open and Closed."
+      }
+    ]
+  },
+  "skeuomorphism": {
+    "rule": "Borrow the texture and movement of one familiar object. Give a precise, reversible alternative when the object alone leaves the action unclear.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A check on the shore list",
+        "caption": "Rings and stitching suggest a notebook. The check belongs to Shell. The labeled Undo button gives that mark a way back.",
+        "alt": "A stitched Shore finds notebook shows Shell checked above Stone and Feather. Small drawings accompany each row. Undo appears in the upper right."
+      },
+      {
+        "key": "variation",
+        "title": "Halfway round a brass dial",
+        "caption": "The pointer sits halfway between 100% and 200%. The readout says 150%. The separate minus and plus suggest smaller steps.",
+        "alt": "A gold rotary control and a dark Scale display show 150%. The range runs from 100% to 200%. Two cream buttons show minus and plus."
+      },
+      {
+        "key": "transfer",
+        "title": "A slide tray on screen",
+        "caption": "The warm mount and check identify slide 02. The count reads 2 of 3, with Previous and Next standing apart from the film strip.",
+        "alt": "A Harbor slides viewer shows three small landscapes in a perforated film strip. The center one is checked. Previous and Next flank a round control."
+      },
+      {
+        "key": "miss",
+        "title": "A row of blank tabs",
+        "caption": "The front card names the gull and shows its position. The tabs give no precise way to identify the adjacent card.",
+        "alt": "A brown stitched file holds a Bird cards entry for Gull. It reads 04 / 08. Three blank tabs rise behind it and the lower panel is empty."
+      },
+      {
+        "key": "repair",
+        "title": "One card in either direction",
+        "caption": "Previous and Next fit on the lower panel. The drawing, current card number and three tabs all stay in place.",
+        "alt": "The same Gull card remains fourth of eight. Two labeled buttons, Previous and Next, now appear on the front of the file."
+      }
+    ]
+  },
+  "press": {
+    "rule": "Fit the heavy lines to one width. Give a single band to the second ink and keep the small openings in the letters clear.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A call in two inks",
+        "caption": "The crow fits between the rules. The red band cuts across the two black words, leaving room for the short line Open Air.",
+        "alt": "A black crow sits above CROW and CALL on buff paper. A red strip between the words holds OPEN AIR in pale letters and a star at each end."
+      },
+      {
+        "key": "variation",
+        "title": "A ferry fair ticket",
+        "caption": "The second ink runs down the stub. The near edges of FERRY and FAIR line up beside the perforations.",
+        "alt": "A slanted ticket has a red admission stub with a ship. FERRY and FAIR fill two black rows over the smaller words SOUTH PIER."
+      },
+      {
+        "key": "transfer",
+        "title": "A market on cloth",
+        "caption": "The black and red rows share a width on the bag. Six letters occupy the same space as the shorter, taller word above.",
+        "alt": "A cream tote against yellow stripes bears a small pear, the word PEAR in black and MARKET in red. The printed words span the bag."
+      },
+      {
+        "key": "miss",
+        "title": "A narrow second line",
+        "caption": "BLOOM draws both sides inward. Compare the open space beside the B with the A directly above it.",
+        "alt": "A framed Spring Show bill reads ALMOND over BLOOM. The red word is much narrower than the dark one. A rosette sits above."
+      },
+      {
+        "key": "repair",
+        "title": "A single block of type",
+        "caption": "Only BLOOM grows wider. The two words now have nearly the same outer edges. Both red Os still show the paper inside.",
+        "alt": "The same Spring Show bill shows BLOOM stretched to the width of ALMOND. The frame, flower and small line below stay in place."
+      }
+    ]
+  },
+  "mag": {
+    "rule": "Set a large serif headline against a clear edge of the crop. Let a small feature number and a self-contained caption each do a different job.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A fold across the gutter",
+        "caption": "The fan crosses the binding. Its arc just clears the word folds. The caption names the object while the quote gives the air a shape.",
+        "alt": "Feature 01, In the folds, spans a pink spread. A red and orange paper fan opens across the fold. A caption and the quote “Air has edges.” sit below."
+      },
+      {
+        "key": "variation",
+        "title": "A bloom larger than the page",
+        "caption": "The petals run off the top, leaving pale space for the two-line headline. The smaller line identifies the shape of the vase.",
+        "alt": "Feature 02, A stem in glass, has black serif lettering on pale green. A large red flower and two leaves rise from a transparent tapered vase."
+      },
+      {
+        "key": "transfer",
+        "title": "An essay on a phone",
+        "caption": "The number moves above the picture. The headline sits tight against its bottom edge and the caption describes the waves.",
+        "alt": "A tall phone screen shows feature 03, High tide. The sun peers over bands of blue waves, with the headline and a short caption below."
+      },
+      {
+        "key": "miss",
+        "title": "A caption that points away",
+        "caption": "Read “As seen above.” without the illustration. It gives no clue to the subject or the difference between the two fruits.",
+        "alt": "A plum spread labeled 04, Pear study, shows one whole pear and a cut half with two seeds. Its caption reads “As seen above.”"
+      },
+      {
+        "key": "repair",
+        "title": "A caption that carries the subject",
+        "caption": "“Whole and cut pears.” describes the two views, even in a list of captions. The crop, headline and feature number stay fixed.",
+        "alt": "The same Pear study spread now reads “Whole and cut pears.” below the dark illustration. Both fruits remain in place."
+      }
+    ]
+  },
+  "menu": {
+    "rule": "Let ornament turn one corner. Keep the writing field open and align every decimal point in a straight column.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A long first course",
+        "caption": "Three lines of roast fennel share one price. Its decimal point sits directly above the one beside Olive bread.",
+        "alt": "Sliced oranges, leaves and flowers wrap the top and left of a Citrus table menu. Roast fennel with orange and fresh mint costs 12.50 and Olive bread costs 6.00."
+      },
+      {
+        "key": "variation",
+        "title": "A fish above the waves",
+        "caption": "The fish turns the line of waves down the left side. The short names leave the column of prices clear.",
+        "alt": "A gold fish curves around a cream Harbor lunch card. Fish pie is 14.00, Pea soup is 8.75 and Lemon ice is 4.50."
+      },
+      {
+        "key": "transfer",
+        "title": "A theater price board",
+        "caption": "A curtain and stars frame the display. The three ticket prices keep the same right edge as the two-digit amounts give way to a single digit.",
+        "alt": "A freestanding Matinée display lists Box seat 25.00, Stalls 18.50 and Balcony 9.00 beside a red stage curtain."
+      },
+      {
+        "key": "miss",
+        "title": "One price drifts",
+        "caption": "The price beside Jam roll sits closer to its name. The eye has to leave the column to find it.",
+        "alt": "A Berry hour card framed by berries lists Cherry tart 12.00, Jam roll 7.25 and Fig cake 8.50. The middle price sits farther left."
+      },
+      {
+        "key": "repair",
+        "title": "Decimal points in a line",
+        "caption": "Only 7.25 moves. Its decimal now falls between those in 12.00 and 8.50 on one vertical line.",
+        "alt": "On the same Berry hour card, the decimal points in 12.00, 7.25 and 8.50 line up on the right."
+      }
+    ]
+  },
+  "punch-card": {
+    "rule": "Print one dot-matrix digit above each column. A dark rectangle beside the corresponding row number records that digit, including zero.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Twelve stops on a card",
+        "caption": "Start at the fourth column. Its opening sits on the top row, marked 0. Another zero closes the invented sequence.",
+        "alt": "A clipped Paper ridge card reads 482073164590 in dots. Twelve dark slots step across a red grid. The fourth and last slots are on row zero."
+      },
+      {
+        "key": "variation",
+        "title": "Six columns on a ticket",
+        "caption": "The ticket stub leaves room for six columns. The round tear holes on the left differ from the rectangular slots that carry the numbers.",
+        "alt": "An orange Film stub shows a reel, a perforated divider and the invented code 703186. Six slots line up with printed row digits."
+      },
+      {
+        "key": "transfer",
+        "title": "A code in projection",
+        "caption": "The fifth and sixth slots sit side by side on row 3. The last one drops to 4. Both margins carry the row labels.",
+        "alt": "A projector casts the invented sequence 5180334 onto a screen with a red grid. The fifth and sixth slots both sit on row 3."
+      },
+      {
+        "key": "miss",
+        "title": "A zero goes missing",
+        "caption": "The printed line says zero in the third position. There is no opening in that column, so the holes alone leave a gap.",
+        "alt": "A Test strip marked invented reads 27056318. There are eight printed digits and seven dark slots. The column under zero is blank."
+      },
+      {
+        "key": "repair",
+        "title": "An opening for zero",
+        "caption": "One new opening on row 0 restores the third digit. The card now has one slot per column.",
+        "alt": "The same invented code 27056318 now has eight slots. A dark rectangle appears at the top of the third column."
+      }
+    ]
+  },
+  "geological-section": {
+    "rule": "Give each material its own color and pattern. Repeat the same pair in the key and each time that layer comes into view.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Beneath two summits",
+        "caption": "The dotted sandstone narrows above the dashed shale. The brick pattern stays with the limestone as the lower layer rises again.",
+        "alt": "An invented section called Twin crests runs from A to B. A low sun sits between peaks above gold dots, green dashes and pink blocks. Three swatches sit below."
+      },
+      {
+        "key": "variation",
+        "title": "A cut between buildings",
+        "caption": "A rectangular excavation leaves a thin dotted band under the gap. The dashes and blocks bend beneath it.",
+        "alt": "City cut, a fictional section from C to D, shows houses flanking a trench. Dotted sandstone, dashed shale and block-patterned limestone match a key below."
+      },
+      {
+        "key": "transfer",
+        "title": "A model on a plinth",
+        "caption": "The profile becomes the front face of a model. The three swatches move to a separate upright card, clear of the patterns they explain.",
+        "alt": "A fictional flat-topped mesa stands on a dark base. Gold dots, green dashes and a pink block pattern cross the face. A small key stands on the right."
+      },
+      {
+        "key": "miss",
+        "title": "A borrowed pattern",
+        "caption": "The gold cap on the right copies the dashes of the green shale. The key and the left cap both give sandstone dots.",
+        "alt": "Split ridge is an invented section from E to F. The gold layer on the left has dots. On the right it has the same dashes as the green layer below."
+      },
+      {
+        "key": "repair",
+        "title": "A layer returns",
+        "caption": "The right cap takes its dots back. Both sides of the gap now match the sandstone key even if the color is hidden.",
+        "alt": "The same Split ridge drawing now has dots on both gold caps. The dashed shale and block-patterned limestone keep their shapes."
+      }
+    ]
+  },
+  "planisphere": {
+    "rule": "Keep the spokes quieter than the linked stars. Align the rim divisions with the spokes and set a second cycle on a smaller disc.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Twelve points in a thread",
+        "caption": "Trace the linked dots, gold diamonds and large pale stars. A smaller circle on the right carries four phases of a fictional moon.",
+        "alt": "A navy Firefly chart labeled fiction has twelve linked points in a gold rim. Faint spokes cross the sky. Four moon shapes circle a small sun beside it."
+      },
+      {
+        "key": "variation",
+        "title": "Two skies on one page",
+        "caption": "Each disc gives twelve points the same three levels of emphasis. The small sun slips into the space between the two rims.",
+        "alt": "A cream page titled Twin Skies holds two imaginary round charts with different linked paths. A small gold sun sits below their meeting point."
+      },
+      {
+        "key": "transfer",
+        "title": "A sky for the wrist",
+        "caption": "The brass case becomes the rim. A small phase dial fits inside it without covering the path. The outer title stays level as the strap tilts.",
+        "alt": "A fictional Night Dial has a brown strap, a brass case and a blue face crossed by linked stars. A small circle of moon phases occupies the upper left."
+      },
+      {
+        "key": "miss",
+        "title": "A grid brighter than the sky",
+        "caption": "Bright spokes and rings split the pattern into wedges. Several points nearly disappear where the lines meet.",
+        "alt": "Sky Thread, a fictional twelve-point chart, has a bright cream grid over a blue sky. A separate sun disc sits on the right."
+      },
+      {
+        "key": "repair",
+        "title": "The points lead again",
+        "caption": "Only the grid fades. The twelve points and the thin line between them stand out while the spoke ends still meet their marks on the rim.",
+        "alt": "The same fictional Sky Thread chart has faint spokes and circles. The linked pale stars, gold diamonds and small dots retain their positions."
+      }
+    ]
   }
 }
