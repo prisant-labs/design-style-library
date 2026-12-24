@@ -100,3 +100,65 @@
 .driftTile .art img,.dPortrait .art img,.crossing .art img{animation:focusIn .3s ease-out both}
 @keyframes focusIn{from{opacity:.4}to{opacity:1}}
 }
+
+/* Drift and Find by image share the same two-list comparison. */
+.driftTools .lenses,.bridgeControls .lenses{display:flex;flex-wrap:wrap;overflow:visible;max-width:100%}
+.driftCard>.dReason{margin:1px 0 0;align-items:center}
+.dReason button,.cueExamples summary{color:#8a341c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;font-weight:600}
+.dReason button{flex:none;min-height:32px}
+.dHelp{margin-bottom:2px}
+.cueIntro{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin:0 0 15px;font-size:14px;color:#54544e}
+.cueExamples{max-width:100%}
+.cueExamples[open]{flex:1 1 100%}
+.cueExamples summary{padding:7px 0;width:max-content;max-width:100%}
+.cueStudy{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:18px;width:min(100%,660px);margin-top:6px}
+.cueStudy label:not(.cueGray){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-weight:650}
+.cueSelect{width:min(320px,100%);background:var(--paper)}
+.cuePictures,.cuePositions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cuePictures{margin-top:6px}
+.cuePictures figure{margin:0}
+.cuePictures .art{aspect-ratio:1.5;border-radius:7px}
+.cuePictures figcaption{font-weight:660;margin-top:5px;overflow-wrap:anywhere}
+.cueStory p{font-size:15px;margin:8px 0;color:inherit}
+.cueStudy small,.cueProof small,#picEvidence small{display:block;line-height:1.45}
+.cuePositions{margin:10px 0}
+.cuePositions span{background:#efeee8;padding:8px 13px;border-radius:7px;font-size:14px;color:#484841;display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap}
+.cuePositions b{font-size:17px;font-weight:660;letter-spacing:-.035em;color:var(--ink)}
+.cuePositions span:last-child{background:#fce6dc;color:#712610}
+.cueShift{padding:9px 12px;margin:8px 0;background:#fce6dc;color:#65230a;border-radius:7px;font-size:14px;font-weight:530}
+.cueProof p{font-size:14px;margin:8px 0}
+.cueProof p:first-child{margin-top:0}
+.cueProof .picCompare h3{font-size:16px}
+.cueReading{font-size:14px;margin:15px 0 8px}
+.cueReading>div{display:flex;gap:2px 12px;flex-wrap:wrap;padding-block:4px;border-top:1px solid var(--line)}
+.cueReading dt{flex:0 0 134px;font-weight:660}
+.cueReading dd{margin:0}
+.cueProof .between{margin-top:15px}
+.driftTools:has([data-id=mono][aria-pressed=true])~.dGrid .driftTile .art,
+#picModes:has([data-id=mono][aria-pressed=true])~#picResults .cover .art,
+.dHero:has(~.driftTools [data-id=mono][aria-pressed=true]) .dPortrait .art,
+.bridgeControls:has([data-id=mono][aria-pressed=true])~.crossing .cover .art{filter:grayscale(1)}
+.cueGray{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:550;margin:6px 0 0;min-height:34px;width:max-content;max-width:100%}
+.cueGray input{accent-color:#242321;margin:0;min-height:18px;height:18px;width:18px}
+.cueGray:has(input:checked)~.cueStory .art,.cueGray:has(input:checked)~.picCompare .picExample{filter:grayscale(1)}
+.cueGray~.picCompare{margin-top:6px}
+.cueProof .cueObservation{padding:10px 12px;color:var(--ink);background:#f1eee7;border-radius:7px}
+.cueProof .picMatchPair,#picEvidence .picMatchPair{margin-top:8px}
+@media(max-width:620px),(min-width:851px) and (max-width:1180px){
+ .picMatches #picModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .picMatches #picModes button{line-height:1.18;min-height:38px;padding:4px 2px;font-size:13px}
+}
+@media(max-width:770px){
+ .driftTools .lenses,.bridgeControls .lenses{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .driftTools .lenses button,.bridgeControls .lenses button{white-space:normal;line-height:1.22;padding:2px 5px;font-size:13px}
+ .cueIntro{gap:0 8px}
+}
+@media(max-width:620px){
+ .cueStudy{padding:12px}
+ .cueSelect{width:100%}
+ .cuePictures,.cuePositions{gap:8px}
+ .cueIntro,.cueStudy,.cueStory p,.cueShift,.cueExamples summary,.dReason button{font-size:13px}
+ .cuePositions span{padding:7px 8px;display:grid;font-size:13px}
+ .cuePositions b{font-size:16px}
+ .cueProof .picCompare h3{font-size:14px}
+}

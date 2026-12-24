@@ -265,3 +265,38 @@
  .partSearch #paletteFilter{font-size:13px;min-height:38px}
  #partScopes{gap:12px}
 }
+/* A single object study lets the two existing palette keys travel unchanged. */
+.textileLab .partFrom h2{font-size:clamp(21px,2vw,28px);line-height:1.05}
+.textileLab .partFrom>small{max-width:36%;line-height:1.35}
+.textileLab .partFrom small{font:600 13px DM,sans-serif;letter-spacing:0;text-transform:none}
+.textileTones,.textileValues{display:grid;gap:8px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.textileChoice{display:block;padding:4px;border:2px solid var(--line);border-radius:10px;background:white;text-align:center}
+.textileChoice>span{display:flex;justify-content:space-between;align-items:center;gap:3px;border-radius:5px;font:700 30px Georgia,serif;padding:9px}
+.textileChoice i{padding:4px 6px;border-radius:4px;font:15px DMMono,monospace}
+.textileChoice b{font-size:14px;line-height:1.12;display:block;margin:9px 0 6px;letter-spacing:-.03em}
+.textileChoice[aria-pressed=true]{border-color:var(--ink)}
+.textileChoice[aria-pressed=true] b:before{content:"✓ ";font-weight:800}
+.textileValues{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.textileValues span{font-size:13px;min-width:0}
+.textileValues i{display:inline-block;width:.95em;height:.95em;vertical-align:-.13em;margin-right:5px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.textileValues b{display:block;font:14px DMMono,monospace;margin-top:3px}
+.textileLab .partPlan p{line-height:1.4;margin:13px 0}
+.textileLab .line button{min-height:44px;white-space:normal;height:auto;padding-block:10px}
+.textileLab .partStage .between{flex-wrap:wrap}
+.textileHint{grid-column:1/-1;margin:0;font-size:14px;line-height:1.45}
+.textileNote{margin-block:14px 5px;display:grid;gap:4px;font-size:14px}
+.textileNote button{justify-self:start}
+@media(max-width:430px){
+ .textileLab .partPlan{padding:15px}
+ .textileLab .partFrom .partPhoto{width:58px;height:66px}
+ .textileLab .partFrom{gap:10px}
+ .textileLab .partFrom h2{font-size:21px}
+ .textileChoice>span{font-size:25px;padding:7px}
+ .textileChoice b{font-size:13px}
+ .textileValues b{font-size:13px}
+ .textileValues i{margin-right:3px}
+ .textileLab .partPlan .line button{flex:1 1 auto}
+ .textileTones,.textileValues{margin-block:11px}
+ .textileLab .partPlan p{margin-block:10px}
+ .textileLab .partStage .between{gap:6px}
+}

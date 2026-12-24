@@ -169,6 +169,14 @@ The illustrations are original interpretations after six CC0 works at the Clevel
 
 Filter by words, guides or museum collection. Open a result and go back to keep your place. Forma analyzes the picture in this tab at up to 2,400 pixels on its longest side. Closing image search clears it. Your file and filename stay out of links, storage and uploads. The hosted site still requests library images as you browse. The measurements suggest visual similarities. They cannot establish authorship or influence.
 
+### What still matches without color?
+
+Open [Drift on Swiss Modernism](https://projects.prisantlabs.com/design-style-library/#drift/swiss-style//balance/guides) or use **Find by image**. Choose **Why?** beneath a result to see its position under **All cues** and **Ignore color** with the same filters. The first page of a mixed image search makes room for guides. Even the first result can be a weak match.
+
+**Ignore color** removes palette distance from the ranking. The remaining measurements compare the arrangement of light, edge activity, contrast and fine detail. A flat patch may have no usable edges. Try widening the frame. Choose **All cues** to restore palette matching.
+
+**View pictures in gray** inside a comparison changes only its preview. The swatches keep their original colors. Open **Six counterexamples** to compare pairs of guide covers independently of your own search. Follow the rows of keys and departure tiles, then compare the blue behind a chair with the blue around a jar. These observations concern the pictures. Documented influence would require independent historical evidence.
+
 ## Vessel studio
 
 [![A blue fluted vessel in an ochre alcove with a stack of books and a brass rule](tour/vessel.png)](https://projects.prisantlabs.com/design-style-library/#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale)
@@ -264,6 +272,10 @@ Open any picture to keep editing at full size. Left and right arrows switch pict
 [Read all six guides](https://projects.prisantlabs.com/design-style-library/directory.html#view?set=guides&Features=Print+Room). The illustrations are original studies and both maps are fictional. **Use project title** copies text from your current project. Edits stay in the tab until reset or reload. They travel in the downloaded files. Links carry only the starting illustration.
 
 ## Borrow one part
+
+[Open the silk velvet](https://projects.prisantlabs.com/design-style-library/#style/cma-164667) and choose **Read Warp Ikat**. Under **Borrow one part**, choose **Palettes**. Compare **Dark ground** with **Light ground** and use **Show current** to check your project. The colors come from the digital image. The dyes may look different in person.
+
+Lock either palette in Mixer. Type, material, structure and project text stay in place. **Undo** restores your previous colors. **Export** opens the brief. Choose **Working HTML** for a file that keeps the chosen palette, selected entry and museum credit. Use Back to revisit the guide and textile.
 
 [Open a recipe card](https://projects.prisantlabs.com/design-style-library/#recipe/news,synth,map,riso) combining newspaper type, a synthesizer surface, a transit map layout and Risograph colors. The preview uses the current project on your device. **Open in Mixer** replaces the working ingredients and clears the locks. Undo restores the previous combination during this visit.
 

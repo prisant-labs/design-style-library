@@ -430,6 +430,8 @@ const pictureFinder=(()=>{
    <section class="picMatches">
     <div id="picModes" role="group" aria-label="Look for">${html(Object.entries(lensNames),([k,v])=>btn('findLens',v,'',k))}</div>
     <p id="picReason"></p>
+    <p role="status" class="cueShift" id="picShift" hidden></p>
+    <div class="cueIntro"><span>${resemblance.boundary}</span>${resemblance.examples()}</div>
     <div class="picFilters">
      <div class="search">${icon('search')}<input type="search" autocomplete="off" id="picQuery" placeholder="Filter matches…" aria-label="Filter matches"></div>
      <select id="picScope" aria-label="Search in">${options(groups,scope)}<optgroup label="Museum collection">${options(kinds.map(k=>['kind/'+k,k]),scope)}</optgroup></select>
@@ -447,6 +449,7 @@ const pictureFinder=(()=>{
  }
  const notes={
   balance:'Palette, light and fine detail, considered together.',
+  get mono(){return lensNotes.mono},
   hue:'Compare all the colors in the frame with each palette.',
   form:'Look for similar arrangements of light, shadow and edges.',
   grain:'Follow the direction of edges, fine marks and contrast.',
@@ -464,45 +467,59 @@ const pictureFinder=(()=>{
   const a=colorSpace(color)
   return colors.reduce((best,c)=>colorGap(a,colorSpace(c))<colorGap(a,colorSpace(best))?c:best)
  }
- function rankMatches(){
+ function candidates(){
   const terms=words(query)
   const group=scope==='guides'?guides:scope==='works'?works:scope.startsWith('kind/')?works.filter(w=>w.family===scope.slice(5)):[...guides,...works]
   const seen=new Set(study?[study.key]:[])
-  const pool=group.filter(g=>{
+  return group.filter(g=>{
    const k=g.art?.work||g.key
    if(seen.has(k)||!terms.every(t=>(g.image?blobs.get(g.key):vocab[g.key]).includes(t)))return false
    seen.add(k)
    return true
   })
+ }
+ // Keep the same ordering for the visible results and the comparison,
+ // including first-page placement of guides in the mixed collection.
+ function ordered(pool,mode){
+  const gap=['hue','balance','surprise'].includes(mode)?pictureDistance(sample.colors):null
+  const ranked=mode==='hue'?pool.map(g=>({g,score:gap(g)})):scoreImages(sample,pool,mode)
+  if(mode==='balance'||mode==='surprise'){
+   const old=paletteDistances(sample.colors,pool)
+   for(const entry of ranked)entry.score+=3*(gap(entry.g)-old.get(entry.g))
+  }
+  const list=ranked.sort((a,b)=>a.score-b.score).map(v=>v.g)
+  if(scope==='all'){
+   for(let i=2;i<Math.min(list.length,batch);i+=3){
+    if(list.slice(i-2,i+1).some(g=>!g.image))continue
+    const next=list.findIndex((g,j)=>j>i&&!g.image)
+    if(next<0)break
+    list.splice(i,0,...list.splice(next,1))
+   }
+  }
+  return list
+ }
+ function rankMatches(){
+  const pool=candidates()
   if(pin){
    const target=colorSpace(pin)
    results=pool.map(g=>({g,d:Math.min(...inks(g).map(c=>colorGap(target,colorSpace(c))))})).sort((a,b)=>a.d-b.d).map(v=>v.g)
-  }else{
-   const gap=pictureDistance(sample.colors)
-   const ranked=method==='hue'?pool.map(g=>({g,score:gap(g)})):scoreImages(sample,pool,method)
-   if(method==='balance'||method==='surprise'){
-    const old=paletteDistances(sample.colors,pool)
-    for(const entry of ranked)entry.score+=3*(gap(entry.g)-old.get(entry.g))
-   }
-   results=ranked.sort((a,b)=>a.score-b.score).map(v=>v.g)
-   // Keep guides within reach when the much larger museum set dominates.
-   if(scope==='all'){
-    for(let i=2;i<Math.min(results.length,batch);i+=3){
-     if(results.slice(i-2,i+1).some(g=>!g.image))continue
-     const next=results.findIndex((g,j)=>j>i&&!g.image)
-     if(next<0)break
-     results.splice(i,0,...results.splice(next,1))
-    }
-   }
-  }
+  }else results=ordered(pool,method)
   if(matchMedia('(min-width:851px)').matches)panel.scrollTop=0
   many('#picModes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===(pin?'hue':method))))
   many('#picColors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===pin)))
   one('[data-pic=copy]').innerHTML=icon('copy')+(pin?' Copy '+pin.toUpperCase():' Copy palette')
   one('#picPinned').innerHTML=pin?command('unpin','<i style="background:'+pin+'"></i> Clear color '+icon('close'),'text'):''
   one('#picReason').textContent=pin?'Closest swatch to '+pin.toUpperCase()+' in each palette. The split chips show both colors.':notes[method]
+  const mono=!pin&&method==='mono'
+  const shift=one('#picShift')
+  shift.textContent=mono&&results.length?resemblance.shift(ordered(pool,'balance'),results):''
+  shift.hidden=!shift.textContent
   const host=one('#picResults')
-  host.innerHTML=results.length?'<div class="picGrid"></div>':'<div class="picEmpty"><h3>No pictures match these filters</h3>'+command('reset','Show all pictures','outline')+'</div>'
+  if(results.length)host.innerHTML='<div class="picGrid"></div>'
+  else if(mono&&pool.length){
+   const msg=resemblance.readable(sample.metrics)?'No usable edge maps in this selection.':'No measurable edges here. Try a wider frame.'
+   host.innerHTML='<div class="picEmpty"><h3 role="status">'+msg+'</h3>'+command('allCues','Use all cues','outline')+'</div>'
+  }else host.innerHTML='<div class="picEmpty"><h3 role="status">No pictures match these filters</h3>'+command('reset','Show all pictures','outline')+'</div>'
   const list=one('.picGrid')
   function append(start,end){
    list.insertAdjacentHTML('beforeend',html(results.slice(start,end),result))
@@ -511,23 +528,6 @@ const pictureFinder=(()=>{
   if(list&&results.length<=batch)list.insertAdjacentHTML('beforebegin','<p class="picAmount" role="status">'+results.length+(results.length===1?' picture':' pictures')+'</p>')
   if(list)append(0,batch)
   paging.mount(host,list,results.length,Math.min(batch,results.length),batch,'<button class="outline">Show more</button>',append,24)
- }
- // Expose the actual inputs to the comparison instead of a confidence score.
- function evidence(a,b){
-  const axis=m=>{
-   const horizontal=m.tone.reduce((sum,v,i)=>sum+(i%4<2?-v:v),0)/8
-   const vertical=m.tone.reduce((sum,v,i)=>sum+(i<8?-v:v),0)/8
-   if(Math.max(Math.abs(horizontal),Math.abs(vertical))<8)return 'even'
-   return Math.abs(horizontal)>Math.abs(vertical)?(horizontal<0?'left':'right'):(vertical<0?'top':'bottom')
-  }
-  if(!pin&&method==='grain'){
-   const angle=m=>['vertical','diagonal','diagonal','horizontal','diagonal','diagonal'][m.angle.indexOf(Math.max(...m.angle))]
-   if(a.angle.every(v=>!v)||b.angle.every(v=>!v))return 'One sample has no measurable edges. Try a wider frame.'
-   return angle(a)===angle(b)?'Both pictures have strong '+angle(a)+' edges.':'The strongest edges run '+angle(a)+'ly'+' in your frame. In the match they run '+angle(b)+'ly'+'.'
-  }
-  const light=m=>axis(m)==='even'?'fairly even in brightness':'lighter toward the '+axis(m)
-  if(axis(a)===axis(b))return 'Both pictures are '+light(a)+'.'
-  return 'Your frame is '+light(a)+'. The match is '+light(b)+'.'
  }
  // Trace either palette across to the nearest swatch on the other side.
  function compareColors(pair){
@@ -558,27 +558,26 @@ const pictureFinder=(()=>{
  }
  function proof(g){
   current=null
-  const value=m=>'<div class="picTone">'+html(m.tone,v=>'<i style="background:hsl(0 0% '+clamp(50+v*.9,3,97)+'%)"></i>')+'</div>'
-  const edges=m=>'<div class="picEdges">'+html(m.angle,(v,i)=>'<i style="height:'+clamp(2*v,4,100)+'%"><b style="transform:rotate('+(90+30*i)+'deg)"></b></i>')+'</div>'
   const paletteRow=colors=>'<div class="picBand">'+html(colors,c=>btn('color','','',c,'Copy '+c,'style="background:'+c+'"'))+'</div>'
-  const left=sample.metrics,right=measured(g)
-  const nearest=(pin?[pin]:sample.colors).map(c=>[c,closest(c,inks(g))])
-  const distance=([x,y])=>colorGap(colorSpace(x),colorSpace(y))
-  const pair=nearest.sort((a,b)=>distance(a)-distance(b))[0]
+  const left=sample.metrics,right=measured(g),pool=candidates()
+  const pair=resemblance.nearest(pin?[pin]:sample.colors,inks(g))
   const other=g.art?.work?item(g.art.work):g
   const target=other.image?artView(other):thumb(g)
   show('Why this match?',`<section id="picEvidence">
    <p>${pin?'This color search ranks each picture by its closest swatch.':notes[method]}</p>
+   ${resemblance.positions(g,ordered(pool,'balance'),ordered(pool,'mono'))}
+   <small>Positions in this selection. Even the first match can be weak.${scope==='all'?' The first page makes room for style guides.':''}</small>
    <div class="picMatchPair"><span>${pin?'Picked color':'Closest pair'}</span>${paletteRow(pair)}<small>${pair.join(' → ').toUpperCase()}</small></div>
    <small class="picHint">Point to a swatch to find its nearest neighbor. Press to copy.</small>
+   ${resemblance.gray(!pin&&method==='mono')}
    <div class="picCompare">
     <article><h3>Inside the frame</h3><div class="picExample"><canvas role="img" aria-label="Selected area"></canvas></div>
-     ${paletteRow(sample.colors)}<div class="picMeters">${value(left)}${edges(left)}</div></article>
+     ${paletteRow(sample.colors)}${resemblance.meters(left)}</article>
     <article><h3>${e(g.name)}</h3><div class="picExample">${target}</div>
-     ${paletteRow(inks(g))}<div class="picMeters">${value(right)}${edges(right)}</div></article>
+     ${paletteRow(inks(g))}${resemblance.meters(right)}</article>
    </div>
-   <p class="picFact">${evidence(left,right)} The squares show relative light. Taller bars mean stronger edges in that direction.</p>
-   <small>Swatches are sampled colors or a guide palette. The maps use 108 × 108 samples. Paper and shadows can affect them. Similarity does not establish influence.</small>
+   ${resemblance.cues(left,right)}
+   <small>Guide palettes or sampled colors appear above. Paper and shadows affect the 108 × 108 samples. ${resemblance.boundary}</small>
    <div class="between">${command('return',icon('back')+' Matches','text')}${btn('detail',g.image?'View object':'Read guide','black',g.key)}</div>
   </section>`,'picProof')
   const cv=$('#picEvidence canvas')
@@ -623,6 +622,11 @@ const pictureFinder=(()=>{
    case 'pin':pin=pin===v?null:v;rankMatches();break
    case 'unpin':pin=null;rankMatches();one('#picColors button').focus();break
    case 'copy':copy((pin||sample.colors.join(' ')).toUpperCase());break
+   case 'allCues':{
+    const reset=one('[data-act=findLens][data-id=balance]')
+    reset.click();reset.focus()
+    break
+   }
    case 'reset':scope='all';query='';one('#picQuery').value='';one('#picScope').value=scope;rankMatches();one('#picQuery').focus();break
    case 'proof':inspect(v,b);proof(item(v));break
    case 'return':hide();break

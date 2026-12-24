@@ -52,7 +52,7 @@ const toolbox=(()=>{
    tool('program','Make','Art Deco','Fold a cinema program','#lesson/art-deco/gala/4/color','art-deco','SVG HTML Print',
     'ticket brochure invite invitation event show playbill theater theatre cover leaflet running order folder programme'),
    tool('picture','Discover','Find by image','Find a match for any detail','','night-rain','',
-    'image search detail crop frame sample pixel eyedropper photo match visual similarity upload drop paste screenshot file texture composition palette color camera photograph jpg jpeg png webp'),
+    'image search detail crop frame sample pixel eyedropper photo match visual similarity upload drop paste screenshot file texture composition palette color camera photograph jpg jpeg png webp ignore color grayscale edges shape light resemblance'),
    tool('compare','Study','Compare','Compare three styles','#compare','swiss-style cabinet map','',
     'one project side by side compare styles layout website mobile desktop pdf preview content swap'),
    tool('ridge','Make','Signal systems','Turn a ridge into data',signal('punch-card'),'light-pen punch-card','SVG CSV',
@@ -62,7 +62,7 @@ const toolbox=(()=>{
    tool('pairs','Study','Look twice','Trace a shared idea','#pair/googie','googie streamline','SVG',
     'compare pairs side by side drawings comparison trace lines illustrated vector',comparisons(false)),
    tool('drift','Discover','Drift','Bridge two distant images','#drift','swan cyano y2k','',
-    'neighbors surprise similarity path visual relatives compare texture color composition'),
+    'neighbors surprise similarity path visual relatives compare texture color composition ignore grayscale edges shape resemblance influence'),
    tool('index','Study','Design index','Find a word in a work of art','#index/pictures','mezzotint chintz','',
     'getty thesaurus museum research history terms materials techniques vocabulary dictionary references citations sources')
   ]

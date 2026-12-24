@@ -43,21 +43,33 @@ const storageHint='<div class="storageHint">This visit only. Export your collect
 // Keep handoff criteria out of the Grid address and serialized history.
 const gridVisits=new Map()
 let gridSerial=0
-function openGrid(text,criteria,group){
+function gridEntry(text,criteria,group,work){
  const id=performance.timeOrigin+'-grid-'+(++gridSerial)
- gridVisits.set(id,{text,criteria,group})
+ gridVisits.set(id,{text,criteria,group,...(work?{work,y:scrollY,limit,shuffled}:{})})
  if(gridVisits.size>32)gridVisits.delete(gridVisits.keys().next().value)
- history.pushState({gridVisit:id},'','#explore')
+ return {gridVisit:id}
+}
+function workVisit(key){
+ if(page!=='explore'||section!=='works'||location.hash!=='#explore'||$('#pictureSearch[open]'))return {}
+ const entry=gridEntry(q,{...filters},section,key)
+ history.replaceState({...history.state,...entry},'')
+ return entry
+}
+function openGrid(text,criteria,group){
+ history.pushState(gridEntry(text,criteria,group),'','#explore')
  restoreGrid()
 }
 function restoreGrid(){
  const saved=gridVisits.get(history.state?.gridVisit)
- if(!saved||location.hash!=='#explore')return false
+ const work=saved?.work&&location.hash==='#style/'+saved.work
+ if(!saved||location.hash!=='#explore'&&!work)return false
  hide()
  page='explore';q=saved.text;filters={...saved.criteria};section=saved.group
- shuffled=null;refGroup='';limit=32;filterOpen=false
- draw();window.scrollTo(0,0)
- $('#query').focus({preventScroll:true})
+ shuffled=saved.shuffled||null;refGroup='';limit=saved.limit||32;filterOpen=false
+ draw();window.scrollTo(0,saved.y||0)
+ const card=saved.work&&$('[data-act=detail][data-id="'+saved.work+'"]',content)
+ ;(card||$('#query')).focus({preventScroll:true})
+ if(work)showDetail(saved.work)
  return true
 }
 function changeLayout(link){
@@ -457,7 +469,7 @@ function showDetail(k,direct=false){
   ${page==='lesson'&&$('#nightDesk')?'':route('lesson/cabinet/velvet/43/'+g.key,'Find in Night Archive · '+nightRegister.code(works.indexOf(g))+' '+icon('arrow'),'drawerLink')}
   ${parts.tray(g)}
   <h3>Borrow the balance</h3><p>The ${['left','middle','right'][peak]} third has the most variation between neighboring rows of pixels. Try anchoring the main image there and leave the quieter area for type.</p><small>Local image analysis · estimated colors, including the background</small>
-  <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+' Use in mixer','black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
+  <div class="line actions">${btn('drift',icon('drift')+' Drift','outline',k)}${btn('borrow',icon('mix')+(parts.textile(k)?' Try palettes':' Use in mixer'),'black',k)}${btn('affinity','Find color relatives','outline',k)}</div>
   <p>${external(g.url,'Cleveland Museum of Art · '+g.accession)}<br>${e(g.credit)} · CC0</p></div></div>`,'wide',extra);return
  }
  profiles.open(g,extra,direct)
@@ -657,7 +669,7 @@ function urlChange(){
  if(r==='studies'){go('explore');actions.section('studies');return}
  if(r==='index')return go(location.hash.slice(1))
  if(r==='style'&&research.isTerm(id)){go('index');showDetail(id);return}
- if(r==='style'&&item(id)?.art)return profiles.direct(id,to)
+ if(r==='style'&&(item(id)?.art||parts.textile(id)))return profiles.direct(id,to)
  if(r==='style'&&item(id)){go('explore');showDetail(id);return}
  if(r==='style'){
   // Replace the stale address so Back reaches the referring page.

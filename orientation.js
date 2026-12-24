@@ -29,12 +29,12 @@ const orientation=(()=>{
   clock:['Try type that needs to work while it changes.','Set a destination and time. Check the changing digits and save a working HTML clock.'],
   diagrams:['See the geometry beneath two museum objects.','Drag a divider to reveal both drawings. Follow one repeated shape and save the diagram.'],
   program:['Test whether a folded piece reads in order.','Enter the event details, follow the panels from cover to running order and print a folding proof.'],
-  picture:['Find styles that resemble part of a reference.','Choose a picture from your device and crop to the detail you care about. Matching happens in this tab.'],
+  picture:['Find styles that resemble part of a reference.','Frame a detail and choose Why? on a match. Try Ignore color to compare light and edges. Your file stays in this tab.'],
   compare:['Judge up to three styles on the same content.','Add choices from their guides, then switch format. Watch which layout still works with your longest line.'],
   ridge:['Turn a drawn contour into a series of numbers.','Move points along the ridge. Compare the line with the punched pattern and download the coordinates as CSV.'],
   trails:['Follow a short lesson through five styles.','Read the observation at each stop and branch where your eye catches something unexpected. Save all five to revisit.'],
   pairs:['Discover what two different pictures share.','Follow the traces, then switch parts between the two and save an editable drawing.'],
-  drift:['Reach an unexpected style by visual association.','Start from a picture or choose two endpoints. Follow the intermediate images to find a new direction.'],
+  drift:['Reach an unexpected style by visual association.','Start from a picture. Choose Why? to compare it with a neighbor, try Ignore color or set an endpoint for a bridge.'],
   index:['Check the meaning of a design term.','Look up a material or technique. Try an illustrated term to see an example and follow the vocabulary source.']
  }
  // Match only known stops. A tour link carries the stop, never personal input.

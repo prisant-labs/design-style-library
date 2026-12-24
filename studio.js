@@ -192,7 +192,7 @@ function mixDescription(mix){
  const rules=[t.type,material,l.key==='map'?
   'Let reading order set the route. Label up to six stops at once and ring the current one. This ring marks the reading position. The ring in the network example marks a transfer. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.':
   l.drawer||l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
- if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
+ if(c)rules.push(parts.colorReading(c.key)||'Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
 }
 function materialNote(g){
@@ -220,6 +220,7 @@ function brief(mix,m=S.medium,draft){
  '## Proof it',l.exercise,...all.filter(g=>g.caution).map(g=>g.caution),m==='m'?'Can someone enlarge the text, read the selected record and return to the list?':media[m].test,
  'Test a very long title, an unavailable date and the empty state. Keep all names and credits intact.',
  '## Reference paths',...uniq(source),
+ parts.textile(mix[3])&&parts.record(mix)[3].credit,
  further.length?'## Further reading · links only':'',...further,
  'These are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.'
  ].filter(Boolean).join('\n\n')

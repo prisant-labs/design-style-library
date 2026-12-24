@@ -130,11 +130,85 @@ const parts=(()=>{
   if(i===3)return bands(g)
   return `<svg class="partLayout" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="${layoutIcon[g.layout]}"/></svg>`
  }
+ // Two already-supported palette keys keep the choice portable through undo and export.
+ // This reading is specific to the silk velvet in the Warp Ikat study.
+ const textileKey='cma-164667',guideKey='ikat'
+ function textile(key){
+  if(key!==textileKey&&key!==guideKey)return null
+  const work=item(textileKey),guide=item(guideKey)
+  if(!work?.image||work.license!=='CC0'||guide?.art?.work!==textileKey)return null
+  if(![work.colors,guide.palette].every(colors=>Array.isArray(colors)&&colors.length>=4&&colors.every(c=>/^#[0-9a-f]{6}$/i.test(c))))return null
+  return {work,guide,name:key===textileKey?'Dark ground':'Light ground'}
+ }
+ function colorReading(key){
+  const reading=textile(key)
+  return reading?reading.name+' · Warp Ikat. Forma arranged colors from the digital image for this design. They do not identify the original dyes.':''
+ }
+ function visitTextile(key){
+  if(!textile(key))return
+  if(current===textileKey&&location.hash!=='#style/'+textileKey)window.history.pushState(workVisit(textileKey),'','#style/'+textileKey)
+  if(location.hash!=='#style/'+key)window.history.pushState(page==='mixer'?{textileReturn:true}:{},'','#style/'+key)
+  showDetail(key)
+ }
+ function paletteStudy(g){
+  const {work,guide}=textile(g.key)
+  const source='#style/'+g.key+profiles.fragment(g.key)
+  const locked=S.locks[3]||S.mix.length===3&&S.locks[1]
+  const options=html([work,guide],choice=>{
+   const t=tokens([...S.mix.slice(0,3),choice.key])
+   const sample=`<span aria-hidden="true" style="background:${t.paper};color:${t.ink}">Aa<i style="background:${t.accent};color:${t.marked}">01</i></span>`
+   return btn('textileTone',sample+'<b>'+textile(choice.key).name+'</b>','textileChoice',choice.key,textile(choice.key).name,'aria-pressed="false"')
+  })
+  proposal={origin:g.key,fromBorrow:document.activeElement?.dataset.act==='borrow',source,scroll:modal.scrollTop,i:3,held:true,mix:S.mix.slice(0,3)}
+  current=null
+  show('Try a palette',`<div class="partLab textileLab">
+   <section class="partPlan">
+    <div class="partFrom">${picture(work)}<div><small>${e(guide.name)} · ${e(work.date)}</small><h2>${e(work.name)}</h2></div></div>
+    <p>Compare two backgrounds sampled from this photo. Actual dyes may differ.</p>
+    <div class="textileTones" role="group" aria-label="Choose a palette">${options}</div>
+    <div class="textileValues" aria-live="polite" aria-atomic="true"></div>
+    <p class="partWarning" hidden>The accent is close to the paper color. Keep a border or label on selected items.</p>
+    <p>Only the palette changes. Images and fixed details keep their colors.</p>
+    <div class="line">${btn('usePart',icon('lock')+'Apply palette','black grow')}${btn('backPart',g.image?'Back to work':'Back to guide','outline')}</div>
+    <small>${locked?'Replaces locked colors in Mixer.':'Opens Mixer.'} You can undo this change.</small>
+    <small>${external(work.url,'Cleveland Museum of Art · '+work.accession)} · ${e(work.credit)} · CC0</small>
+   </section>
+   <section class="partStage"><div class="between"><strong id="partCaption" aria-live="polite"></strong>${btn('contrastPart','','outline')}</div><div id="partProof"></div></section>
+  </div>`,'wide partWindow')
+  const image=$('.textileLab .partPhoto',modal)
+  const unavailable=()=>{
+   const notice=document.createElement('small')
+   notice.setAttribute('role','status')
+   notice.textContent='Photo unavailable. Preview uses the saved colors.'
+   image.replaceWith(notice)
+  }
+  if(image.complete&&!image.naturalWidth)unavailable()
+  else image.addEventListener('error',unavailable,{once:true})
+  textileTone(g.key)
+ }
+ function textileTone(key){
+  if(!textile(key)||!proposal?.origin||!$('.textileLab',modal))return
+  proposal.g=item(key)
+  proposal.mix[3]=key
+  const t=tokens(proposal.mix)
+  $('[data-act=usePart]',modal).innerHTML=icon('lock')+'Lock '+textile(key).name
+  for(const button of $$('.textileChoice',modal))button.setAttribute('aria-pressed',String(button.dataset.id===key))
+  $('.textileValues',modal).innerHTML=html([['Paper',t.paper],['Ink',t.ink],['Accent',t.accent],['Detail',t.secondary]],([name,color])=>
+   `<span><i style="background:${color}"></i>${name}<b>${e(color)}</b></span>`)
+  $('.partWarning',modal).hidden=contrast(t.paper,t.accent)>=1.4
+  preview()
+ }
+ $('#modal').addEventListener('cancel',ev=>{
+  if(!modal.open||!$('.textileLab',modal))return
+  ev.preventDefault()
+  back()
+ })
  function tray(g){
   if(missing(S.mix))return '<div class="partTray">'+route('mixer','Repair your mix to borrow an ingredient '+icon('arrow'),'text')+'</div>'
   const choices=g.image?[3]:[0,1,3,2]
   return `<section class="partTray"><strong>Borrow one part</strong><small>Preview on your project</small>
-   <div class="partChoices">${html(choices,i=>btn('audition',swatch(g,i)+'<span>'+(g.image?'Colors only':i===1&&S.mix.length===3?'Surface + color':descriptions[i])+'</span>','partTile',g.key+'|'+i,'Preview '+label(i)+' from '+g.name))}</div></section>`
+   <div class="partChoices">${html(choices,i=>btn('audition',swatch(g,i)+'<span>'+(i===3&&textile(g.key)?'Palettes':g.image?'Colors only':i===1&&S.mix.length===3?'Surface + color':descriptions[i])+'</span>','partTile',g.key+'|'+i,(i===3&&textile(g.key)?'Try two palettes':'Preview '+label(i))+' from '+g.name))}</div>
+   ${textile(g.key)?'<p class="textileHint">Try two palettes from this silk velvet on your own project. Only the colors change.</p>':''}</section>`
  }
  // Browse what will actually change. The first page of an unfiltered search
  // leads with different type pairs, layouts or surfaces.
@@ -276,11 +350,12 @@ const parts=(()=>{
   const b=$('[data-act=contrastPart]',modal)
   b.setAttribute('aria-pressed',String(before))
   b.innerHTML=icon('compare')+(before?'Show change':'Show current')
-  $('#partCaption').textContent=before?'Current mix':'With '+compactName(g)
+  $('#partCaption').textContent=before?'Current mix':proposal.origin?textile(g.key).name:'With '+compactName(g)
  }
  function audition(arg,fromPicker=false){
   const [key,slot]=arg.split('|'),g=mixItem(key),i=Number(slot)
   if(!valid(key,i)||!roles[i]||missing(S.mix))return
+  if(i===3&&!fromPicker&&textile(key))return paletteStudy(g)
   const mix=S.mix.slice()
   mix[i]=g.key
   const locked=S.locks[i]||(i===3&&S.mix.length===3&&S.locks[1])
@@ -313,17 +388,18 @@ const parts=(()=>{
   preview()
  }
  function use(){
-  const {g,i,held}=proposal
+  const {g,i,held,source}=proposal
+  if(source&&location.hash!==source&&!window.history.state?.flowDetail)window.history.pushState(proposal.origin===textileKey?workVisit(textileKey):{},'',source)
   assign(i,g.key,held)
   persist();go('mixer')
-  toast(label(i)+(held?' locked · ':' · ')+compactName(g))
+  toast((source?textile(g.key).name:label(i))+(held?' locked · ':' · ')+compactName(g))
  }
  function back(){
-  const {g,i,fromPicker,scroll}=proposal
+  const {g,i,fromPicker,scroll,origin,fromBorrow}=proposal
   if(fromPicker)choose(i,true)
-  else showDetail(g.key)
+  else showDetail(origin||g.key)
   modal.scrollTop=scroll
-  const target=fromPicker?'[data-act=ingredient][data-id="'+g.key+'"]':'[data-act=audition][data-id="'+g.key+'|'+i+'"]'
+  const target=fromBorrow?'[data-act=borrow]':fromPicker?'[data-act=ingredient][data-id="'+g.key+'"]':'[data-act=audition][data-id="'+(origin||g.key)+'|'+i+'"]'
   const b=$(target,modal)
   b?.focus({preventScroll:true})
   if(fromPicker)b?.scrollIntoView({block:'nearest'})
@@ -358,6 +434,7 @@ const parts=(()=>{
    ${mixItem(S.mix[2]).program?route(playbill.address(mixItem(S.mix[2]).program),'Edit program '+icon('arrow'),'inkEdit text'):''}
    ${mixItem(S.mix[1]).edition?route(inkPress.address(mixItem(S.mix[1]).edition),'Edit ink settings '+icon('arrow'),'inkEdit text'):''}<div class="between partColor"><small>${separate?'Independent palette':'Linked to material'}</small>${color}</div>
    ${palette(Object.values(z).slice(0,4))}
+   ${separate&&textile(S.mix[3])?'<div class="textileNote">'+btn('visitTextile',textile(S.mix[3]).name+' · view the silk velvet '+icon('arrow'),'text',textileKey)+'</div>':''}
    ${btn('jumpProof','See preview '+icon('arrow'),'text partReturn')}
    ${contrast(z.paper,z.accent)<1.4?'<p class="partWarning">The accent may blend into the paper. Use a label or border to show selection.</p>':''}`
  }
@@ -365,7 +442,8 @@ const parts=(()=>{
   return rolesFor(mix).map((role,i)=>{
    const key=mix[i],g=mixItem(key)
    const work=g.image?g:g.art.work?item(g.art.work):null
-   const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0'].filter(Boolean).join(' · '):'Forma · design interpretation'
+   const reading=i===3&&colorReading(key)
+   const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0',reading].filter(Boolean).join(' · '):'Forma · design interpretation'
    return {version:1,role,key,label:label(i,mix),name:g.name,credit,...(g.edition?{edition:g.edition}:{}),...(g.program?{program:g.program}:{}),...(g.drawer?{drawer:g.drawer}:{}),url:work?.url||publicLink(g.drawer?'#'+nightRegister.address(g.drawer):g.program?'#'+playbill.address(g.program):g.edition?'#'+inkPress.address(g.edition):'#style/'+key)}
   })
  }
@@ -395,7 +473,7 @@ const parts=(()=>{
   persist();draw()
  }
  const actions={
-  audition:arg=>audition(arg),usePart:use,backPart:back,
+  audition:arg=>audition(arg),usePart:use,backPart:back,textileTone,visitTextile,
   prevPart:()=>cycle(-1),nextPart:()=>cycle(1),
   partScope:key=>{
    catalog.scope=key
@@ -432,9 +510,9 @@ const parts=(()=>{
   borrow:key=>{
    // Preserve the legacy shortcut, all unrelated choices and their locks.
    if(missing(S.mix))return go('mixer')
-   if(S.mix.length===4||S.locks[1])return audition(key+'|3')
+   if(textile(key)||S.mix.length===4||S.locks[1])return audition(key+'|3')
    assign(1,key,false);persist();go('mixer')
   }
  }
- return {actions,assign,card,openCard,recipe:()=>shared.slice(),choose,choices,credits,dock,editor,history,label,missing,paletteKey,pick,record,recovery,saved,sourceName,tray,update}
+ return {actions,textile,colorReading,assign,card,openCard,recipe:()=>shared.slice(),choose,choices,credits,dock,editor,history,label,missing,paletteKey,pick,record,recovery,saved,sourceName,tray,update}
 })()

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Try a palette from one museum work
+
+- Open [Length of silk velvet ikat](index.html#style/cma-164667) or [Warp Ikat](index.html#style/ikat). Compare dark and light backgrounds on your project. Lock one palette in Mixer and keep the other ingredients.
+- Working HTML carries the chosen colors and full museum credit. The print edition names the palette and museum accession. Back takes you to the detail you opened.
+
+### Which matches depend on color?
+
+- In Drift and Find by image, choose **Why?** to see where a result sits with and without palette matching. Choose **Ignore color** to reorder the list by light, edges and detail.
+- Explore **Six counterexamples** to see how a similar palette can hide a different structure. A frame without usable edges now offers a way back to **All cues**.
+
 ### More pictures to compare
 
 - Five examples each for 21 more guides. Follow a disappearing path in Pointillism, isolate one gold detail in Grisaille with Gold, or clear an interval in a Rinpa Folding Screen.

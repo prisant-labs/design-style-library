@@ -757,7 +757,10 @@ const profiles=(()=>{
   for(const c of $$('.pfCurrent',content))c.classList.remove('pfCurrent')
   if(modal.classList.contains('pfPage'))modal.replaceChildren()
   modal.removeAttribute('aria-label')
-  if(location.hash.startsWith('#style/')&&item(location.hash.split('/')[1])?.art&&page==='explore'){
+  const id=location.hash.split('/')[1]
+  if(location.hash.startsWith('#style/')&&parts.textile(id)&&(history.state?.textileReturn||history.state?.gridVisit)){
+   history.back()
+  }else if(location.hash.startsWith('#style/')&&(item(id)?.art||parts.textile(id))&&page==='explore'){
    history.replaceState({},'','#explore')
   }
   parent=null;key=null;focusCard=null;reference=null;previous.length=0

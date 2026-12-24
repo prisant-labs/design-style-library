@@ -91,9 +91,12 @@ function printDirection(mix,scenario){
  const names=(single?records.slice(0,1):records).map(r=>{
   const g=mixItem(r.key),work=g.image?g:item(g.art.work)
   const source=work?'Cleveland Museum of Art '+work.accession+' · CC0':''
+  const reading=r.role==='palette'&&parts.textile(r.key)
+  if(reading)return r.label+' · '+reading.name+' · '+source
   const name=g.image?source:r.name+(source?' · '+source:'')
   return single?name:r.label+' from '+name
  })
+ if(single&&parts.textile(mix[3]))names.push('Palette · '+parts.textile(mix[3]).name)
  if(scenario==='Museum register')names.push('Works from Cleveland Museum of Art · CC0')
  return 'Forma · '+names.join(' / ')
 }
