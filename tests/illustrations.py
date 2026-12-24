@@ -21,9 +21,32 @@ studies = {
     'library-checkout': ('study-3', 'apothecary'),
     'victorian-conservatory': ('study-3', 'prairie'),
     'nautical-chart': ('study-1', 'gis-layout'),
-    'suprematism': ('study-3', 'sachplakat')
+    'suprematism': ('study-3', 'sachplakat'),
+    'shaker-peg-rail': ('study-2', 'gothic-chair'),
+    'conversation-pit': ('study-3', 'architectural-cutaway'),
+    'marquetry': ('study-2', 'lacquer'),
+    'cloisonne': ('study-2', 'imari-porcelain'),
+    'pointillism': ('study-2', 'stipple'),
+    'weather-station': ('study-3', 'desktop-patterns'),
+    'ghana-cinema': ('study-1', 'rotulo'),
+    'matchbox-label': ('study-2', 'bookplate'),
+    'bogolanfini': ('study-1', 'lace'),
+    'concertina-panorama': ('study-2', 'procession'),
+    'leaded-lampshade': ('study-2', 'grisaille-gold'),
+    'pochoir': ('study-3', 'swan'),
+    'aquatint': ('study-2', 'wash-distance'),
+    'tinted-daguerreotype': ('study-2', 'street'),
+    'vienna-secession': ('study-1', 'wood-type-broadside'),
+    'precisionism': ('study-1', 'gantry'),
+    'bentwood-seating': ('study-1', 'tubular-seating'),
+    'repousse-granulation': ('study-2', 'brocade')
 }
 guides = {g['key']: g for g in json.loads(Path('catalog/guides.json').read_text('utf8'))}
+# Profiles put the two sides of a Look twice comparison first when one exists.
+# Keep the independently authored "turn" checks on the original records too.
+comparisons = json.loads(Path('catalog/pairs.json').read_text('utf8'))
+partners = {p['key']: p['other'] for p in comparisons}
+partners.update({p['other']: p['key'] for p in comparisons})
 errors = []
 
 
@@ -42,7 +65,8 @@ def profile(browser, page, key, width):
     assert page.locator('.pfIntro h1').inner_text() == g['name']
     assert page.locator('.pfRefs .sourceLook').first.inner_text() == g['refs'][0]['note']
     assert page.locator('.pfRefs a').first.get_attribute('href') == g['refs'][0]['url']
-    assert page.locator('.pfRelated [data-act=pfRelated]').first.get_attribute('data-id') == relative
+    actual = page.locator('.pfRelated [data-act=pfRelated]').first.get_attribute('data-id')
+    assert actual == partners.get(key, relative), (key, actual)
     page.evaluate("async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.pfImage img')].map(i=>i.decode()))}")
     assert page.evaluate('modal.scrollWidth <= modal.clientWidth+1')
     page.screenshot(path=out / f'illustration-{key}-{width}.png')

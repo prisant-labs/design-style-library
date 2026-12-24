@@ -1,5 +1,6 @@
 """Verify the six museum comparisons and each downloadable design diagram."""
 from pathlib import Path
+import json
 import sys
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
@@ -52,7 +53,12 @@ with sync_playwright() as pw:
         page.wait_for_selector('#libSearch')
         assert page.evaluate('queue.map(g=>g.key)') == ids
         page.goto(base + 'directory.html#view?set=guides&Era=Ancient&sort=early')
-        assert page.evaluate('queue.map(g=>g.key)') == ['stem-cup', 'black-figure', 'red-figure', 'glass-trail', 'pedestal-form']
+        ancient = page.evaluate('queue.map(g=>g.key)')
+        catalog = json.loads(Path('catalog/guides.json').read_text('utf8'))
+        assert sorted(ancient) == sorted(g['key'] for g in catalog if g['era'] == 'Ancient')
+        # Keep an independent chronology check as other ancient studies are added.
+        chronology = ['stem-cup', 'black-figure', 'red-figure', 'repousse-granulation', 'glass-trail', 'pedestal-form']
+        assert [key for key in ancient if key in chronology] == chronology, ancient
         page.goto(base + 'browse.html')
         page.locator('a[href$="#pair/lotto"]').first.click()
         ready()

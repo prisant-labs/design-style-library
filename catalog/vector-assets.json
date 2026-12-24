@@ -2434,5 +2434,1049 @@
         47
       ]
     }
+  },
+  "shaker-peg-rail": {
+    "alt": "A single horizontal rail holds seven pegs. A woven basket, a blue apron and a straw brush hang from alternate pegs, leaving the floor clear.",
+    "svg": "1dd0b6380c85b18352179d199b74ee8cfe10f3b60c10476cb0d65b999ebe0995",
+    "cover": "200972b4046c99f4bdac03ce10703fb30f9ef473f78eed831aaa273ab02a7e1f",
+    "signal": {
+      "tone": [
+        -8,
+        -5,
+        0,
+        1,
+        4,
+        -2,
+        18,
+        23,
+        17,
+        -9,
+        -4,
+        17,
+        -10,
+        -14,
+        -16,
+        -12
+      ],
+      "edge": [
+        7,
+        8,
+        8,
+        8,
+        6,
+        12,
+        5,
+        4,
+        5,
+        9,
+        8,
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "angle": [
+        27,
+        11,
+        10,
+        43,
+        5,
+        5
+      ],
+      "texture": [
+        176,
+        58,
+        16,
+        18,
+        65
+      ]
+    }
+  },
+  "conversation-pit": {
+    "alt": "A room opens to a garden behind low orange seats. A pale floor stops at the rim of a sunken seating area. Three steps lead down to a patterned rug and round table.",
+    "svg": "b3c67f7a743c0f95da467244bff18c013a11745ac659f1e0f94e513c09ef9d5d",
+    "cover": "8ae016a715ec5c819d051afbd203dcfa0d128724de319ea168b56680f15fabae",
+    "signal": {
+      "tone": [
+        -14,
+        -8,
+        11,
+        -14,
+        9,
+        -8,
+        -1,
+        16,
+        32,
+        -2,
+        -1,
+        31,
+        -18,
+        -7,
+        -7,
+        -18
+      ],
+      "edge": [
+        8,
+        7,
+        4,
+        8,
+        6,
+        7,
+        9,
+        6,
+        5,
+        6,
+        8,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "angle": [
+        26,
+        13,
+        10,
+        39,
+        5,
+        6
+      ],
+      "texture": [
+        124,
+        63,
+        26,
+        31,
+        73
+      ]
+    }
+  },
+  "marquetry": {
+    "alt": "On the front of a walnut-colored box, twelve pale pieces open like a fan. Their grain changes direction at each joint. Two small sprays of leaves flank the fan.",
+    "svg": "672da119c429c8aeed0f3891b5f474adaece5f3c266da6a1e788668a2c9afb94",
+    "cover": "16454abef9d8b0fbbd20e56866021e4af921070c0e30cdbaaa710e9d6b72fb97",
+    "signal": {
+      "tone": [
+        -19,
+        -4,
+        -5,
+        -12,
+        -10,
+        44,
+        41,
+        -6,
+        -4,
+        19,
+        16,
+        -2,
+        -11,
+        -18,
+        -19,
+        -11
+      ],
+      "edge": [
+        4,
+        6,
+        6,
+        4,
+        4,
+        9,
+        9,
+        4,
+        4,
+        11,
+        11,
+        5,
+        6,
+        6,
+        5,
+        5
+      ],
+      "angle": [
+        23,
+        12,
+        9,
+        49,
+        4,
+        4
+      ],
+      "texture": [
+        87,
+        38,
+        17,
+        23,
+        71
+      ]
+    }
+  },
+  "cloisonne": {
+    "alt": "A round pendant frames an imaginary moth. Fine gold-colored partitions contain turquoise, coral and amber cells. Narrow highlights curve across the surface.",
+    "svg": "758c0cd0a1d4c999c7a27791b7d6b793e75ba1a50bba480c26a3a5cb69a15fba",
+    "cover": "5b72cf66d0daa7879c0604c337e09fd4edc85840e0d2a3fbc4d92b0fa02424b5",
+    "signal": {
+      "tone": [
+        -26,
+        -3,
+        -1,
+        -14,
+        -16,
+        32,
+        35,
+        -8,
+        -13,
+        33,
+        33,
+        -12,
+        -24,
+        4,
+        4,
+        -23
+      ],
+      "edge": [
+        1,
+        8,
+        11,
+        1,
+        2,
+        12,
+        11,
+        2,
+        3,
+        13,
+        13,
+        4,
+        1,
+        9,
+        10,
+        1
+      ],
+      "angle": [
+        27,
+        22,
+        20,
+        19,
+        6,
+        6
+      ],
+      "texture": [
+        65,
+        46,
+        19,
+        21,
+        48
+      ]
+    }
+  },
+  "pointillism": {
+    "alt": "Separate marks of violet, turquoise, orange and yellow form converging flower rows, dark cypresses and an orchard house beneath a pale sun.",
+    "svg": "1f77e32e9373979b208bcdeec68da2d69cb498e3115e07d69a64e6c486598ad3",
+    "cover": "c01745a4ece694e66c1822b616c7f710913e53a2b59ab558ed8a50ebc7479822",
+    "signal": {
+      "tone": [
+        18,
+        28,
+        23,
+        32,
+        -15,
+        9,
+        -7,
+        2,
+        -13,
+        -7,
+        -15,
+        -13,
+        -14,
+        -3,
+        -11,
+        -14
+      ],
+      "edge": [
+        4,
+        4,
+        5,
+        4,
+        6,
+        6,
+        7,
+        6,
+        8,
+        7,
+        8,
+        8,
+        6,
+        7,
+        6,
+        6
+      ],
+      "angle": [
+        20,
+        26,
+        21,
+        14,
+        9,
+        10
+      ],
+      "texture": [
+        148,
+        41,
+        32,
+        47,
+        60
+      ]
+    }
+  },
+  "weather-station": {
+    "alt": "Six readings over seven hours at a fictional weather station. At 07 a circled point sits on zero. At 09 the line breaks around a striped gap marked No data. The row below shows −2, 0, 3, missing, 6, 4 and 1 degrees Celsius.",
+    "svg": "26e459a95f072d90af6b4a490a538f23c66fc90626e65a241800ea9e80387669",
+    "cover": "0e461b4e79342e40ccf00a3fbfdddaacba845936523e06f3c5de4ce298ae70a0",
+    "signal": {
+      "tone": [
+        19,
+        11,
+        4,
+        13,
+        -1,
+        -12,
+        -9,
+        -5,
+        1,
+        -8,
+        -13,
+        -8,
+        13,
+        -1,
+        -3,
+        -1
+      ],
+      "edge": [
+        10,
+        9,
+        6,
+        9,
+        6,
+        2,
+        5,
+        6,
+        8,
+        6,
+        4,
+        5,
+        8,
+        5,
+        5,
+        6
+      ],
+      "angle": [
+        31,
+        7,
+        12,
+        42,
+        3,
+        4
+      ],
+      "texture": [
+        59,
+        52,
+        23,
+        24,
+        32
+      ]
+    }
+  },
+  "ghana-cinema": {
+    "alt": "One huge green eye looks over a miniature train on a bridge. A beam crosses the sky above the yellow, red-shadowed title.",
+    "svg": "17f13192587c25042f8a80fe4b906215f7b3da1c73e1777c9389c2784e711aef",
+    "cover": "763348dab09707280f4bd45666793a63bac67b0bf4dfd3d2d467f711f92635ee",
+    "signal": {
+      "tone": [
+        -9,
+        -9,
+        -18,
+        -17,
+        8,
+        30,
+        19,
+        1,
+        -8,
+        -10,
+        -3,
+        4,
+        1,
+        9,
+        7,
+        -3
+      ],
+      "edge": [
+        3,
+        6,
+        4,
+        3,
+        6,
+        7,
+        7,
+        5,
+        4,
+        9,
+        7,
+        4,
+        10,
+        11,
+        10,
+        6
+      ],
+      "angle": [
+        30,
+        11,
+        13,
+        35,
+        6,
+        5
+      ],
+      "texture": [
+        92,
+        60,
+        30,
+        34,
+        68
+      ]
+    }
+  },
+  "matchbox-label": {
+    "alt": "An open matchbox lies on a green table. The label frames a red telephone with a dark receiver, a pale rotary dial and a narrow strip for the name.",
+    "svg": "81219a3c2a413b607f7a6509656103ae9e370f3328fa573a2e41de8b73473fa5",
+    "cover": "2a0f6d34a510e3ec10b8599227494c95aa7fa6f0a1f4c48457bb77fcd207a627",
+    "signal": {
+      "tone": [
+        -22,
+        -16,
+        -8,
+        -23,
+        5,
+        6,
+        27,
+        -10,
+        4,
+        17,
+        17,
+        -3,
+        5,
+        -1,
+        -2,
+        5
+      ],
+      "edge": [
+        3,
+        4,
+        7,
+        3,
+        7,
+        12,
+        12,
+        5,
+        6,
+        13,
+        12,
+        6,
+        2,
+        3,
+        1,
+        2
+      ],
+      "angle": [
+        30,
+        8,
+        27,
+        25,
+        4,
+        6
+      ],
+      "texture": [
+        116,
+        55,
+        27,
+        29,
+        82
+      ]
+    }
+  },
+  "bogolanfini": {
+    "alt": "Pale shears, two buttons and a spool appear in the gaps of a dark field. Eleven vertical stitched seams cross the tools and the ground.",
+    "svg": "044a9f0d3073db82a1b7fb6194b689dbd2add57e43ab13565ed69372b81e5614",
+    "cover": "3b419a7d4ae55609d05728880a21e45b0e153d814e69a235f164cd0572c78ec2",
+    "signal": {
+      "tone": [
+        -5,
+        4,
+        -7,
+        -10,
+        3,
+        19,
+        10,
+        -20,
+        -8,
+        15,
+        10,
+        -11,
+        3,
+        -3,
+        -1,
+        -1
+      ],
+      "edge": [
+        4,
+        8,
+        6,
+        5,
+        6,
+        8,
+        9,
+        3,
+        5,
+        9,
+        7,
+        5,
+        5,
+        7,
+        8,
+        5
+      ],
+      "angle": [
+        31,
+        17,
+        14,
+        25,
+        7,
+        6
+      ],
+      "texture": [
+        95,
+        53,
+        22,
+        25,
+        43
+      ]
+    }
+  },
+  "concertina-panorama": {
+    "alt": "A striped beacon occupies the first leaf. Two riverbanks cross five folds past houses, a mill, a steamer, a clock and a landing.",
+    "svg": "eedf0850497a8877cf41daf6de8f0c041a777bce5cbea54426c3a225c6fc7d61",
+    "cover": "82cbb19c0f39c1b167d4d0cbd4e3ecc754b342b0443264f5222c59b70531da42",
+    "signal": {
+      "tone": [
+        -25,
+        -14,
+        -12,
+        -17,
+        14,
+        22,
+        16,
+        15,
+        8,
+        18,
+        12,
+        5,
+        -16,
+        -9,
+        -9,
+        -7
+      ],
+      "edge": [
+        5,
+        5,
+        4,
+        4,
+        6,
+        8,
+        5,
+        5,
+        8,
+        9,
+        10,
+        7,
+        6,
+        6,
+        6,
+        5
+      ],
+      "angle": [
+        30,
+        15,
+        25,
+        17,
+        6,
+        7
+      ],
+      "texture": [
+        115,
+        54,
+        20,
+        23,
+        42
+      ]
+    }
+  },
+  "leaded-lampshade": {
+    "alt": "A bronze-colored stem carries a broad glass shade. Amber sky sits above two jagged rows of blue and green panes. The rim alternates gold and blue-green.",
+    "svg": "dc1ecf7251fc2ae4bf47aea044b16507b70a9272a5a2e9dadb34f0f5b7c103e4",
+    "cover": "badfcc2e8e0bb658a8697913082f76ad49916c6317233d0904d03dd61f687936",
+    "signal": {
+      "tone": [
+        -20,
+        5,
+        4,
+        -20,
+        -9,
+        43,
+        44,
+        -10,
+        -8,
+        12,
+        12,
+        -9,
+        -18,
+        2,
+        -9,
+        -18
+      ],
+      "edge": [
+        0,
+        11,
+        11,
+        0,
+        2,
+        19,
+        20,
+        2,
+        3,
+        9,
+        9,
+        3,
+        1,
+        5,
+        4,
+        1
+      ],
+      "angle": [
+        36,
+        22,
+        14,
+        15,
+        5,
+        7
+      ],
+      "texture": [
+        53,
+        39,
+        16,
+        19,
+        33
+      ]
+    }
+  },
+  "pochoir": {
+    "alt": "A blue coat and handbag share red bands and gold fastenings. Three numbered swatches run down the margin. Small crosses mark the corners of the printed area.",
+    "svg": "d7d512dd5a0a42d645027a110289de0123739abef9a82a963b249063e1d7ed32",
+    "cover": "804b7c9d8b9114d33ff3e31de0196b485bd40f269010b5edf49e5c0c6116416c",
+    "signal": {
+      "tone": [
+        1,
+        15,
+        14,
+        -3,
+        6,
+        -16,
+        -15,
+        5,
+        5,
+        -8,
+        -8,
+        -6,
+        -0.0,
+        6,
+        7,
+        -4
+      ],
+      "edge": [
+        5,
+        6,
+        6,
+        5,
+        5,
+        7,
+        7,
+        4,
+        5,
+        6,
+        9,
+        7,
+        6,
+        8,
+        8,
+        6
+      ],
+      "angle": [
+        41,
+        9,
+        6,
+        36,
+        2,
+        5
+      ],
+      "texture": [
+        170,
+        71,
+        16,
+        16,
+        51
+      ]
+    }
+  },
+  "aquatint": {
+    "alt": "Three stepped fields of grain darken the sky around a pale moon. A lighthouse stands on a cliff above a sailboat. A strip of pale water leads up to the moon.",
+    "svg": "cb7d045bf120fa3de4069846ec5b2f30c2befef456a5fa349af2abf182e111fc",
+    "cover": "f1dbd915d91596d434a8c164252b66c236e77a77e18a2aaa9a5f8326e835af62",
+    "signal": {
+      "tone": [
+        1,
+        -5,
+        -11,
+        3,
+        12,
+        15,
+        -4,
+        2,
+        6,
+        -3,
+        -22,
+        -10,
+        18,
+        1,
+        -7,
+        4
+      ],
+      "edge": [
+        5,
+        6,
+        5,
+        6,
+        5,
+        6,
+        8,
+        8,
+        8,
+        7,
+        7,
+        9,
+        5,
+        6,
+        5,
+        5
+      ],
+      "angle": [
+        25,
+        11,
+        14,
+        41,
+        5,
+        4
+      ],
+      "texture": [
+        145,
+        63,
+        14,
+        14,
+        31
+      ]
+    }
+  },
+  "tinted-daguerreotype": {
+    "alt": "An open case holds an oval silver-gray portrait beside a patterned velvet lining. A single red rosette brightens the collar below the sitter’s profile.",
+    "svg": "e5637214fa466274bf5e5420efe198910ee82b03e07027ed7e7bd8560900a6b2",
+    "cover": "3bac5452eb63efc9a7e3a0a3e4882d2992c122a5e173f6ca782703daa177da8e",
+    "signal": {
+      "tone": [
+        -11,
+        -8,
+        15,
+        1,
+        -13,
+        -4,
+        44,
+        2,
+        -8,
+        -3,
+        15,
+        -1,
+        -5,
+        -17,
+        2,
+        -8
+      ],
+      "edge": [
+        4,
+        7,
+        7,
+        5,
+        6,
+        8,
+        9,
+        6,
+        5,
+        7,
+        8,
+        5,
+        5,
+        6,
+        7,
+        4
+      ],
+      "angle": [
+        46,
+        10,
+        8,
+        28,
+        3,
+        5
+      ],
+      "texture": [
+        77,
+        43,
+        17,
+        18,
+        33
+      ]
+    }
+  },
+  "vienna-secession": {
+    "alt": "Six compartments hold the letters of SPRING. A row of six red and gold blossoms links each letter to one in GARDEN below.",
+    "svg": "aaf38fc8fe9dce2caf7ecefb5ea22673ec0e0efa0cfd1fb675f847ebcb642f0f",
+    "cover": "b79858c8e444742b49c82e1c83db4c8acb862933de6f53c5735319cacc8d0bb7",
+    "signal": {
+      "tone": [
+        4,
+        9,
+        11,
+        5,
+        -10,
+        -13,
+        -14,
+        -9,
+        6,
+        8,
+        7,
+        4,
+        -3,
+        -1,
+        -1,
+        -3
+      ],
+      "edge": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        5,
+        6,
+        6,
+        6,
+        7,
+        6,
+        7,
+        6,
+        6,
+        6,
+        6
+      ],
+      "angle": [
+        39,
+        9,
+        7,
+        37,
+        4,
+        5
+      ],
+      "texture": [
+        148,
+        80,
+        48,
+        53,
+        35
+      ]
+    }
+  },
+  "precisionism": {
+    "alt": "Two planes make a tall tower. Three more form a lower hall. Bands of windows, paired stacks and a sloping walkway cross a deep blue sky and an amber sun.",
+    "svg": "45943cee11722376c3a6009ef09fa68c4d6ca5a88740ee11ad5b08999aaf3c28",
+    "cover": "a86e20e0b56a3a07ee6dadf4c5bccb2f7c52ea31a6e3470736664c982ca4abf6",
+    "signal": {
+      "tone": [
+        -2,
+        -1,
+        -1,
+        7,
+        -6,
+        7,
+        -8,
+        -1,
+        6,
+        -5,
+        -24,
+        -12,
+        14,
+        -5,
+        8,
+        21
+      ],
+      "edge": [
+        4,
+        9,
+        4,
+        5,
+        5,
+        11,
+        9,
+        8,
+        7,
+        5,
+        6,
+        8,
+        7,
+        8,
+        4,
+        2
+      ],
+      "angle": [
+        42,
+        7,
+        23,
+        23,
+        2,
+        3
+      ],
+      "texture": [
+        138,
+        59,
+        23,
+        29,
+        75
+      ]
+    }
+  },
+  "bentwood-seating": {
+    "alt": "A polished brown chair stands in a patch of light. A broad wooden loop runs from one rear foot to the other. A smaller arch rises above an oval cane seat.",
+    "svg": "91fa757d1a5206f5451768be50fe54b23ea12ade48cf921e2c42a2999c7a5a0b",
+    "cover": "fcab5453a58321a3bb993c47da4fbb62e07b722c53da3b41f57d6a7b951aaec9",
+    "signal": {
+      "tone": [
+        35,
+        18,
+        14,
+        25,
+        33,
+        5,
+        4,
+        24,
+        -24,
+        -35,
+        -35,
+        -26,
+        -11,
+        -8,
+        -12,
+        -6
+      ],
+      "edge": [
+        0,
+        8,
+        11,
+        0,
+        1,
+        13,
+        14,
+        0,
+        5,
+        11,
+        9,
+        5,
+        4,
+        8,
+        8,
+        4
+      ],
+      "angle": [
+        35,
+        12,
+        10,
+        32,
+        5,
+        5
+      ],
+      "texture": [
+        173,
+        62,
+        14,
+        14,
+        50
+      ]
+    }
+  },
+  "repousse-granulation": {
+    "alt": "Ten broad lobes rise on an oval gold-colored plate. Two rings of small beads frame the relief. Tighter circles of beads gather at the center.",
+    "svg": "5ac7203c6631ee80bacb12c96ab674cbaf33156a6a55dd1d505839e37374987d",
+    "cover": "3881d2e3542be58363835b1b66975a99a037d51047e2c2f0fb6eab9e7a58a5df",
+    "signal": {
+      "tone": [
+        -24,
+        -3,
+        5,
+        -27,
+        -6,
+        30,
+        31,
+        -0.0,
+        2,
+        30,
+        26,
+        -8,
+        -21,
+        -5,
+        -9,
+        -22
+      ],
+      "edge": [
+        1,
+        6,
+        7,
+        1,
+        6,
+        9,
+        10,
+        8,
+        7,
+        10,
+        9,
+        8,
+        1,
+        7,
+        7,
+        1
+      ],
+      "angle": [
+        19,
+        23,
+        21,
+        21,
+        8,
+        8
+      ],
+      "texture": [
+        99,
+        56,
+        22,
+        29,
+        76
+      ]
+    }
   }
 }

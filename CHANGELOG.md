@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Six illustrated studies of tone, structure and scale
+
+- Build an Aquatint sky one tone at a time or see a tinted rosette disappear from a fictional daguerreotype portrait.
+- Hide the grid behind a Vienna Secession title. Reduce a Precisionist mill to five faces, follow a wooden chair from foot to foot and compare broad relief with individual grains of gold.
+- Open three layers in each drawing, trace a second picture and save the visible artwork as an editable SVG.
+
+### Posters, packaging, textiles, books, glass and print
+
+- See what a giant eye adds to an invented film poster. Reduce a matchbox label to a telephone silhouette or find a pair of shears in the pale areas of a textile study.
+- Open a six-panel river panorama, switch a lamp between lit and unlit views and assemble a three-color pochoir illustration one pass at a time.
+- Each of the six guides includes an editable SVG, source notes, a practical exercise and a traced comparison.
+
+### Interiors, objects, painting and information design
+
+- Explore the spacing of a Shaker peg rail and the two levels of a postwar conversation pit. Isolate the grain in marquetry or the wire partitions in cloisonné enamel.
+- See how neighboring colors combine in a Pointillism study. Compare a measured zero with a missing observation on a simulated weather station dashboard.
+- Each guide has a new editable SVG, three independent layers, a practical exercise and a comparison with another guide.
+
 ### Carry Saved between copies of Forma
 
 - Back up saved items, mixes, locks and display settings as JSON. Include specific searches and project text only when you choose them.
