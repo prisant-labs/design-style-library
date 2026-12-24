@@ -103,6 +103,7 @@ with sync_playwright() as pw:
   pg.locator('.lSpecimen [data-act=detail]').last.click()
   assert pg.locator('dialog h1').first.inner_text()=='Newspaper'
   pg.keyboard.press('Escape')
+  pg.wait_for_function("()=>!modal.open && !!history.state?.flowAt && location.hash.startsWith('#view?')")
   visit('directory')
   pg.locator('[data-flag=saved]').check()
   assert keys()==['news']
