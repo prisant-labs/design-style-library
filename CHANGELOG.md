@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Read a mark from a print to a screen
+
+- Explore 150 new examples across 30 guides. Compare the spacing of dots in a stipple study, follow the grain inside a marquetry bird or read the action behind a drawing of two people passing flowers.
+- Generative ribbons and Ribbed Cobalt Glass open with a description before showing closely spaced lines. Choose **Show pattern** to see the pictures.
+
 ### Compare silhouettes, light, interfaces and patterned paper
 
 - Find five examples in 24 more guides. Trace a cup’s silhouette, follow a reflection across wet pavement, check a chart against its labels or try a marbled pattern on a kite.
