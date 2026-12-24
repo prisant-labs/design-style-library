@@ -208,24 +208,93 @@ function getRecipe(id){
  if(id==='recipe'&&page==='recipe')return parts.recipe()
  return getMix(id)
 }
-function edit(){
- let c=S.custom,p=project(),mine=S.case==='Your content'
- const form=`<form id="edit"><label>Project title<input name="title" value="${e(p.title)}" required></label>
+const editableRecords=p=>p.records.map(r=>r.slice(0,3).join(' | ')).join('\n')
+function contentFields(p,c){
+ return `<label>Project title<input name="title" value="${e(p.title)}" required></label>
  <label>Subtitle<input name="subtitle" value="${e(p.subtitle)}"></label>
- <label>Records · one per line<small>Separate title, caption and details with a vertical bar |</small><textarea name="list" rows="7">${e(mine?c.list:p.records.map(r=>r.slice(0,3).join(' | ')).join('\n'))}</textarea></label>
- <label>Project brief · included in the design brief<textarea name="brief" rows="3" placeholder="Audience, task, constraints…">${e(c.brief)}</textarea></label>
+ <label>Records · one per line<small>Separate title, caption and details with a vertical bar |</small><textarea name="list" rows="7">${e(c.list??editableRecords(p))}</textarea></label>
+ <label>Project brief · included in the design brief<textarea name="brief" rows="3" placeholder="Audience, task, constraints…">${e(c.brief)}</textarea></label>`
+}
+function edit(){
+ const form=`<form id="edit">${contentFields(project(),S.case==='Your content'?S.custom:{brief:S.custom.brief})}
  <button class="black" type="submit">Use this content ${icon('arrow')}</button></form>`
  if(page==='lesson'&&$('#foldStage'))return playbill.edit(form)
  show('Edit content',form)
 }
+// Keep the export copy on this dialog. Opening or editing it never applies a recipe.
 function showBrief(id){
- current=null
- mixForExport=getRecipe(id)
  const chosenMedium=profiles.medium(id)||(id==='edition'?inkPress.medium():id==='program'?playbill.medium():id==='register'?nightRegister.medium():S.medium)
- show('Design brief',`<div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select>${btn('edit','Edit content','outline')}</div>
- <textarea id="brief" aria-label="Design brief" rows="15">${e(brief(mixForExport,chosenMedium))}</textarea>
- <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>`,'export')
+ const scenario=profiles.scenario(id)||S.case
+ const p=cases[scenario]||project()
+ const draft={p,scenario,notes:S.custom.brief,selected:S.selected<p.records.length?S.selected:0}
+ let fields=scenario==='Your content'?S.custom:{brief:draft.notes}
+ let medium=chosenMedium
+ const edits=new Map()
+ current=null
+ mixForExport=getRecipe(id).slice()
+ show('Design brief',`<section id="briefPanel">
+ <div class="between"><select id="briefMedium" aria-label="Brief medium">${options(Object.entries(mediumNames),chosenMedium)}</select><button class="outline" data-act="edit" id="editBrief">Edit content</button></div>
+ <p class="briefNote" id="briefHint">Each format keeps its own text until you close this brief. Mixer stays unchanged.</p>
+ <textarea id="brief" aria-label="Design brief" aria-describedby="briefHint" rows="13"></textarea>
+ <div class="line">${btn('copyBrief',icon('copy')+'Copy brief','black')}${btn('md',icon('download')+'Markdown','outline')}${btn('json','JSON + tokens','outline')}${btn('css','CSS variables','outline')}${diagrams.notes[mixForExport[1]]?btn('saveBand','Border SVG','outline'):''}${btn('prototype',icon('download')+'Working HTML','outline')}</div>
+ <p class="briefNote">Copy, Markdown and JSON include the text above. Working HTML uses the project content without brief notes.</p>
+ </section><div id="briefEditor" hidden></div>`,'export')
+ const panel=$('#briefPanel'),editor=$('#briefEditor'),body=$('#brief'),picker=$('#briefMedium'),editButton=$('#editBrief')
+ panel.draft=draft
+ const generated=()=>brief(mixForExport,medium,draft)
+ function capture(){
+  if(body.value===generated())edits.delete(medium)
+  else edits.set(medium,body.value)
+ }
+ function render(){
+  body.value=edits.get(medium)??generated()
+  body.scrollTop=0
+ }
+ picker.onchange=()=>{capture();medium=picker.value;render()}
+ function back(){
+  editor.hidden=true
+  editor.replaceChildren()
+  panel.hidden=false
+  modal.scrollTop=0
+  editButton.focus({preventScroll:true})
+ }
+ editButton.onclick=ev=>{
+  ev.stopPropagation()
+  capture()
+  panel.hidden=true
+  editor.innerHTML=`<form id="edit">
+   <p class="briefNote">Change only this export. Your Mixer project will stay as it is.</p>
+   ${contentFields(draft.p,fields)}
+   ${edits.size?`<label class="briefConfirm"><input type="checkbox" required> Rebuild the brief and replace my manual text edits in ${e([...edits.keys()].map(k=>mediumNames[k]).join(', '))}.</label>`:''}
+   <div class="line"><button class="black" type="submit">Update this brief</button><button class="outline" type="button">Cancel</button></div></form>`
+  editor.hidden=false
+  modal.scrollTop=0
+  $('input[name=title]',editor).focus()
+  $('button[type=button]',editor).onclick=back
+  $('#edit',editor).onsubmit=event=>{
+   event.preventDefault()
+   event.stopPropagation()
+   fields=Object.fromEntries(new FormData(event.target))
+   // Title and notes alone must not strip the source records and their credits.
+   if(fields.list===(draft.list??editableRecords(draft.p))){
+    draft.p={...draft.p,title:fields.title,subtitle:fields.subtitle}
+   }else{
+    Object.assign(draft,{p:customProject(fields),scenario:'Your content',selected:0})
+   }
+   draft.list=fields.list
+   draft.notes=fields.brief
+   edits.clear()
+   render()
+   back()
+   toast('Brief updated. Mixer unchanged.')
+  }
+ }
+ render()
 }
+modal.addEventListener('cancel',ev=>{
+ const cancel=$('#briefEditor button[type=button]',modal)
+ if(cancel){ev.preventDefault();cancel.click()}
+})
 function editCompare(){
  show('Choose up to three styles',`<div class="between"><span id="count">${S.compare.length} selected</span>${btn('viewCompare','View comparison','black')}</div><div class="picks">${html(guides,g=>btn('compare',artView(g)+'<span>'+e(g.name)+'</span>','pick '+(S.compare.includes(g.key)?'picked':''),g.key))}</div>`,'wide')
 }
@@ -422,10 +491,10 @@ const actions={
   $(target,par)?.focus({preventScroll:true})
  },
  edit,brief:showBrief,expand:enlarge,ticket:openTicket,
- prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value);toast('Prototype exported')}catch(err){toast(err.message)}},
+ prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value,$('#briefPanel').draft);toast('Prototype exported')}catch(err){toast(err.message)}},
  export:showBrief,copyBrief:()=>copy($('#brief').value),
  md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
- json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:project(),brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
+ json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:$('#briefPanel').draft.p,brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
  keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
  about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
@@ -459,7 +528,6 @@ document.addEventListener('change',ev=>{
  if(t.id==='illustrated'){illustrated=t.checked;research.sync();showTerms()}
  if(t.id==='refGroup'){refGroup=t.value;limit=32;showTerms()}
  if(t.id==='scenario'){S.case=t.value;S.selected=0;persist();draw();if(S.case==='Your content'&&!S.custom.title)edit()}
- if(t.id==='briefMedium')$('#brief').value=brief(mixForExport,t.value)
  if(t.classList.contains('swap')){if(!S.compare.length)S.compare=['swiss-style','cabinet','map'];S.compare[S.compare.indexOf(t.dataset.old)]=t.value;persist();draw()}
 })
 document.addEventListener('submit',ev=>{

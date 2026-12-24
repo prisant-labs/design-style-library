@@ -512,6 +512,7 @@ const profiles=(()=>{
   if(ev.key==='Escape'&&split()&&!ev.defaultPrevented&&!$('#pictureSearch[open]'))hide()
  })
  return {open,direct,showing,split,fragment,example,closed,compare,child,leave,restore,
+  scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
   actions:{pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}

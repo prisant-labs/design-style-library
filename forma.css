@@ -226,7 +226,12 @@ textarea{padding:12px;resize:vertical;min-height:60px}
 #edit label{font-weight:600}
 #edit input,textarea{width:100%;margin-top:5px;background:#fff;font-weight:400}
 #edit small{display:block}
-.export textarea{margin:20px 0}
+.export textarea{margin:12px 0 16px}
+.export .briefNote{font-size:14px;line-height:1.45;color:#52524e;margin:12px 0}
+.export .between{flex-wrap:wrap}
+.export #edit .briefConfirm{display:flex;align-items:flex-start;gap:9px;padding:12px;background:#fff1db;border-radius:8px}
+.export #edit .briefConfirm input{width:18px;height:18px;margin:2px 0;flex:none}
+.export #edit small{margin-top:2px}
 .comparison{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
 .comparison article{min-width:0}
 .comparison .between{gap:6px;margin-bottom:12px;flex-wrap:nowrap}

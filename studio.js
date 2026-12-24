@@ -200,12 +200,12 @@ function materialNote(g){
  if(g.materialNote)return g.materialNote
  return ({walnut:'Let warm wood enclose black metal and use amber only on the active key.',velvet:'Light the identification slip against deep green velvet. Use a thin brass rail.',machine:'Bevel the edge of each bank and keep the label on a flat, matte inset.',stock:'Use the tooth of the stock in the printed area. Keep small text sharply registered.',crt:'Use thin scan lines around the readout. Give live type a solid field.',draft:'Reduce the ruling to a faint grid behind the white marks.',cement:'Cut heavy slab edges around a quiet, flat reading surface.',shiny:'Restrict reflections to the outer edge of the display surface.',dots:'Overlap two screens to get a third ink color. Keep tiny labels on one plate.',plain:'Let the leading image carry the texture and keep text fields solid.'})[skin(g)]
 }
-function brief(mix,m=S.medium){
+function brief(mix,m=S.medium,draft){
  const l=mixItem(mix[2])
- const p=project(),z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
+ const p=draft?.p||project(),scenario=draft?.scenario||S.case,z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
  const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector||g.recipeStudy&&r===g.refs[0]?'\n  '+r.note:'')))
  return [
- '# '+p.title+' · '+mediumNames[m],p.subtitle,S.custom.brief,
+ '# '+p.title+' · '+mediumNames[m],p.subtitle,draft?.notes??S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
  ...rules.map((r,i)=>'- '+parts.label(i,mix)+' from '+allName(mix[i])+' - '+r),
  '## Build for '+mediumNames[m],m==='p'&&(l.drawer||p.records.length>12)?'Print a continuous register with repeated headings and stable record numbers.':surfaceNotes[m],media[m].rule,
@@ -213,7 +213,7 @@ function brief(mix,m=S.medium){
  '## Starting values',`Paper ${z.paper} · ink ${z.ink} · accent ${z.accent} · on accent ${z.marked} · secondary ${z.secondary}. Body contrast ${contrast(z.paper,z.ink).toFixed(1)}:1. Recheck against textures and states.`,
  'Display '+({Georgia:'Georgia',Caveat:'Caveat',DM:'DM Sans',Grenze:'Grenze Gotisch',Space:'Space Grotesk',DMMono:'DM Mono',Barlow:'Barlow Condensed',Bodoni:'Bodoni Moda'})[z.display]?.toString()+' / reading '+(z.reading==='DM'?'DM Sans':'Georgia'),
  '## Preserve the supplied copy',...p.records.map((r,i)=>(l.drawer?nightRegister.code(i):pad(i))+' · '+r.slice(0,3).join(' · ')),
- S.case==='Museum register'?'Work metadata and images from Cleveland Museum of Art (CC0).\n'+specimens.map(w=>w.name+' · '+w.url).join('\n'):S.case!=='Your content'?'The example program is fictional. Replace it with approved project content.':'',
+ scenario==='Museum register'?'Work metadata and images from Cleveland Museum of Art (CC0).\n'+specimens.map(w=>w.name+' · '+w.url).join('\n'):scenario!=='Your content'?'The example program is fictional. Replace it with approved project content.':'',
  ...all.filter(g=>g.look).map(g=>'## Look closely · '+g.name+'\n'+g.look+'\n'+g.rule+'\n'+item(g.art.work).name+' · '+item(g.art.work).date+' · Cleveland Museum of Art (CC0)'),
  '## Proof it',l.exercise,...all.filter(g=>g.caution).map(g=>g.caution),m==='m'?'Can someone enlarge the text, read the selected record and return to the list?':media[m].test,
  'Test a very long title, an unavailable date and the empty state. Keep all names and credits intact.',

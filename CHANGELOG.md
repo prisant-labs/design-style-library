@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Customize a brief without changing Mixer
+
+- Edit a title, records or notes from **View design brief**. The export keeps the selected style and format. Your current Mixer project stays intact.
+- Each format keeps its manual text edits while the brief is open. Rebuilding the brief from new project content asks before replacing edits.
+
 ### Choosing a view and keeping a drawing
 
 - Added **Which view?** to compare the ways to explore Forma. Every tool card now includes a **How it works** explanation.

@@ -3,6 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
 import sys
+from tempfile import TemporaryDirectory
 
 base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else Path.cwd().as_uri()+'/'
 out=Path('_local/verification')
@@ -45,6 +46,84 @@ def resize(w,h=880):
     ready()
 
 
+def brief_flow(w):
+    p.set_viewport_size({'width': w, 'height': 880})
+    p.goto(base+'directory.html#view?set=guides&q=Swiss')
+    p.locator('.lOpen[data-id=swiss-style]').first.press('Enter')
+    ready()
+    before=state()
+    tap('pfFormat','d')
+    tap('brief')
+    assert 'Swiss Modernism' in p.input_value('#brief')
+    tap('edit')
+    p.fill('#edit [name=title]','Orchard Lines')
+    p.fill('#edit [name=brief]','A guide for hill walkers')
+    p.locator('#edit button[type=submit]').press('Enter')
+    assert p.locator('#brief').is_visible(), 'Content edits must return to the chosen brief'
+    assert p.input_value('#briefMedium')=='d' and state()==before
+    answer=p.input_value('#brief')
+    assert 'Orchard Lines · Desktop app' in answer and 'Typography from Swiss Modernism' in answer
+    assert 'A guide for hill walkers' in answer and 'Letterform Archive' in answer
+    assert p.evaluate("!JSON.stringify([history.state,location.href,localStorage]).includes('Orchard Lines')")
+    assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
+    p.screenshot(path=out/f'brief-{w}.png')
+    p.fill('#brief',answer+'\nBring a map')
+    p.select_option('#briefMedium','w')
+    assert 'Orchard Lines · Website' in p.input_value('#brief')
+    p.select_option('#briefMedium','d')
+    assert p.input_value('#brief')==answer+'\nBring a map'
+    tap('edit')
+    p.fill('#edit [name=title]','Never applied')
+    p.keyboard.press('Escape')
+    assert p.input_value('#brief')==answer+'\nBring a map'
+    with TemporaryDirectory() as folder:
+        for action in ['md','json','prototype']:
+            with p.expect_download() as event:
+                tap(action)
+            path=Path(folder)/event.value.suggested_filename
+            event.value.save_as(path)
+            text=path.read_text('utf8')
+            if action=='md':
+                assert text==p.input_value('#brief')
+            elif action=='json':
+                data=json.loads(text)
+                assert data['medium']=='d' and data['content']['title']=='Orchard Lines'
+                assert data['brief']==p.input_value('#brief')
+                assert [g['key'] for g in data['direction']]==['swiss-style']*3
+            else:
+                assert 'Bring a map' not in text and 'A guide for hill walkers' not in text
+                proof=browser.new_page(offline=True)
+                try:
+                    proof.goto(path.as_uri())
+                    proof.wait_for_selector('.m-d')
+                    assert 'Orchard Lines' in proof.title()
+                finally:
+                    proof.close()
+    tap('edit')
+    p.fill('#edit [name=title]','Cedar Street')
+    p.locator('#edit button[type=submit]').press('Enter')
+    assert p.locator('#edit input:invalid').count()==1
+    p.locator('#edit input[type=checkbox]').check()
+    p.locator('#edit button[type=submit]').press('Enter')
+    assert 'Cedar Street · Desktop app' in p.input_value('#brief')
+    tap('pfReturn')
+    ready()
+    assert state()==before
+    p.keyboard.press('Escape')
+    assert p.input_value('#libSearch')=='Swiss'
+    p.goto(base+'index.html#style/cabinet')
+    ready()
+    tap('brief')
+    assert 'Work metadata and images from Cleveland Museum of Art' in p.input_value('#brief')
+    tap('edit')
+    p.fill('#edit [name=title]','Night studies')
+    p.locator('#edit button[type=submit]').press('Enter')
+    assert 'Night studies' in p.input_value('#brief')
+    assert 'Work metadata and images from Cleveland Museum of Art' in p.input_value('#brief')
+    assert state()==before
+    p.keyboard.press('Escape')
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     try:
@@ -53,6 +132,9 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        for w in (1440,390):
+            brief_flow(w)
+        p.set_viewport_size({'width':1460,'height':960})
         p.goto(base+'index.html')
         p.wait_for_selector('.card')
         before=state()
