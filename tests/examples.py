@@ -230,6 +230,42 @@ with sync_playwright() as pw:
             assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
         assert not errors,errors[:4]
         if base.startswith('file:'):
+            # Hold an actual picture request. A delayed or failed repair must never
+            # show the preceding image under its new caption.
+            session=p.context.new_cdp_session(p)
+            pending=[]
+            session.on('Fetch.requestPaused',lambda event:pending.append(event['requestId']))
+            session.send('Network.enable')
+            session.send('Network.setCacheDisabled',{'cacheDisabled':True})
+            session.send('Fetch.enable',{'patterns':[{'urlPattern':'*assets/examples/*/repair.webp*'}]})
+            p.goto('about:blank')
+            p.goto(base+'index.html#style/art-deco/example-miss')
+            rect=example('art-deco','miss')
+            p.keyboard.press('ArrowRight')
+            section=p.locator('.pfExamples[data-active=repair]')
+            section.wait_for()
+            p.locator('.pfExamples[data-picture=loading]').wait_for()
+            assert section.locator('img').is_hidden() and section.locator('.pfPictureState').is_visible()
+            assert section.locator('.pfPictureFrame').bounding_box()==rect
+            assert pending, 'Expected to hold the new picture'
+            session.send('Fetch.failRequest',{'requestId':pending.pop(0),'errorReason':'Failed'})
+            retry=section.locator('[data-act=pfRetryImage]')
+            retry.wait_for()
+            assert section.locator('img').is_hidden()
+            assert section.locator('.pfPictureFrame').bounding_box()==rect
+            session.send('Fetch.disable')
+            retry.press('Enter')
+            assert example('art-deco','repair')==rect
+            assert p.evaluate("document.activeElement.dataset.id==='repair'")
+            # A late failure from a discarded picture cannot replace the active one.
+            p.evaluate("window.lastPicture=document.querySelector('.pfExampleArt')")
+            p.keyboard.press('ArrowLeft')
+            assert example('art-deco','miss')==rect
+            p.evaluate("lastPicture.dispatchEvent(new Event('error'))")
+            assert p.locator('.pfExamples[data-picture=ready]').count()==1
+            session.send('Network.setCacheDisabled',{'cacheDisabled':False})
+            session.detach()
+        if base.startswith('file:'):
             # Hold the real file request so that a second guide can overtake it.
             p.add_init_script("""
               const insert = Element.prototype.append;

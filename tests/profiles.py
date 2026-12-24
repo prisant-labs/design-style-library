@@ -242,6 +242,19 @@ with sync_playwright() as pw:
         p.goto(base+'index.html#style/sky-shape')
         ready()
         assert p.locator('.pfStudios [href="#values/sky-shape"]').count()==1
+        for width,height in [(640,360),(320,480)]:
+            p.set_viewport_size({'width':width,'height':height})
+            p.goto('about:blank')
+            p.goto(base+'index.html#style/swiss-style')
+            ready()
+            for medium in 'dpwm':
+                choice=p.locator(f'[data-act=pfFormat][data-id="{medium}"]')
+                choice.scroll_into_view_if_needed()
+                choice.press('Enter')
+                assert p.locator('.pfFormats :focus').get_attribute('data-id')==medium
+                rect=choice.bounding_box()
+                toolbar=p.locator('.pfBar').bounding_box()
+                assert rect['y']>=toolbar['y']+toolbar['height'] and rect['y']+rect['height']<=height, (width,medium,rect)
         assert not errors,errors[:4]
         print('Profiles passed for split and full views, examples, four formats, active filters, return, resizing, privacy and Mixer.')
     finally:

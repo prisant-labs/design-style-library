@@ -208,10 +208,11 @@ const profiles=(()=>{
  // without displaying the stripes. The choice lasts only in the open example set.
  function exampleArt(g){
   const image='<img class="pfExampleArt" width="900" height="600" loading="lazy" decoding="async" alt="">'
-  if(g.key!=='op-art')return image
+  const frame='<div class="pfPictureFrame">'+image+'<div class="pfPictureState" role="status"></div></div>'
+  if(g.key!=='op-art')return frame
   return '<div class="pfOptical"><div class="pfOpticalBar"><span>High-contrast stripes</span>'+
    control('Pattern','Show pattern','','outline','aria-expanded="false" aria-controls="pfPattern"')+
-   '</div><div id="pfPattern" class="pfOpticalFrame">'+image+'<div class="pfPatternAlt"></div></div></div>'
+   '</div><div id="pfPattern" class="pfOpticalFrame">'+frame+'<div class="pfPatternAlt"></div></div></div>'
  }
  function revealPattern(){
   const box=$('.pfOptical',modal)
@@ -239,6 +240,35 @@ const profiles=(()=>{
    </div>
   </section>`
  }
+ function loadPicture(box,entry){
+  const frame=$('.pfPictureFrame',box),status=$('.pfPictureState',frame)
+  // Updating src in place can leave an earlier picture under the new caption.
+  const image=new Image(900,600)
+  image.className='pfExampleArt'
+  image.alt=entry.alt
+  image.loading='lazy'
+  image.decoding='async'
+  box.dataset.picture='loading'
+  status.textContent='Loading picture…'
+  const finish=ok=>{
+   if(!frame.isConnected||image.parentElement!==frame)return
+   box.dataset.picture=ok?'ready':'error'
+   if(ok)status.textContent=''
+   else status.innerHTML='<span>Picture unavailable</span>'+control('RetryImage','Retry picture','','outline')
+  }
+  image.onload=()=>finish(true)
+  image.onerror=()=>finish(false)
+  $('.pfExampleArt',frame).replaceWith(image)
+  image.src='assets/examples/'+key+'/'+entry.key+'.webp'
+ }
+ function retryPicture(){
+  const box=$('.pfExamples',modal)
+  if(box?.dataset.picture!=='error')return
+  const entry=notes.get(key)?.examples.find(v=>v.key===box.dataset.active)
+  if(!entry)return
+  $('.pfExampleChoices [aria-pressed=true]',box)?.focus({preventScroll:true})
+  loadPicture(box,entry)
+ }
  function paintExample(){
   if(!exampleSet(key))return
   const box=$('.pfExamples',modal)
@@ -254,22 +284,23 @@ const profiles=(()=>{
    return
   }
   box.removeAttribute('aria-busy')
-  const entry=set.examples.find(v=>v.key===role),image=$('img',box)
+  const entry=set.examples.find(v=>v.key===role)
   box.dataset.active=role
   const description=$('.pfPatternAlt',box)
   if(description)description.textContent=entry.alt
-  image.alt=entry.alt
-  image.src='assets/examples/'+key+'/'+entry.key+'.webp'
+  loadPicture(box,entry)
   for(const [i,b] of choices.entries()){
    const label=roles[b.dataset.id][0]+' · '+set.examples[i].title
    b.title=label
    b.setAttribute('aria-label',label)
   }
   $('.pfExampleNote',box).innerHTML='<small>'+roles[entry.key][1]+'</small><h3>'+e(entry.title)+'</h3><p>'+e(entry.caption)+'</p>'+
-   '<small>'+e(entry.credit||set.credit)+' · '+e(entry.rights||set.rights)+'</small>'
+   '<span class="pfImageAlt">'+e(entry.alt)+'</span><small>'+e(entry.credit||set.credit)+' · '+e(entry.rights||set.rights)+'</small>'
  }
  function chooseExample(id){
   if(!validExample(id))return
+  const box=$('.pfExamples',modal)
+  if(box?.dataset.active===id&&box.dataset.picture==='error')return retryPicture()
   sample=id
   paintExample()
   updateLink()
@@ -593,9 +624,16 @@ const profiles=(()=>{
  }
  function selectFormat(id){
   sample='';format=id;scene='preview';change()
-  $('.pfFormats [aria-pressed=true]',modal).focus({preventScroll:true})
-  const box=$('.pfMedia',modal).getBoundingClientRect()
-  if(box.top<48)modal.scrollTop+=box.top-58
+  const chosen=$('.pfFormats [aria-pressed=true]',modal)
+  chosen.focus({preventScroll:true})
+  const media=$('.pfMedia',modal).getBoundingClientRect()
+  const button=chosen.getBoundingClientRect()
+  const top=$('.pfBar',modal).getBoundingClientRect().bottom+8
+  const bottom=Math.min(innerHeight,modal.getBoundingClientRect().bottom)-8
+  // Reveal as much of the preview as fits without losing the focused control.
+  const offset=Math.min(0,media.top-top)
+  modal.scrollTop+=Math.min(button.top-top,Math.max(button.bottom-bottom,offset))
+  remember()
  }
  function scalePreview(){
   const sheet=$('.pfScreen>.viewport',modal)
@@ -668,6 +706,6 @@ const profiles=(()=>{
   scenario:id=>showing()&&id===key?startCase():null,
   medium:id=>showing()&&id===key?format:null,
   launch(){S.case=startCase();S.medium=format;setMix(getMix(key))},
-  actions:{pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
+  actions:{pfRetryImage:retryPicture,pfPattern:revealPattern,pfRetry(){const b=$('.pfExampleChoices [aria-pressed=true]',modal);b?.focus();paintExample()},pfExample:chooseExample,pfExampleCopy(){chooseExample(sample||'anchor');actions.share(key)},
    pfTrace:flipTrace,pfTest:test,pfRelated:related,pfPrevious:previousStyle,pfView:view,pfFormat:selectFormat,pfZoom:zoom,pfReturn:back,pfSize:size,pfJump:jump}}
 })()

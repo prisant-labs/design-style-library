@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Keep your place in a guide
+
+- An incoming example now clears the previous picture as soon as the caption changes. If a file fails to load, read its description and use **Retry picture**.
+- Switching prototype format in a short window keeps the selected control visible above the bottom edge.
+
 ### Learn from a visual change
 
 - Compare five pictures each for twelve more guides, from a patterned seed packet to a Prairie School reading room. Explore a printed page, an object or an interface that uses the same idea.
