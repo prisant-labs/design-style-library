@@ -88,3 +88,5 @@ Project variations in [the tool finder](toolbox.js) use stable links and real ed
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.
 
 The verification workflow uses a read-only token and runs on pull requests and updates to the site branch. The separate Pages deployment publishes that branch. Check the proposed revision before merging. After publication, open the affected URLs signed out and test the behavior on the live site. A failed check after publication does not roll back Pages. Revert the specific change with a reviewed correction if recovery is needed.
+
+Use `python tests/layouts.py` for layout links, mobile search width, touch targets, view help, filter transfer and history. Check the four layouts manually at 320, 390, 768 and 1440 pixels. Use `python tests/paging.py` to exercise trail choices, return focus and exclusions.

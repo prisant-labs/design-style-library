@@ -52,7 +52,8 @@ def bookmark(browser, width, blocked):
         assert p.evaluate('modal.scrollWidth <= modal.clientWidth + 1')
         p.screenshot(path=proof / f'storage-profile-{width}.png')
     p.keyboard.press('Escape')
-    p.wait_for_selector('#modal', state='hidden')
+    # Closing the profile queues a browser Back. Reload the restored list entry.
+    p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
     assert p.input_value('#libSearch') == 'paper'
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     if blocked:

@@ -66,6 +66,17 @@ const orientation=(()=>{
   }
   note.focus()
  }
+ function layouts(page){
+  if(!document.getElementById('bar')||!['explore','library'].includes(page))return ''
+  const current=page==='library'?document.documentElement.dataset.library:'explore'
+  const labels={explore:'Grid',directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
+  return '<div class="layoutLinks" role="navigation" aria-label="Library views">'+Object.entries(labels).map(([key,label])=>{
+   if(current===key)return '<strong aria-current="page">'+label+'</strong>'
+   const file=key==='explore'?'index.html':key+'.html'
+   const attr=page==='library'&&key!=='explore'?'data-view-link':'data-layout'
+   return '<a '+attr+'="'+key+'" href="'+file+'">'+label+'</a>'
+  }).join('')+'</div>'
+ }
  function render(page){
   const key=location.hash.split('/')[1]
   const special={cabinet:'night','art-deco':'program',riso:'inks',teletext:'icon','punch-card':'ridge','split-flap':'clock'}
@@ -79,8 +90,20 @@ const orientation=(()=>{
   root.dataset.page=page
   const chooser=!!here||page==='tools'
   const label=chooser?'Which view?':'How to use this tool'
-  root.innerHTML=back+'<details class="way"><summary><span>'+hint+'</span><b>'+label+'</b></summary><div></div></details>'
+  const switcher=layouts(page)
+  root.innerHTML=back+switcher+'<details class="way"><summary><span>'+hint+'</span><b>'+label+'</b></summary><div></div></details>'
   const details=root.querySelector('details')
+  if(switcher){
+   details.firstElementChild.setAttribute('aria-label','Which view?')
+   details.addEventListener('keydown',ev=>{
+    if(ev.key==='Escape'&&details.open){
+     ev.preventDefault();details.open=false;details.firstElementChild.focus()
+    }
+   })
+   details.addEventListener('focusout',ev=>{
+    if(ev.relatedTarget&&!details.contains(ev.relatedTarget))details.open=false
+   })
+  }
   details.ontoggle=()=>{
    const box=details.lastElementChild
    if(!details.open){box.replaceChildren();return}
@@ -92,7 +115,7 @@ const orientation=(()=>{
     const body='<span class="wayStrip">'+strip+'</span><span><strong>'+name+(page===key?' · Here':' ↗')+'</strong><b>'+question+'</b>'+tip+'</span>'
     return page===key?'<div aria-current="page">'+body+'</div>':'<a href="'+href+'">'+body+'</a>'
    })
-   box.innerHTML=examples+'<div class="wayList">'+entries.join('')+'</div>'
+   box.innerHTML=(switcher?'<p>'+hint+'</p>':'')+examples+'<div class="wayList">'+entries.join('')+'</div>'
   }
  }
  return {render,tools,missingGuide}

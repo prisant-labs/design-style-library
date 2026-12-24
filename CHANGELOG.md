@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Browsing on a phone
+
+- Switch layouts above the results, open view help without moving the gallery, and find Atlas, Drift and Trails under **Discover**.
+- Directory keeps **Find five** beside search and moves secondary tools into **View options** on small screens. Color buttons have larger targets.
+- Choose whether to relax a search before following a trail. When possible, widen density alone and keep other requirements. Return to the same search with **Back**.
+
 ### Fourteen stops on the illustrated tour
 
 - Link directly to any tour stop and return to it from the app. Choose **Which view?** to try an Atlas field sheet, a filtered shortlist or an editable poster.

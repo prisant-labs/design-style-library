@@ -219,7 +219,12 @@ def checks():
  report['errors']=errors
  print('PASS',report)
  (work/'checks.json').write_text(json.dumps(report,indent=2),'utf8')
-def nav(k):pg.locator('#bar [href="#'+k+'"]').last.click()
+def nav(k):
+ if k in ('atlas','drift','trails'):
+  pg.locator('#bar [data-act=discover]').click()
+  pg.locator('.discoverPaths [href="#'+k+'"]').click()
+ else:
+  pg.locator('#bar [href="#'+k+'"]').last.click()
 def count(s):return pg.locator(s).count()
 def query(s):pg.locator('#query').fill(s)
 def click(act,k=None):

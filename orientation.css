@@ -41,3 +41,36 @@
  .wayNotice{padding:12px}
 }
 @media print{#orientation{display:none}}
+
+/* Keep the four picture layouts together, with help expandable in place. */
+#orientation:has(.layoutLinks){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;position:relative;border-bottom:1px solid var(--line)}
+#orientation:has(.layoutLinks) .wayBack{flex-basis:100%}
+.layoutLinks{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:14px}
+.layoutLinks a,.layoutLinks strong{display:flex;align-items:center;min-height:46px;font-weight:550;color:inherit}
+.layoutLinks strong{box-shadow:inset 0 -2px var(--hot);font-weight:750}
+.layoutLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.layoutLinks+.way{border:0}
+.layoutLinks+.way summary>span{display:none}
+.layoutLinks+.way[open]>div{position:absolute;z-index:12;top:100%;right:0;width:100%;max-height:min(65dvh,620px);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:0 20px 12px;box-shadow:0 14px 28px #0002;border:1px solid var(--line)}
+[data-view=wall] .layoutLinks+.way[open]>div{background:#1b1b19}
+@media(max-width:700px){
+ body:has(#orientation .layoutLinks) header #bar{height:auto;padding-top:7px;gap:2px}
+ body:has(#orientation .layoutLinks) header #bar nav{height:39px;font-size:13px;gap:0;justify-content:space-between}
+ body:has(#orientation .layoutLinks) header #bar nav :is(a,button){font-size:14px}
+ #orientation:has(.layoutLinks){gap:0 5px}
+ .layoutLinks{gap:13px;font-size:13px}
+ .layoutLinks a,.layoutLinks strong{min-height:39px}
+ .layoutLinks+.way summary{padding:6px 0;min-height:39px;font-size:13px}
+ .layoutLinks+.way[open]>div{padding-inline:12px}
+ .layoutLinks+.way summary b:after{content:""}
+ body:has(#orientation .layoutLinks) main>.title{margin:10px 0}
+ body:has(#orientation .layoutLinks) main .resultline{margin:9px 0 5px}
+ body:has(#orientation .layoutLinks) main .flowTop{margin:0 0 5px;min-height:30px}
+}
+@media(max-width:380px){
+ .layoutLinks{gap:11px;font-size:12px}
+ .layoutLinks+.way summary b{font-size:0;display:flex;justify-content:center;align-items:center;min-width:36px}
+ .layoutLinks+.way summary b:after{content:"?";font-size:14px;border:1px solid var(--muted);border-radius:50%;width:22px;height:22px;text-align:center}
+ .layoutLinks+.way summary{font-size:12px}
+ body:has(#orientation .layoutLinks) header #bar nav :is(a,button){font-size:12px}
+}

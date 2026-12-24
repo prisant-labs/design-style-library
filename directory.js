@@ -2,7 +2,6 @@
    filter values enter links. Project notes and images stay in the browser. */
 const library=(()=>{
  const view=document.documentElement.dataset.library,wall=view==='wall',book=view==='catalog'
- const views={directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
  const pages={directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'}
  const eraOrder=['Ancient','Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
@@ -117,10 +116,30 @@ const library=(()=>{
  }
  const active=()=>five||dimensions()||state.text||state.near||state.focus||state.sort!=='featured'||state.source!==originals().source||state.group!=='alpha'
  const fragment=()=>'#view?'+encode()
- function header(){
-  $('#bar').innerHTML='<a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Forma</a>'+
-    '<nav aria-label="Library views">'+html(Object.entries(views),([key,name])=>'<a data-view-link="'+key+'" href="'+key+'.html'+(active()?e(fragment()):'')+'" '+(key===view?'class="active" aria-current="page"':'')+'>'+name+'</a>')+'<a href="#atlas">Atlas</a></nav>'+
-    '<div class="actions line">'+toolbox.launch()+route('saved',icon('book')+'Saved'+(S.saved.length?' <span>'+S.saved.length+'</span>':''))+route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline')+'</div>'
+ function toGrid(){
+  const mapped={},lost=[]
+  let next=state.source==='works'?'works':'guides'
+  for(const [field,values] of Object.entries(state.facets)){
+   if(field==='Source'&&values.length===1&&values[0]==='Object study'){next='studies';continue}
+   const pair=filterItems[field]?.find(([k,label])=>label===values[0])
+   if(pair&&values.length===1&&next!=='works')mapped[field]=pair[0]
+   else lost.push(field.toLowerCase())
+  }
+  if(state.source==='all')lost.push('combined images')
+  if(state.saved||state.unseen)lost.push('personal filters')
+  if(state.omit){
+   if(next==='works')lost.push('exclusions')
+   else mapped.Exclude=state.omit
+  }
+  if(five)lost.push('shortlist')
+  if(state.sort!=='featured'||state.near||state.focus||state.group!=='alpha')lost.push('custom ordering')
+  function open(){
+   openGrid(state.text,mapped,next)
+  }
+  if(!lost.length)return open()
+  show('Switch to Grid','<div class="reading"><p>Grid leaves out '+e(lost.join(', '))+'. Back returns to this view.</p><div class="line">'+
+   '<button class="black" id="gridContinue">Continue to Grid</button>'+btn('close','Cancel','outline')+'</div></div>')
+  $('#gridContinue').onclick=open
  }
  function sync(){
   const suffix=active()?fragment():''
@@ -212,6 +231,7 @@ const library=(()=>{
  const sources=()=>'<div class="libSources">'+html(Object.entries(sourceNames),([key,label])=>command('source',label,state.source===key?'chosenSource':'',key,'','aria-pressed="'+(state.source===key)+'"'))+'</div>'
  const searchBar=()=>`<div class="search lSearch">${icon('search')}<input type="search" id="libSearch" aria-keyshortcuts="ArrowDown" autocomplete="off" maxlength="160" spellcheck="false" aria-label="Search the collection" placeholder="Search styles, moods, materials…" value="${e(state.text)}"><kbd>/</kbd>${jumpResults}${ib('picture','picture','Find by image')}</div>`
  const anyFilter=()=>dimensions()||state.text||state.near||state.focus
+ let viewOptions=false
  const toolRow=()=>mini('copy','copy','Copy link to this view')+mini('savedViews','book','Save or open a search')+mini('random','dice','Open a random result')
  const colorRow=()=>'<div class="lColors">'+html(Object.entries(shades),([shade,hex])=>command('switch','<i style="background:'+hex+'"></i>',checked('Hue',shade)?'marked':'','Hue|'+shade,shade,'aria-pressed="'+!!checked('Hue',shade)+'"'))+'<label title="Sort by a custom color" class="rainbow"><input aria-label="Sort by closest color" type="color" value="'+(state.near||'#fd542e')+'" data-near></label></div>'
  const facetsButton=()=>command('open',icon('filters')+' Filters'+(dimensions()?' ('+dimensions()+')':''),'outline showFacets')
@@ -436,8 +456,12 @@ const library=(()=>{
    btn.innerHTML=five?icon('grid')+'All results':icon('shuffle')+'Find five'
   }
   $('#libButtons').innerHTML=sources()+(wall?colorRow():book?groupSwitch():strip())
+  const more=command('options','View options','outline libMore','','','aria-expanded="'+viewOptions+'" aria-controls="viewExtras"')
+  const clues=view==='directory'?command('clues','<i class="clueMark" aria-hidden="true"></i>Three clues','openClues outline'):''
+  content.classList.toggle('withOptions',viewOptions)
   $('#libTools').innerHTML=`<div class="lSummary">${facetsButton()}<span role="status">${resultCount()}</span></div>
-   <div class="lToolsRight">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
+   ${clues}${more}
+   <div class="lToolsRight" id="viewExtras">${wall?command('labels',labels?'Hide titles':'Show titles','lTog')+mini('shuffle','shuffle','Shuffle the board'):''}
    ${book?'':sortBox()+(five?'':sizeBox())}${toolRow()}</div>`
   $('#libTags').innerHTML=chipsHTML()
   showList(alternatives,hints)
@@ -469,7 +493,7 @@ const library=(()=>{
    return enterClues(request,false)
   }
   document.title=pages[view]+' · Forma'
-  const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('clues','<i class="clueMark" aria-hidden="true"></i>Three clues','openClues outline')+command('five','Find five','findFive')+'</div>':searchBar()
+  const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('five','Find five','findFive')+'</div>':searchBar()
   content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${search}</div>
    <div id="libButtons"></div>
    <div class="libBody">${view==='directory'?'<aside id="libFacets" aria-label="Filter the collection"></aside>':''}
@@ -591,6 +615,12 @@ const library=(()=>{
   const button=ev.target.closest('[data-lib]')
   if(!button)return
   const {lib:action,value}=button.dataset
+  if(action==='options'){
+   viewOptions=!viewOptions
+   button.setAttribute('aria-expanded',String(viewOptions))
+   content.classList.toggle('withOptions',viewOptions)
+   return
+  }
   if(action==='clues')return enterClues('1',true)
   if(action==='open')return filterSheet()
   if(action==='savedViews')return shelves()
@@ -656,5 +686,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {header,read,draw,example,updateMarks,focusSearch,position,toolLinks}
+ return {toGrid,read,draw,example,updateMarks,focusSearch,position,toolLinks}
 })()

@@ -342,3 +342,44 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .fiveHead p{font-size:14px}
 }
 @media(max-width:420px){.findFive .ic,.fiveSearch .lSearch>.ic{display:none}.fiveButtons button{padding:0 10px;font-size:13px}}
+
+/* On narrow layouts keep the main search, sources and filters in reach. */
+button.libMore{display:none}
+#libTools .openClues{min-height:38px;flex:none}
+.listing .lSub{flex-wrap:wrap;gap:0 8px}
+.listing .lDots{max-width:100%;flex-wrap:wrap}
+.listing .lDots button{width:26px;height:30px}
+.listing .lDots i{width:15px;height:15px}
+@media(max-width:700px){
+ body[data-view]:not([data-view=""]) #bar nav{font-size:12px}
+ .libTitle{padding:7px 0 3px;gap:0}
+ .libTitle>.between{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .libTitle .lSearch{flex:auto;min-width:0}
+ .libTitle .fiveSearch{display:flex;flex-wrap:nowrap;gap:7px}
+ .libTitle .fiveSearch .lSearch{flex:1 1 0%;width:0}
+ .libTitle .findFive{flex:none;min-width:92px;padding:0 13px;min-height:44px}
+ .libTitle input[type=search]{font-size:16px;min-width:0}
+ #libButtons,[data-view] #libButtons,[data-view=directory] #libButtons{gap:6px;padding-bottom:4px}
+ .libSources{gap:16px}
+ [data-view] .libSources .chosenSource:after{bottom:-4px}
+ #libTools{flex-wrap:wrap;gap:6px;min-height:0;padding:5px 0;border-top:0}
+ #libTools .lSummary{margin-right:auto}
+ #libTools .lSummary>span{display:none}
+ #libTools .showFacets,#libTools .openClues,#libTools .libMore{font-size:13px;min-height:40px;gap:5px;padding:0 10px;white-space:nowrap}
+ #libTools .libMore{display:inline-flex}
+ #libTools .libMore[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+ #libTools .lToolsRight{width:100%;min-height:44px;justify-content:space-between;flex-wrap:wrap}
+ #libTools .lToolsRight .ib{width:38px;height:40px}
+ #libTools .lSizes{display:flex}
+ #libTools #libSort{max-width:94px}
+ #content:not(.withOptions) :is(.libLaunch,#libButtons>.lColors,.lSources,#viewExtras){display:none}
+ .listing .lDots{align-self:flex-start}
+ .listing .lDots button{width:clamp(26px,8vw,34px);height:36px}
+ .listing .lDots i{width:18px;height:18px}
+}
+@media(max-width:380px){
+ #libTools .showFacets,#libTools .openClues,#libTools .libMore{padding:0 7px;font-size:12px}
+ #libTools .openClues .clueMark{display:none}
+ #libTools .lToolsRight .ib{width:34px}
+ .libTitle .findFive{min-width:75px;padding:0 8px}
+}

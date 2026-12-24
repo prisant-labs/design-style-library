@@ -27,7 +27,13 @@ A spelling suggestion changes your search only when you choose it. Try **Art Dec
 
 In Explore, Directory, Moodboard, Catalog and the design index, press **↓** in the search field to focus the first result. You can also press **Tab** and choose **Skip to results**. If nothing matches, the shortcut takes you to a way to reset or broaden your search. Press **/** from a result to return to search.
 
-Choose **Go further** in Explore to follow a five-stop trail. **Back** restores your search, filters and position in the results. **Forward** reopens the same five stops. These recent visits stay in page memory and clear on reload.
+Choose **Go further** in Explore to make a five-stop trail. When fewer than five guides match, stay with the current results or deliberately widen the pool. If changing density alone is enough, you can keep the other requirements. **Back** restores your search, filters and position in the results. **Forward** reopens the same five stops. These recent visits stay in page memory and clear on reload.
+
+### Switching layouts
+
+Use **Grid**, **Directory**, **Moodboard** or **Catalog** above the pictures. Choose **Which view?** to see the differences. On a small phone the question mark opens the same help. **Discover** opens the Atlas map, Drift and Trails. **Libraries** opens the illustrated chooser.
+
+The library layouts keep their shared filters. Grid explains which settings it cannot carry over. Moving from Grid with typed search words offers **Keep my search** or **Start fresh**. Keeping the search places it in the destination address. Grid retains recent handoffs in this tab until reload. On a phone, **View options** opens additional controls, including sort and saved searches. Select a palette color under a Directory picture to order the collection by proximity to that color.
 
 ### Infinite scroll
 

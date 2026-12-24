@@ -38,13 +38,70 @@ function storageNotice(){
  if(bar.innerHTML!==message)bar.innerHTML=message
 }
 const storageHint='<div class="storageHint">This visit only. Export your collection from Saved before leaving.</div>'
+// Keep handoff criteria out of the Grid address and serialized history.
+const gridVisits=new Map()
+let gridSerial=0
+function openGrid(text,criteria,group){
+ const id=performance.timeOrigin+'-grid-'+(++gridSerial)
+ gridVisits.set(id,{text,criteria,group})
+ if(gridVisits.size>32)gridVisits.delete(gridVisits.keys().next().value)
+ history.pushState({gridVisit:id},'','#explore')
+ restoreGrid()
+}
+function restoreGrid(){
+ const saved=gridVisits.get(history.state?.gridVisit)
+ if(!saved||location.hash!=='#explore')return false
+ hide()
+ page='explore';q=saved.text;filters={...saved.criteria};section=saved.group
+ shuffled=null;refGroup='';limit=32;filterOpen=false
+ draw();window.scrollTo(0,0)
+ $('#query').focus({preventScroll:true})
+ return true
+}
+function changeLayout(link){
+ const key=link.dataset.layout
+ if(key==='explore')return library.toGrid()
+ const params=new URLSearchParams()
+ params.set('set',section==='works'?'works':'guides')
+ if(section==='studies')params.set('Source','Object study')
+ if(section!=='works'){
+  for(const [field,value] of Object.entries(filters)){
+   if(!value)continue
+   if(field==='Exclude')params.set('omit',value)
+   else params.set(field,field==='Medium'?mediumNames[value]:cap(value))
+  }
+ }
+ if(q)params.set('q',q)
+ const url=key+'.html#view?'+params
+ if(!q&&!params.has('omit')){location.assign(url);return}
+ const long=q.length>160||(params.get('omit')||'').length>120
+ const intro=long?'This search is too long for a library link. Shorten it or open the new view without the search.':'This view puts search words and filters in the address. Anyone you share the link with can see them.'
+ show('Switch to '+link.textContent,'<div class="reading"><p>'+intro+'</p><div class="line">'+
+  (long?'':'<a class="black" href="'+e(url)+'">Keep my search</a>')+
+  '<a class="outline" href="'+key+'.html">Start fresh</a>'+btn('close','Cancel','text')+'</div></div>')
+}
+function discover(){
+ const paths=[
+  ['atlas','Atlas','Map the guides and print a field sheet.','map'],
+  ['drift','Drift','Follow a resemblance or bridge two pictures.','swan'],
+  ['trails','Trails','Take a five-stop walk through a visual idea.','cabinet']
+ ]
+ const counts=number(guides.length)+' guides, including '+number(guides.filter(g=>g.look).length)+' object studies'
+ show('Discover',`<div class="reading">
+  <p>${counts}. The ${number(works.length)} museum works include the sources for these studies. <b>All images</b> counts each picture once.</p>
+  <div class="discoverPaths">${html(paths,([key,name,reason,image])=>route(key,
+   '<img width="112" height="74" alt="" src="assets/covers/'+image+'.webp"><span><strong>'+name+'</strong>'+reason+'</span>'+icon('arrow')))}</div>
+  <p>For a name, technique or material, try the ${route('index','design index')}. Its terms include subjects without an illustrated guide.</p>
+ </div>`,'discoverPanel')
+}
 function header(){
  if(visitOnly)storageNotice()
  pictureFinder.followPage()
  orientation.render(page)
- if(page==='library')return library.header()
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
- '<nav>'+html([['explore','Explore'],['atlas','Atlas'],['drift','Drift'],['trails','Trails'],['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
+ '<nav aria-label="Main">'+route('explore','Explore',['explore','library'].includes(page)?'active':'')+
+ btn('discover','Discover '+icon('down'),['atlas','drift','trails'].includes(page)?'active':'','','','aria-haspopup="dialog"')+
+ html([['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${toolbox.launch()}${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
 }
 function card(g,why='',inCollection=false){
@@ -242,6 +299,7 @@ function trails(){
  const candidates=trail.pool||trailPool()
  const holds=tags(origin).filter(t=>candidates.filter(g=>tags(g).includes(t)).length>=5)
  return `<div class="title"><h1>${e(title)}</h1>${btn('trailsHome','All trails','outline')}</div>
+ ${trail.note?'<p class="intro">'+e(trail.note)+' Use Back to return to your search.</p>':''}
  <div class="trailhead line">${notes?'':'<b>Keep</b>'+`<select id="hold" aria-label="Keep one quality">${options([['','Nothing fixed'],...opt(holds)],hold)}</select>`}
  ${btn('newTrail',icon('shuffle')+' Take another path','outline')}${btn('saveTrail',icon('book')+' Save all five','black')}</div>
  <div class="journey">${html(steps,(g,i)=>`<div><div class="stop">${pad(i)} ${i<4?icon('arrow'):''}</div>${card(g)}<p>${e(notes?notes[i]:i?(hold?'Keep '+hold+'. ':'')+(g.layout===origin.layout?'Change the surface to '+g.materials.join(' and ')+'.':arrangements[g.layout][0]):g.rule)}</p>${btn('branch','Branch here '+icon('trail'),'text',g.key)}</div>`)}</div>
@@ -278,10 +336,48 @@ function restoreTrailSource(){
  window.scrollTo(0,prior.top)
  return true
 }
-function journey(g,hold=''){
- let pool=page==='trails'&&trail?.pool||trailPool()
+function requestTrail(key){
+ const lead=item(key)
+ if(page!=='explore'||!q&&!Object.values(filters).some(Boolean))return journey(lead)
+ const {neg,terms}=parse(q)
+ const poolFor=(text,choices)=>rank(text,choices).map(r=>r.g).filter(g=>section!=='studies'||g.look)
+ const same=poolFor(q,filters)
+ const excluded=[...neg,filters.Exclude].filter(Boolean).join(' ')
+ const wider=rank('',{Exclude:excluded}).map(r=>r.g)
+ const constrained=same.length>=5
+ let relaxed=[]
+ const density=filters.Density||terms.find(t=>den.includes(t))
+ if(!constrained&&density&&!neg.includes(density)){
+  const choices={...filters}
+  delete choices.Density
+  const text=q.split(/\b/).filter(t=>t.toLowerCase()!==density).join('')
+  relaxed=poolFor(text,choices)
+  if(!same.every(g=>relaxed.includes(g)))relaxed=[]
+ }
+ const keep=constrained?'Make five from these matches':'Keep my criteria'
+ const description=constrained?'Make a path from the matches or explore related styles.':'A trail needs five styles. You can stay with these results or broaden the search for this trail.'
+ const option=(id,title,cls)=>'<button class="'+cls+'" data-path="'+id+'">'+title+'</button>'
+ show('Build a five-stop trail','<div class="reading"><p><strong>'+number(same.length)+' '+(same.length===1?'match':'matches')+'</strong> · '+description+'</p>'+
+  '<p>Start with '+e(lead.name)+'. '+(excluded?'Keep excluding '+e(excluded)+'. ':'')+'Back restores your search.</p>'+
+  '<div class="pathChoice">'+option('same',keep,'black')+
+  (relaxed.length>=5?option('density','Allow other densities · '+number(relaxed.length)+' matches','outline'):'')+
+  (wider.length>=5?option('all','Explore beyond these criteria','outline'):'')+'</div></div>')
+ for(const b of $$('[data-path]',modal))b.onclick=()=>{
+  const choice=b.dataset.path
+  hide()
+  if(choice==='same'&&!constrained)return
+  const pool=choice==='same'?same:choice==='density'?relaxed:wider
+  if(pool.length<5||!pool.includes(lead))return
+  const note=choice==='same'?'All stops match your search.':choice==='density'?'Only density was broadened.':'Exploring beyond your matches.'+(excluded?' Your exclusions still apply.':'')
+  journey(lead,'',pool,note)
+ }
+ $('[data-path=same]',modal).focus()
+}
+function journey(g,hold='',chosen,note=''){
+ let pool=chosen||page==='trails'&&trail?.pool||trailPool()
+ if(!note&&page==='trails')note=trail?.note||''
  if(!pool.includes(g))pool=[g,...pool]
- trail={steps:five(g,hold,pool),pool,hold,title:hold?'Five directions · '+cap(hold):'Five degrees from '+g.name}
+ trail={steps:five(g,hold,pool),pool,hold,note,title:hold?'Five directions · '+cap(hold):'Five degrees from '+g.name}
  go('trails')
 }
 function show(title,body,cls='',extra=''){
@@ -500,7 +596,7 @@ function urlChange(){
   pictureFinder.open(id)
   return
  }
- if(profiles.restore()||paging.restore()||restoreTrailSource())return
+ if(profiles.restore()||paging.restore()||restoreTrailSource()||restoreGrid())return
  if(page==='recipe'&&cutaway.resume())return
  if(location.hash==='#content'){
   // A pasted legacy skip link still needs to render its owning view.
@@ -579,6 +675,7 @@ function step(delta){
  if(pos>=0&&queue.length>1)showDetail(queue[(pos+delta+queue.length)%queue.length].key)
 }
 const actions={
+ discover,
  saveBand:k=>{
   const mix=k?getMix(k):mixForExport
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
@@ -627,11 +724,11 @@ const actions={
  useTerm:k=>{S.custom.brief+='\nResearch reference · '+research.note(item(k));persist();go('mixer');toast('Reference added to the design brief')},
  tag:t=>{go('explore');reset(t)},
  surprise:()=>{const picks=rank(q,filters).map(x=>x.g);journey(sample(picks.length?picks:guides))},
- branch:k=>journey(item(k)),
+ branch:requestTrail,
  curated:i=>{let [title,sub,keys,notes]=editorial[+i];trail={title,notes,steps:keys.split(' ').map(item)};go('trails')},
  trailsHome:()=>{trail=null;go('trails')},
  newTrail:()=>journey(trail.steps[0],trail.hold),
- saveTrail:()=>{S.saved=uniq([...trail.steps.map(x=>x.key),...S.saved]);persist();draw();saveFeedback('Trail saved as five styles','Added five styles')},
+ saveTrail:()=>{S.saved=[...trail.steps.map(x=>x.key).filter(k=>!saved(k)),...S.saved];persist();draw();saveFeedback('Trail saved as five styles','Added five styles')},
  trailCompare:()=>{S.compare=[0,2,4].map(i=>trail.steps[i].key);persist();go('compare')},
  trailRecipe:()=>setMix([0,2,4].map(i=>trail.steps[i].key)),
  affinity,remix:k=>{
@@ -687,6 +784,11 @@ const actions={
  <p>Fonts distributed with their licenses in assets/type. Saved lists and custom text live in this browser. Dropped pictures are analyzed in this tab and never uploaded. A Drift link contains only catalog keys and controls. Outside reference links require internet access. GitHub Pages logs visitor IP addresses for security.</p><a href="tour.html">Illustrated tour ${icon('out')}</a></div>`)
 }
 document.addEventListener('click',ev=>{
+ const view=ev.target.closest('a[data-layout]')
+ if(view&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
+  ev.preventDefault()
+  return changeLayout(view)
+ }
  const a=ev.target.closest('a[href^="#"]')
  if(a&&!ev.ctrlKey&&!ev.metaKey){
   ev.preventDefault()

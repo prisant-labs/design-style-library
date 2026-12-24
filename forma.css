@@ -412,3 +412,24 @@ footer span{width:100%}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .match:is(.spelling,.projectSuggestion){justify-content:flex-start;gap:8px 16px}
+
+.pathChoice{display:grid;gap:10px;margin:18px 0 4px}
+.pathChoice button{min-height:46px;padding-block:9px;white-space:normal}
+
+header nav [data-act=discover]{color:inherit;gap:4px;font-size:15px;min-height:40px}
+header nav [data-act=discover] .ic{width:13px}
+header nav [data-act=discover].active{font-weight:720}
+.discoverPaths{display:grid;margin:16px 0}
+.discoverPaths a{display:grid;grid-template-columns:clamp(70px,20vw,112px) 1fr 16px;gap:14px;align-items:center;padding:12px 0;border-block-start:1px solid var(--line);text-decoration:none}
+.discoverPaths a:last-child{border-bottom:1px solid var(--line)}
+.discoverPaths a:hover strong,.discoverPanel p a{text-decoration:underline;text-underline-offset:3px}
+.discoverPaths img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:5px}
+.discoverPaths strong{display:block;font-size:19px;letter-spacing:-.03em}
+.discoverPaths span{font-size:14px;line-height:1.45}
+@media(max-width:700px){
+ header nav [data-act=discover]{font-size:14px}
+ header nav [data-act=discover] .ic{display:none}
+}
+@media(max-width:380px){
+ header nav [data-act=discover]{font-size:12px}
+}
