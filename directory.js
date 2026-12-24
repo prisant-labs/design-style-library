@@ -59,6 +59,9 @@ const library=(()=>{
  const label=g=>g.image?g.date:g.era
  const dimensions=()=>Object.keys(state.facets).reduce((sum,k)=>sum+state.facets[k].length,0)+(state.saved?1:0)+(state.unseen?1:0)+(state.omit?1:0)+(state.allMoods?1:0)
  const sorts={featured:'Featured',name:'Name A–Z',early:'Oldest first',late:'Newest first',light:'Lightest first',dark:'Darkest first',texture:'Most detailed',random:'Shuffled'}
+ // The Saved page can read the same filter vocabulary without running this view.
+ const searchOptions={sourceNames,groups,sorts,choices,guideFacets,workFacets,universal}
+ if(!view)return {searchOptions}
  const pick=(list,k,fallback)=>Object.hasOwn(list,k)?k:fallback
  function toolLinks(){
   if(!active())return null
@@ -705,5 +708,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {toGrid,read,draw,example,worked,disciplines:()=>state.facets.Discipline||[],updateMarks,focusSearch,position,toolLinks}
+ return {searchOptions,toGrid,read,draw,example,worked,disciplines:()=>state.facets.Discipline||[],updateMarks,focusSearch,position,toolLinks}
 })()

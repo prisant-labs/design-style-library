@@ -10,6 +10,8 @@ Run `python tests/search.py` after changes to guide search. Check every title an
 
 Run `python tests/storage.py` for changes to saving and bookmarks. Verify a working browser and a blocked write, bookmark focus after a filtered redraw, failure recovery, collection download contents, reload, and protection of unreadable data. A collection export omits project text, studio drafts and searches.
 
+Run `python tests/portable_saves.py` for backup, storage, saved search filters or import changes. It uses synthetic data in fresh offline contexts, two intercepted origins and a direct HTML copy. Check malformed files, older collection exports, the exact default field list, optional text, stale keys, collisions, storage failures and undo. Keep backups out of source control.
+
 Run `python tests/saved_compare.py` for Saved and Compare. Save five guides, select three in a different order and replace one. Check that all previews show the same title and that Back restores the original bookmark order. Test with a mix of guides, museum works and index entries.
 
 Run `python tests/objects.py` for museum comparisons. Follow [the catalog instructions](catalog/README.md#museum-comparisons) for paired records and SVGs. Check both sliders, the trace alignment, the photo credit and the exported border in a second palette.

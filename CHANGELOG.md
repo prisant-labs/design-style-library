@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Carry Saved between copies of Forma
+
+- Back up saved items, mixes, locks and display settings as JSON. Include specific searches and project text only when you choose them.
+- Review the additions and skipped entries before restoring a backup or older collection. Local work takes priority. Undo is available until you close the result.
+
 ### Find a discipline
 
 - The **Discipline** pilot in Filters links to five illustrated applications each for graphics, interiors, physical objects and painting. Combine it with search, mood, output medium or guide features. The pilot covers 20 guides. Other uses remain unclassified.

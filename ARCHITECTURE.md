@@ -22,6 +22,7 @@ Forma is a static browser application. The checked-in HTML, classic scripts, sty
 | Five examples inside a profile | [Example records](catalog/examples.json), [profiles.js](profiles.js), [profiles.css](profiles.css) | [Example gallery](tests/examples.py), [catalog](tests/catalog.py) |
 | Guide, comparison or ingredient preview | [profiles.js](profiles.js), [pairs.js](pairs.js), [ingredients.js](ingredients.js) | [Profiles](tests/profiles.py), [pairs](tests/pairs.py), [ingredients](tests/ingredients.py) |
 | Saved collections and comparison slots | [Find five](directory.js), [Saved](app.js), [Compare](studio.js) | [Saved to Compare](tests/saved_compare.py), [storage](tests/storage.py) |
+| Saved backup, import validation and undo | [Portable saves](portable-saves.js), [storage](core.js), [filters](directory.js), [terms](research.js) | [Offline round trips](tests/portable_saves.py) |
 | Typography, interiors, objects or painting | [composition.js](composition.js), [room.js](room.js), [vessel.js](vessel.js), [values.js](values.js) | [Poster](tests/composition.py), [room](tests/rooms.py), [vessel](tests/vessels.py), [drawing](tests/values.py) |
 
 ## Build and data flow

@@ -1,0 +1,41 @@
+/* Saved retains the original full-record download alongside the portable file. */
+.collectionExport{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;margin:-14px 0 18px}
+.collectionExport .text{min-height:42px;text-decoration:underline;text-underline-offset:3px}
+.collectionExport #collectionInfo{margin:0}
+.portable .inside{padding:0}
+.portablePanel{font-size:14px;line-height:1.45;padding:22px 26px 24px;overflow-wrap:anywhere}
+.portablePanel>h3{font-size:21px;margin:8px 0}
+.portablePanel p{margin:5px 0 12px}
+.portableRead{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:20px}
+.portableRead p{margin:4px 0 0}
+.portableRead button{flex:none}
+.portablePanel summary{cursor:pointer;line-height:1.35;padding:12px 0;font-weight:570}
+.portablePanel details{border-top:1px solid var(--line)}
+.portablePanel details ul{padding:0 2px 8px 22px;margin:6px 0 0;max-height:190px;overflow:auto}
+.portablePanel li+li{margin-top:7px}
+.portableOptions{background:var(--soft);border-radius:12px;padding:14px 16px 4px;margin:8px 0 14px}
+.portableOptions h3{font-size:15px;margin-bottom:4px}
+.portablePanel label{display:flex;cursor:pointer;min-height:44px;align-items:flex-start;gap:10px;padding:10px 0}
+.portablePanel label span{min-width:0;font-weight:550}
+.portablePanel label small{display:block;margin-top:3px;font-weight:400;color:#55554e}
+.portablePanel input[type=checkbox]{flex:none;min-height:auto;width:18px;height:18px;accent-color:var(--ink);margin:1px 0 0;padding:0}
+.portableOptions label+label{border-top:1px solid var(--line)}
+.portableOptions .portablePrivate{border:none}
+.portablePrivate summary{margin:-10px 0 0 28px;padding:10px 0 12px;font-size:13px}
+.portablePrivate h4{margin:0}
+.portablePrivate pre{margin:2px 0 12px;max-height:140px;white-space:pre-wrap;overflow:auto;font:inherit}
+.portableActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.portableActions small{flex:1 1 200px}
+.portablePanel .portableBlocked,.portablePanel [role=alert]:not(:empty),.portableSkipped{border-inline-start:3px solid #b75528;padding:8px 14px;background:#f8ecdd;color:#683515;margin:10px 0 12px}
+.portableSkipped details{border:none}
+.portableSkipped summary{padding:5px 0}
+.portablePanel [role=alert]:empty{display:none}
+.portablePanel :is(button,input,summary){scroll-margin-block:80px 12px}
+@media(max-width:600px){
+ .collectionExport{margin:-12px 0 12px;align-items:baseline}
+ .collectionExport .text{font-size:13px}
+ .portablePanel{padding:14px 16px 18px}
+ .portableRead{gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:14px}
+ .portableOptions{padding:12px 12px 2px}
+ .portableActions small{flex-basis:100%}
+}

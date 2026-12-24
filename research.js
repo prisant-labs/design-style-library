@@ -8,7 +8,7 @@ const research=(()=>{
  const isTerm=k=>/^aat-\d{9}$/.test(k)
  const picks=LIBRARY.researchIndex.picks
  const featured=picks.map(k=>links[k].key)
- let state='idle',field=''
+ let state='idle',field='',pending
  function refresh(){
   if(page==='index')showTerms()
   if(page==='saved'&&S.saved.some(isTerm))draw()
@@ -21,13 +21,16 @@ const research=(()=>{
    (!t.example||links[t.example.work]?.key===t.key&&links[t.example.work].field===t.example.field))
  }
  function load(){
-  if(state==='loading'||state==='ready')return
+  if(state==='loading'||state==='ready')return pending
   state='loading'
+  let finish
+  pending=new Promise(resolve=>{finish=resolve})
   const script=document.createElement('script')
   script.src='terms.js?v='+edition
   script.onerror=()=>{
    script.remove()
    state='failed'
+   finish(false)
    refresh()
   }
   script.onload=()=>{
@@ -36,9 +39,11 @@ const research=(()=>{
    dictionary.push(...data.entries)
    for(const t of dictionary)byKey.set(t.key,t)
    state='ready'
+   finish(true)
    refresh()
   }
   document.head.appendChild(script)
+  return pending
  }
  function wait(){
   if(state==='idle')load()
@@ -168,5 +173,5 @@ const research=(()=>{
   wordField:id=>{sync(id);render();$('[data-act="wordField"][aria-pressed="true"]').focus({preventScroll:true})},
   randomTerm:()=>{const t=sample(matches());if(t)showDetail(t.key)}
  }
- return {isTerm,suggest,wait,deferDetail,read,sync,matches,render,workLink,note,detail,actions}
+ return {load,isTerm,suggest,wait,deferDetail,read,sync,matches,render,workLink,note,detail,actions}
 })()

@@ -298,8 +298,8 @@ function savedPage(){
  const list=S.saved.map(item).filter(Boolean)
  const canExport=!pending&&(list.length||S.mixes.length)
  queue=list
- return `<div class="title"><h1>Saved</h1>${canExport?btn('backup',icon('download')+'Export collection','outline','','','aria-describedby="collectionInfo"'):''}</div>
- ${canExport?'<p id="collectionInfo">Collection JSON includes saved items, mixes and locks. Download a separate brief for project text.</p>':''}
+ return `<div class="title"><h1>Saved</h1>${btn('portable','Back up or restore','outline','','','aria-haspopup="dialog"')}</div>
+ ${canExport?'<div class="collectionExport">'+btn('backup',icon('download')+'Export collection','text','','','aria-describedby="collectionInfo"')+'<p id="collectionInfo">JSON with full catalog records, mixes and locks. No project text.</p></div>':''}
  ${S.mixes.length?'<h2>Mixes</h2>'+html(S.mixes,parts.saved):''}
  ${savedVisuals(list.filter(g=>!g.group))}
  ${list.some(g=>g.group)?'<h2>Index entries</h2>'+html(list.filter(g=>g.group),termRow):''}
@@ -736,6 +736,7 @@ const actions={
   }
   if(button?.dataset.act!=='savedPick')toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
+ portable:()=>portableSaves.open(),
  backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
  firstResult,reset:()=>reset(),
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},

@@ -335,9 +335,19 @@ Extract the ZIP and open `browse.html` in a modern browser. It runs locally with
 - **Mixer** assigns typography, material, structure and an optional palette. Press Ctrl + Z to undo an ingredient change and Ctrl + Shift + Z to redo it. Export CSS variables with source credits and font fallbacks, a Markdown brief, JSON with tokens and role assignments, or a working HTML prototype. The CSS file contains no fonts or project copy. A downloaded prototype can print the whole sequence. The in-app preview shows a sample spread.
 - **Index** adds another research path. The “With artwork” option shows terms with a related collection record. Add a citation to your project brief or borrow the work's palette.
 
-When browser storage is available, Forma saves selections and project copy on this device. **This visit only** means new changes can disappear on reload or when you leave the page. Before leaving, use **Export collection** to download saved items, saved mixes and lock settings as JSON. It omits searches, project text and studio drafts. Export the brief and any studio work separately. The collection file is a record, with no automatic import.
+### Back up or restore Saved
 
-Browser rules for local files vary. Moving the folder, clearing site data or switching profiles can hide prior saves. Export a collection from Saved and keep a copy of any important brief. No image is sent to a service. Outside research links require internet access. The hosted site uses no analytics or upload service. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Storage is shared by browser origin. Use the offline version for sensitive content.
+Open **Saved → Back up or restore** in the same browser, profile and copy of Forma where you saved your work. Choose **Download backup** to keep your saved items, mixes and locks in `forma-backup.json`. Display settings cover thumbnail size, preview medium and infinite scroll. You can turn them off.
+
+Choose individual **searches** only if you want their names, filters and typed words in the file. **Project text** is a separate choice for the title, subtitle, records and brief saved through **Edit content**. Both choices start off. Anyone with the file can read it. It leaves out browsing history, reference photos, artwork, Compare, the current Mixer recipe, studio drafts and unsaved edits. Save an important mix, brief or studio output separately before leaving.
+
+At the destination, open **Saved → Back up or restore → Choose file**. Review the additions and skips before selecting **Restore selection**. Use a Forma backup or an older **Export collection** file up to 8 MiB. The older file contains full records. Forma reads only the supported item keys, mixes and locks. Project JSON and exported prototypes serve different purposes.
+
+New entries follow existing entries. Duplicates, missing sources and incompatible searches are skipped. Local locks, named searches and existing project text take priority. Choose any incoming display settings, searches and project text explicitly. Find restored text under **Mixer → Your content**. **Undo restore** is available until you dismiss the result or leave the page.
+
+**This visit only** means changes can disappear on reload. Download what is available before leaving. Restore needs writable browser storage. Keep the original copy, browser profile and backup until you have reloaded the destination and checked Saved. Avoid editing the collection in other tabs during transfer.
+
+Browser rules for local files vary. Moving the folder, clearing site data or switching profiles can hide prior saves. If local files keep separate collections, back up from Saved on each page you used. No image is sent to a service. Outside research links require internet access. The hosted site uses no analytics or upload service. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Storage is shared by browser origin. Use the offline version for sensitive content.
 
 ### Examples
 

@@ -216,10 +216,11 @@ function artView(g,cls=''){
 }
 const colorBands=pal=>'<span class="bands">'+html(pal,c=>'<i style="background:'+c+'"></i>')+'</span>'
 const palette=pal=>'<div class="palette">'+html(pal,c=>btn('color','<i style="background:'+c+'"></i>'+c.toUpperCase(),'color',c,'Copy '+c))+'</div>'
-let storageUnreadable=false,visitOnly=false
+let storageUnreadable=false,visitOnly=false,storedCollection=null
 function stateRead(){
  try{
-  const data=JSON.parse(localStorage.getItem('forma.v1'))||{}
+  storedCollection=localStorage.getItem('forma.v1')
+  const data=JSON.parse(storedCollection)||{}
   if(typeof data!=='object'||Array.isArray(data)||['saved','history','mixes','compare'].some(k=>k in data&&!Array.isArray(data[k])))throw new Error('Unreadable collection')
   return data
  }catch{
@@ -233,7 +234,12 @@ const S={saved:[],compare:[],mix:defaultMix.slice(),locks:[false,false,false],me
 function persist(){
  const limited=visitOnly
  if(!storageUnreadable){
-  try{localStorage.setItem('forma.v1',JSON.stringify(S));visitOnly=false}
+  try{
+   const next=JSON.stringify(S)
+   localStorage.setItem('forma.v1',next)
+   storedCollection=next
+   visitOnly=false
+  }
   catch{visitOnly=true}
  }
  if(visitOnly||limited)storageNotice()
