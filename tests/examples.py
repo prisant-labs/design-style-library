@@ -159,7 +159,7 @@ with sync_playwright() as pw:
         assert p.url.endswith('#style/art-deco')
         assert p.locator('.pfScreen .m-p').count()==1
         p.goto(base+'index.html#style/art-deco/example-invalid')
-        p.wait_for_function("location.hash==='#style/art-deco'")
+        p.wait_for_function("()=>location.hash==='#style/art-deco'")
         assert p.locator('.pfExamples').get_attribute('data-active')=='anchor'
         missing=next((k for k in p.evaluate('guides.map(g=>g.key)') if k not in groups),None)
         if missing:
@@ -309,7 +309,7 @@ with sync_playwright() as pw:
             p.goto(base+'index.html#style/art-nouveau/example-variation')
             example('art-nouveau','variation')
             p.evaluate('releaseNotes()')
-            p.wait_for_function("!document.querySelector('script[src*=\"art-deco/notes.js\"]')")
+            p.locator('script[src*="art-deco/notes.js"]').wait_for(state='detached')
             example('art-nouveau','variation')
             p.goto(base+'index.html#style/art-deco/example-miss')
             example('art-deco','miss')
