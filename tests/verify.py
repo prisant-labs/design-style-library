@@ -1,4 +1,5 @@
 """Verify the checked-in, offline edition without regenerating it."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(*args):
     print("+", " ".join(args), flush=True)
     subprocess.run(args, cwd=ROOT, check=True)
+
+
+def browser_checks(names):
+    for name in names:
+        run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
 
 
 def main():
@@ -28,9 +34,26 @@ def main():
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
     run(sys.executable, "-X", "utf8", "tools/gallery_intake.py")
     run(sys.executable, "-X", "utf8", "tests/gallery_intake_check.py")
-    for name in ("check", "storage", "saved_compare", "portable_saves", "portable_credits", "output_privacy", "public_links", "result_returns", "picture_history", "search", "result_paths", "disciplines", "layouts", "directories", "five", "five_brief", "clues", "ingredients", "museum_palette", "shelf", "drift", "resemblance", "lessons", "editions", "programs", "drawers", "composition", "pairs", "signals", "tools", "projects", "walkthroughs", "orientation", "objects", "frames", "printroom", "atlas", "research", "layers", "registers", "transit", "cutaway", "bindery", "rooms", "paging", "grid_covers", "vessels", "finder", "values", "profiles", "strips", "keyboard_journey", "transfers", "examples", "guided_examples", "worked_examples"):
-        run(sys.executable, "-X", "utf8", "-u", f"tests/{name}.py")
-    run(sys.executable, "-X", "utf8", "-u", "tests/illustrations.py")
+    # These four suites share no browser state or output files with the
+    # other journeys. Keep their order, and wait for failures in both groups.
+    galleries = ("examples", "guided_examples", "worked_examples", "illustrations")
+    journeys = (
+        "check", "storage", "saved_compare", "portable_saves", "portable_credits",
+        "output_privacy", "public_links", "result_returns", "picture_history", "search",
+        "result_paths", "disciplines", "layouts", "directories", "five",
+        "five_brief", "clues", "ingredients", "museum_palette", "shelf",
+        "drift", "resemblance", "lessons", "editions", "programs",
+        "drawers", "composition", "pairs", "signals", "tools",
+        "projects", "walkthroughs", "orientation", "objects", "frames",
+        "printroom", "atlas", "research", "layers", "registers",
+        "transit", "cutaway", "bindery", "rooms", "paging",
+        "grid_covers", "vessels", "finder", "values", "profiles",
+        "strips", "keyboard_journey", "transfers",
+    )
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pictures = pool.submit(browser_checks, galleries)
+        browser_checks(journeys)
+        pictures.result()
     print(f"Forma checks passed in {time.monotonic() - start:.1f}s.")
 
 
