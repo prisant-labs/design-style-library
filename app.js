@@ -91,6 +91,7 @@ function discover(){
   <p>${counts}. The ${number(works.length)} museum works include the sources for these studies. <b>All images</b> counts each picture once.</p>
   <div class="discoverPaths">${html(paths,([key,name,reason,image])=>route(key,
    '<img width="112" height="74" alt="" src="assets/covers/'+image+'.webp"><span><strong>'+name+'</strong>'+reason+'</span>'+icon('arrow')))}</div>
+  <p><a href="${e(workedView)}">See five examples per style</a> in ${Object.keys(LIBRARY.examples).length} guides. Compare a near miss with its repair.</p>
   <p>For a name, technique or material, try the ${route('index','design index')}. Its terms include subjects without an illustrated guide.</p>
  </div>`,'discoverPanel')
 }
@@ -681,7 +682,11 @@ const actions={
   download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
  ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,...profiles.actions,
- picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{if(!pictureFinder.inspect(key,button))paging.inspect(key,button);showDetail(key)},next:()=>step(1),prev:()=>step(-1),
+ picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{
+  if(!pictureFinder.inspect(key,button))paging.inspect(key,button)
+  showDetail(key)
+  if(page==='library'&&button?.matches('.lOpen,.lItemTitle')&&library.worked(item(key)))profiles.actions.pfJump('examples')
+ },next:()=>step(1),prev:()=>step(-1),
  save:k=>{
   S.saved=saved(k)?S.saved.filter(v=>v!==k):[k,...S.saved]
   refreshMarks(k)

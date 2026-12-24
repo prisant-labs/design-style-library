@@ -46,7 +46,8 @@ const library=(()=>{
   ['Open layers',{Features:['Open layers']}],
   ['Print Room',{Features:['Print Room']}],
   ['Poster Bench',{Features:['Poster Bench']}],
-  ['Editable SVGs',{Features:['Editable SVG']}]
+  ['Editable SVGs',{Features:['Editable SVG']}],
+  ['Five examples',{Features:['Five examples']}]
  ]
  const originals=()=>({source:wall?'all':'guides',group:'alpha',sort:'featured',text:'',omit:'',facets:{},focus:'',near:'',saved:false,unseen:false,allMoods:false,seed:0})
  let state=originals(),limit=36,matches=[],selected='',size=1,labels=false
@@ -219,6 +220,8 @@ const library=(()=>{
  }
  const sub=(g)=>g.image?[g.family,g.date].join(' · '):[g.family,g.era].join(' · ')
  const example=g=>checked('Features','3D examples')&&profiles.example(g)
+ const worked=g=>g&&checked('Features','Five examples')&&LIBRARY.examples?.[g.key]&&!example(g)
+ const openLabel=g=>e((worked(g)?'See five examples of ':'Open ')+g.name)
  const cover=(g,alt='')=>{
   const study=example(g)
   const src=study?.path||g.image||'assets/covers/'+g.key+'.webp'
@@ -272,7 +275,7 @@ const library=(()=>{
  function tile(g,i){
   const title=e(g.name)
   return `<article class="listing">
-    <div class="lPicture"><button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${title}">${cover(g)}</button>
+    <div class="lPicture"><button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
      <div class="lOverlay">${mini('like','drift','Find similar images',g.key)}${g.image?'':cmpButton(g.key)}</div>
     </div>
     <div class="lByline">${btn('detail',title,'lItemTitle',g.key)}${saveButton(g.key)}</div>
@@ -284,7 +287,7 @@ const library=(()=>{
   const ratios=[.84,1.22,1.08,.74,1.38,.96,1.36,.88,1.12,.79]
   const ratio=g.key==='swiss-style'?1.5:ratios[(i*3+Math.floor(i/6))%ratios.length]
   return `<article class="pin" style="--ratio:${ratio}">
-   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${e(g.name)}">${cover(g)}</button>
+   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
    <div class="pinActions">${mini('like','drift','Find similar images',g.key)}${saveButton(g.key)}</div>
    <div class="pinTitle">${btn('detail',e(g.name),'lItemTitle',g.key)}${swatches(g)}</div></article>`
  }
@@ -300,7 +303,7 @@ const library=(()=>{
  const preview=g=>{
   const info=g.image?[g.artist||g.place,g.technique].join(' · '):g.rule
   return `<aside class="lSpecimen" aria-label="Selected entry">
-   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="Open ${e(g.name)}">${cover(g)}</button>
+   <button class="lOpen" data-act="detail" data-id="${g.key}" aria-label="${openLabel(g)}">${cover(g)}</button>
    <div class="specText"><div class="between"><small>${e(sub(g))}</small>${saveButton(g.key)}</div>
    <h2>${e(g.name)}</h2><p>${e(info)}</p>${swatches(g)}
    <div class="line">${btn('detail',g.image?'View work':'Read guide','black',g.key)}
@@ -686,5 +689,5 @@ const library=(()=>{
   clearTimeout(resizeJob)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
- return {toGrid,read,draw,example,updateMarks,focusSearch,position,toolLinks}
+ return {toGrid,read,draw,example,worked,updateMarks,focusSearch,position,toolLinks}
 })()

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Find a worked example
+
+- **Discover** links to every style with a set of five pictures. Use the **Five examples** filter in the library to narrow these guides by medium, mood or color. Open a picture to start at the examples.
+- Added nine sets including Risograph, Transit Atlas, Natural History Illustration and Teletext Mosaic. Each shows how a design choice travels between uses, then isolates a mistake and its repair.
+
 ### Browsing on a phone
 
 - Switch layouts above the results, open view help without moving the gallery, and find Atlas, Drift and Trails under **Discover**.

@@ -116,5 +116,347 @@
         "alt": "The same IRIS invitation with both stems bending out around the title, leaving the lettering clear."
       }
     ]
+  },
+  "concrete": {
+    "rule": "Set a heavy block over a deep opening. Give the entrance enough contrast to find it.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The library entrance",
+        "caption": "Follow the formwork seams down to the shadow. A person and a pair of lit doors give that enormous wall a human scale.",
+        "alt": "A broad concrete facade overhangs a dark entrance. A lone visitor walks toward two gold doors.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Shelter at the cliff",
+        "caption": "Take away the gray and the block still reads as heavy. Look through the long opening at the horizon to judge how far the pavilion projects.",
+        "alt": "A painted rust-red concrete lookout extends past its supports over a cliff. A slit frames the sea.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Mail slot",
+        "caption": "The overhang becomes a roof for a single envelope. Even on a desk, the three hollow supports make the projecting edge feel substantial.",
+        "alt": "A concrete letter tray on a green desk has three open piers and a yellow envelope in the slot.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "In the shadow",
+        "caption": "Find the reading room. The shadow swallows the wayfinding panel, so the large block number gets all the attention.",
+        "alt": "A Block 07 elevation with a dark reading room sign and a nearly invisible right arrow in the recess."
+      },
+      {
+        "key": "repair",
+        "title": "A lit threshold",
+        "caption": "The letters and arrow stay put. A single yellow backing picks out the destination inside the recess.",
+        "alt": "The same sign has a gold background behind Reading room, Lobby / Level 1 and a right arrow."
+      }
+    ]
+  },
+  "streamline": {
+    "rule": "Bend parallel bands around a rounded end. Keep their rhythm clear of the words.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The pool at the point",
+        "caption": "Start with the railing, then follow one band of windows. Both wrap around the same corner without stopping at it.",
+        "alt": "White pool building with dark strips of glass curving around its rounded nose. Diving boards overlook the water.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "The valley express",
+        "caption": "Three pale lines wrap the nose below the windows. They draw the eye from the headlamp back along the whole train.",
+        "alt": "An illustrated red and silver train curves across an arched viaduct above green pines.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "Pocket of chrome",
+        "caption": "The three lines have become raised metal. The long section pulls toward the hinge while the front curves away from the hand.",
+        "alt": "A blue-green desktop stapler with three parallel chrome strips around its rounded front.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "The obscured gate",
+        "caption": "Find the departure and gate number. The bands run through both and meet the arrow, turning three separate cues into one mark.",
+        "alt": "Bay Line ferry sign with three red stripes striking through the time, gate number and right arrow."
+      },
+      {
+        "key": "repair",
+        "title": "A clear boarding line",
+        "caption": "Drop all three stripes below the directions. The curve still suggests motion, and South Pier at 16.40, Gate 04 is legible again.",
+        "alt": "The same rounded sign with red stripes running beneath the time and gate and curling below the arrow."
+      }
+    ]
+  },
+  "natural": {
+    "rule": "Lead with one large specimen. Use smaller views for details.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Read the spiral",
+        "caption": "The large view shows the opening. Two small studies separate the spiral and the texture of a ridge. The bar suggests scale without giving a measurement.",
+        "alt": "Cream and rust striped spiral shell on ivory paper with a top view, a circular detail and an unlabeled scale bar.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "One pod, three questions",
+        "caption": "The long stem directs attention to the pod. The small column lets you compare crown, interior and seeds. These invented drawings have no shared scale.",
+        "alt": "A brown ink seed pod on a curving stem with three smaller studies down the left edge.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "The feather tin",
+        "caption": "A diagonal feather fits the long lid. The smaller studies tuck beside its narrow end and keep the silhouette clear. The marks are decorative.",
+        "alt": "A cream tin on teal cloth with a large illustrated blue feather, three small feathers and an unnumbered rule.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "Three equal voices",
+        "caption": "The equal sizes work for a comparison. For a plate about the gold leaf, its neighbors compete for the first look.",
+        "alt": "Three fan-shaped leaves in ochre, green and orange, similar in size, arranged in a single row. The caption says not to scale."
+      },
+      {
+        "key": "repair",
+        "title": "One main specimen",
+        "caption": "Enlarge the ochre fan and place the other two at the edge. The labels stay outside the drawings and state that the sizes are illustrative.",
+        "alt": "A large ochre fan leaf on the left with smaller green and orange leaves in a column at right. The caption says not to scale."
+      }
+    ]
+  },
+  "cabinet": {
+    "rule": "Light the chosen specimen. Keep every address readable, even when a mount is empty.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A pool of light",
+        "caption": "Find the moth between the two beetles. The arrows and double frame point to mount A2 in drawer 07 even without the glow.",
+        "alt": "A fictional wooden drawer holds three beetles and two moths on dark velvet. Brass trim frames the upper middle moth. The empty lower right mount still has its B3 label."
+      },
+      {
+        "key": "variation",
+        "title": "A wing under glass",
+        "caption": "The lens brings one wing spot close. The highlighted A2 tab in the margin keeps the Lantern moth’s place among the six mounts.",
+        "alt": "A teal and amber moth fills a cream study sheet. A round lens enlarges a ring on the right wing. The second of six tabs is lit beside the drawing."
+      },
+      {
+        "key": "transfer",
+        "title": "A register of 200 places",
+        "caption": "Follow the highlighted line to the larger view. Both identify the Lantern moth as record 038, drawer 07, mount A2. A tick at the right marks its place in the full register.",
+        "alt": "Twelve rows of a fictional inventory appear beside a larger view of the moth. A cream band and arrow mark Lantern. The register reserves row 042 for the empty mount."
+      },
+      {
+        "key": "miss",
+        "title": "The labels go dark",
+        "caption": "Find the address for Rill, just below Lantern. The dimmer has caught the neighboring labels, making the letters hard to distinguish from the paper.",
+        "alt": "Six rows from drawer 07. The selected Lantern row has a bright address slip and a double outline. The five other address slips are dark."
+      },
+      {
+        "key": "repair",
+        "title": "Keep the labels lit",
+        "caption": "Only the five neighboring slips brighten. Rill’s address is clear at mount A3, and the empty mount keeps its B3 label. Lantern stays selected.",
+        "alt": "The same six rows with bright cream address slips. Rill reads 07 · A3 and Empty reads 07 · B3. The arrow and gold outline still mark Lantern."
+      }
+    ]
+  },
+  "riso": {
+    "rule": "Overlap two inks in the picture. Set the words in one ink and clear the dots behind them.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional designs with digitally simulated inks.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Night Flight",
+        "caption": "Compare the two wings. The blue rim turns navy where it crosses the pink moon. The two crosshairs at lower right show how far the pink ink shifted.",
+        "alt": "A patterned moth spans a blue and pink Night Flight poster. A pink moon fills the space behind its right wing."
+      },
+      {
+        "key": "variation",
+        "title": "A beetle in two passes",
+        "caption": "A supplies the orange shell. B supplies the teal legs and spots. In A + B the spots turn dark green over the shell, while the legs stay teal.",
+        "alt": "Three cream cards show an orange shell, a teal beetle outline with spots, then both impressions together. A row of ink samples sits below each picture."
+      },
+      {
+        "key": "transfer",
+        "title": "A pocket field log",
+        "caption": "Find the pink moon, then cover the pictures. The checkmark still identifies the selected insect and the times remain easy to scan.",
+        "alt": "A phone log for 17 July shows a silk moth at 21:30, a ladybird at 21:42 and a firefly at 22:05. Only the moth has a pink moon and a checkmark."
+      },
+      {
+        "key": "miss",
+        "title": "Dots across the type",
+        "caption": "Try reading the gate and time. The blue dots join the strokes of the letters and fill the openings in the numbers.",
+        "alt": "An owl on a Night Flight ticket beside a dense field of blue dots that obscures East Gate and 21:30."
+      },
+      {
+        "key": "repair",
+        "title": "A window in the dots",
+        "caption": "Only the dots behind the type have been removed. East Gate and 21:30 keep their size and position, with a dotted border around them.",
+        "alt": "The same owl ticket with East Gate and 21:30 printed in solid blue on a clear rectangle of cream paper."
+      }
+    ]
+  },
+  "bauhaus": {
+    "rule": "Use a circle for time, a square for place and a triangle to point the way.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional workshop and signs.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Open studio",
+        "caption": "Read the red clock at ten, then follow the yellow tip to room B. The large black letters balance the three shapes on the right.",
+        "alt": "Cream open studio poster for a clay workshop on 14 September. A red clock reads 10:00 above a blue room B square. A yellow triangle points right."
+      },
+      {
+        "key": "variation",
+        "title": "Across the fold",
+        "caption": "Start at 13:00 on the right. The yellow triangle now points left, crossing the crease to show where the woodcut session meets.",
+        "alt": "A print workshop program lies open. The red clock is on the right page and the blue square for room D is on the left."
+      },
+      {
+        "key": "transfer",
+        "title": "At the workshop door",
+        "caption": "The clock has moved from the poster to the wall. The wedge points across the door frame to the same blue square you saw on the clay poster.",
+        "alt": "A red wall clock showing ten above the words clay workshop. A painted yellow triangle points to a blue room B sign on a wooden door."
+      },
+      {
+        "key": "miss",
+        "title": "Between two rooms",
+        "caption": "Trace the second yellow tip. It falls between D and K. To find the 13:00 print workshop you have to ignore the pointer.",
+        "alt": "A workshop board lists clay, print and type. Red discs show the start times. The yellow triangles point into gaps beside the blue room squares."
+      },
+      {
+        "key": "repair",
+        "title": "One workshop per row",
+        "caption": "Move the three triangles up by half a row. Now you can follow 13:00 through print to room D in a straight line.",
+        "alt": "The same board with each yellow tip aligned to its room. Clay at 10:00 leads to B, print at 13:00 to D and type at 15:00 to K."
+      }
+    ]
+  },
+  "map": {
+    "rule": "Give each route a name and a line pattern. Use a double ring where people can change lines.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional network and publishing exercise.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Change at Market",
+        "caption": "Follow the solid Tide line from Pier to stop 3. The double ring marks where you can switch to the dashed Hill line and travel through Elm to Ridge.",
+        "alt": "Port Glass map. Red route A runs from Pier to Cove. Blue route B runs from Mill to Ridge. Both pass through a double ring at Market."
+      },
+      {
+        "key": "variation",
+        "title": "Above the carriage doors",
+        "caption": "The Hill line has been straightened to fit a narrow sign. Market keeps its number and double ring. A short red branch names the connection.",
+        "alt": "A strip map shows Mill, Park, Market, Elm and Ridge in order on the dashed Hill line. A red branch connects stop 3 to the Tide line."
+      },
+      {
+        "key": "transfer",
+        "title": "Make a zine",
+        "caption": "Here the ring at Print marks the move from making pages to finishing the booklet. Follow the dashes down and back to the left to find the step after Fold.",
+        "alt": "A six-stop diagram links Write, Draw and Print in orange. The blue dashed route continues through Fold, Stitch and Trim."
+      },
+      {
+        "key": "miss",
+        "title": "Two identical lines",
+        "caption": "Start at Mill and cover the far labels. At Market, both exits look the same. The line gives no clue that route B turns right.",
+        "alt": "A black and yellow night map with solid lines for both routes. Four identical strokes meet at the double ring for Market."
+      },
+      {
+        "key": "repair",
+        "title": "One ink, two routes",
+        "caption": "Trace the dashes from Mill around the turn at Market and out to Ridge. Only the Hill line and its key have gained that pattern.",
+        "alt": "The same night map with dashes through the center of route B from Mill to Ridge. Route A from Pier to Cove stays solid."
+      }
+    ]
+  },
+  "synth": {
+    "rule": "Use amber to trace the active path across dark control banks. Leave a fixed space for each reading above its dial.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Three banks, one path",
+        "caption": "Follow the amber arrows from source to output. A fine frame groups each pair of metal dials under a single label.",
+        "alt": "Walnut-framed keyboard with six dials in three banks. Arrows run from Source through Filter to Output. Key 04 is lit."
+      },
+      {
+        "key": "variation",
+        "title": "The patch bay",
+        "caption": "Trace the bright cable from input 02 to output 03. Matching rings and lamps mark both ends among the unused sockets.",
+        "alt": "An amber cable curves below a needle gauge between two dark leads. A small arrow below repeats the route from 02 to 03."
+      },
+      {
+        "key": "transfer",
+        "title": "A frame selector",
+        "caption": "Cover the amber lamp. The pressed fourth key and the dial pointing to 04 still identify the selected picture.",
+        "alt": "Illustrated sunset over a mountain lake beside a six-position dial. The window above the dial reads 04."
+      },
+      {
+        "key": "miss",
+        "title": "The hidden setting",
+        "caption": "Try to read the tone setting. The numbers sit so low on the panel that the dial rims cut off the bottoms of the digits.",
+        "alt": "Three dark readout windows are empty. Only the tops of pale digits show behind the Input, Tone and Output knobs."
+      },
+      {
+        "key": "repair",
+        "title": "Lift the numbers",
+        "caption": "Move the digits into the windows above the dials. Tone now reads 64, and the pointer and tick marks stay in place.",
+        "alt": "The same three controls with clear readings above them. Input is 18, Tone is 64 and Output is 82."
+      }
+    ]
+  },
+  "teletext": {
+    "rule": "Group the picture marks into cells two across and three down. Give each cell a single foreground color.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The harbor light",
+        "caption": "The tower window spans two cells. Look for gaps of the same width in the bright bands of water below the beam.",
+        "alt": "A striped lighthouse under a crescent moon. A cyan and yellow beam climbs to the right over broken rows of waves."
+      },
+      {
+        "key": "variation",
+        "title": "High Ridge forecast",
+        "caption": "Trace the edge of the sun. Whole cells change from gold to pink while smaller steps within each cell round the curve.",
+        "alt": "A yellow sun behind a snowy ridge and pink foothills. A block-letter weather bulletin gives the temperature as 6°C."
+      },
+      {
+        "key": "transfer",
+        "title": "Island departures",
+        "caption": "Find the 19:40 boat to The Cove. Times and quay numbers keep the same pitch as the rows of windows on the ferry.",
+        "alt": "Ferry timetable above a pixel ship. Sand Bay departs at 18:10 from quay 02 and The Cove at 19:40 from quay 03."
+      },
+      {
+        "key": "miss",
+        "title": "A split cell",
+        "caption": "Count the six marks in the white frame. Four are yellow and two are cyan, so the color changes inside a single cell.",
+        "alt": "An enlarged diagonal beam on a grid. The white outline encloses two yellow rows and a cyan bottom row."
+      },
+      {
+        "key": "repair",
+        "title": "Shift the color boundary",
+        "caption": "Move the split down one mark. The frame now holds six yellow marks and the outline of the beam stays the same.",
+        "alt": "The same enlarged beam. The outlined cell is entirely yellow, with the first cyan row just below it."
+      }
+    ]
   }
 }

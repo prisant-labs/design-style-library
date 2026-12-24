@@ -80,11 +80,12 @@ const swatchName=c=>{
  const hue=60*((hi===r?(g-b)/v:hi===g?2+(b-r)/v:4+(r-g)/v)+6)%360
  return hue<15||hue>=345?'Red':hue<47&&hi<.72?'Brown':hue<42?'Orange':hue<70?'Yellow':hue<157?'Green':hue<189?'Teal':hue<255?'Blue':hue<296?'Purple':'Pink'
 }
+const workedView='directory.html#view?set=guides&Features=Five+examples'
 function searchFields(g){
  const [light,contrast,,amount]=measured(g)?.texture||[150,40,0,15]
  const map={Hue:uniq(inks(g).map(swatchName)),Light:[light<105?'Dark':light>175?'Light':'Midtone'],Contrast:[contrast<42?'Low':contrast>=72?'High':'Medium'],Detail:[amount<12?'Sparse':amount<27?'Moderate':'Intricate'],Source:[g.image?'Museum original':g.look?'Object study':'Illustrated concept']}
  if(!g.image){
-  Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
+  Object.assign(map,{Features:[profiles.example(g)?'3D examples':'',LIBRARY.examples?.[g.key]?'Five examples':'',g.values?'Value studio':'',g.vessel?'Vessel studio':'',g.art.vector?'Editable SVG':'',g.layers?'Open layers':'',g.printRoom?'Print Room':'',g.poster?'Poster Bench':'',g.lesson?'Interactive study':'',pairs.find(g.key)?'Look twice':'',pairs.find(g.key)?.diagram?'Structure diagram':''].filter(Boolean),Medium:g.best.map(m=>mediumNames[m]),Mood:g.moods.map(cap),Density:[cap(den[g.density])],Era:[g.era],Family:[g.family],Type:[namedTypes[g.font]],Material:g.materials.map(cap),Composition:[layoutNames[g.layout]]})
  }
  return map
 }

@@ -173,7 +173,7 @@ const profiles=(()=>{
    (v?studyControls(g,v):'<small class="pfCaption" aria-live="polite">'+caption+'</small>')
  }
  // Keep these studies out of the phone's artwork strip. Only the active WebP enters the DOM.
- const roles={anchor:['Start','First example'],variation:['Vary','Variation'],transfer:['Apply','New medium'],miss:['Miss','Deliberate near miss'],repair:['Repair','Repair']}
+ const roles={anchor:['Start','First example'],variation:['Vary','Variation'],transfer:['Adapt','New medium'],miss:['Miss','Deliberate near miss'],repair:['Repair','Repair']}
  const exampleSet=k=>LIBRARY.examples?.[k]
  const exampleFor=id=>exampleSet(key)?.examples.find(v=>v.key===id)
  function exampleSection(g){
@@ -188,7 +188,8 @@ const profiles=(()=>{
     <div>
      <div class="pfExampleChoices" role="group" aria-label="Choose an example">${buttons}</div>
      <div class="pfExampleNote" aria-live="polite" aria-atomic="true"></div>
-     ${control('ExampleCopy',icon('copy')+' Copy example link','','text')}
+     <div class="line">${control('ExampleCopy',icon('copy')+' Copy example link','','text')}
+      <a class="text" href="${e(workedView)}">More guides with examples ${icon('arrow')}</a></div>
     </div>
    </div>
   </section>`

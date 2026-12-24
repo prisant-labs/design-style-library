@@ -210,7 +210,8 @@ dialog.pfDock{
  .pfTags{margin:10px 0 0}
  .pfTags span{font-size:12px;padding:2px 7px}
  .pfStart{margin-top:0;padding:0;border:0}
- .pfDo>[data-id=examples]+.pfStart{margin-top:16px}
+ .pfDo>[data-id=examples]:first-child{margin-top:0}
+ .pfDo>[data-id=examples]+.pfStart{margin-top:12px}
  .pfCaption{margin-top:8px;font-size:12px}
  .pfShowcase{grid-template-columns:minmax(0,1fr) 18%;gap:12px}
  .pfStrip{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}

@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else Path.cwd().as_uri()+'/'
@@ -175,7 +176,53 @@ with sync_playwright() as pw:
         p.go_back()
         p.wait_for_selector('#modal[open]',state='hidden')
         assert p.input_value('#query')=='art deco'
+        p.goto(base+'index.html')
+        p.locator('nav [data-act=discover]').press('Enter')
+        sample_url = base+'directory.html#view?set=guides&Features=Five+examples'
+        p.locator('.discoverPanel a[href*="Features="]').press('Enter')
+        p.wait_for_url(sample_url)
+        p.wait_for_selector('.listing .lOpen')
+        assert p.locator('.libLaunch .hotPick').text_content()=='Five examples'
+        assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
+        p.screenshot(path=out/'examples-directory.png')
+        for width in (1440,390):
+            p.set_viewport_size({'width':width,'height':844})
+            opener=p.locator('.listing .lOpen').first
+            key=opener.get_attribute('data-id')
+            assert opener.get_attribute('aria-label').startswith('See five examples of ')
+            opener.press('Enter')
+            box=example(key,'anchor')
+            assert 0<box['y']<320,box
+            assert p.locator('.pfExampleChoices :focus').get_attribute('data-id')=='anchor'
+            button('pfExample','transfer').press('Enter')
+            assert button('pfExample','transfer').inner_text().endswith('Adapt')
+            example(key,'transfer')
+            assert p.locator('.pfExamples a[href*="Features="]').get_attribute('href')==sample_url[len(base):]
+            p.go_back()
+            p.wait_for_selector('#modal[open]',state='hidden')
+            assert p.url==sample_url
+            p.go_forward()
+            example(key,'transfer')
+            p.go_back()
+            p.wait_for_selector('#modal[open]',state='hidden')
+            p.reload()
+            p.wait_for_selector('.listing .lOpen')
+            assert set(p.evaluate('queue.map(g=>g.key)'))==set(groups)
         assert not errors,errors[:4]
+        if base.startswith('file:'):
+            subprocess.run(['node','tools/example-proof.cjs'],check=True)
+            p.goto((out/'example-review.html').resolve().as_uri())
+            assert p.locator('figure').count()==len(groups)*5
+            p.locator('#blind').check()
+            assert p.locator('figcaption:visible').count()==0
+            p.locator('#blind').uncheck()
+            p.locator('summary').first.press('Enter')
+            p.locator('input[type=range]').first.press('End')
+            pair=p.locator('.pair').first
+            pair.evaluate('e=>Promise.all([...e.children].map(i=>i.decode()))')
+            assert pair.evaluate('e=>getComputedStyle(e).getPropertyValue("--cut")==="100%"')
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert not errors,errors[:4]
         print(f'{len(groups)} five-example profiles passed. Checked lazy loading, attribution, scale, private return, links and keyboard.')
     finally:
         browser.close()
