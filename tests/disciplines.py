@@ -259,6 +259,18 @@ def run():
         check_results({
             'concrete', 'art-nouveau', 'streamline', 'y2k', 'natural', 'wood', 'ikat', 'googie',
             'solar', 'art-deco', 'prairie', 'split-flap', 'craft', 'memphis', 'cyano', 'katagami',
+            'seven-segment',
+        })
+        visit(view, library_url(Discipline='Interiors', Features='Five examples'))
+        check_results({
+            'liminal', 'ma', 'organic', 'bauhaus', 'iso', 'de-stijl', 'metabolism',
+            'shaker-peg-rail', 'conversation-pit', 'surrealism',
+        })
+        visit(view, library_url(Discipline='Graphics', Features='Five examples'))
+        check_results({
+            'swiss-style', 'map', 'riso', 'luggage-label', 'news', 'zine', 'new-wave-typo',
+            'op-art', 'seed-packet', 'isotype', 'blue', 'topo', 'teletext', 'cabinet',
+            'library-checkout', 'matchbox-label',
         })
         visit(view, library_url(Discipline='Physical objects', Features='3D examples'))
         check_results({'y2k', 'natural', 'art-deco'})

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Paper labels, display readings and rooms
+
+- Try **Five examples** on nine more guides. Fit a name onto a luggage label, line up a return stamp, read a timer through its glow or make room for a doorway.
+- Each set includes a matched **Miss** and **Repair**. On the weather chart, a break in the line marks the missing reading. A circle marks a measured zero.
+
 ### Keep the design credit on paper
 
 - New **Working HTML** downloads print the guide name or mix with the chosen lesson settings. A museum source gets a short credit on paper. The full title and source link stay in the HTML.

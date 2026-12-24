@@ -1595,5 +1595,347 @@
         "alt": "The same clay studio poster with a shared left margin for Open table and all three classes. The times and nested forms stay in place."
       }
     ]
+  },
+  "luggage-label": {
+    "rule": "Curve the service name above a landmark. Keep the destination level and short enough to clear both sides of the label.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A lighthouse for Shoal",
+        "caption": "Trace the pale flight path over the lighthouse. It follows the round rim, leaving a straight red strip wide enough for all five letters of SHOAL.",
+        "alt": "Round Coast Air sticker on a brown suitcase. A dark plane crosses a turquoise sky above a striped lighthouse and the word SHOAL."
+      },
+      {
+        "key": "variation",
+        "title": "An overnight crossing",
+        "caption": "The oval gives the route a longer sweep. Its dotted line passes above the snowy peak, with RIDGE set parallel to the red strip.",
+        "alt": "An oval Night Air label on a tan case shows a red plane, a crescent moon and a snowy mountain above RIDGE."
+      },
+      {
+        "key": "transfer",
+        "title": "Across the viaduct",
+        "caption": "The railway takes the place of the flight path. Read across the train and the bridge, then down to VALE before the sides of the badge taper to a point.",
+        "alt": "A shield-shaped Hill Rail sticker on a folded map. A red train crosses five arches between green hills. VALE fills the dark base."
+      },
+      {
+        "key": "miss",
+        "title": "A name beyond the rim",
+        "caption": "The intended destination is PALM OASIS. The round cut takes letters from both ends, even though the line looks roomy at its center.",
+        "alt": "Desert Air sticker on a green case. The circular border cuts through a cream destination name below three palms and a pale sun."
+      },
+      {
+        "key": "repair",
+        "title": "Five letters inside the curve",
+        "caption": "Shorten the destination to OASIS. The letters stay the same size and the baseline stays put. Now there is space at both ends.",
+        "alt": "The same round sticker with OASIS fully visible beneath the plane, desert and palms."
+      }
+    ]
+  },
+  "matchbox-label": {
+    "rule": "Leave a pale gap around the emblem. Its most useful edge needs room above the name strip, even on a tiny sleeve.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A handle you can trace",
+        "caption": "Trace the dark arch above the lid from the back of the kettle to the spout. The pale space inside the handle survives when the little rivets disappear.",
+        "alt": "A tilted matchbox with a red kettle, arched handle and blue KETTLE strip. A wooden tray of red-tipped matches slides out to the right."
+      },
+      {
+        "key": "variation",
+        "title": "A fan in a tall frame",
+        "caption": "The round cage nearly fills the upper panel. Its narrow neck opens into a flat foot with a sliver of paper still visible below it.",
+        "alt": "An upright yellow matchbox on a red tabletop. Three red blades sit inside a blue wire cage above the word FAN. Loose matches lie nearby."
+      },
+      {
+        "key": "transfer",
+        "title": "Find the right drawer",
+        "caption": "The open scissors, pencil point and bent roller handle each fit inside a pale square. Cover the words and try to pick the drawer for marking a cut.",
+        "alt": "Three wooden drawers with brass pulls. The fronts show scissors over CUT, a pencil over MARK and a paint roller over ROLL."
+      },
+      {
+        "key": "miss",
+        "title": "The missing teeth",
+        "caption": "Follow the gold shaft down to the name strip. The strip cuts it off before you can see the teeth that make the key recognizable.",
+        "alt": "A matchbox sleeve with a round gold key on cream paper. Its lower end disappears behind the blue strip marked KEY."
+      },
+      {
+        "key": "repair",
+        "title": "Lift the key",
+        "caption": "Move the entire key up. A pale gap now separates both teeth from the strip, with the same tilt and the same size of lettering.",
+        "alt": "The gold key now sits higher between the red ornaments. Both teeth are visible above the blue KEY strip."
+      }
+    ]
+  },
+  "library-checkout": {
+    "rule": "Identify the copy once. Give each date an equal space with enough room for a tilted stamp and its ring.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Seven loans for Night Birds",
+        "caption": "Read down the left column, then down the right. The ring around 29 APR fits inside one box, leaving a single space for the next loan.",
+        "alt": "An owl faces a card for Night Birds, copy 06. Seven dates fill a two-column grid. A paper pocket covers the bottom of the card."
+      },
+      {
+        "key": "variation",
+        "title": "A wider card for Reef Fish",
+        "caption": "Read across each row. The first impression leans left and the next leans right, yet both fit the same width. The lower right box is still free.",
+        "alt": "Reef Fish, copy 18, on a wide slip beside a wooden stamp and ink pad. Five dates occupy six boxes, with 26 APR circled."
+      },
+      {
+        "key": "transfer",
+        "title": "The last wheel check",
+        "caption": "Follow one column of inspection dates. The ring and the word CURRENT both pick out 28 MAR, so the status still reads without color.",
+        "alt": "A tablet between a bicycle wheel and a wrench shows a repair log for wheel 08. Two entries read FILED and the last reads CURRENT inside an oval."
+      },
+      {
+        "key": "miss",
+        "title": "One stamp in two rows",
+        "caption": "The stamp for 25 SEP straddles a blue rule. Its digits are readable, but which of the two boxes could you safely use next?",
+        "alt": "Sky Notes, copy 17, has a two-column due-date grid. A tilted red oval around 25 SEP crosses the rule between the two lower boxes on the right."
+      },
+      {
+        "key": "repair",
+        "title": "Leave the next box free",
+        "caption": "Slide the whole impression up without changing its tilt. The ring clears the rule on both sides, leaving the lower right box empty.",
+        "alt": "The same Sky Notes slip with 25 SEP and its red oval inside the middle box on the right. The box below is clear."
+      }
+    ]
+  },
+  "one-bit": {
+    "rule": "Give each square one of two values. Keep a gap in the silhouette wide enough to survive a reversal or a smaller grid.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A whale in two inks",
+        "caption": "Follow the mouth from the left edge, then find the eye just above it. The two gaps stay separate in every smaller proof.",
+        "alt": "A clipboard labeled Whale, 22 by 15. A dark pixel whale blows a spout. The side panel repeats it in pale pixels and shows two smaller versions."
+      },
+      {
+        "key": "variation",
+        "title": "A turn on the fox trail",
+        "caption": "Look inside the ears. The same dark field that surrounds the head cuts into both pale points. The arrow sits outside the grid.",
+        "alt": "A woodland sign shows a pale pixel fox face on dark blue above the words FOX TRAIL and a right arrow."
+      },
+      {
+        "key": "transfer",
+        "title": "A badge after dark",
+        "caption": "Follow the narrow dark channel down the beetle’s back. It separates the wings with a single column of squares. The lettering has its own line below.",
+        "alt": "A dark badge sewn to an orange bag reads BEETLE and NIGHT WALK. A pale pixel beetle spreads six legs between two zippers."
+      },
+      {
+        "key": "miss",
+        "title": "A solid handle",
+        "caption": "The steam and saucer give clues, but the block on the right could be part of the bowl. Where would you put a finger?",
+        "alt": "A Tea room sign has a dark pixel cup with two curls of steam, a saucer and a filled rectangular handle."
+      },
+      {
+        "key": "repair",
+        "title": "Nine squares of space",
+        "caption": "Clear three rows of three squares inside the handle. The outside contour stays fixed while a pale opening makes the loop visible.",
+        "alt": "The same Tea room sign now has a square of pale pixels inside the cup handle."
+      }
+    ]
+  },
+  "seven-segment": {
+    "rule": "Keep all seven bars in fixed positions. Leave a gap at each joint and repeat the time in ordinary figures with units.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "First light at 06:42",
+        "caption": "Look for the dark upper-right bar of the 6. The other six bars are lit, including the middle one. The printed time below confirms the reading.",
+        "alt": "An alarm clock at sunrise reads 06:42 in red segments and repeats 06:42 below. The units are hours and minutes."
+      },
+      {
+        "key": "variation",
+        "title": "One lap, 01:57",
+        "caption": "Compare the 0 and 1. Only the two right bars light up in the 1, but the dark wells hold its place beside the 0.",
+        "alt": "A round stopwatch on a blue track shows lap 03 and 01:57 in pale blue. The ordinary figures below give 01:57 in minutes and seconds."
+      },
+      {
+        "key": "transfer",
+        "title": "North Pier at 17:35",
+        "caption": "The 1 and 7 share their two right bars. A single top bar distinguishes the 7. Read the same departure time below the lights.",
+        "alt": "A station sign above a train points right to North Pier. Its amber display and printed figures both show 17:35 in hours and minutes."
+      },
+      {
+        "key": "miss",
+        "title": "Where the light spreads",
+        "caption": "Compare the 3 before the colon and the 9 after it. The wide halos touch at the joints and crowd the space between the digits. The lower line still reads 03:09.",
+        "alt": "An interval timer reads 03:09, or three minutes and nine seconds. Thick red light joins neighboring bars. The panel repeats 03:09 between Lap and Reset."
+      },
+      {
+        "key": "repair",
+        "title": "Separate the lit bars",
+        "caption": "Reduce only the width of the glow. Check the upper left of each digit. The 9 has a bright bar there and the 3 leaves a dim well.",
+        "alt": "The interval timer still shows 03:09 in both places. Narrow red edges and dark gaps separate the lit bars. The units remain minutes and seconds."
+      }
+    ]
+  },
+  "weather-station": {
+    "rule": "Give every scheduled reading a place. Mark a measured zero, leave a gap for a missing report and spell out the difference beside the chart.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Zero on the hill",
+        "caption": "At 06 the point sits on the zero line. At 08 the line breaks, the hatch says No data and the row reads N/A. Both hours keep their place.",
+        "alt": "Simulated Hill watch temperatures in °C. At 05, −2. At 06, 0. At 07, 2. At 08, no data. At 09, 5. At 10, 4. A ring marks zero."
+      },
+      {
+        "key": "variation",
+        "title": "A dry hour in the rain log",
+        "caption": "The circle at 10 marks a measured zero. The striped column at 12 stands for a missing report. Look below the chart for 0 and N/A.",
+        "alt": "Simulated rainfall in mm. At 08, 2. At 09, 5. At 10, 0. At 11, 3. At 12, no data. At 13, 4. A red umbrella sits beside the notebook."
+      },
+      {
+        "key": "transfer",
+        "title": "A seat for each guest",
+        "caption": "Count the yellow dots on Monday. Tuesday has an explicit zero and Wednesday has no report, so an empty row cannot quietly stand for both.",
+        "alt": "Simulated film club attendance, one dot per guest. Monday 5, Tuesday 0, Wednesday no report, Thursday 8, Friday 3."
+      },
+      {
+        "key": "miss",
+        "title": "A line across the gap",
+        "caption": "The row says N/A at 16, yet a diagonal crosses that hour. It invites a reader to estimate a temperature the station never recorded.",
+        "alt": "Simulated glasshouse temperatures in °C. At 14, 4. At 15, 3. At 16, no data. At 17, 0. At 18, −2. At 19, −1. A line crosses the missing hour."
+      },
+      {
+        "key": "repair",
+        "title": "Stop at the last reading",
+        "caption": "Remove the line from 15 to 17. The gap now agrees with No data at 16. The circle at 17 still marks a measured zero.",
+        "alt": "Simulated glasshouse temperatures in °C. At 14, 4. At 15, 3. At 16, no data. At 17, 0. At 18, −2. At 19, −1. The line stops at 15 and resumes at 17."
+      }
+    ]
+  },
+  "conversation-pit": {
+    "rule": "Face the seats toward a shared center. Keep one clear way in, and look across the backs to the space beyond.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A view over the seats",
+        "caption": "Take the blue bowl as the center. Follow the orange cushions around three sides, then look past the low backs into the garden.",
+        "alt": "Sunlight crosses three steps at the near edge of a lounge. A round table stands on a pale rug between built-in orange seats and broad windows.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "A break in the circle",
+        "caption": "Find the cup, then trace the teal ring around it. The break in the cushions lines up with the curved steps.",
+        "alt": "Overhead paper collage of wedge-shaped cushions around an ochre rug and a red table. Layered paper steps interrupt the ring at the bottom.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A circle for stories",
+        "caption": "Trade the table for an empty rug. Bookshelves sit behind three benches, leaving the lower circle free for a storyteller.",
+        "alt": "A model of a reading room in pale wood with navy seats, shelves of miniature books and steps facing a round yellow rug.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "One seat too many",
+        "caption": "Start at the steps. A wide cushion closes the ring just where someone would enter.",
+        "alt": "Top view of orange seats around a blue-green rug and a round table. A long orange block sits across the steps at the bottom."
+      },
+      {
+        "key": "repair",
+        "title": "A way in",
+        "caption": "Remove that one cushion and follow the steps to the rug. No other seat has moved.",
+        "alt": "The same plan, now with an opening in the lower row of seats. The steps meet the clear floor in front of the rug."
+      }
+    ]
+  },
+  "victorian-conservatory": {
+    "rule": "Repeat the uprights across the glass. Carry them into the roof and keep their curves visible through the foliage.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A path to the door",
+        "caption": "Use the doorway to divide the building in two. Follow the row of dark posts on each side up to the curved glass.",
+        "alt": "A glazed garden house has green double doors, palms behind tall windows and a rounded roof. A gravel path leads between two lawns.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "From inside the aisle",
+        "caption": "Look up from the checkered floor. The arches repeat its change in scale all the way to the bright opening.",
+        "alt": "Print-like interior with a row of tall dark arches above the tiled aisle. Orange pots and large green leaves line both sides.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "An invitation on paper",
+        "caption": "Find the sill above the name. The straight line holds the fine leaves and ironwork away from the letters.",
+        "alt": "A pale card reads Fern House under a green glass dome printed with ferns. A small gold sun rises to the right of the crown.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A tangle of leaves and iron",
+        "caption": "Try to trace an upright from the plinth to the roof. Dark leaves meet a frame of the same color.",
+        "alt": "A poster reads The Palm Court. Dense dark fronds fill the glass on either side of a double door and merge with the uprights."
+      },
+      {
+        "key": "repair",
+        "title": "Let the ribs lead",
+        "caption": "Keep every leaf in position. With the foliage in a lighter green, a single rib can be followed through the planting.",
+        "alt": "The same Palm Court poster with pale green foliage behind the dark frame. Narrow lines now run clearly from the base into the roof."
+      }
+    ]
+  },
+  "shaker-peg-rail": {
+    "rule": "Hang objects of different lengths from one level rail. Leave unused pegs where a wide object needs extra space.",
+    "credit": "Forma contributors · Original graphic interpretation",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Three loops, one line",
+        "caption": "Find the top of the basket handle, the blue neck strap and the brush loop. Their alignment holds even as the three objects end far apart.",
+        "alt": "A shallow basket, an indigo apron and a narrow brush hang on a wooden rail, casting long shadows on a cream wall.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "variation",
+        "title": "Room for the brim",
+        "caption": "Count the empty pegs beside the hat. Now look lower, where the wide brim reaches toward the towel and dress.",
+        "alt": "An illustrated green wall with a red striped towel, round straw hat and long white garment hanging from a pine rail.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "transfer",
+        "title": "A binder’s tools",
+        "caption": "The red brush is the widest tool. The space on either side lets you pick it out between the two long, narrow shapes.",
+        "alt": "A pair of brass-handled shears, a red paste brush and a wooden ruler hang along a dark board on a pale blue wall.",
+        "credit": "Forma contributors · AI-generated interpretation"
+      },
+      {
+        "key": "miss",
+        "title": "A hidden pocket",
+        "caption": "Start at the third peg from the left. Try following its strap down to the pocket behind the basket.",
+        "alt": "A kitchen illustration shows a basket obscuring part of a red bag and its pocket. A long spoon hangs separately on the right."
+      },
+      {
+        "key": "repair",
+        "title": "Shift one peg",
+        "caption": "Slide the red bag one position to the right. An empty peg separates the straps, and the pocket is fully visible.",
+        "alt": "The same seven-peg rail with the bag moved to the middle. Clear strips of wall separate it from the basket and spoon."
+      }
+    ]
   }
 }
