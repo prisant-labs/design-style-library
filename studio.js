@@ -190,7 +190,7 @@ function mixDescription(mix){
  const [t,a,l,c]=mix.map(mixItem)
  const material=a.image?c?'Use the archive surface. The independent palette controls color.':`Sample the ${a.technique} palette from ${a.name}. Keep the image credit with it.`:`Use ${a.materials.join(', ')}. ${materialNote(a)}`
  const rules=[t.type,material,l.key==='map'?
-  'Let reading order set the route. Label up to six stops at once and ring the current one. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.':
+  'Let reading order set the route. Label up to six stops at once and ring the current one. This ring marks the reading position. The ring in the network example marks a transfer. Keep every number in the index. On paper, point to the next leaf or use a continuous register for long lists.':
   l.drawer||l.program||l.art.vector||l.look?l.rule:arrangements[l.layout][0]]
  if(c)rules.push('Use the independent palette in place of the material colors. Keep original images and any fixed details intact.')
  return rules
@@ -204,6 +204,8 @@ function brief(mix,m=S.medium,draft){
  const l=mixItem(mix[2])
  const p=draft?.p||project(),scenario=draft?.scenario||S.case,z=tokens(mix),all=uniq(mix.map(mixItem)),rules=mixDescription(mix)
  const source=all.flatMap(g=>g.image?[`- ${g.name}, ${g.artist||g.place}, ${g.date}. Cleveland Museum of Art, ${g.credit}, ${g.accession} (CC0). ${g.url}`]:g.refs.map(r=>'- '+r.name+' · '+r.url+(g.art.vector||g.recipeStudy&&r===g.refs[0]?'\n  '+r.note:'')))
+ const reading=all.flatMap(g=>LIBRARY.briefReading?.[g.key.split('~')[0]]||[])
+ const further=uniq(reading.map(r=>'- '+[r.title,r.creator,r.institution,r.date,r.url].join(' · ')))
  return [
  '# '+p.title+' · '+mediumNames[m],p.subtitle,draft?.notes??S.custom.brief,
  '## Direction',all.length===1?l.name+'\n'+l.rule:'Original combination. Resolve conflicts by letting structure control order, typography control hierarchy and material control surface treatment.',
@@ -217,7 +219,9 @@ function brief(mix,m=S.medium,draft){
  ...all.filter(g=>g.look).map(g=>'## Look closely · '+g.name+'\n'+g.look+'\n'+g.rule+'\n'+item(g.art.work).name+' · '+item(g.art.work).date+' · Cleveland Museum of Art (CC0)'),
  '## Proof it',l.exercise,...all.filter(g=>g.caution).map(g=>g.caution),m==='m'?'Can someone enlarge the text, read the selected record and return to the list?':media[m].test,
  'Test a very long title, an unavailable date and the empty state. Keep all names and credits intact.',
- '## Reference paths',...uniq(source),'These are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.'
+ '## Reference paths',...uniq(source),
+ further.length?'## Further reading · links only':'',...further,
+ 'These are design interpretations. Treat generated illustrations as studies. Verify reuse terms for any outside asset.'
  ].filter(Boolean).join('\n\n')
 }
 const allName=key=>mixItem(key).name

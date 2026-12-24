@@ -86,6 +86,10 @@ For a reviewed teaching set, add one record under its guide key in [example-deta
 - In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to a Forma example. Do not import the source image into a teaching record.
 - A comparison changes one variable. Give both states independent descriptions, keyboard access, a visible text alternative and a simulated or fictional label where appropriate. A crop, highlighted area or alternate setting does not add a new picture to the gallery.
 
+### Describing an illustrated cover
+
+[Cover notes](cover-notes.json) describe each visible panel from the original illustrated sheets. Give every sheet-backed guide a distinct `alt` entry. Read the visible crop, include key lettering where it matters and describe the relationship the guide teaches. An optional `type` note replaces the default guidance with a specific task. The build checks the set of keys and duplicate descriptions. Vector and museum guides keep their own credit and description paths.
+
 ### Worked examples
 
 A working application follows one concrete decision across four formats. Keep these fictional exercises independent of the visitor's project. In [worked](worked) use the existing guide key with `content.json`, `stage.html`, `layout.css` and `interact.js`. The guide needs a record in [example-details.json](example-details.json). The builder checks the key, displayed name, copy, four guidance strings, script syntax and self-contained document. The markup, CSS and script are reviewed source code. Keep them free of external resources and storage. Use a prewritten sample and explain which choice the printout carries.

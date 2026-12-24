@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Read the cover and take the references
+
+- All 84 illustrations on the original picture sheets have individual descriptions. Twelve teaching sets have more specific guidance on labels, materials and sources.
+- Markdown briefs keep the reading links from guided examples. In Transit Atlas, the brief distinguishes the current step in a reading order from the transfer symbol on the network.
+
 ### Take a working example with you
 
 - In twelve guided sets, choose **Four formats**. Select a film, find a specimen or change trains. Keep the selection while switching between Website, Phone, Desktop and Print.

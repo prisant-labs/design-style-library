@@ -1,0 +1,265 @@
+{
+  "swiss-style": {
+    "alt": "Musik in heavy black letters fills the upper left of a red poster. A small date sits opposite. Slanting bars narrow from left to right.",
+    "type": "Set the date and venue in two weights of DM Sans. Keep one edge for every date. Align the second line of a long venue with its first."
+  },
+  "wood": {
+    "alt": "Two white cranes fly past a round orange moon. Thin clouds cross the dark blue sky and touch the tips of the wings.",
+    "type": "For a contemporary jacket, keep the title in a band above the scene. Set small captions in DM Sans so they leave the sails and horizon clear."
+  },
+  "y2k": {
+    "alt": "A reflective silver star stretches into sharp curves. Fine rings, small spheres and points of light float against a blue sky."
+  },
+  "natural": {
+    "alt": "A moth with four eyespots spreads its wings across a numbered plate. A dark beetle and a striped beetle flank its tapered body.",
+    "type": "Give each specimen a name in DM Sans and a number in DM Mono. Use the same letters for the detail labels and the marks on the main drawing."
+  },
+  "concrete": {
+    "alt": "A long concrete box projects over a stairway. Hard sunlight divides rough gray walls from the shadow beneath the overhang."
+  },
+  "psychedelic-posters": {
+    "alt": "The letters of FLOW swell into one another between ripples of orange, red and pink. Small flowers fill the corners."
+  },
+  "tape": {
+    "alt": "Two green needle meters sit above orange square keys, a large silver dial and three narrow sliders on a cream control panel."
+  },
+  "riso": {
+    "alt": "A pink sun rises above a blue lake. The two inks overlap in purple bands across the mountains and their reflections.",
+    "type": "Set every letter and time in the dark ink. Try DM Sans for names and DM Mono for times. Hide the color plate and read the smallest line."
+  },
+  "art-nouveau": {
+    "alt": "Curves in a woman's red hair continue into the stems of cream lilies against a dark green ground.",
+    "type": "Set the name in a display serif such as Bodoni Moda. Leave space between its curves and the stems. Use DM Sans for the date and venue."
+  },
+  "term": {
+    "alt": "A luminous green wire grid rises into mountain peaks on a black screen. Three axis arrows sit opposite a column of coordinates.",
+    "type": "Use DM Mono for commands, replies and the cursor. Give each reply its own line. Wrap long input before it reaches the edge of a small screen."
+  },
+  "zine": {
+    "alt": "A torn black and white photograph of a shouting face meets the cutout letters NOISE and white stars on blue."
+  },
+  "streamline": {
+    "alt": "The bow of a black ocean liner rises from a low viewpoint. Red funnels step back toward the horizon beneath long bands of cloud."
+  },
+  "synth": {
+    "alt": "A wood-sided keyboard has rows of black knobs, red switches and pale buttons. Fine lines divide the labeled sound controls into groups.",
+    "type": "Use DM Mono for the setting number and DM Sans for the control name. Align the digits so changing the value leaves the label still."
+  },
+  "news": {
+    "alt": "The Daily sets a wide harbor headline and photograph beside a narrow festival story. A blackletter nameplate spans the page.",
+    "type": "Keep blackletter for the nameplate. Set the lead in a bold serif, the other headline one size smaller and each caption close to its image in DM Sans."
+  },
+  "map": {
+    "alt": "Orange, red and blue routes turn between white stops. Three larger black rings stand out, including the one at Central.",
+    "type": "Use DM Sans for station names. Keep them horizontal and leave room around the transfer symbol. In a departure list, use DM Mono for times."
+  },
+  "cabinet": {
+    "alt": "A wooden drawer holds eight moths and beetles on black backing. A pale handwritten label sits below each specimen.",
+    "type": "Give each specimen a short name in a book serif and a fixed address in DM Mono. Keep the type dark on a light label even when the drawer is dim."
+  },
+  "surrealism": {
+    "alt": "Steps lead out of a blue lake to a pink door in a giant floating pear. Mountains and clouds surround it."
+  },
+  "art-deco": {
+    "alt": "On black, rows of gold fans spread from stepped stems. Each arch ends where the next fan begins.",
+    "type": "Space the capitals in the cinema name. Set the film titles in a quiet mixed-case face like DM Sans and align the showtimes in DM Mono."
+  },
+  "aero": {
+    "alt": "Transparent bubbles and a ribbon of water cross a bright grassy hill under a sunlit blue sky."
+  },
+  "op-art": {
+    "alt": "Black and cream stripes narrow at four points and spread across a bulging oval in the middle."
+  },
+  "iso": {
+    "alt": "A raised square of land supports red roofs, pine trees and a water mill. A stream runs under a stone bridge and spills over the edge."
+  },
+  "cyano": {
+    "alt": "A white fern frond crosses a mottled dark blue sheet diagonally. Small leaves branch in pairs from the stem."
+  },
+  "bauhaus": {
+    "alt": "Black and yellow circles overlap a red triangle and a blue rectangle above the lowercase word bauhaus."
+  },
+  "liminal": {
+    "alt": "A row of ceiling lights recedes down an empty green corridor. A bright orange opening interrupts the far wall."
+  },
+  "radar": {
+    "alt": "An amber aircraft sits at the center of a dark radar display. Concentric range rings and cyan markers share the panel with smaller charts."
+  },
+  "craft": {
+    "alt": "Two gold birds face a tall red flower. Curling green leaves and strawberries repeat in mirror image on a dark ground."
+  },
+  "ma": {
+    "alt": "A single flowering branch leans from a vase on a low bench. Sunlight from a screen casts a grid across the bare wall and floor."
+  },
+  "vaporwave": {
+    "alt": "A violet stone head in sunglasses rises above a pink and blue grid. Palms, mirrored balls and small computer windows overlap the sunset."
+  },
+  "illuminate": {
+    "alt": "A large blue and gold R sits beside narrow blackletter lines. A musician, a bird and flowering vines fill the margins."
+  },
+  "truck": {
+    "alt": "Two peacocks face a circular painting of a river and mountains. Red flowers repeat along the brightly painted border."
+  },
+  "atomic": {
+    "alt": "A long black cat sits between an orange chair and a low cabinet. A hanging lamp, starburst clock and city skyline frame the room."
+  },
+  "glass": {
+    "alt": "Curved transparent ribbons loop across a rainbow sphere. Fine bands of light trace the edges against a purple ground."
+  },
+  "de-stijl": {
+    "alt": "Heavy black bars divide yellow, blue, red and white rectangles. The bars meet at right angles and end at different heights."
+  },
+  "constructivism": {
+    "alt": "In a black and white collage, a woman cups her hand to her mouth. A red triangle widens from her lips to the edge."
+  },
+  "new-wave-typo": {
+    "alt": "Diagonal cuts split the slanted letters WAVE into bands of black, violet and yellow. Dots and parallel lines fill the corners."
+  },
+  "tile": {
+    "alt": "Turquoise tiles and cream diamonds radiate from a dark green star. Smaller green stars repeat at the edges."
+  },
+  "press": {
+    "alt": "FOLK in red and FEST in black fill two rows between gold leaf ornaments. Small gaps in the ink show the tan paper."
+  },
+  "mag": {
+    "alt": "A portrait in a pleated yellow-green collar overlaps the tall white letters of Mode on a pink cover."
+  },
+  "lux": {
+    "alt": "A beam of light catches the faceted stopper and twisted amber glass of a perfume bottle nestled in dark fabric."
+  },
+  "field": {
+    "alt": "A red poppy stands beside handwritten notes. Separate numbered details show the bloom, seed pod and a single petal."
+  },
+  "ency": {
+    "alt": "An engraved plate of Saturn gives the planet and its rings most of the page. Small numbered diagrams surround it."
+  },
+  "memphis": {
+    "alt": "Yellow and turquoise waves loop among a striped ball, a speckled cylinder and bright geometric blocks on a pink stage."
+  },
+  "max": {
+    "alt": "A large black and white eye is surrounded by cutout lips, tropical flowers, palm trees, gold stars and a stone face."
+  },
+  "dada": {
+    "alt": "A man in a hat has a camera for a head. Torn letters, gears, red shapes and factory chimneys overlap scraps of newsprint."
+  },
+  "grunge": {
+    "alt": "A black crow opens its beak below the word RUST. Scratches, drips and torn paper break up the red and black print."
+  },
+  "pop-art": {
+    "alt": "A blond woman wears red sunglasses with a lightning bolt reflected in one lens. Black outlines and colored dots define the face."
+  },
+  "sketch": {
+    "alt": "A coastal village in fine ink lines and loose watercolor. Red roofs descend toward sailboats on a blue bay."
+  },
+  "scrap": {
+    "alt": "A mountain railway photograph sits under a pink ticket to Zermatt. Tape, stamps, handwriting and a pressed flower fill the paper around it."
+  },
+  "synthwave": {
+    "alt": "A low sports car crosses a glowing pink grid. A striped sunset fills the sky behind dark palms and purple mountains."
+  },
+  "pixel-art": {
+    "alt": "A lighthouse on a rocky coast faces the setting sun. Square blocks of light pick out the clouds, flowers and ripples."
+  },
+  "cyber": {
+    "alt": "A figure with an umbrella walks among tall neon signs. Orange and turquoise reflections streak the pavement in the rain."
+  },
+  "solar": {
+    "alt": "A train crosses a green valley with stepped gardens, glass domes and wind turbines. A person watches from a flowered terrace."
+  },
+  "space": {
+    "alt": "A person sits on a curved orange sofa in a white lounge. A wide oval window frames a rocky moonscape and distant planet."
+  },
+  "horror": {
+    "alt": "A porch light glows on a dark house through static. A play symbol and a late October timestamp sit at the top of the frame."
+  },
+  "blue": {
+    "alt": "Fine white lines on a blue grid show the top, side and front of a propeller plane. Dimension lines bracket each view."
+  },
+  "os": {
+    "alt": "A green desktop has overlapping gray windows and yellow folders. A large white pointer rests on the highlighted Save As command."
+  },
+  "panel": {
+    "alt": "A worn yellow panel surrounds a large red button. Two small toggles sit on one side and a glowing amber light on the other."
+  },
+  "manual": {
+    "alt": "An exploded camera drawing separates the casing, lens rings and screws. Fine orange lines connect numbers to individual parts."
+  },
+  "topo": {
+    "alt": "A red dashed path winds between densely spaced brown contour lines, green valleys and a blue lake."
+  },
+  "rpg": {
+    "alt": "A decorated inventory grid gives tall spaces to a shield and sword. Smaller compartments hold potions, coins and a key."
+  },
+  "museum": {
+    "alt": "Three thick bronze loops interlock on a low plinth. Sunlight through gallery windows throws long shadows across the floor."
+  },
+  "gen": {
+    "alt": "Fine pink, blue and gold threads cross in two sweeping curves on a dark blue ground."
+  },
+  "organic": {
+    "alt": "A cream sofa curves behind a low stone table. Rounded shapes return in a clay vase, a lamp and the painting above the sofa."
+  },
+  "noir": {
+    "alt": "A figure in a hat and raincoat leans against a wall striped with light. A lamp lights the rain and steam in the alley."
+  },
+  "raw": {
+    "alt": "A pixelated hand points at the large blue underlined word Index. Five small numbered links sit below."
+  },
+  "executive": {
+    "alt": "An office facade cuts diagonally across a dark green report cover. Annual Report sits in white serif letters at the upper right."
+  },
+  "min": {
+    "alt": "The lowercase word less in tall black type nearly fills a white field. The edge of a black circle enters from the right."
+  },
+  "neo": {
+    "alt": "A smiling yellow face and a white arrow overlap a pink and violet window. Thick black lines and offset shadows separate the shapes."
+  },
+  "web-brutalism": {
+    "alt": "The word CLICK stretches across a creased fluorescent yellow sheet. A small block of type and a pixel arrow sit below."
+  },
+  "postmodernism": {
+    "alt": "A blue triangular pediment rests on mint columns around a striped arch. Round windows and yellow stairs break up the pink facade."
+  },
+  "sticky": {
+    "alt": "Explore, Define and Make appear in hand-drawn circles. Arrows connect the colored notes and an arrow marked iterate loops back."
+  },
+  "flat-design": {
+    "alt": "An orange sailboat crosses flat bands of turquoise water below angular purple mountains and a round yellow sun."
+  },
+  "material-design": {
+    "alt": "A purple alarm screen shows 10:24 AM in large figures and on a clock face. Three green switches line up beside Alarm, Vibrate and Sound."
+  },
+  "soft": {
+    "alt": "A pale dial sits inside a circular recess. Soft shadows lift four white buttons from the surface. A blue mark shows the dial position."
+  },
+  "clay": {
+    "alt": "A smiling yellow flower with rounded orange petals rises between green leaves and pink clouds. The surfaces resemble hand-shaped clay."
+  },
+  "skeuomorphism": {
+    "alt": "A calendar page marked 24 hangs from two metal rings on a stitched leather square. The lower corner curls away from the stack."
+  },
+  "bento": {
+    "alt": "Rounded black, lilac and lime tiles fit into three rows. A white star, geometric shapes and a rising line chart occupy the black tiles."
+  },
+  "saas": {
+    "alt": "A white analytics dashboard pairs a large blue area chart with three smaller trend cards. Icons form a narrow rail on the left."
+  },
+  "people": {
+    "alt": "Two walking figures have long blue arms and orange trousers. One carries an oversized pencil and the other a small black case."
+  },
+  "civic": {
+    "alt": "A navy Services heading sits above a form. A yellow name field, a checked New application box and a wide green Continue button lead down the page."
+  },
+  "web1": {
+    "alt": "Rainbow letters spell Welcome above a glittering globe. Rows of dolphins, hearts and stars frame a dark background of galaxies."
+  },
+  "graph": {
+    "alt": "Gold threads radiate from the word knowledge to smaller clusters labeled science, society, culture and technology on a black field."
+  },
+  "data": {
+    "alt": "An illustrated emissions report centers on a rising chart of stacked blue and red bands. Smaller charts, a map and a key surround it."
+  },
+  "type": {
+    "alt": "Rows of the white word MOVE bend toward a single point on blue. Each repetition gets smaller as the rows converge."
+  }
+}

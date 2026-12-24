@@ -98,6 +98,20 @@ for(const g of illustrated){
  if(typeof text!=='string'||text.length<60||text===g.rule)throw Error('Missing visual introduction for '+g.key)
  g.description=text
 }
+// Describe the actual visible panel of each four-picture sheet.
+const coverNotes=load('catalog/cover-notes.json')
+const sheetGuides=guides.filter(g=>g.art?.sheet)
+if(!coverNotes||Object.keys(coverNotes).length!==sheetGuides.length)throw Error('Expected one description per illustrated sheet panel')
+const seenAlt=new Set()
+for(const g of sheetGuides){
+ const row=coverNotes[g.key]
+ if(!row||typeof row.alt!=='string'||row.alt.trim().length<35||seenAlt.has(row.alt)||
+    Object.keys(row).some(k=>!['alt','type'].includes(k))||
+    ('type' in row&&(typeof row.type!=='string'||!row.type.trim())))throw Error('Invalid sheet notes for '+g.key)
+ seenAlt.add(row.alt)
+ g.art.alt=row.alt
+ if(row.type)g.type=row.type
+}
 // Profile examples illustrate a guide. Keep their copy separate from museum records and export data.
 const examples=load('catalog/examples.json')
 const exampleIndex={}
@@ -222,6 +236,16 @@ const researchIndex={
 output('terms.js','window.FORMA_TERMS='+JSON.stringify({edition:researchIndex.edition,entries:dictionary})+';\n')
 researchIndex.picks=Object.keys(load('catalog/index-picks.json')).map(k=>connections[k].work)
 const data={guides,works,researchIndex,media,register,vision,pairs,examples:exampleIndex,disciplines,details:load('catalog/details.json'),diagramLicense:read('LICENSE')}
+// A brief can be requested before the profile notes load. Keep only missing source citations.
+data.briefReading={}
+for(const [key,{evidence}] of Object.entries(studyNotes)){
+ const linked=new Set(guides.find(g=>g.key===key).refs.map(ref=>ref.url))
+ for(const {url,title,creator,institution,date} of evidence){
+  if(linked.has(url))continue
+  linked.add(url)
+  ;(data.briefReading[key]??=[]).push({url,title,creator,institution,date})
+ }
+}
 const encode=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
 const css=(read('forma.css')+'\n'+read('proof.css')).replace(/url\((assets\/type\/.+?\.woff2)\)/g,(_,p)=>'url('+encode(p,'font/woff2')+')')
 const images=Object.fromEntries(works.filter(w=>register.includes(w.key)).map(w=>[w.image,encode(w.image,'image/webp')]))

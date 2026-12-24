@@ -21,6 +21,22 @@ def check(p,k,study,w):
     assert study['context']['scope'] in box.locator('.pfEvidence').text_content()
     assert study['context']['reuse'] in box.locator('.pfEvidence').text_content()
     p.evaluate('document.fonts.ready')
+    if k=='art-deco' and w==320:
+        alts=p.evaluate("""()=>Object.fromEntries(guides.filter(g=>g.art.sheet).map(g=>{
+            const holder=document.createElement('div')
+            holder.innerHTML=artView(g)
+            return [g.key,holder.querySelector('img').alt]
+        }))""")
+        covers=json.loads((root/'catalog/cover-notes.json').read_text('utf8'))
+        assert alts=={key:value['alt'] for key,value in covers.items()}
+        mixed=p.evaluate("brief(['news','riso~dune~-19','art-deco~seaside~4~mono'],'p')")
+        for guide in ('news','riso','art-deco'):
+            for source in studies[guide]['evidence']:
+                assert source['url'] in mixed
+    if w==320:
+        briefs=p.evaluate("k=>[...'wmdp'].map(m=>brief(getMix(k),m))",k)
+        for source in study['evidence']:
+            assert all(text.count(source['url'])==1 for text in briefs),(k,source['title'])
     assert not box.locator('.pfRegion').count()
     assert box.locator('.pfEvidence a').first.get_attribute('href')==study['evidence'][0]['url']
     bar=box.locator('.pfStudyBar')

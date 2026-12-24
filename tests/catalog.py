@@ -19,12 +19,18 @@ def asset(p):
  f=Path(p)
  assert f.is_file() and f.stat().st_size>2000,p
  return f
+covers=read('cover-notes')
+assert set(covers)=={g['key'] for g in guides if 'sheet' in g['art']}
+assert len({r['alt'] for r in covers.values()})==len(covers)
 for g in guides:
  assert all(g[k] for k in ['rule','type','caution','exercise','variants','refs','moods','materials','best']),g
  assert all(color(c) for c in g['palette']) and len(g['palette'])==4
  assert all(x in read('media') for x in g['best'])
  assert all(urlparse(r['url']).scheme in ['https','http'] for r in g['refs'])
  if 'sheet' in g['art']:
+  row=covers[g['key']]
+  assert g['art']['alt']==row['alt'] and 35<=len(row['alt'])<=200
+  if 'type' in row:assert g['type']==row['type']
   assert asset(g['art']['sheet']).suffix=='.webp' and 1<=g['art']['panel']<=4
  if 'work' in g['art']:
   assert g['art']['work'] in {w['key'] for w in works}

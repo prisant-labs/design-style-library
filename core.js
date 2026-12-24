@@ -208,7 +208,7 @@ function artView(g,cls=''){
  if(a.vector)return '<span class="art '+cls+'"><img loading="lazy" src="'+a.vector+'" alt="'+e(a.alt)+'"></span>'
  if(a.sheet){
   let i=a.panel-1
-  return `<span class="art ${cls}" style="background:${g.palette[0]}"><img loading="lazy" alt="${e(g.name)} illustration" class="sheet p${i} sheet-${a.sheet.split('/').at(-1).split('.')[0]}" src="${a.sheet}"></span>`
+  return `<span class="art ${cls}" style="background:${g.palette[0]}"><img loading="lazy" alt="${e(a.alt||g.name+' illustration')}" class="sheet p${i} sheet-${a.sheet.split('/').at(-1).split('.')[0]}" src="${a.sheet}"></span>`
  }
  let [B,F,A,D]=g.palette,id=++serial
  let body=art(g.key,B,F,A,D,id)

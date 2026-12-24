@@ -10,7 +10,7 @@
    "#204ac9"
   ],
   "font": "grotesk",
-  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "type": "Set the date and venue in two weights of DM Sans. Keep one edge for every date. Align the second line of a long venue with its first.",
   "best": [
    "w",
    "m",
@@ -58,7 +58,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Musik in heavy black letters fills the upper left of a red poster. A small date sits opposite. Slanting bars narrow from left to right."
   },
   "description": "Scale, alignment and empty space carry the message. A strict grid gives a small caption as precise a place as the largest word.",
   "poster": {
@@ -96,7 +97,7 @@
    "#537490"
   ],
   "font": "serif",
-  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "type": "For a contemporary jacket, keep the title in a band above the scene. Set small captions in DM Sans so they leave the sails and horizon clear.",
   "best": [
    "p",
    "w"
@@ -111,9 +112,9 @@
   "variants": "Harbor landscape / night print",
   "refs": [
    {
-    "name": "Van Gogh Museum · Inspiration from Japan",
-    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/inspiration-from-japan",
-    "note": "The museum discusses enlarged foreground objects and abrupt cuts at the edge of Japanese prints. Look at the scale of the tree in the plum orchard example after Hiroshige."
+    "name": "Rijksmuseum · The Plum Garden at Kameido Shrine",
+    "url": "https://www.rijksmuseum.nl/en/collection/object/The-Plum-Garden-at-Kameido-Shrine--835003111f8a3f0b1d1e6532cad2d416",
+    "note": "Compare the close tree with the distant visitors in Hiroshige’s 1857 orchard print. The reed and sail are a separate exercise in framing."
    },
    {
     "name": "The Metropolitan Museum of Art · Woodblock Prints in the Ukiyo-e Style",
@@ -143,7 +144,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Two white cranes fly past a round orange moon. Thin clouds cross the dark blue sky and touch the tips of the wings."
   },
   "description": "Broad planes of color meet the fine edge of a printed line. A bird, a wave or a branch cuts across the foreground and sets the distance to the horizon.",
   "poster": {
@@ -163,9 +165,9 @@
    "application": "On a book cover, pin the distant subject before cropping the near edge. Repeat the crop on the spine with the type outside the picture.",
    "sources": [
     [
-     "Van Gogh Museum · Inspiration from Japan",
-     "https://www.vangoghmuseum.nl/en/art-and-stories/stories/inspiration-from-japan",
-     "The museum discusses enlarged foreground objects and abrupt cuts at the edge of Japanese prints. Look at the scale of the tree in the plum orchard example after Hiroshige."
+     "Rijksmuseum · The Plum Garden at Kameido Shrine",
+     "https://www.rijksmuseum.nl/en/collection/object/The-Plum-Garden-at-Kameido-Shrine--835003111f8a3f0b1d1e6532cad2d416",
+     "Compare the close tree with the distant visitors in Hiroshige’s 1857 orchard print. The reed and sail are a separate exercise in framing."
     ],
     [
      "The Metropolitan Museum of Art · Woodblock Prints in the Ukiyo-e Style",
@@ -228,7 +230,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A reflective silver star stretches into sharp curves. Fine rings, small spheres and points of light float against a blue sky."
   },
   "description": "A turn-of-the-millennium vision of the future. Liquid chrome catches pinpoints of light. Type leans forward, and shapes seem to float in clear space."
  },
@@ -255,16 +258,16 @@
    "naturalist",
    "museum"
   ],
-  "rule": "Float one precisely drawn specimen on paper with scale cues and a ring of much smaller comparative details.",
+  "rule": "Give one specimen most of the page. Put its smaller details beside it. Label each drawing with its measured scale or say that none is known.",
   "caution": "Keep conjecture out of the figure labels and flag any changes of scale.",
-  "variants": "Life-size insect plate / comparative silhouette index",
+  "variants": "Illustrative insect plate / comparative silhouette index",
   "refs": [
    {
     "name": "Natural History Museum · Lepidoptera collections",
     "url": "https://www.nhm.ac.uk/our-science/services/collections/entomology/lepidoptera.html"
    }
   ],
-  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "type": "Give each specimen a name in DM Sans and a number in DM Mono. Use the same letters for the detail labels and the marks on the main drawing.",
   "layout": "plate",
   "era": "1800s",
   "density": 3,
@@ -282,7 +285,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/1.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A moth with four eyespots spreads its wings across a numbered plate. A dark beetle and a striped beetle flank its tapered body."
   },
   "description": "A specimen becomes the center of a page. Fine lines describe its structure, while numbers, notes and smaller views turn a drawing into a tool for comparison."
  },
@@ -297,7 +301,7 @@
    "#294bef"
   ],
   "font": "grotesk",
-  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "type": "Set every letter and time in the dark ink. Try DM Sans for names and DM Mono for times. Hide the color plate and read the smallest line.",
   "best": [
    "p",
    "w"
@@ -344,7 +348,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/2.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A pink sun rises above a blue lake. The two inks overlap in purple bands across the mountains and their reflections."
   },
   "description": "A print built from separate ink layers. A slightly shifted edge reveals how the colors overlap and make a third color.",
   "lesson": {
@@ -457,7 +462,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/2.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A long concrete box projects over a stairway. Hard sunlight divides rough gray walls from the shadow beneath the overhang."
   },
   "description": "Weight and structure are visible. Repeated openings, exposed surfaces and deep shadows make even a restrained palette feel monumental."
  },
@@ -512,7 +518,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/2.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "The letters of FLOW swell into one another between ripples of orange, red and pink. Small flowers fill the corners."
   },
   "description": "Lettering stretches and nests until the words become a picture. Tightly spaced curves and jostling colors keep the edges in motion."
  },
@@ -569,7 +576,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/2.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Two green needle meters sit above orange square keys, a large silver dial and three narrow sliders on a cream control panel."
   },
   "description": "A future imagined through portable audio equipment. There is a window into the mechanism and every switch has a size, a direction and a label."
  },
@@ -584,7 +592,7 @@
    "#327357"
   ],
   "font": "mono",
-  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "type": "Use DM Mono for commands, replies and the cursor. Give each reply its own line. Wrap long input before it reaches the edge of a small screen.",
   "best": [
    "w",
    "d"
@@ -628,7 +636,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A luminous green wire grid rises into mountain peaks on a black screen. Three axis arrows sit opposite a column of coordinates."
   },
   "description": "Letters glow against a nearly black surface. A square cursor and a column of short commands make the sequence of events easy to follow."
  },
@@ -685,7 +694,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "The bow of a black ocean liner rises from a low viewpoint. Red funnels step back toward the horizon beneath long bands of cloud."
   },
   "description": "Long parallel bands wrap around rounded corners. Even a stationary building can look as though it is slipping through the air."
  },
@@ -738,7 +748,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A torn black and white photograph of a shouting face meets the cutout letters NOISE and white stars on blue."
   },
   "description": "A page assembled by cutting, taping and photocopying. Torn boundaries, abrupt changes of type and worn blacks preserve the hand of the editor."
  },
@@ -753,7 +764,7 @@
    "#6c9871"
   ],
   "font": "serif",
-  "type": "Pair a substantial serif headline with open small sans labels and a readable text cut.",
+  "type": "Set the name in a display serif such as Bodoni Moda. Leave space between its curves and the stems. Use DM Sans for the date and venue.",
   "best": [
    "p",
    "w"
@@ -800,7 +811,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/3.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Curves in a woman's red hair continue into the stems of cream lilies against a dark green ground."
   },
   "description": "Plant stems, lettering and borders share one flowing line. The negative space between the curves matters as much as the flowers.",
   "poster": {
@@ -860,7 +872,7 @@
     "note": "Consider how many similar objects a curator must distinguish. The collection size is documented. The lighting scheme is imagined."
    }
   ],
-  "type": "Pair a book serif with a bold heading cut, generous leading and compact factual captions.",
+  "type": "Give each specimen a short name in a book serif and a fixed address in DM Mono. Keep the type dark on a light label even when the drawer is dim.",
   "layout": "drawer",
   "era": "1800s",
   "density": 3,
@@ -879,7 +891,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/4.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A wooden drawer holds eight moths and beetles on black backing. A pale handwritten label sits below each specimen."
   },
   "description": "An imagined collection seen after closing time. Pools of light separate small objects from a dark, continuous field. Labels and numbered drawers reward looking closely.",
   "lesson": {
@@ -951,7 +964,7 @@
    "#287ec2"
   ],
   "font": "grotesk",
-  "type": "Use a neo-grotesque sans, tight display spacing, clear weight changes and tabular numbers.",
+  "type": "Use DM Sans for station names. Keep them horizontal and leave room around the transfer symbol. In a departure list, use DM Mono for times.",
   "best": [
    "w",
    "m",
@@ -999,7 +1012,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/4.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Orange, red and blue routes turn between white stops. Three larger black rings stand out, including the one at Central."
   },
   "description": "Colored lines connect named stops. Geography bends to make the useful information clear, especially where two routes cross or change.",
   "recipeStudy": {
@@ -1045,7 +1059,7 @@
     "note": "Moog groups the front panel by function, with separate banks for oscillators, mixing and output. Forma borrows the grouping for a silent selector. The amber key is our invention."
    }
   ],
-  "type": "Use a fixed-pitch face, tabular figures and short uppercase labels. Break long strings safely.",
+  "type": "Use DM Mono for the setting number and DM Sans for the control name. Align the digits so changing the value leaves the label still.",
   "layout": "console",
   "era": "1970s",
   "density": 3,
@@ -1064,7 +1078,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/4.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A wood-sided keyboard has rows of black knobs, red switches and pale buttons. Fine lines divide the labeled sound controls into groups."
   },
   "description": "Banks of closely spaced controls form a visual instrument. Wood and dark metal give the small lights and scales a steady background.",
   "recipeStudy": {
@@ -1088,7 +1103,7 @@
    "#746e60"
   ],
   "font": "book",
-  "type": "Use a blackletter nameplate once. Set stories in a stout serif, with a heavy lead and closely spaced deck above tabular dates.",
+  "type": "Keep blackletter for the nameplate. Set the lead in a bold serif, the other headline one size smaller and each caption close to its image in DM Sans.",
   "best": [
    "w",
    "p"
@@ -1139,7 +1154,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/4.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "The Daily sets a wide harbor headline and photograph beside a narrow festival story. A blackletter nameplate spans the page."
   },
   "description": "A large headline sets the stakes. Rules divide dense columns, captions hug their photographs and small headlines offer other ways into the page.",
   "recipeStudy": {
@@ -1204,7 +1220,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/5.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Steps lead out of a blue lake to a pink door in a giant floating pear. Mountains and clouds surround it."
   },
   "description": "A familiar world obeys one impossible rule. A doorway opens onto the sky or a small object swells to the size of a building."
  },
@@ -1219,7 +1236,7 @@
    "#895d30"
   ],
   "font": "caps",
-  "type": "Use spaced Roman capitals for display and a quiet, mixed-case face for small type.",
+  "type": "Space the capitals in the cinema name. Set the film titles in a quiet mixed-case face like DM Sans and align the showtimes in DM Mono.",
   "best": [
    "w",
    "p"
@@ -1272,7 +1289,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/5.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "On black, rows of gold fans spread from stepped stems. Each arch ends where the next fan begins."
   },
   "description": "Symmetry and repeated geometry give ordinary surfaces the formality of a theater entrance. A little reflected light makes the steps and fans feel three-dimensional.",
   "lesson": {
@@ -1394,7 +1412,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/5.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Transparent bubbles and a ribbon of water cross a bright grassy hill under a sunlit blue sky."
   },
   "description": "A bright, optimistic digital landscape. Water droplets, glossy surfaces and clear blue skies give buttons and icons a sense of depth."
  },
@@ -1449,7 +1468,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/5.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "Black and cream stripes narrow at four points and spread across a bulging oval in the middle."
   },
   "description": "Repeated marks pull the eye in competing directions. A small change of interval can make a flat surface bulge, flicker or seem to recede."
  },
@@ -1512,7 +1532,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/6.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A raised square of land supports red roofs, pine trees and a water mill. A stream runs under a stone bridge and spills over the edge."
   },
   "description": "Objects sit on a shared set of angled axes. Parallel edges stay parallel, so the eye can compare buildings or components across the scene."
  },
@@ -1564,7 +1585,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/6.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A white fern frond crosses a mottled dark blue sheet diagonally. Small leaves branch in pairs from the stem."
   },
   "description": "White silhouettes appear against deep blue. Small changes in contact and transparency leave pale halos, hairline veins and soft shadows."
  },
@@ -1621,7 +1643,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/6.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Black and yellow circles overlap a red triangle and a blue rectangle above the lowercase word bauhaus."
   },
   "description": "Geometric parts are organized like pieces of a working mechanism. Scale, primary colors and the direction of type tell the eye where to move."
  },
@@ -1672,7 +1695,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/6.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A row of ceiling lights recedes down an empty green corridor. A bright orange opening interrupts the far wall."
   },
   "description": "An empty passage feels suspended between uses. Repeated doors, artificial light and a missing human presence make an ordinary space uneasy."
  },
@@ -1731,7 +1755,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/7.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "An amber aircraft sits at the center of a dark radar display. Concentric range rings and cyan markers share the panel with smaller charts."
   },
   "description": "Maps, instrument readings and status lights occupy one field. A tightly controlled hierarchy makes a single changed signal stand out."
  },
@@ -1788,7 +1813,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/7.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Two gold birds face a tall red flower. Curling green leaves and strawberries repeat in mirror image on a dark ground."
   },
   "description": "The rhythm of a leaf or flower gives structure to a repeating pattern. Closely fitted stems and visible workmanship carry the eye across the surface."
  },
@@ -1846,7 +1872,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/7.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A single flowering branch leans from a vase on a low bench. Sunlight from a screen casts a grid across the bare wall and floor."
   },
   "description": "The interval between things does much of the work in this study. A single gesture and a quiet material give scale to the surrounding space."
  },
@@ -1902,7 +1929,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/7.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A violet stone head in sunglasses rises above a pink and blue grid. Palms, mirrored balls and small computer windows overlap the sunset."
   },
   "description": "Pastel skies, old computer windows and classical fragments occupy the same hazy space. The result feels like a half-remembered screen."
  },
@@ -1954,7 +1982,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/8.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A large blue and gold R sits beside narrow blackletter lines. A musician, a bird and flowering vines fill the margins."
   },
   "description": "The first letter becomes a miniature scene. Fine borders and glints of gold mark a passage as special while the text holds a steady rhythm."
  },
@@ -2007,7 +2036,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/8.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Two peacocks face a circular painting of a river and mountains. Red flowers repeat along the brightly painted border."
   },
   "description": "In this study of decorated vehicles, painted panels, reflective trim and careful lettering follow the divisions of the bodywork."
  },
@@ -2060,7 +2090,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/8.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A long black cat sits between an orange chair and a low cabinet. A hanging lamp, starburst clock and city skyline frame the room."
   },
   "description": "Slender supports carry broad, soft-edged shapes. Warm wood, smooth surfaces and points of clear color make a light, open arrangement."
  },
@@ -2113,7 +2144,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/8.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "Curved transparent ribbons loop across a rainbow sphere. Fine bands of light trace the edges against a purple ground."
   },
   "description": "Translucent layers let color through while blurring what lies behind them. A thin bright edge separates a control from its surroundings."
  },
@@ -2168,7 +2200,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/9.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Heavy black bars divide yellow, blue, red and white rectangles. The bars meet at right angles and end at different heights."
   },
   "description": "Straight black divisions hold unequal areas of white and primary color. A small red rectangle can balance a much larger quiet space."
  },
@@ -2223,7 +2256,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/9.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "In a black and white collage, a woman cups her hand to her mouth. A red triangle widens from her lips to the edge."
   },
   "description": "A diagonal cuts through the composition and pulls the lettering with it. Flat shapes, bold type and photographic fragments act together."
  },
@@ -2278,7 +2312,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/9.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Diagonal cuts split the slanted letters WAVE into bands of black, violet and yellow. Dots and parallel lines fill the corners."
   },
   "description": "The baseline slips, columns collide and letters change scale inside a single thought. A few recurring alignments hold the reading order together."
  },
@@ -2334,7 +2369,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/9.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "Turquoise tiles and cream diamonds radiate from a dark green star. Smaller green stars repeat at the edges."
   },
   "description": "The seam between tiles is part of the drawing. As one unit repeats, stars and polygons appear in the spaces where the corners meet."
  },
@@ -2385,7 +2421,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/10.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "FOLK in red and FEST in black fill two rows between gold leaf ornaments. Small gaps in the ink show the tan paper."
   },
   "description": "Ink sits on the high points of the paper grain. A shallow impression and a restrained set of type sizes give each line a tactile edge."
  },
@@ -2442,7 +2479,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/17.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A pixelated hand points at the large blue underlined word Index. Five small numbered links sit below."
   },
   "description": "A document close to the browser’s basic vocabulary. Headings, ordinary text and underlined links carry nearly all of the hierarchy."
  },
@@ -2493,7 +2531,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/17.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "An office facade cuts diagonally across a dark green report cover. Annual Report sits in white serif letters at the upper right."
   },
   "description": "Measured spacing, a restrained palette and a clear order of headings give a dense business document a composed, deliberate tone."
  },
@@ -2551,7 +2590,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/10.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A portrait in a pleated yellow-green collar overlaps the tall white letters of Mode on a pink cover."
   },
   "description": "A large image sets the pace of the spread. Small captions and sharply different type sizes connect the feature to the surrounding stories."
  },
@@ -2604,7 +2644,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/10.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A beam of light catches the faceted stopper and twisted amber glass of a perfume bottle nestled in dark fabric."
   },
   "description": "Fine strokes, generous margins and a single carefully placed image slow the reader down. A small amount of detail carries unusual weight."
  },
@@ -2662,7 +2703,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/10.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A red poppy stands beside handwritten notes. Separate numbered details show the bloom, seed pod and a single petal."
   },
   "description": "An observation, a place and a time share a compact page. Sketches and marginal notes keep the evidence close to the claim."
  },
@@ -2714,7 +2756,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/17.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "The lowercase word less in tall black type nearly fills a white field. The edge of a black circle enters from the right."
   },
   "description": "Most of the differences come from size, weight and space. A single ink on an open field lets the smallest alignment become visible."
  },
@@ -2767,7 +2810,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/11.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "An engraved plate of Saturn gives the planet and its rings most of the page. Small numbered diagrams surround it."
   },
   "description": "Repeated headings, compact entries and cross-references turn a large body of information into a collection a reader can move through at will."
  },
@@ -2824,7 +2868,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/17.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A smiling yellow face and a white arrow overlap a pink and violet window. Thick black lines and offset shadows separate the shapes."
   },
   "description": "Heavy outlines and hard offset shadows give flat, bright blocks a physical edge. Controls look like pieces that can be pushed."
  },
@@ -2884,7 +2929,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/18.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "The word CLICK stretches across a creased fluorescent yellow sheet. A small block of type and a pixel arrow sit below."
   },
   "description": "Large raw type, blunt divisions and exposed navigation make the structure of a website unusually visible."
  },
@@ -2941,7 +2987,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/11.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Yellow and turquoise waves loop among a striped ball, a speckled cylinder and bright geometric blocks on a pink stage."
   },
   "description": "Speckled surfaces, unexpected color pairs and simple solids collide like parts of a playful construction set."
  },
@@ -2997,7 +3044,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/18.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A blue triangular pediment rests on mint columns around a striped arch. Round windows and yellow stairs break up the pink facade."
   },
   "description": "Historical shapes and contemporary materials share the same space. Exaggerated scale and unlikely colors turn familiar details into visual jokes."
  },
@@ -3048,7 +3096,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/11.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A large black and white eye is surrounded by cutout lips, tropical flowers, palm trees, gold stars and a stone face."
   },
   "description": "Overlapping pictures, scraps and lettering fill the field. Repeated colors help the eye find a path through the abundance."
  },
@@ -3104,7 +3153,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/11.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A man in a hat has a camera for a head. Torn letters, gears, red shapes and factory chimneys overlap scraps of newsprint."
   },
   "description": "Cut-out words and photographs meet at awkward angles. A phrase can acquire an entirely different meaning from the picture beside it."
  },
@@ -3160,7 +3210,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/12.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A black crow opens its beak below the word RUST. Scratches, drips and torn paper break up the red and black print."
   },
   "description": "Worn ink, scratches and damaged lettering make a page feel handled. A few hard edges keep the main message clear through the noise."
  },
@@ -3217,7 +3268,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/12.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A blond woman wears red sunglasses with a lightning bolt reflected in one lens. Black outlines and colored dots define the face."
   },
   "description": "Everyday objects become bold graphic signs. Flat color, thick outlines and enlarged printing dots turn a small detail into the main event."
  },
@@ -3275,7 +3327,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/12.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A coastal village in fine ink lines and loose watercolor. Red roofs descend toward sailboats on a blue bay."
   },
   "description": "Construction lines, arrows and unfinished edges show how the drawing developed. A confident final line stands out from the earlier attempts."
  },
@@ -3327,7 +3380,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/12.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A mountain railway photograph sits under a pink ticket to Zermatt. Tape, stamps, handwriting and a pressed flower fill the paper around it."
   },
   "description": "Photos, scraps and handwritten notes sit in visible layers. Tape and folded corners suggest how the collection was assembled."
  },
@@ -3379,7 +3433,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/18.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Explore, Define and Make appear in hand-drawn circles. Arrows connect the colored notes and an arrow marked iterate loops back."
   },
   "description": "Movable notes cluster around a shared question. Color, proximity and hand-drawn connections let a group of small ideas read as a larger thought."
  },
@@ -3436,7 +3491,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/18.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "An orange sailboat crosses flat bands of turquoise water below angular purple mountains and a round yellow sun."
   },
   "description": "Simple silhouettes and solid color carry the hierarchy. Changes in spacing or fill show which pieces belong together."
  },
@@ -3498,7 +3554,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/19.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A purple alarm screen shows 10:24 AM in large figures and on a clock face. Three green switches line up beside Alarm, Vibrate and Sound."
   },
   "description": "Cards, sheets and controls occupy distinct levels. A small shadow or overlap explains which surface sits above another."
  },
@@ -3554,7 +3611,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/19.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A pale dial sits inside a circular recess. Soft shadows lift four white buttons from the surface. A blue mark shows the dial position."
   },
   "description": "A pair of soft shadows makes a control look pressed into, or raised out of, the same material as the background."
  },
@@ -3606,7 +3664,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/19.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A smiling yellow flower with rounded orange petals rises between green leaves and pink clouds. The surfaces resemble hand-shaped clay."
   },
   "description": "Rounded forms swell out from the surface. Broad highlights and diffuse colored shadows give icons the softness of modeled clay."
  },
@@ -3665,7 +3724,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/19.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A calendar page marked 24 hangs from two metal rings on a stitched leather square. The lower corner curls away from the stack."
   },
   "description": "Familiar objects lend their materials and mechanisms to an interface. A dial suggests turning, a stitched tab suggests pulling."
  },
@@ -3721,7 +3781,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/20.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Rounded black, lilac and lime tiles fit into three rows. A white star, geometric shapes and a rising line chart occupy the black tiles."
   },
   "description": "A set of rounded compartments shares a regular gutter. Larger compartments draw attention while smaller ones hold independent details."
  },
@@ -3777,7 +3838,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/20.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A white analytics dashboard pairs a large blue area chart with three smaller trend cards. Icons form a narrow rail on the left."
   },
   "description": "A calm product interface pairs predictable navigation with compact panels, status markers and an obvious next action."
  },
@@ -3828,7 +3890,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/20.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Two walking figures have long blue arms and orange trousers. One carries an oversized pencil and the other a small black case."
   },
   "description": "Figures with sweeping limbs and deliberately unusual proportions move through fields of flat color. The gesture tells most of the story."
  },
@@ -3886,7 +3949,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/20.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A navy Services heading sits above a form. A yellow name field, a checked New application box and a wide green Continue button lead down the page."
   },
   "description": "Plain headings, generous targets and highly visible links help people find a service and understand what they need to do next."
  },
@@ -3942,7 +4006,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/13.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A low sports car crosses a glowing pink grid. A striped sunset fills the sky behind dark palms and purple mountains."
   },
   "description": "A glowing horizon sits at the end of a receding grid. Saturated pink, violet and blue give the scene the light of an electronic night."
  },
@@ -4004,7 +4069,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/21.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Rainbow letters spell Welcome above a glittering globe. Rows of dolphins, hearts and stars frame a dark background of galaxies."
   },
   "description": "Small graphics, colored links, tiled backgrounds and handmade navigation give each page the character of a personal bulletin board."
  },
@@ -4071,7 +4137,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/13.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A lighthouse on a rocky coast faces the setting sun. Square blocks of light pick out the clouds, flowers and ripples."
   },
   "description": "An image built one square at a time. Carefully stepped outlines and a limited palette make the smallest silhouettes recognizable."
  },
@@ -4130,7 +4197,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/13.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A figure with an umbrella walks among tall neon signs. Orange and turquoise reflections streak the pavement in the rain."
   },
   "description": "Bright signs and instrument displays interrupt a dark, crowded city. Reflections break the light into a second layer of information."
  },
@@ -4183,7 +4251,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/13.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A train crosses a green valley with stepped gardens, glass domes and wind turbines. A person watches from a flowered terrace."
   },
   "description": "Plants share space with glass, infrastructure and sunlight. The image imagines everyday technology embedded in a living environment."
  },
@@ -4234,7 +4303,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/14.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A person sits on a curved orange sofa in a white lounge. A wide oval window frames a rocky moonscape and distant planet."
   },
   "description": "Smooth shells, rounded openings and gleaming surfaces suggest a future built from lightweight, precisely fitted parts."
  },
@@ -4290,7 +4360,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/14.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "A porch light glows on a dark house through static. A play symbol and a late October timestamp sit at the top of the frame."
   },
   "description": "A damaged recording makes a familiar scene uncertain. A time stamp, a lost frame or an unexpected patch of static becomes a clue."
  },
@@ -4348,7 +4419,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/14.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "Fine white lines on a blue grid show the top, side and front of a propeller plane. Dimension lines bracket each view."
   },
   "description": "Pale construction lines describe an object on deep blue. Measurements and small notes explain how its parts meet."
  },
@@ -4422,7 +4494,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/14.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A green desktop has overlapping gray windows and yellow folders. A large white pointer rests on the highlighted Save As command."
   },
   "description": "Overlapping windows, title bars and chunky icons make a digital workspace feel like a pile of movable objects."
  },
@@ -4474,7 +4547,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/15.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "A worn yellow panel surrounds a large red button. Two small toggles sit on one side and a glowing amber light on the other."
   },
   "description": "Controls sit in clearly bounded groups. Scales, indicator lamps and permanent labels make a machine’s state visible at a glance."
  },
@@ -4532,7 +4606,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/15.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "An exploded camera drawing separates the casing, lens rings and screws. Fine orange lines connect numbers to individual parts."
   },
   "description": "Numbered drawings isolate one operation at a time. Leaders tie parts to their names and repeated viewpoints make each change easy to see."
  },
@@ -4585,7 +4660,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/15.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A red dashed path winds between densely spaced brown contour lines, green valleys and a blue lake."
   },
   "description": "Each line joins points at one elevation. The spacing between the lines turns a flat sheet into a picture of slopes and ridges."
  },
@@ -4642,7 +4718,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/21.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Gold threads radiate from the word knowledge to smaller clusters labeled science, society, culture and technology on a black field."
   },
   "description": "Entities appear as points and relationships as lines. Clusters, gaps and unusually well-connected points reveal the structure of a subject."
  },
@@ -4706,7 +4783,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/21.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "An illustrated emissions report centers on a rising chart of stacked blue and red bands. Smaller charts, a map and a key surround it."
   },
   "description": "An editorial argument takes shape through measured marks. A short headline and a few precise annotations guide the reader to a comparison."
  },
@@ -4775,7 +4853,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/15.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A decorated inventory grid gives tall spaces to a shield and sword. Smaller compartments hold potions, coins and a key."
   },
   "description": "Maps, marginal drawings, rules and tables share the feel of an adventurer’s notebook. The page supports both reading and quick lookup during play."
  },
@@ -4833,7 +4912,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/16.webp",
-   "panel": 1
+   "panel": 1,
+   "alt": "Three thick bronze loops interlock on a low plinth. Sunlight through gallery windows throws long shadows across the floor."
   },
   "description": "A quiet surround gives each object room. A small, consistently placed label anchors the title, maker and credit without competing with the work."
  },
@@ -4890,7 +4970,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/16.webp",
-   "panel": 2
+   "panel": 2,
+   "alt": "Fine pink, blue and gold threads cross in two sweeping curves on a dark blue ground."
   },
   "description": "A family of curves follows a common rule. Small changes from one line to the next create the appearance of a twisting sheet."
  },
@@ -4943,7 +5024,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/16.webp",
-   "panel": 3
+   "panel": 3,
+   "alt": "A cream sofa curves behind a low stone table. Rounded shapes return in a clay vase, a lamp and the painting above the sofa."
   },
   "description": "Irregular curves and natural textures soften a simple structure. The contrast between a clean edge and a grainy surface carries the detail."
  },
@@ -4995,7 +5077,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/16.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "A figure in a hat and raincoat leans against a wall striped with light. A lamp lights the rain and steam in the alley."
   },
   "description": "Hard light picks out a few fragments of evidence. Deep blacks and tightly set notes turn a group of pictures into a case file."
  },
@@ -5051,7 +5134,8 @@
   "art": {
    "kind": "AI illustration",
    "sheet": "assets/plates/21.webp",
-   "panel": 4
+   "panel": 4,
+   "alt": "Rows of the white word MOVE bend toward a single point on blue. Each repetition gets smaller as the rows converge."
   },
   "description": "Letters lean, stretch or repeat to suggest a change over time. The rhythm of the word becomes part of its meaning."
  },
@@ -5992,9 +6076,9 @@
     "url": "https://clevelandart.org/art/2006.153"
    }
   ],
-  "rule": "Build a vertical repeat. Let a small amount of color slip along one axis.",
+  "rule": "For this cover, run the warp parallel to the spine. Vary the color boundary along the threads and keep both side stripes continuous.",
   "type": "Use a geometric face with a firm baseline across the softer verticals.",
-  "exercise": "Make five narrow columns. Shift the dyed edge a little in each while keeping all labels fixed.",
+  "exercise": "Draw five vertical threads. End the color at a different height on each. Compare with a straight edge and keep the notebook title fixed.",
   "caution": "Blur in every direction loses the warp. Keep the actual writing sharp.",
   "variants": "Warp stripe / feathered panels",
   "best": [
