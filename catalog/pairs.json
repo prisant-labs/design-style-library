@@ -744,18 +744,18 @@
   {
     "key": "future-noir",
     "other": "cyber",
-    "theme": "Two night cities",
-    "question": "How many lights want you to look?",
+    "theme": "Two rainy cities",
+    "question": "What sits between you and the light?",
     "reads": [
-      "One beam crosses a dark wall and lands on a single window. The only lit sign is small and hangs off to the side. The city behind it is brown haze.",
-      "Signs glow on both sides of the street and again in the wet pavement. Each has its own color. The person in the middle is a dark shape among them."
+      "Haze does. Each sign has a soft halo and a dimmed face, and the far towers fade out. Four colors cover the whole street. The people nearest to you are black shapes that block the view.",
+      "Almost nothing does. Signs stay sharp and bright all the way down the street, in many strong colors. The wet pavement repeats them clearly, and one figure stands alone in the middle."
     ],
     "traces": [
-      "M38 0L180 158M66 0L180 101M152 137V117Q162 111 173 114V136Z",
+      "M57 27H76V85H57ZM208 7H269V81H208ZM0 176Q6 147 32 147Q62 148 69 179M228 180Q236 148 268 148Q292 149 300 160",
       "M71 11H90V79H71ZM103 0L142 8V88L103 52ZM232 21Q252 10 270 28V68Q250 76 232 62ZM0 85H72V165H0Z"
     ],
     "recipe": "100",
-    "task": "Make a status page for a night shift. Take the fixed-pitch codes from Cyberpunk and the dark ivory palette from Future Noir. Light one row only. If a second row starts to glow, decide which of them can wait."
+    "task": "Make a status page for a night shift. Take the fixed-pitch codes from Cyberpunk and the blue-black, amber and teal from Future Noir. Let one row glow through the haze. If a second row starts to glow, decide which of them can wait."
   },
   {
     "key": "desert-ocean-worlds",

@@ -4082,23 +4082,23 @@
       "checked": "2026-12-24"
     },
     "future-noir/anchor": {
-      "signature": "a079a09f40642b361f292995335987ccf0054ba7643ccacd772951217deeb5e2",
+      "signature": "05e3d939d663b548285f985730859654445c5cf7b2aeda52124e51228ae0a42f",
       "checked": "2026-12-29"
     },
     "future-noir/variation": {
-      "signature": "f15792b6eb0ee20316b57df8d48ef1cc529e700a08b7d7cddcc58451cfcb3e25",
+      "signature": "f982c91a1a118ed24256ecbe35660201c16990b165e624d6c4cb61ccae86a38b",
       "checked": "2026-12-29"
     },
     "future-noir/transfer": {
-      "signature": "0a1b83f53c21d4ca6900f9bdbb3228ad4768f5564fd3ef59480c526eefa98209",
+      "signature": "dabe97d5cda24dd3d9a56b73a0eeb10ddb55bf5559866c3bc83c2451472b5e35",
       "checked": "2026-12-29"
     },
     "future-noir/miss": {
-      "signature": "f7e517940724017d2041b0c79aba3b00cc2638064e7baa5b4deb592d85c89a4d",
+      "signature": "27ee57c0341f3ab55deaf322a254916e61d6bd9faf10e0afbe7208bf8d103f8b",
       "checked": "2026-12-29"
     },
     "future-noir/repair": {
-      "signature": "674bcd46a29be6f5397e8f6de1a70e7efb9dc03ab42674a26e561e399f46e86b",
+      "signature": "a3d2cb313a68153b360e1beaf1869ccac7d61216eb63ed3704e9c5d016056534",
       "checked": "2026-12-29"
     },
     "desert-ocean-worlds/anchor": {

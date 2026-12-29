@@ -3537,66 +3537,71 @@
     "materials": [
       "film",
       "light",
-      "brick"
+      "water"
     ],
     "aliases": [
       "Blade Runner",
       "Blade Runner 2049",
       "tech noir",
       "neo-noir science fiction",
-      "retrofitted city"
+      "rainy city night"
     ],
     "palette": [
-      "#17191c",
-      "#ead9b8",
-      "#d98a3d",
-      "#3f6f72"
+      "#0a1218",
+      "#dfe8de",
+      "#f0923a",
+      "#2f8f95"
     ],
     "best": [
       "w",
       "d"
     ],
     "turn": "cyber",
-    "rule": "Start with something old and leave it visible. Bolt each new service on top. Fill the distance with warm haze, then let one passing light pick out the person or the task that matters.",
-    "materialNote": "The arches, sills and brick came first. The ducts, fans and pipes cross them without matching. Brown haze pales the far towers until only their outlines remain. The beam is visible because there is something in the air to catch it.",
-    "type": "Set one condensed heading in warm ivory and keep it still. Use a plain sans for the details in sentence case. Let the active row take the light. Leave coded labels, flicker and clipped corners to Cyberpunk.",
-    "exercise": "In Open layers, isolate Old facade and count the arched windows on the bright side. Add the services and see which arches they cross. Restore the light last. Now switch one sign in your own design from glowing to dark.",
-    "caution": "Neon on every surface turns this into Cyberpunk. Give the light one place to land. Keep small type out of the haze, where it loses contrast. Borrow the films’ light and layers, never their stills, titles, characters or vehicles.",
-    "variants": "A night street under a searchlight, after the 1982 film / one amber dust haze over huge plain structures, after the 2017 sequel",
+    "rule": "Fill the air before you add the lights. Put rain, steam and haze between the viewer and every sign, so the signs bloom, the far towers fade and the wet ground carries the color down to the crowd.",
+    "materialNote": "Night is blue-black here, never pure black. Teal gathers high up and amber gathers near the street, with one red and one coral light between them. Each sign has a soft halo, a duller face and a broken reflection. Grain and rain cover all of it.",
+    "type": "Set signs and headings in a condensed face, upright and slightly dimmed, as if the tubes are old. Use a plain sans for details in sentence case. Give one row the amber light. Skip the glitch effects and code labels that suit Cyberpunk.",
+    "exercise": "In Open layers, isolate Stacked city and find where the towers disappear. Add Signs in haze and count the colors. There are only four. Add the rain last, then blur one sign in your own design until it looks wet and still reads.",
+    "caution": "Haze eats contrast, so keep small type on a dark panel in front of the weather. Too many pure colors at full strength turn this into Cyberpunk. Borrow the films’ light, rain and scale, never their stills, titles, characters, buildings or vehicles.",
+    "variants": "A drowned neon street, after the 1982 film / one orange dust haze over huge plain forms, after the 2017 sequel",
     "layers": [
       [
-        "Old facade",
-        "Arched windows, sills and a heavy cornice wrap the corner. This building could be a century old. Nothing here belongs to the future yet."
+        "Stacked city",
+        "Walls close in on both sides, hung with pipes, boxes and balconies. The street face is dark. Look down the gap to find a tower so large that its top never appears."
       ],
       [
-        "Added services",
-        "Ducts climb past the arches and a walkway cuts across the corner. Each part fixes a new need and leaves the old wall in place."
+        "Signs in haze",
+        "A flower as tall as a building glows through scan lines. The signs beside it are red, teal and amber, and every one has a halo. Follow each color down to its broken stripe on the ground."
       ],
       [
-        "Passing light",
-        "The beam comes from somewhere above the street. It crosses a duct and a fan before it reaches one person holding a cup."
+        "Street in the rain",
+        "Umbrellas and coats turn black against the light. Only a thin warm or cool edge separates each person from the dark. The largest shapes are cut off by the frame."
       ]
     ],
     "refs": [
       {
         "name": "American Cinematographer · Blade Runner: Cronenweth’s Photography, 1982",
         "url": "https://theasc.com/article/blade-runner-cronenweths-photography/",
-        "note": "Jordan Cronenweth explains that the moving shafts stand for airships with searchlights, that a beam needs smoke to show, and that the streets were kept rather colorless. Forma’s corner building, city and sign are invented."
+        "note": "Jordan Cronenweth lists contrast, backlight, smoke and rain as the tools behind the film’s mood. He lit the street largely with dozens of neon signs and explains that a shaft of light needs smoke to show. Forma’s street, signs and flower are invented."
       },
       {
         "name": "American Cinematographer · Discussing the Set Design of Blade Runner, 1982",
         "url": "https://theasc.com/article/blade-runner-set-design/",
-        "note": "Ridley Scott describes buildings that are retrofitted from the outside. Syd Mead describes laying pipes, ductwork and signs over photographs of an existing street set. The drawing applies that order of work to a different building."
+        "note": "Syd Mead describes laying pipes, ductwork and signs over photographs of an existing street set, and the crowded density Ridley Scott wanted at ground level. The walls in the drawing are cluttered in the same order, on different buildings."
       },
       {
-        "name": "American Cinematographer · Blade Runner 2049: Designing the Future",
-        "url": "https://theasc.com/articles/blade-runner-2049-designing-the-future",
-        "note": "For the 2017 sequel, production designer Dennis Gassner chose the word brutality as a touchstone. He wanted architecture strong enough to stand up to nature. The heavy aqueduct in the five examples borrows the idea and none of the film’s buildings."
+        "name": "M+ Magazine · How Blade Runner Cyberpunk-ed Hong Kong, 2019",
+        "url": "https://www.mplus.org.hk/en/magazine/how-blade-runner-cyberpunk-ed-hong-kong/",
+        "note": "Hugh Davies connects the film’s look with vertical buildings, cluttered neon and wet streets that reflect it. The article also shows how closely this film and later cyberpunk are related. The signs here use plain English words and copy no real sign."
+      },
+      {
+        "name": "BFI · Blade Runner, anatomy of a classic",
+        "url": "https://www.bfi.org.uk/features/blade-runner-anatomy-classic",
+        "note": "Stephen Dalton describes constant rain and endless night, crowded street markets, billboard-sized screens and the strong contrast of older film noir. The room in the five examples picks up that last thread."
       },
       {
         "name": "American Cinematographer · Uncanny Valley: Blade Runner 2049",
         "url": "https://theasc.com/article/uncanny-valley-blade-runner-2049/",
-        "note": "Roger Deakins describes a custom filter that gave the Las Vegas scenes one overall red look, a stage filled with mist and an office where sunlight always seems to move. The amber example borrows the single color of haze."
+        "note": "For the 2017 sequel, Roger Deakins describes smog, rain and snow in Los Angeles, and a custom filter that turned the Las Vegas scenes a single overall red. Use it as the source for the second variation."
       }
     ]
   },
