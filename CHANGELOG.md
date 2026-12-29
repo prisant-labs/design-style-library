@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Two looks inspired by films
+
+- Open [Future Noir](index.html#style/future-noir) for a city that is patched, hazy and mostly dark, inspired by Blade Runner. One passing light does the work that a wall of signs does in Cyberpunk. Compare the two in **Look twice**, then switch between **Miss** and **Repair** to turn six neon signs off.
+- Open [Desert and Ocean Worlds](index.html#style/desert-ocean-worlds) for one huge wall in two climates, inspired by Denis Villeneuve's Dune films. Swap hard desert sun for ocean mist in **Open layers** and see what stays the same.
+- Searching for Blade Runner, Dune, Arrakis or Caladan finds them. Each guide has an editable drawing, five examples and links to interviews with the people who designed and shot the films. The artwork is original.
+
 ### Follow nine more design choices
 
 - See how a diagram marks the low point of a bounce, where a tear line separates two parts of a ticket and how a repeat fits the curve of a purse. Two more applications appear in Graphics and seven in Physical objects. Four open with a description before showing a dense pattern.

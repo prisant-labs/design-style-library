@@ -13329,5 +13329,176 @@
    "alt": "Ten broad lobes rise on an oval gold-colored plate. Two rings of small beads frame the relief. Tighter circles of beads gather at the center."
   },
   "description": "Each of ten broad petals catches a long band of light. The small beads around the edge catch separate pinpoints. At a distance the beads merge into a line while the petals stay distinct."
+ },
+ {
+  "key": "future-noir",
+  "name": "Future Noir",
+  "family": "Past & future",
+  "layout": "stage",
+  "font": "block",
+  "era": "Speculative",
+  "density": 2,
+  "moods": [
+   "dark",
+   "cinematic",
+   "atmospheric"
+  ],
+  "materials": [
+   "film",
+   "light",
+   "brick"
+  ],
+  "aliases": [
+   "Blade Runner",
+   "Blade Runner 2049",
+   "tech noir",
+   "neo-noir science fiction",
+   "retrofitted city"
+  ],
+  "palette": [
+   "#17191c",
+   "#ead9b8",
+   "#d98a3d",
+   "#3f6f72"
+  ],
+  "best": [
+   "w",
+   "d"
+  ],
+  "turn": "cyber",
+  "rule": "Start with something old and leave it visible. Bolt each new service on top. Fill the distance with warm haze, then let one passing light pick out the person or the task that matters.",
+  "materialNote": "The arches, sills and brick came first. The ducts, fans and pipes cross them without matching. Brown haze pales the far towers until only their outlines remain. The beam is visible because there is something in the air to catch it.",
+  "type": "Set one condensed heading in warm ivory and keep it still. Use a plain sans for the details in sentence case. Let the active row take the light. Leave coded labels, flicker and clipped corners to Cyberpunk.",
+  "exercise": "In Open layers, isolate Old facade and count the arched windows on the bright side. Add the services and see which arches they cross. Restore the light last. Now switch one sign in your own design from glowing to dark.",
+  "caution": "Neon on every surface turns this into Cyberpunk. Give the light one place to land. Keep small type out of the haze, where it loses contrast. Borrow the films’ light and layers, never their stills, titles, characters or vehicles.",
+  "variants": "A night street under a searchlight, after the 1982 film / one amber dust haze over huge plain structures, after the 2017 sequel",
+  "layers": [
+   [
+    "Old facade",
+    "Arched windows, sills and a heavy cornice wrap the corner. This building could be a century old. Nothing here belongs to the future yet."
+   ],
+   [
+    "Added services",
+    "Ducts climb past the arches and a walkway cuts across the corner. Each part fixes a new need and leaves the old wall in place."
+   ],
+   [
+    "Passing light",
+    "The beam comes from somewhere above the street. It crosses a duct and a fan before it reaches one person holding a cup."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "American Cinematographer · Blade Runner: Cronenweth’s Photography, 1982",
+    "url": "https://theasc.com/article/blade-runner-cronenweths-photography/",
+    "note": "Jordan Cronenweth explains that the moving shafts stand for airships with searchlights, that a beam needs smoke to show, and that the streets were kept rather colorless. Forma’s corner building, city and sign are invented."
+   },
+   {
+    "name": "American Cinematographer · Discussing the Set Design of Blade Runner, 1982",
+    "url": "https://theasc.com/article/blade-runner-set-design/",
+    "note": "Ridley Scott describes buildings that are retrofitted from the outside. Syd Mead describes laying pipes, ductwork and signs over photographs of an existing street set. The drawing applies that order of work to a different building."
+   },
+   {
+    "name": "American Cinematographer · Blade Runner 2049: Designing the Future",
+    "url": "https://theasc.com/articles/blade-runner-2049-designing-the-future",
+    "note": "For the 2017 sequel, production designer Dennis Gassner chose the word brutality as a touchstone. He wanted architecture strong enough to stand up to nature. The heavy aqueduct in the five examples borrows the idea and none of the film’s buildings."
+   },
+   {
+    "name": "American Cinematographer · Uncanny Valley: Blade Runner 2049",
+    "url": "https://theasc.com/article/uncanny-valley-blade-runner-2049/",
+    "note": "Roger Deakins describes a custom filter that gave the Las Vegas scenes one overall red look, a stage filled with mist and an office where sunlight always seems to move. The amber example borrows the single color of haze."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/future-noir.svg",
+   "alt": "An old corner building with arched windows is wrapped in ducts, pipes and service boxes. A pale beam cuts through brown haze and finds one person at a window."
+  },
+  "description": "An old brick corner has been patched so often that ducts hide half its arches. The far city sinks into brown haze. One beam crosses all of it and stops at a window, where someone is having a drink."
+ },
+ {
+  "key": "desert-ocean-worlds",
+  "name": "Desert and Ocean Worlds",
+  "family": "Imagined worlds",
+  "layout": "panorama",
+  "font": "serif",
+  "era": "Speculative",
+  "density": 1,
+  "moods": [
+   "spatial",
+   "dramatic",
+   "atmospheric"
+  ],
+  "materials": [
+   "stone",
+   "sand",
+   "water"
+  ],
+  "aliases": [
+   "Dune",
+   "Arrakis",
+   "Caladan",
+   "Denis Villeneuve’s Dune",
+   "desert planet",
+   "monumental science fiction"
+  ],
+  "palette": [
+   "#ede0c8",
+   "#22282b",
+   "#b5652f",
+   "#5d7c80"
+  ],
+  "best": [
+   "w",
+   "m"
+  ],
+  "turn": "concrete",
+  "rule": "Draw one enormous plain shape and keep it, with its horizon, in every scene. Change only the climate. Desert gets hard sun, bleached sky and sharp shadow. Ocean gets mist, wet stone and soft edges. Put a tiny person in both.",
+  "materialNote": "The same blocks stand on both sides of the line. In the desert each block splits into cream and rust with no tone between them. By the sea the two faces nearly match, and the lower courses fade into mist. Leave blue out of the desert sky.",
+  "type": "Set a short title or a single number in a large, light serif with a lot of empty space around it. Use a small plain sans for facts. Keep both in the same position when the world changes.",
+  "exercise": "In Open layers, isolate Shared mass and trace its outline across the center line. Add Desert light, then swap it for Ocean weather. Write down three things that changed and one that did not. Repeat with a card or a screen of your own.",
+  "caution": "Large windows, railings and furniture shrink the building at once. Leave the walls almost blank and check the size against a person. Take the films’ sense of scale and climate, and leave their ships, creatures, costumes, crests and lettering alone.",
+  "variants": "Arrakis: cream and rust under a white sky / Caladan: slate, mist and dark conifers with one warm lamp",
+  "layers": [
+   [
+    "Shared mass",
+    "Six leaning blocks rise toward the center line and step down past it. The outline and the horizon carry straight across. Only two narrow doors give the size away."
+   ],
+   [
+    "Desert light",
+    "Each block breaks into a cream face and a rust one. Follow the shadow along the sand to the dune, then find four people on the ridge."
+   ],
+   [
+    "Ocean weather",
+    "Mist hides the foot of the wall and rain streaks the stone. One lit doorway stretches into a broken line on the water."
+   ]
+  ],
+  "refs": [
+   {
+    "name": "British Cinematographer · Greig Fraser ASC ACS, Dune",
+    "url": "https://britishcinematographer.co.uk/greig-fraser-asc-acs-dune/",
+    "note": "Greig Fraser calls Caladan a rainy, lush planet. Colorist David Cole describes it as cool, with oceans, clouds, rain and fog. On Arrakis he held back the blue in the sky to stress the lack of water. Forma’s two climates follow that contrast."
+   },
+   {
+    "name": "Pushing Pixels · Production design of Dune, interview with Patrice Vermette",
+    "url": "https://www.pushing-pixels.org/2024/04/10/production-design-of-dune-interview-with-patrice-vermette.html",
+    "note": "Production designer Patrice Vermette explains thick stone blocks, angled walls that let the wind pass over, and light wells that bring in light without direct sun. For Caladan he names gray skies, yellow leaves and green pines. The building here is Forma’s own."
+   },
+   {
+    "name": "Dezeen · Patrice Vermette on designing Dune, 2024",
+    "url": "https://www.dezeen.com/2024/03/19/dune-part-two-production-design-patrice-vermette-interview/",
+    "note": "Vermette describes working from the position of an architect who has to answer wind and heat. The article connects the city’s heavy look with Brutalism and with Carlo Scarpa’s Brion Tomb. Compare the Brutalism guide."
+   },
+   {
+    "name": "American Cinematographer · Dune: Part One, Fear Is the Mind Killer",
+    "url": "https://theasc.com/articles/dune-fear-is-the-mind-killer",
+    "note": "The article describes skies meant to look hot and hazy without blue in them, and fortress-like interiors lit by sunlight bounced through wells. The hall in the five examples uses an invented opening to test the same idea."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/desert-ocean-worlds.svg",
+   "alt": "One stepped stone mass crosses the center line. Hard sun cuts it into cream and rust above a dune at left. Mist, rain and dark water soften the same shape at right."
+  },
+  "description": "One row of leaning stone blocks crosses the line down the middle. On the left the sun cuts it into cream and rust. On the right, rain and mist wear the same wall down to gray. Look for the people on both shores."
  }
 ]

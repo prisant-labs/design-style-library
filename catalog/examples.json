@@ -7655,5 +7655,79 @@
         "alt": "The same gold key dominates the sky over the path and doorway. The title THE LOCK stays in place."
       }
     ]
+  },
+  "future-noir": {
+    "rule": "Keep the old surface in view under everything bolted onto it. Let one passing light land on the thing that matters and leave the rest in haze.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "The clock mender’s bench",
+        "caption": "The room came with the moulding and the arched window. The duct, the fan and the metal patch on the clock came later. Follow the striped light from the blind to see which repair is on the bench tonight.",
+        "alt": "Light through a slatted blind falls in stripes across a wooden clock with a metal patch. A large duct runs under an old ceiling moulding."
+      },
+      {
+        "key": "variation",
+        "title": "Cable car over the old arches",
+        "caption": "This is the daytime version. There are no signs at all, only one amber haze. The stone arches are old and the steel masts stand on top of them. A pale shaft finds the one cabin with someone inside.",
+        "alt": "A small cable car hangs in a beam of light above a long stone aqueduct. The sun, the steel masts and distant water towers fade into orange dust."
+      },
+      {
+        "key": "transfer",
+        "title": "Night desk, one job open",
+        "caption": "The same idea works on a screen. Four closed jobs stay dim and the open one takes the light. In the picture beside it, a ring marks the new fan on the old wall. Compare this with the glowing flags in Cyberpunk.",
+        "alt": "A dark screen titled Night desk lists five repairs. Cooper Street 14 is open and highlighted in amber. A drawing beside it circles Fan 4B on an old brick wall."
+      },
+      {
+        "key": "miss",
+        "title": "Six signs ask at once",
+        "caption": "Six bright tubes in six colors pull you all over the wall. The beam still points to the door, but it has to compete. This would suit Cyberpunk better.",
+        "alt": "An old street front has six glowing neon signs: an arrow, a moon, a cup, a star, a fish and a key. A pale beam reaches a person in the doorway."
+      },
+      {
+        "key": "repair",
+        "title": "The light finds the door",
+        "caption": "Nothing has moved. The six signs are switched off and their gray tubes still show. Now the beam has the wall to itself, and you reach the person waiting at the door first.",
+        "alt": "The same street front with all six signs dark. A pale beam crosses the brick and lands on a person with a case at the lit doorway."
+      }
+    ]
+  },
+  "desert-ocean-worlds": {
+    "rule": "Keep the great shape, the horizon and the tiny people the same. Change the light, the edges and the surface to say which world this is.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Walk in the shade",
+        "caption": "This is the desert world. Five people keep to the dark side of a passage while the far wall burns cream. Run a finger along the edge of the shadow. It is as sharp as the stone.",
+        "alt": "Five small figures walk through a passage between two huge leaning walls. The left wall and floor are in rust shadow and the right wall is in bright sun."
+      },
+      {
+        "key": "variation",
+        "title": "The same walls by the sea",
+        "caption": "This is the ocean world. The walls, the slots and the five people have not moved. Rain, wet paving and four small lamps do all the work. Look for the shadow edge and you will find a reflection.",
+        "alt": "The same passage in gray rain. Both walls are slate with moss at the foot, small lamps glow and the wet floor reflects the pale sky over the sea."
+      },
+      {
+        "key": "transfer",
+        "title": "Two forecasts, one layout",
+        "caption": "Every item keeps its place on both phones. The color, the edges and the mist tell you where you are before you read the name. Check the three facts at the bottom. They change with the climate too.",
+        "alt": "Two phones show the same blocky building. Ridge Station reads 46 degrees in cream and rust. Harbor Station reads 9 degrees in misty gray and blue."
+      },
+      {
+        "key": "miss",
+        "title": "A door for a giant",
+        "caption": "The hall should feel immense. The doorway is more than ten times as tall as the visitors, and your eye takes it for an ordinary door. The whole room shrinks to fit it.",
+        "alt": "Two tiny people stand in a patch of light in a stone hall. A dark doorway fills much of the back wall behind them."
+      },
+      {
+        "key": "repair",
+        "title": "A door for a person",
+        "caption": "Only the doorway has changed. It is now a little taller than the visitors, and the blank wall climbs far above it. The light from the well has a long way to fall.",
+        "alt": "The same stone hall and two people. The doorway is now barely taller than they are, at the foot of a high blank wall under a bright ceiling well."
+      }
+    ]
   }
 }

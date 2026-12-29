@@ -740,5 +740,37 @@
     ],
     "recipe": "010",
     "task": "Draw a decorative mark for a fabric label. Use one ring of small lights around broad petals. Borrow the textile’s deep blue ground and a warm metallic accent. Check the smallest version first."
+  },
+  {
+    "key": "future-noir",
+    "other": "cyber",
+    "theme": "Two night cities",
+    "question": "How many lights want you to look?",
+    "reads": [
+      "One beam crosses a dark wall and lands on a single window. The only lit sign is small and hangs off to the side. The city behind it is brown haze.",
+      "Signs glow on both sides of the street and again in the wet pavement. Each has its own color. The person in the middle is a dark shape among them."
+    ],
+    "traces": [
+      "M38 0L180 158M66 0L180 101M152 137V117Q162 111 173 114V136Z",
+      "M71 11H90V79H71ZM103 0L142 8V88L103 52ZM232 21Q252 10 270 28V68Q250 76 232 62ZM0 85H72V165H0Z"
+    ],
+    "recipe": "100",
+    "task": "Make a status page for a night shift. Take the fixed-pitch codes from Cyberpunk and the dark ivory palette from Future Noir. Light one row only. If a second row starts to glow, decide which of them can wait."
+  },
+  {
+    "key": "desert-ocean-worlds",
+    "other": "concrete",
+    "theme": "Weight and weather",
+    "question": "What tells you how big it is?",
+    "reads": [
+      "The blocks have almost no detail. A narrow door and a few tiny figures set the size. The weather changes from side to side and the outline does not.",
+      "A box juts out over a flight of stairs. The steps give you a human measure, and the marks in the concrete bring the wall close enough to touch."
+    ],
+    "traces": [
+      "M34 141L49 79L66 76L78 82L83 49L103 46L116 52L120 25L142 22L156 28L160 37L181 34L194 40L197 61L214 58L226 65L229 88L242 85L251 91L263 141Z",
+      "M75 72L225 1L226 45L75 110ZM226 45L268 88L201 124L75 110M84 134L166 199"
+    ],
+    "recipe": "001",
+    "task": "Design a cover for a report about a dam. Borrow the modular blocks from Brutalism and keep the pale ground and large serif. Add one person at the true scale, then remove every detail that competes with them."
   }
 ]

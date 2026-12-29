@@ -39,7 +39,9 @@ studies = {
     'vienna-secession': ('study-1', 'wood-type-broadside'),
     'precisionism': ('study-1', 'gantry'),
     'bentwood-seating': ('study-1', 'tubular-seating'),
-    'repousse-granulation': ('study-2', 'brocade')
+    'repousse-granulation': ('study-2', 'brocade'),
+    'future-noir': ('study-3', 'cyber'),
+    'desert-ocean-worlds': ('study-2', 'concrete')
 }
 guides = {g['key']: g for g in json.loads(Path('catalog/guides.json').read_text('utf8'))}
 # Profiles put the two sides of a Look twice comparison first when one exists.

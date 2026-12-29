@@ -3478,5 +3478,121 @@
         76
       ]
     }
+  },
+  "future-noir": {
+    "alt": "An old corner building with arched windows is wrapped in ducts, pipes and service boxes. A pale beam cuts through brown haze and finds one person at a window.",
+    "svg": "1ddfa239edf8d36e9b58779fd947d0ba76cf0f1e3a477ea0489ab0a63251b41e",
+    "cover": "d3753b7da96ae0dc80e02a807d98afd21b3384f2270975da8879add372d17bea",
+    "signal": {
+      "tone": [
+        -3,
+        12,
+        -17,
+        -13,
+        1,
+        47,
+        -8,
+        -4,
+        4,
+        15,
+        24,
+        -12,
+        -9,
+        -6,
+        -15,
+        -18
+      ],
+      "edge": [
+        4,
+        6,
+        4,
+        3,
+        4,
+        6,
+        8,
+        8,
+        6,
+        9,
+        13,
+        7,
+        3,
+        6,
+        8,
+        6
+      ],
+      "angle": [
+        39,
+        10,
+        13,
+        20,
+        8,
+        10
+      ],
+      "texture": [
+        66,
+        43,
+        17,
+        19,
+        31
+      ]
+    }
+  },
+  "desert-ocean-worlds": {
+    "alt": "One stepped stone mass crosses the center line. Hard sun cuts it into cream and rust above a dune at left. Mist, rain and dark water soften the same shape at right.",
+    "svg": "ed581bb9b1a96bec7da86bcd7a20765467d38bf6b740e3f7462891d35eb84f1d",
+    "cover": "28860d2979a810373e1f9ba6b930b3b8da7879cde00089c9e100c3414199fa8d",
+    "signal": {
+      "tone": [
+        32,
+        29,
+        -5,
+        -1,
+        37,
+        13,
+        -12,
+        14,
+        22,
+        -2,
+        9,
+        -16,
+        11,
+        -39,
+        -38,
+        -52
+      ],
+      "edge": [
+        0,
+        4,
+        5,
+        1,
+        2,
+        12,
+        7,
+        4,
+        6,
+        12,
+        6,
+        20,
+        4,
+        5,
+        5,
+        4
+      ],
+      "angle": [
+        54,
+        11,
+        8,
+        16,
+        6,
+        6
+      ],
+      "texture": [
+        152,
+        59,
+        12,
+        12,
+        42
+      ]
+    }
   }
 }

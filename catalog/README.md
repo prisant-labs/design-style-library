@@ -6,9 +6,9 @@ Open [Forma](../index.html) directly. The app and its browser storage work local
 
 | File | Unit | Coverage in this edition |
 | --- | --- | --- |
-| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 204 |
-| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 60 |
-| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 46 |
+| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 206 |
+| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 62 |
+| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 48 |
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
@@ -16,7 +16,7 @@ Open [Forma](../index.html) directly. The app and its browser storage work local
 | [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
-The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 204 guides include 84 interpretations on image sheets, 60 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 667 alias assignments covering 656 distinct case-insensitive strings. The fifteen composition models produce 816 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
+The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 206 guides include 84 interpretations on image sheets, 62 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 678 alias assignments covering 667 distinct case-insensitive strings. The fifteen composition models produce 824 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
 
 The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a term to an object. The guide palette order is ground, text, accent, secondary. The renderer may adjust foreground values for contrast. Museum colors are six clusters from sampled web-image pixels in descending frequency. The edge array estimates row-to-row brightness change in each vertical third of the image. The artwork, its mount and the photographic backdrop all affect those measurements.
 
@@ -40,7 +40,7 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 ### Style profiles
 
-[profiles.json](profiles.json) supplies 144 short visual explanations. The 60 museum guides lead with their observation from [studies.txt](studies.txt). Describe something a reader can see in this interpretation. Keep the action to take in the rule and reserve the practice task for the exercise. The build requires one introduction per non-museum guide. Do not add example products to the catalog as historical sources.
+[profiles.json](profiles.json) supplies 146 short visual explanations. The 60 museum guides lead with their observation from [studies.txt](studies.txt). Describe something a reader can see in this interpretation. Keep the action to take in the rule and reserve the practice task for the exercise. The build requires one introduction per non-museum guide. Do not add example products to the catalog as historical sources.
 
 [profiles.js](../profiles.js) assembles the gallery and suggested connections. Use a separate motif for the book where one exists. Use the original image for the sleeve. Check the spine, title length and correct source crop at large and small sizes. A studio link should say what the visitor can do there.
 
@@ -52,7 +52,7 @@ Each application opens the guide artwork or museum source by default. For a diff
 
 Check a visible decision in the picture. In Graphics, identify a message and how the layout conveys it. In Interiors, find a room, passage or installed arrangement that makes the use of the space clear. In Physical objects, inspect a complete form or a design fitted to that form. In Painting, distinguish museum works cataloged as paintings from original digital studies showing how to apply a painting technique. Keep the source classification and the study credit intact.
 
-This review covered 204 guides. We linked 121 to illustrated applications and left 83 unclassified. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
+This review covered the first 204 guides. We linked 121 to illustrated applications and left 83 unclassified. Two later guides, Future Noir and Desert and Ocean Worlds, have no label yet. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
 
 ### Five examples in a profile
 
@@ -201,7 +201,7 @@ Use [the Print Room checks](../tests/printroom.py) to exercise filters, custom t
 
 ### Open layers
 
-The layer viewer is available for 28 editable illustrations. To add one, put three pairs of label and observation in the guide’s `layers` array. In the corresponding SVG, assign the groups `study-1`, `study-2` and `study-3` in that order. Give each group an `aria-label` matching its guide label. Keep the groups independent. Leave the permanent ground, title, description, license and shared definitions outside them. The order becomes part of shared links. Include a comparison in [pairs.json](pairs.json) with the layered guide first.
+The layer viewer is available for 30 editable illustrations. To add one, put three pairs of label and observation in the guide’s `layers` array. In the corresponding SVG, assign the groups `study-1`, `study-2` and `study-3` in that order. Give each group an `aria-label` matching its guide label. Keep the groups independent. Leave the permanent ground, title, description, license and shared definitions outside them. The order becomes part of shared links. Include a comparison in [pairs.json](pairs.json) with the layered guide first.
 
 A link like [the screen without its flowers](../index.html#layers/rinpa/101) shows the first and third groups. The new file contains only the visible groups and the permanent ground. Check the drawing with each group removed and isolated. An isolated layer needs to teach a recognizable decision. Run `python tests/layers.py` to check filters, links, the slider, narrow views, offline use and downloads.
 
@@ -265,6 +265,7 @@ To add a historical example, include its documented reuse status, source URL, cr
 
 ## Provenance and reuse
 
+- Future Noir and Desert and Ocean Worlds take their direction from published interviews about the Blade Runner and Dune films. Their drawings and examples are original and code-drawn. They contain no stills, posters, logos, title lettering, characters, vehicles or buildings from the films, and Forma has no connection to the studios. Keep it that way when editing them. Film titles appear only in the credits, the notes and the search aliases.
 - The seed includes the 77 local Style Atlas records. [base.json](base.json) contains only design fields, public reference paths and the four medium recipes. Builds use the portable copy.
 - The image sheets contain 84 AI-generated studies in 21 four-part sheets. Forma contributors provide the original, code-drawn vector illustrations under MIT. Another 60 use details from attributed museum works. The embedded poster lettering, data, insignia and dates may be fictional. The botanical graphics are original procedural illustrations for a fictional trail. The invented examples illustrate design choices. Historical claims rely on the linked sources. The worked projects are demonstrations. Clear any third-party rights needed for a real release.
 - Contains information from the [Getty Art & Architecture Thesaurus](https://data.getty.edu/vocabularies/docs/) made available under CC0, consulted December 2026. [Source table](https://www.getty.edu/research/vocabularies/static/aat_full.csv). Selected English terms, paths and notes retain the vocabulary's descriptions. Group assignments and exclusions are editorial. Current research may supersede historical terminology.

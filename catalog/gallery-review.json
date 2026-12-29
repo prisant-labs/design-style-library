@@ -4081,6 +4081,46 @@
       "signature": "3955cda7023ab2fd1d5b6e44c1df5d18b47baa0e7895425c2078851c8327ef6a",
       "checked": "2026-12-24"
     },
+    "future-noir/anchor": {
+      "signature": "a079a09f40642b361f292995335987ccf0054ba7643ccacd772951217deeb5e2",
+      "checked": "2026-12-29"
+    },
+    "future-noir/variation": {
+      "signature": "f15792b6eb0ee20316b57df8d48ef1cc529e700a08b7d7cddcc58451cfcb3e25",
+      "checked": "2026-12-29"
+    },
+    "future-noir/transfer": {
+      "signature": "0a1b83f53c21d4ca6900f9bdbb3228ad4768f5564fd3ef59480c526eefa98209",
+      "checked": "2026-12-29"
+    },
+    "future-noir/miss": {
+      "signature": "f7e517940724017d2041b0c79aba3b00cc2638064e7baa5b4deb592d85c89a4d",
+      "checked": "2026-12-29"
+    },
+    "future-noir/repair": {
+      "signature": "674bcd46a29be6f5397e8f6de1a70e7efb9dc03ab42674a26e561e399f46e86b",
+      "checked": "2026-12-29"
+    },
+    "desert-ocean-worlds/anchor": {
+      "signature": "2788d5aa5caa0d436c2145e1cc398d043658e1200dcbd8a80c187efa28844343",
+      "checked": "2026-12-29"
+    },
+    "desert-ocean-worlds/variation": {
+      "signature": "7eb7ce0bfc64ff295e3e8e66cb2baab245cbb32062c1807796bd86e4d7c15f9b",
+      "checked": "2026-12-29"
+    },
+    "desert-ocean-worlds/transfer": {
+      "signature": "93731034bdbc6312c0f4c86c769f29e66fcc964eae5030dd3737b22624f9def7",
+      "checked": "2026-12-29"
+    },
+    "desert-ocean-worlds/miss": {
+      "signature": "9ac225859fa10db1b934f78e452bd2a84533e528031ea9ff01f2654a83f9c6d2",
+      "checked": "2026-12-29"
+    },
+    "desert-ocean-worlds/repair": {
+      "signature": "4e10d45950a19c9cafdb4e9d301d1984e530432ee66e11af29ffe346c70db8f2",
+      "checked": "2026-12-29"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"
