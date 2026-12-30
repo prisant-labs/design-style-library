@@ -1,6 +1,6 @@
 # Forma · Design Style Library
 
-[Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 204 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
+[Library overview](https://projects.prisantlabs.com/design-style-library/overview.html) · [Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 204 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma)
 
 **New here?** Open [Explore](https://projects.prisantlabs.com/design-style-library/#explore) and choose **Which view?** to compare ways in. In [Tools](https://projects.prisantlabs.com/design-style-library/#tools), expand **How it works** before choosing an editor. For a longer introduction, follow the [illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html).
 
