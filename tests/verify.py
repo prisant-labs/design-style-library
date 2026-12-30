@@ -33,6 +33,7 @@ def main():
         run("node", "--check", script.name)
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
     run(sys.executable, "-X", "utf8", "tests/guidance.py")
+    run(sys.executable, "-X", "utf8", "tests/overview.py")
     run(sys.executable, "-X", "utf8", "tools/gallery_intake.py")
     run(sys.executable, "-X", "utf8", "tests/gallery_intake_check.py")
     # These six suites share no browser state or output files with the

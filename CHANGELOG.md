@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### See the whole library
+
+- Open **Library overview** in the footer to browse every style family, inspect a five-picture lesson, see the museum collection and open individual tools and projects. The overview works offline and without JavaScript.
+
 ### Follow nine more design choices
 
 - See how a diagram marks the low point of a bounce, where a tear line separates two parts of a ticket and how a repeat fits the curve of a purse. Two more applications appear in Graphics and seven in Physical objects. Four open with a description before showing a dense pattern.
