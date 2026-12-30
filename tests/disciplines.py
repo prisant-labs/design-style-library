@@ -30,6 +30,7 @@ expected = {
         'victorian-conservatory', 'horror', 'saas',
     },
     'Physical objects': {
+        'trestle', 'nonpareil', 'chevron', 'tile',
         'lace', 'type', 'moon-window', 'photomontage',
         'spot-marbling', 'pulled-paste', 'dutch-gilt', 'shamsa', 'bookplate', 'mola',
         'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
@@ -51,9 +52,9 @@ expected = {
 # Establish this independently before checking the discipline intersection.
 cross_checks = (
     ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'tone-scale', 'rinpa'),
-    ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'trestle', 'iso'),
+    ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'graph', 'iso'),
     ('Physical objects', 'ornate', 'p', 'PDF', {
-        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet', 'shamsa', 'lace',
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet', 'shamsa', 'lace', 'tile',
     }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
@@ -63,7 +64,7 @@ cross_checks = (
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 150
+assert len(samples) == sum(map(len, expected.values())) == 154
 for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
     assert samples[key].get('example') == 'transfer'
 for key in ('night-rain', 'cyber'):
@@ -76,7 +77,11 @@ for key in ('street', 'constructivism', 'stipple', 'aquatint', 'acanthus-cut', '
     assert samples[key].get('example') == 'transfer'
 assert samples['pulled-paste'].get('example') == 'repair'
 assert samples['dutch-gilt'].get('example') == 'variation'
-assert not {'nonpareil', 'illuminate'} & samples.keys()
+for key in ('nonpareil', 'chevron'):
+    assert samples[key]['example'] == 'variation'
+for key in ('tile', 'trestle'):
+    assert samples[key]['example'] == 'transfer'
+assert not {'lotto', 'illuminate'} & samples.keys()
 assert samples['iso'].get('example') == 'variation'
 assert samples['blue'].get('example') == 'anchor'
 assert samples['art-deco'].get('scene') == 'sconce'
@@ -139,7 +144,7 @@ def verify_evidence(key):
             assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == 'original'
     p.locator(selector).first.evaluate('el=>el.decode()')
     assert p.evaluate('current') == key
-    if key in ('op-art', 'lace'):
+    if key in ('op-art', 'lace', 'nonpareil', 'chevron', 'tile'):
         assert not p.locator(selector).is_visible()
         assert p.locator('.pfPatternAlt').inner_text().strip()
         reveal = p.locator('.pfOptical [data-act=pfPattern]')
@@ -192,7 +197,8 @@ def verify_link_set(discipline):
         assert 'Read description' in ticket.inner_text()
     # Both image cards and compact Catalog rows must keep the description-first choice.
     guarded = {'Graphics': ['op-art', 'psychedelic-posters'],
-               'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste', 'lace']}
+               'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste', 'lace',
+                                    'nonpareil', 'chevron', 'tile']}
     for ident in guarded.get(discipline, []):
         if p.url.split('#')[0].endswith('catalog.html'):
             tile = p.locator(f'.rowName[data-value="{ident}"]')
@@ -264,11 +270,11 @@ def run():
     assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length') == p.evaluate('guides.length') - len(samples)
     for *_, withheld, _ in cross_checks:
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
-    for withheld in ('nonpareil', 'tile', 'vaporwave', 'desktop-patterns'):
+    for withheld in ('lotto', 'synthwave', 'vaporwave', 'desktop-patterns'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
     # The thistle packet still fits quiet PDFs. Its illustrated use is Graphics.
     assert p.evaluate("searchFields(item('stipple')).Discipline") == ['Graphics']
-    for key in ('prairie', 'art-deco'):
+    for key in ('prairie', 'art-deco', 'trestle', 'nonpareil', 'chevron', 'tile'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline", key) == ['Physical objects']
     assert p.evaluate("!('Discipline' in searchFields(works[0]))")
     p.locator('button[data-act=filters]').press('Enter')
@@ -282,6 +288,9 @@ def run():
     assert 'pilot (3)' in p.inner_text('[data-act=clearDiscipline]')
     inspect_and_return('y2k')
     filter_grid('Features', '')
+    all_pages('Physical objects')
+    inspect_and_return('trestle')
+    inspect_and_return('nonpareil')
     filter_grid('Discipline', 'Interiors')
     inspect_and_return('bauhaus')
     filter_grid('Mood', 'quiet')
