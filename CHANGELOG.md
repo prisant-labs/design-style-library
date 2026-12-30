@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Eleven more illustrated uses
+
+- Browse [60 graphics](directory.html#view?set=guides&Discipline=Graphics). Compare a [market sign](index.html#style/street/example-transfer) with a [walk sign](index.html#style/constructivism/example-transfer). Look for the arrow on one and follow the tip of the wedge on the other. The new examples also include a seed packet, a postcard, a menu, a matchbox label, stamps and a book cover.
+- Browse [57 physical objects](directory.html#view?set=guides&Discipline=Physical+objects). Follow the word PULL across an [accordion card](index.html#style/type/example-transfer), then compare the circular rim of a plate with the oval frame of a medallion.
+
 ### Keep keyboard focus after closing a preview
 
 - In the [illustrated guide list](directory.html#view?set=guides&Features=Five+examples), press Escape to return to the preview. If you immediately press / to search or move to Preview examples and press Space, the returning page leaves focus on the control you chose.

@@ -289,6 +289,54 @@
       "example": "transfer",
       "title": "Lost Orbit cover",
       "note": "The ringed planet sits on a lamp stand. A band of dark sky separates the base from the title."
+    },
+    {
+      "key": "street",
+      "example": "transfer",
+      "title": "Market sign",
+      "note": "Cover the two side columns. The large arrow and MARKET still give the direction and destination."
+    },
+    {
+      "key": "constructivism",
+      "example": "transfer",
+      "title": "Start sign",
+      "note": "The red wedge ends just before START. A horizontal rule separates that instruction from the name of the walk."
+    },
+    {
+      "key": "stipple",
+      "example": "transfer",
+      "title": "Thistle seed packet",
+      "note": "Follow the right leaf to the scale. Scattered dots on the leaf give way to a row of evenly spaced ticks."
+    },
+    {
+      "key": "aquatint",
+      "example": "transfer",
+      "title": "North Bay postcard",
+      "note": "Follow the pale circle across three bands of blue. Its edge stays sharp even where the sky turns grainy."
+    },
+    {
+      "key": "acanthus-cut",
+      "example": "transfer",
+      "title": "Tea menu",
+      "note": "A flower marks Rose. Two curls point to Mint and Thyme without touching the letters."
+    },
+    {
+      "key": "crow",
+      "example": "transfer",
+      "title": "Matchbox label",
+      "note": "Look under the crouching frog. A wedge of pale paper separates its belly from the reed."
+    },
+    {
+      "key": "pixel-art",
+      "example": "transfer",
+      "title": "Night stamps",
+      "note": "The same stepped edge frames all three stamps. Look for the square grid in the lantern and the spots on the mushroom."
+    },
+    {
+      "key": "mezzotint",
+      "example": "transfer",
+      "title": "Low Water cover",
+      "note": "The heron’s beak crosses a sliver of bright sky. Its legs almost disappear in the water."
     }
   ],
   "Interiors": [
@@ -696,6 +744,24 @@
       "example": "transfer",
       "title": "Café curtain",
       "note": "Loops hang the lace from a rod. Open mesh defines the cup handle above the solid TEA sign."
+    },
+    {
+      "key": "type",
+      "example": "transfer",
+      "title": "Accordion card",
+      "note": "Follow the outlined letters across the folds. A pale rim separates the solid PULL from the outlines behind it."
+    },
+    {
+      "key": "moon-window",
+      "example": "transfer",
+      "title": "Sailing plate",
+      "note": "Leaves follow the circular rim around three boats. A separate tag carries the title."
+    },
+    {
+      "key": "photomontage",
+      "example": "transfer",
+      "title": "Portrait medallion",
+      "note": "The beaded oval crops the shoulders. The face in back fits between the two heads in front."
     }
   ],
   "Painting": [
