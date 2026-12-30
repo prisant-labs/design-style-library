@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- If a guide’s opening illustration fails to load, read its description and choose **Retry artwork** in the same frame. The credit stays visible.
+
 - Choose **Full page** for a guide in Explore, then go Back and Forward. The guide reopens at full width. Go Back again to return to the selected cover.
 
 - Find the handheld race timer in **Physical objects** and the skate night invitation in **Graphics**. The Synthwave example starts with a description. Choose when to reveal its repeating grid.

@@ -357,6 +357,33 @@ def forward_width():
     p.goto('about:blank')
 
 
+def retry_artwork():
+    p.goto('about:blank')
+    p.goto(base+'index.html#style/glass')
+    ready()
+    picture=p.locator('#modal .pfImage img').first
+    picture.evaluate('i=>i.decode()')
+    src=picture.get_attribute('src')
+    name=picture.get_attribute('alt')
+    action=p.locator('#modal .pfImage')
+    label=action.get_attribute('aria-label')
+    caption=p.locator('#modal .pfCaption').inner_text()
+    # Trigger the image failure path without an external or deliberately broken request.
+    picture.evaluate("i=>{i.removeAttribute('src'); i.dispatchEvent(new Event('error'))}")
+    assert 'Retry artwork' in action.inner_text(), 'No visible retry for unavailable artwork'
+    assert name in p.locator('#modal .pfArtStatus').inner_text()
+    assert 'Retry artwork' in action.get_attribute('aria-label')
+    action.press('Enter')
+    picture.evaluate('i=>i.decode()')
+    p.locator('#modal .pfImage:not([data-unavailable])').wait_for(state='visible')
+    assert picture.get_attribute('src')==src
+    assert action.get_attribute('aria-label')==label and action.evaluate('e=>document.activeElement===e')
+    assert p.locator('#modal .pfCaption').inner_text()==caption
+    assert p.locator('#modal .pfArtStatus').inner_text()==''
+    ready()
+    p.goto('about:blank')
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     try:
@@ -365,6 +392,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        retry_artwork()
         print_recipe()
         print_pending_picture()
         print_open_example()
