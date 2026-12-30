@@ -58,7 +58,10 @@ def check_page(browser, tools):
     check_groups(page, "[data-family]", "Family", "guides", Counter(g["family"] for g in guides))
     check_groups(page, ".kinds a", "Kind", "works", Counter(w["family"] for w in works))
     assert tool_links(page, "[data-tool]") == tools
-    for name, rows in records("disciplines").items():
+    disciplines = records("disciplines")
+    illustrated = {row["key"] for rows in disciplines.values() for row in rows}
+    assert f"{len(illustrated)} guides with an illustrated application" in page.locator(".intro").filter(has=page.locator("#projects-title")).inner_text()
+    for name, rows in disciplines.items():
         a = page.locator(".projects .jump", has_text=f"{len(rows)} in {name}")
         assert parse_qs(a.get_attribute("href").split("?")[1]) == {"set": ["guides"], "Discipline": [name]}
     links = page.locator("a").evaluate_all("els=>els.map(a=>a.getAttribute('href'))")

@@ -11,6 +11,8 @@ base = sys.argv[1] if hosted else root.as_uri() + '/'
 groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
 expected = {
     'Graphics': {
+        'gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds',
+        'night-rain', 'cyber', 'noir',
         'swiss-style', 'riso', 'map', 'sachplakat', 'luggage-label',
         'news', 'zine', 'new-wave-typo', 'op-art', 'seed-packet', 'isotype', 'blue',
         'topo', 'teletext', 'cabinet', 'press', 'executive', 'mag', 'menu', 'filete',
@@ -51,13 +53,18 @@ cross_checks = (
     }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
-        'weather-station', 'manual', 'motion-study',
+        'weather-station', 'manual', 'motion-study', 'cyber',
     }, 'light-pen', 'weather-station'),
 )
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 121
+assert len(samples) == sum(map(len, expected.values())) == 129
+for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
+    assert samples[key].get('example') == 'transfer'
+for key in ('night-rain', 'cyber'):
+    assert samples[key].get('example') == 'repair'
+assert not {'postmodernism', 'wet-pavement'} & samples.keys()
 assert samples['iso'].get('example') == 'variation'
 assert samples['blue'].get('example') == 'anchor'
 assert samples['art-deco'].get('scene') == 'sconce'
@@ -105,6 +112,11 @@ def verify_evidence(key):
     record = samples[key]
     if 'example' in record:
         selector = '.pfExamples[data-active="' + record['example'] + '"] .pfExampleArt[src]'
+        if key in ('future-noir', 'desert-ocean-worlds'):
+            caption = p.locator('.pfExampleNote p')
+            caption.wait_for(state='visible')
+            details = ('24', 'Harbor Steps', 'Here now') if key == 'future-noir' else ('46°', 'Ridge Station', '9°', 'Harbor Station')
+            assert all(detail in caption.inner_text() for detail in details)
         assert p.locator(selector).get_attribute('src') == 'assets/examples/' + key + '/' + record['example'] + '.webp'
         assert p.locator('.pfExampleChoices [aria-pressed=true]').get_attribute('data-id') == record['example']
     else:
