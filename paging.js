@@ -217,12 +217,12 @@ const paging=(()=>{
   const list=peek.guide?$('#results,#libList'):peek.results||main?.end
   if(!list?.isConnected)return false
   if(history.state?.flowAt===peek.id){
-   // Escape closes the dialog before Back returns. Keep focus if a Tab,
-   // shortcut or switch press has already moved it away from the card.
+   // A dock can restore the first card even after a second one was opened.
+   // Only keep a different target if the reader acted during the return.
    const next=document.activeElement
-   const moved=peek.returning&&next!==(peek.tabFrom||peek.button)&&next!==document.body&&!modal.contains(next)
+   const moved=peek.returning&&peek.newInput&&next!==document.body&&!modal.contains(next)
    peek.returning=false
-   peek.tabFrom=null
+   peek.newInput=false
    hide()
    if(moved&&next.isConnected&&document.activeElement===next)return true
    align()
@@ -235,9 +235,13 @@ const paging=(()=>{
   }
   return false
  }
- document.addEventListener('keydown',ev=>{
-  if(ev.key==='Tab'&&!modal.open&&atRecord())peek.tabFrom=document.activeElement
- },true)
+ // Escape closes the dialog before Back completes. A shortcut, Tab or
+ // switch press can reach the list while that traversal is still pending.
+ function noteInput(ev){
+  if(!modal.open&&atRecord()&&!modal.contains(ev.target))peek.newInput=true
+ }
+ document.addEventListener('keydown',noteInput,true)
+ document.addEventListener('pointerdown',noteInput,true)
  document.addEventListener('close',ev=>{
   if(ev.target.id==='pictureSearch'){
    if(!ev.target.open){stop(picture);picture=null}
