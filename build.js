@@ -260,6 +260,7 @@ for(const id of ['orbit','fan','fern'])vectors['transfer-'+id]=read('assets/tran
 output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images,vectors})+';\n')
 save('guides',guides)
 save('media',media)
+output('overview.html',require('./tools/overview.cjs')(data,examples))
 // The image descriptions and thumbnails load only after a reader opts in.
 data.previewVersion=require('./tools/example-previews.cjs')().version
 output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
