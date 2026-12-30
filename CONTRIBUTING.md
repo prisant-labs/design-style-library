@@ -56,6 +56,8 @@ For cover loading, run `python tests/grid_covers.py`. Check initial requests, ke
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
+Pictures in Related styles and Play keep their labels while the section is offscreen. Check ordinary scrolling, a direct jump, printing and the fallback when the browser cannot observe the viewport. For a full profile capture, trigger the print preparation and decode every image before taking the screenshot.
+
 For [style profiles](profiles.js), run `python tests/profiles.py` and `python tests/paging.py`. Check the [profile copy](catalog/README.md#style-profiles), the selected gallery card during reflow, Back from Mixer, nested dialogs and resizing in both directions. Check with a long title, a vector guide and a museum study. Shared links include only a public guide key and an optional example key.
 
 For [five examples in a profile](catalog/README.md#five-examples-in-a-profile), run `python tests/examples.py`. Check a pasted example link, Back from a filtered library and the near miss alongside its repair at phone width.

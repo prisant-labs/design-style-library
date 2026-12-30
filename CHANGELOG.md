@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Related pictures in style guides
+
+- Opening a guide now waits to load the pictures in Related styles and Play until you approach them. Jumping to either section loads its pictures directly. Try [the market sign](index.html#style/street/example-transfer), then choose Related.
+
 ### Eleven more illustrated uses
 
 - Browse [60 graphics](directory.html#view?set=guides&Discipline=Graphics). Compare a [market sign](index.html#style/street/example-transfer) with a [walk sign](index.html#style/constructivism/example-transfer). Look for the arrow on one and follow the tip of the wedge on the other. The new examples also include a seed packet, a postcard, a menu, a matchbox label, stamps and a book cover.

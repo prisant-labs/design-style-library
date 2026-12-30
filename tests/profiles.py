@@ -43,6 +43,9 @@ def shot(name,key):
         return img.isConnected && img.naturalWidth>0 && img.naturalHeight>0 && img.currentSrc===img.src
     }""")
     p.locator('.pfExamples[data-active=anchor][data-picture=ready]').wait_for(state='attached')
+    # Ask for all offscreen pictures before decoding every file in this capture.
+    p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+    assert not p.locator('#modal [data-preview-src]').count()
     p.evaluate("""Promise.all([...modal.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode()}))""")
     p.evaluate("Promise.all([...document.querySelectorAll('main img')].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>{i.loading='eager';return i.decode()}))")
     p.mouse.move(0,0)
@@ -133,6 +136,43 @@ def brief_flow(w):
     p.keyboard.press('Escape')
 
 
+def related_pictures():
+    p.set_viewport_size({'width':320,'height':640})
+    address=base+'directory.html#view?set=guides&Discipline=Graphics&q=Albumen+Street+View'
+    for mode in ('scroll','jump','print','fallback'):
+        p.goto('about:blank')
+        p.goto(address)
+        link=p.locator('a.lOpen[data-id=street]')
+        link.wait_for()
+        if mode=='fallback':
+            p.evaluate('window.IntersectionObserver=undefined')
+        link.press('Enter')
+        ready()
+        photo=p.locator('.pfExamples[data-active=transfer] .pfExampleArt[src]')
+        photo.evaluate('i=>i.decode()')
+        assert photo.get_attribute('src')=='assets/examples/street/transfer.webp'
+        group=p.locator('.pfRelated')
+        covers=group.locator('img')
+        assert covers.count()==4
+        assert all(covers.evaluate_all("imgs=>imgs.map(i=>!!i.alt)"))
+        if mode!='fallback':
+            assert covers.evaluate_all("imgs=>imgs.every(i=>i.dataset.previewSrc&&!i.hasAttribute('src'))")
+        if mode=='jump':
+            tap('pfJump','related')
+        elif mode=='print':
+            p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        elif mode=='scroll':
+            group.scroll_into_view_if_needed()
+        p.wait_for_function("()=>[...modal.querySelectorAll('.pfRelated img')].every(i=>i.getAttribute('src'))")
+        assert covers.evaluate_all("""async imgs=>{
+            await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))
+            return imgs.every(i=>i.isConnected&&i.currentSrc===i.src&&i.naturalWidth>0&&!i.dataset.previewSrc)
+        }""")
+        p.go_back()
+        p.wait_for_function("()=>!modal.open")
+        assert p.url==address and link.evaluate('e=>document.activeElement===e')
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     try:
@@ -141,6 +181,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        related_pictures()
         for w in (1440,390):
             brief_flow(w)
         p.set_viewport_size({'width':1460,'height':960})

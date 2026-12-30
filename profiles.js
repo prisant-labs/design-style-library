@@ -721,6 +721,45 @@ const profiles=(()=>{
       focus.getBoundingClientRect().bottom>innerHeight)focus.scrollIntoView({block:'center'})
   }
  }
+ // Native lazy loading may start every related cover as soon as a guide
+ // opens. Keep the actual alt text and slots, then supply the URLs nearby.
+ let previewWatch
+ function revealPreview(image){
+  if(!image.dataset.previewSrc)return
+  image.loading='eager'
+  image.src=image.dataset.previewSrc
+  delete image.dataset.previewSrc
+ }
+ function fillProfile(markup){
+  previewWatch?.disconnect()
+  if(typeof IntersectionObserver!=='function'){
+   modal.innerHTML=markup
+   return
+  }
+  const holder=document.createElement('template')
+  holder.innerHTML=markup
+  const images=holder.content.querySelectorAll('.pfRelated img[src], [data-section="play"] img[src]')
+  for(const image of images){
+   image.dataset.previewSrc=image.getAttribute('src')
+   image.removeAttribute('src')
+  }
+  modal.replaceChildren(holder.content)
+  previewWatch=new IntersectionObserver((changes,watch)=>{
+   for(const {target,isIntersecting} of changes){
+    if(!isIntersecting)continue
+    watch.unobserve(target)
+    if(modal.open&&modal.contains(target))revealPreview(target)
+   }
+  },{root:modal,rootMargin:'320px 0px'})
+  for(const image of images)previewWatch.observe(image)
+ }
+ function loadPreviews(section){
+  for(const image of section.querySelectorAll('img[data-preview-src]')){
+   previewWatch?.unobserve(image)
+   revealPreview(image)
+  }
+ }
+ window.addEventListener('beforeprint',()=>{if(showing())loadPreviews(modal)})
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
   // Zoom can move a focused example outside the old dock before this redraw.
@@ -733,7 +772,7 @@ const profiles=(()=>{
   if($('#status',modal))document.body.append($('#status'))
   modal.className='pfPage'+(dock?' pfDock':'')
   modal.setAttribute('aria-label',g.name+' · Style profile')
-  modal.innerHTML=top(g,extra)+specimen(g)
+  fillProfile(top(g,extra)+specimen(g))
   updateBookmarks(g.key)
   paintExample()
   $('.pfExampleChoices',modal)?.addEventListener('keydown',exampleKeys)
@@ -814,6 +853,7 @@ const profiles=(()=>{
  }
  function closed(){
   if(modal.open)return
+  previewWatch?.disconnect()
   for(const c of $$('.pfCurrent',content))c.classList.remove('pfCurrent')
   if(modal.classList.contains('pfPage'))modal.replaceChildren()
   modal.removeAttribute('aria-label')
@@ -945,6 +985,7 @@ const profiles=(()=>{
   if(id==='top')modal.scrollTop=0
   else{
    const section=$('[data-section="'+id+'"]',modal)
+   if(id==='related'||id==='play')loadPreviews(section)
    modal.scrollTop+=section.getBoundingClientRect().top-$('.pfBar',modal).offsetHeight
    if(id==='examples'){
     chooseExample(sample||'anchor')
