@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### First example in a style guide
+
+- Opening a guide by title now waits to load the first example picture until you approach it. Choosing Examples, opening a shared example link or retrying a picture requests it immediately.
+
 ### Related pictures in style guides
 
 - Opening a guide now waits to load the pictures in Related styles and Play until you approach them. Jumping to either section loads its pictures directly. Try [the market sign](index.html#style/street/example-transfer), then choose Related.

@@ -248,7 +248,7 @@ const profiles=(()=>{
    </div>
   </section>`
  }
- function loadPicture(box,entry){
+ function loadPicture(box,entry,retry=false){
   const frame=$('.pfPictureFrame',box),status=$('.pfPictureState',frame)
   // Updating src in place can leave an earlier picture under the new caption.
   const image=new Image(900,600)
@@ -266,8 +266,16 @@ const profiles=(()=>{
   }
   image.onload=()=>finish(true)
   image.onerror=()=>finish(false)
-  $('.pfExampleArt',frame).replaceWith(image)
-  image.src='assets/examples/'+key+'/'+entry.key+'.webp'
+  const previous=$('.pfExampleArt',frame)
+  previewWatch?.unobserve(previous)
+  previous.replaceWith(image)
+  const url='assets/examples/'+key+'/'+entry.key+'.webp'
+  // Ordinary entry can place the first example far below the opening.
+  // An explicit example, retry or print request should never wait for scrolling.
+  if(!sample&&!retry&&previewWatch&&!matchMedia('print').matches){
+   image.dataset.previewSrc=url
+   previewWatch.observe(image)
+  }else image.src=url
  }
  function retryPicture(){
   const box=$('.pfExamples',modal)
@@ -275,7 +283,7 @@ const profiles=(()=>{
   const entry=notes.get(key)?.examples.find(v=>v.key===box.dataset.active)
   if(!entry)return
   $('.pfExampleChoices [aria-pressed=true]',box)?.focus({preventScroll:true})
-  loadPicture(box,entry)
+  loadPicture(box,entry,true)
  }
  // A detail can be on a different example, or several can share one image.
  // Only an explicit request adds a marker. Selecting a picture clears it.
@@ -527,6 +535,7 @@ const profiles=(()=>{
   if(box?.dataset.active===id){
    clearStudy(box)
    if(box.dataset.picture==='error')return retryPicture()
+   loadPreviews(box)
   }
   sample=id
   paintExample()
@@ -726,12 +735,14 @@ const profiles=(()=>{
  let previewWatch
  function revealPreview(image){
   if(!image.dataset.previewSrc)return
-  image.loading='eager'
+  // Explicit example choices retain native lazy loading.
+  if(!image.classList.contains('pfExampleArt'))image.loading='eager'
   image.src=image.dataset.previewSrc
   delete image.dataset.previewSrc
  }
  function fillProfile(markup){
   previewWatch?.disconnect()
+  previewWatch=null
   if(typeof IntersectionObserver!=='function'){
    modal.innerHTML=markup
    return
@@ -759,7 +770,12 @@ const profiles=(()=>{
    revealPreview(image)
   }
  }
- window.addEventListener('beforeprint',()=>{if(showing())loadPreviews(modal)})
+ window.addEventListener('beforeprint',()=>{
+  if(!showing())return
+  const first=$('.pfExampleArt',modal)
+  if(first)first.loading='eager'
+  loadPreviews(modal)
+ })
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
   // Zoom can move a focused example outside the old dock before this redraw.
@@ -985,7 +1001,7 @@ const profiles=(()=>{
   if(id==='top')modal.scrollTop=0
   else{
    const section=$('[data-section="'+id+'"]',modal)
-   if(id==='related'||id==='play')loadPreviews(section)
+   if(id==='related'||id==='play'||id==='examples')loadPreviews(section)
    modal.scrollTop+=section.getBoundingClientRect().top-$('.pfBar',modal).offsetHeight
    if(id==='examples'){
     chooseExample(sample||'anchor')
