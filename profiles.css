@@ -564,3 +564,13 @@ dialog.pfDock{
  #modal [data-print-make] .pfColumns .pfCaution{padding:6pt;margin-top:7pt}
  #modal [data-print-make] .pfPalette .color i{height:15pt}
 }
+
+/* Keep the same button and focus while an opening illustration recovers. */
+.pfArtStatus:empty,.pfArtMessage:empty{display:none}
+.pfArtStatus{margin:8px 0 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.pfArtMessage{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:var(--paper);color:var(--ink);border:1px solid;border-radius:inherit;font-weight:600}
+.pfImage[data-unavailable] .pfArtMessage{text-decoration:underline;text-underline-offset:4px}
+.pfImage[data-unavailable] .pfZoom{display:none}
+.pfThumb .pfNoThumb img{visibility:hidden}
+.pfThumb .pfNoThumb::after{content:'×';display:grid;place-items:center;position:absolute;inset:0;background:var(--paper);color:var(--ink);border:1px solid}
+@media print{.pfArtStatus,.pfArtMessage{display:none}}

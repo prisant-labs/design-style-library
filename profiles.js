@@ -849,6 +849,62 @@ const profiles=(()=>{
    syncDock()
   })
  })
+ // Only the opening artwork uses this retry. Examples and format previews
+ // have separate loaders. Each handler belongs to the frame it was made for.
+ function watchArtwork(g){
+  const area=$('.pfMedia',modal)
+  const thumb=$('.pfThumb[data-id="original"] img',area)
+  if(thumb){
+   const mark=()=>thumb.parentElement.classList.toggle('pfNoThumb',thumb.complete&&!thumb.naturalWidth)
+   thumb.addEventListener('load',mark)
+   thumb.addEventListener('error',mark)
+   mark()
+  }
+  if(scene!=='original')return
+  const box=$('.pfImage',area),image=box&&$('img',box)
+  if(!image||!image.alt.trim())return
+  const url=image.getAttribute('src')
+  if(!url)return
+  const label=box.getAttribute('aria-label')
+  const status=document.createElement('p')
+  status.className='pfArtStatus'
+  status.setAttribute('role','status')
+  area.append(status)
+  const message=document.createElement('span')
+  message.className='pfArtMessage'
+  box.append(message)
+  let timer,retrying=false
+  function wait(){
+   clearTimeout(timer)
+   timer=setTimeout(()=>{
+    if(image.isConnected&&!image.complete)message.textContent='Loading artwork…'
+   },350)
+  }
+  function finish(loaded){
+   clearTimeout(timer)
+   if(!image.isConnected)return
+   retrying=false
+   box.toggleAttribute('data-unavailable',!loaded)
+   box.removeAttribute('aria-busy')
+   box.setAttribute('aria-label',loaded?label:'Retry artwork for '+g.name)
+   message.textContent=loaded?'':'Retry artwork'
+   status.textContent=loaded?'':'Artwork unavailable. '+image.alt
+  }
+  image.addEventListener('load',()=>finish(true))
+  image.addEventListener('error',()=>finish(false))
+  box.addEventListener('click',event=>{
+   if(!box.hasAttribute('data-unavailable'))return
+   event.stopPropagation()
+   if(retrying)return
+   retrying=true
+   box.setAttribute('aria-busy','true')
+   message.textContent='Loading artwork…'
+   image.src=url
+   if(thumb&&!thumb.naturalWidth)thumb.src=thumb.getAttribute('src')
+  })
+  if(image.complete)finish(!!image.naturalWidth)
+  else wait()
+ }
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
   // Zoom can move a focused example outside the old dock before this redraw.
@@ -869,6 +925,7 @@ const profiles=(()=>{
    if(dock)modal.show()
    else modal.showModal()
   }
+  watchArtwork(g)
   const chosen=mark()
   // Docking can push the selected card below the fold even at scroll zero.
   // Keep that card visible so Back can restore its position and focus.
@@ -997,6 +1054,7 @@ const profiles=(()=>{
   paintExample()
   const g=item(key)
   $('.pfMedia',modal).innerHTML=artPanel(g)
+  watchArtwork(g)
   $('.pfStart',modal).outerHTML=starts(g)
   scalePreview()
   remember()
@@ -1008,6 +1066,7 @@ const profiles=(()=>{
   paintExample()
   updateLink()
   $('.pfMedia',modal).innerHTML=artPanel(item(key))
+  watchArtwork(item(key))
   $('.pfSwitch [aria-pressed=true]',modal).focus({preventScroll:true})
   remember()
  }
