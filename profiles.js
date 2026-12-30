@@ -894,7 +894,12 @@ const profiles=(()=>{
  function open(g,extra,direct=false){
   const same=showing()||!!parent
   if(!same||document.activeElement?.closest('#content [data-act=detail]'))previous.length=0
-  if(!same)wide=direct||!hosted()
+  if(!same){
+   // Forward can reopen a guide while the original results are still mounted.
+   // Only the same guide in the same visit inherits its full-page view.
+   const returning=source?.id===history.state?.flowDetail&&source?.key===g.key
+   wide=direct||!hosted()||!!(returning&&source.wide)
+  }
   if(!modal.open)restoring=document.activeElement
   if(document.activeElement?.closest('#content [data-act=detail],#content .rowName')){
    focusCard=document.activeElement

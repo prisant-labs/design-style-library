@@ -328,6 +328,35 @@ def related_pictures():
         assert p.url==address and link.evaluate('e=>document.activeElement===e')
 
 
+def forward_width():
+    # Changing the selection in the side panel reuses the same visit.
+    p.goto('about:blank')
+    p.goto(base+'index.html#explore')
+    first=p.locator('#results .cover[data-id=y2k]').first
+    second=p.locator('#results .cover[data-id=natural]').first
+    first.press('Enter')
+    ready()
+    assert p.evaluate("profiles.split()")
+    second.click()
+    ready()
+    assert p.evaluate("current==='natural' && profiles.split()")
+    tap('pfSize')
+    assert p.evaluate("modal.matches(':modal')")
+    for step in range(2):
+        p.go_back()
+        p.wait_for_selector('#modal', state='hidden')
+        p.wait_for_selector('#results .cover[data-id=natural]:focus')
+        if step==0:
+            p.go_forward()
+            ready()
+            assert p.evaluate("current==='natural' && modal.matches(':modal')"), 'Forward lost full page'
+    # Even the same guide starts a new visit with the usual side panel.
+    second.press('Enter')
+    ready()
+    assert p.evaluate("current==='natural' && profiles.split()")
+    p.goto('about:blank')
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     try:
@@ -344,6 +373,7 @@ with sync_playwright() as pw:
         for w in (1440,390):
             brief_flow(w)
         p.set_viewport_size({'width':1460,'height':960})
+        forward_width()
         p.goto(base+'index.html')
         p.wait_for_selector('.card')
         before=state()
