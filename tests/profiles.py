@@ -135,6 +135,41 @@ def brief_flow(w):
     p.keyboard.press('Escape')
 
 
+def print_recipe():
+    address=base+'directory.html#view?set=guides&q=Technical+Manual&omit=FictionalOrchard'
+    for width in (320,1440):
+        p.set_viewport_size({'width':width,'height':780})
+        p.goto('about:blank')
+        p.goto(address)
+        entry=p.locator('button.lItemTitle[data-id=manual]')
+        entry.press('Enter')
+        ready()
+        label=p.locator('#modal h1').text_content()
+        jump=p.locator('#modal [data-act=pfJump][data-id=make]').first
+        jump.press('Enter')
+        area=p.locator('#modal .pfMake')
+        assert area.evaluate('s=>s===document.activeElement')
+        for reading in (True,False):
+            if not reading:
+                # Keep the old focus but scroll back to the top.
+                p.evaluate('modal.scrollTo(0,0)')
+                p.wait_for_function('modal.scrollTop<2')
+            before=p.evaluate('[location.href,modal.scrollTop]')
+            p.evaluate("""()=>{
+              window.addEventListener('beforeprint',()=>{
+                window.printedRecipe=modal.querySelector('[data-print-make] .pfPrintTitle strong')?.textContent||''
+              },{once:true})
+            }""")
+            assert p.pdf(format='Letter',landscape=width>1000,margin=dict.fromkeys(['top','bottom','left','right'],'0.4in')).startswith(b'%PDF')
+            assert p.evaluate('printedRecipe')==(label if reading else '')
+            p.wait_for_function("!modal.querySelector('[data-print-make],.pfPrintTitle')")
+            p.wait_for_function('y=>Math.abs(modal.scrollTop-y)<=1',arg=before[1])
+            assert p.url==before[0] and area.evaluate('s=>s===document.activeElement')
+        p.go_back()
+        p.wait_for_function('!modal.open')
+        assert p.url==address and entry.evaluate('e=>document.activeElement===e')
+
+
 def print_pending_picture():
     address=base+'directory.html#view?set=guides&q=Technical+Manual&omit=FictionalOrchard'
     p.goto('about:blank')
@@ -289,6 +324,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        print_recipe()
         print_pending_picture()
         print_open_example()
         first_picture()
