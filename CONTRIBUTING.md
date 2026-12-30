@@ -107,9 +107,11 @@ For [Design tools](toolbox.js), use existing routes, real artwork and the output
 
 Project variations in [the tool finder](toolbox.js) use stable links and real editor settings. Keep their order, short link names and preview filenames in sync. Use `python tools/project-previews.py` to capture the twelve examples in a fresh offline session. Check the fictional poster title, painting credits, wall swatches and scale reference before publishing. Run `python tests/projects.py` to exercise every handoff, a download per editor, direct links, search privacy and Back.
 
-## Product style guide
+## Interface guide & starter kit
 
 Edit the [guide](style-guide/index.html), [patterns](style-guide/components.html) and [example screens](style-guide/screens.html) directly. Keep the code shown for each pattern in sync with the working example. Scope shared controls to `.dsl` and keep [tokens](style-guide/kit/tokens.json) aligned with [the stylesheet](style-guide/kit/controls.css). Keep the font licenses and original print credits with the examples.
+
+Keep the [blank page](style-guide/blank.html) in sync with the setup snippets. List each pattern’s extra files next to its code and keep the [starter instructions](style-guide/README.txt) current. Link to a demo screen only when it shows the named action. Keep differences from the main library explicit in the guide.
 
 Run `python tools/style_starter.py` to rebuild the standalone ZIP from its explicit file list, then `python tests/style_guide.py` to try the footer links and extracted guide offline. Open `index.html` inside the unzipped folder to review it. Use [the directory URL](https://projects.prisantlabs.com/design-style-library/style-guide/) when sharing the guide. Internal links include the filename so they also work from disk.
 

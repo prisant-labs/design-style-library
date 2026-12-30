@@ -8,7 +8,7 @@ The [14-stop tour](https://projects.prisantlabs.com/design-style-library/tour.ht
 
 **Want to make something?** [Try four short projects](#try-four-projects) with a poster, room, bottle or bridge.
 
-**Designing an interface?** Open the [Product style guide](https://projects.prisantlabs.com/design-style-library/style-guide/) for color and type, working components, six example screens and a small offline starter kit.
+**Designing an interface?** Open the [Interface guide & starter kit](https://projects.prisantlabs.com/design-style-library/style-guide/) to compare the library with a reusable kit, try 14 patterns and explore six example screens. The download includes an editable HTML page and setup notes.
 
 **Working on Forma?** Read the [architecture map](ARCHITECTURE.md), [catalog authoring guide](catalog/README.md), [contributor checks](CONTRIBUTING.md) or [agent checklist](AGENTS.md).
 

@@ -112,6 +112,9 @@ footer span{margin-right:auto;font-weight:670}
  .group:first-child ul{display:block}
 }
 @media(max-width:850px){
+ header .wrap{height:auto;min-height:82px;flex-wrap:wrap;gap:8px 16px;padding-block:12px}
+ header nav{gap:6px 20px;flex-wrap:wrap}
+ header nav a{display:inline-flex;align-items:center;min-height:44px}
  .wrap{width:92%}
  .hero{grid-template-columns:1fr;padding:34px 0;gap:23px}
  .hero p{max-width:56ch}
@@ -135,10 +138,12 @@ footer span{margin-right:auto;font-weight:670}
 }
 @media(max-width:640px){
  .wrap{width:90%}
- header .wrap{height:71px;gap:6px}
+ header .wrap{height:auto;gap:2px;min-height:0;padding-block:10px}
  .brand{font-size:17px;gap:8px}
  .brand img{width:25px;height:25px}
+ header nav{width:100%;justify-content:space-between;gap:4px 10px;font-size:14px}
  header nav>a:first-child{display:none}
+ header nav .button{padding-inline:9px}
  .button{gap:6px;height:42px;font-size:14px;padding:0 13px}
  h1{font-size:clamp(48px,13.8vw,79px)}
  .hero{padding:27px 0 23px;gap:17px}

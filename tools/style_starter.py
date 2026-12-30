@@ -1,4 +1,4 @@
-"""Build or check the standalone product style guide. Only package listed files."""
+"""Build or check the standalone interface guide. Only package listed files."""
 import argparse
 from io import BytesIO
 from pathlib import Path
@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo
 
 GUIDE = Path(__file__).resolve().parents[1] / "style-guide"
 FILES = """
-index.html components.html consumer.html screens.html study-0.html study-1.html
+index.html blank.html README.txt components.html consumer.html screens.html study-0.html study-1.html
 guide.css screens.css prints.js screens.js study.js
 kit/controls.css kit/controls.js kit/tokens.json kit/mark.svg kit/LICENSE.txt
 kit/type/DMMono.txt kit/type/DMMono.woff2 kit/type/DMSans.txt kit/type/DMSans.woff2
@@ -23,7 +23,8 @@ def contents(name):
     html = path.read_text(encoding="utf-8")
     html = html.replace('href="../index.html"', 'href="index.html"')
     html = html.replace("Return to the library", "Return to the guide")
-    html = html.replace('<a class="ds-btn" download href="starter.zip">Download starter ZIP</a>', '')
+    html = html.replace('<a class="ds-btn" download href="starter.zip">Download starter ZIP</a>',
+                        '<a class="ds-btn" href="blank.html">Open blank.html</a>')
     html = html.replace('Extract the <a class="ds-link" download href="starter.zip">starter ZIP</a> '
                         'and open <code>index.html</code>. ', '')
     assert 'href="../' not in html and 'href="starter.zip"' not in html
@@ -52,4 +53,4 @@ if __name__ == "__main__":
             raise SystemExit("Stale style guide. Run python tools/style_starter.py.")
     else:
         path.write_bytes(build())
-    print(f"Product style guide archive contains {len(FILES)} files.")
+    print(f"Interface guide archive contains {len(FILES)} files.")

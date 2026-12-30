@@ -17,9 +17,10 @@
 - Choose [Graphics](directory.html#view?set=guides&Discipline=Graphics) to see 49 examples. Look for a ticket, a book cover, a record sleeve, an assembly sequence, a bus board, two forecasts, a pier sign and a comparison of sign counts.
 - The [bus board](index.html#style/future-noir/example-transfer) and [forecasts](index.html#style/desert-ocean-worlds/example-transfer) now spell out the route, destination and station readings below the picture.
 
-### Product style guide
+### Interface guide & starter kit
 
-- Open the [Product style guide](style-guide/index.html) from the footer. Try 14 interface patterns, explore a collection of coastal prints and download a standalone starter kit. The examples reset on reload and leave your saved library alone.
+- Find the [Interface guide & starter kit](style-guide/index.html) at the top of the overview or in the footer. Compare the current library with the kit, browse 14 patterns or download the starter from the opening section. The six demo screens leave your library alone.
+- Start with `blank.html` and the included README. Each pattern lists its files. Keyboard focus stays clear of Copy code. Example links name the action to try, with recovery and validation demonstrated in place.
 
 ### Keep moving after closing a guide
 
