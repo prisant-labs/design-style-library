@@ -212,6 +212,26 @@ with sync_playwright() as pw:
         p.locator('script[src*="terms.js"]').evaluate("""s=>window.FORMA_TERMS?true:new Promise(resolve=>s.addEventListener('load',resolve))""")
         assert p.evaluate('dictionary.length')==6030 and not p.locator('dialog[open]').count()
         assert p.evaluate('page')=='atlas'
+        # Museum numbers are identifiers. Keep parent and part records distinct.
+        p.close()
+        p=visit()
+        assert p.evaluate('works.every(w=>{const rows=queryCollection(works,w.accession);return rows.length===1&&rows[0]===w})')
+        for view in ('index','directory','wall','catalog'):
+            p.goto(base+view+'.html'+('#explore' if view=='index' else '#view?set=works'))
+            if view=='index':
+                p.locator('[data-act=section][data-id=works]').first.press('Enter')
+            field=p.locator('#query' if view=='index' else '#libSearch')
+            for query,keys in (
+                ('1983.7',{'cma-151518'}),
+                ('2012.121.B',{'cma-169877'}),
+                ('2012.121.z',set()),
+                ('2013.342',{'cma-170868'}),
+                ('2013.342.b',{'cma-170870'}),
+                ('2022.150',{'cma-520250','cma-519678'}),
+                ('Ko-Kutani',{'cma-154655'}),
+            ):
+                field.fill(query)
+                assert set(p.evaluate('queue.map(w=>w.key)'))==keys, (view,query)
         assert not errors,errors[:5]
         print('PASS • deferred index, first covers, 234 connections, field filters, links, saved export, failure, retry and navigation races')
     finally:

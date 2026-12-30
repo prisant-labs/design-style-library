@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Find the right museum record
+
+- Enter a complete accession number in Explore, Directory, Moodboard or Catalog to find that record. [1983.7](directory.html#view?set=works&q=1983.7) now returns just the spouted bowl.
+- The part suffix matters. If a record is missing, the search no longer suggests unrelated objects that share some digits. A shared number such as [2022.150](directory.html#view?set=works&q=2022.150) still finds the parts when the library has no separate entry for the set.
+
 ### Three graphic applications and a café curtain
 
 - Browse [52 graphics](directory.html#view?set=guides&Discipline=Graphics) including a stair sign, a bell label and the Lost Orbit journal cover. Follow the steps on [the sign](index.html#style/min/example-transfer) to see how one shape gives both the destination and the direction.

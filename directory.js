@@ -190,6 +190,7 @@ const library=(()=>{
   const excluded=words(state.omit).concat(parse(state.text).neg)
   const query=parse(state.text).q, keys=words(query).filter(w=>!['and','or','the','a','of','with','for'].includes(w))
   const source=state.source==='guides'
+  const byNumber=!source&&accessionMatch(state.text)
   const search=source&&guideSearch(state.text,{Exclude:state.omit})
   const orderByGuide=source&&new Map(search.matches.map(({g},i)=>[g,i]))
   const permitted=g=>(!state.saved||saved(g.key))&&(!state.unseen||!S.history.includes(g.key))
@@ -198,6 +199,7 @@ const library=(()=>{
    if(source)return orderByGuide.has(g)
    const txt=bank.get(g)
    if(excluded.some(w=>txt.split(' ').includes(w)))return false
+   if(byNumber)return byNumber(g)
    return keys.every(w=>txt.includes(w)||(aliases[w]&&txt.includes(aliases[w])))
   })
   const fields=Object.keys(state.facets)
