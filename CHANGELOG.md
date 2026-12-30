@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Print an open style guide
+
+- Browser printing now leaves out the results and filters behind the open guide. Bring a worked example into view to print its rule, selected artwork, explanation and credit together. Check the preview and turn off browser headers and footers if you want to omit the page address.
+
 ### First example in a style guide
 
 - Opening a guide by title now waits to load the first example picture until you approach it. Choosing Examples, opening a shared example link or retrying a picture requests it immediately.

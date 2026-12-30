@@ -474,3 +474,37 @@ dialog.pfDock{
 .pfDetailViews figcaption{font-size:15px;line-height:1.35;margin-top:6px}
 .pfDetailViews b{display:block}
 .pfDetailViews small{grid-column:1/-1;line-height:1.4}
+
+/* Exclude the results behind the reader, including text in a PDF's second layer.
+   Only isolate an example when the reader has brought its picture into view. */
+@media print{
+ body:has(>#modal.pfPage[open])>:not(#modal){display:none!important}
+ body:has(>#modal.pfPage[open]){margin:0!important;padding:0;overflow:hidden}
+ #modal.pfPage[open]{
+  width:100%;inset:0;border:none;box-shadow:none;outline:0;background:white;
+ }
+ #modal.pfPage[open]::backdrop{display:none}
+ #modal.pfPage:has([data-print-example]){
+  --pfPad:0;overflow:hidden;height:100%;padding:12mm;
+ }
+ #modal.pfPage:has([data-print-example])>:not(.pfBody),
+ #modal .pfBody:has([data-print-example])>:not(.pfExamples),
+ #modal [data-print-example] :is(.pfExampleChoices,.line,.pfStudy,.pfDetailPair,.pfHeading small,.pfOpticalBar,.pfRegion,button){
+  display:none!important
+ }
+ #modal .pfBody:has([data-print-example]){width:100%;padding:0;margin:0}
+ #modal [data-print-example]{margin:0;padding:0;border:0;outline:none}
+ #modal [data-print-example] .pfHeading{padding:0 0 9pt;margin-bottom:12pt;border:0;border-bottom:1pt solid}
+ #modal [data-print-example] h2{font:700 24pt/1.07 Georgia,serif;letter-spacing:-.035em}
+ #modal [data-print-example] .pfExampleGrid{display:block}
+ #modal [data-print-example] .pfExampleRule{font-size:12pt;line-height:1.35;margin:0 0 12pt}
+ #modal [data-print-example] .pfPictureFrame{
+  width:min(100%,63vh);margin:auto;break-inside:avoid
+ }
+ #modal [data-print-example] .pfExampleNote{margin-top:14pt}
+ #modal [data-print-example] h3{font-size:17pt;line-height:1.12}
+ #modal [data-print-example] .pfExampleNote p{font-size:11.5pt;line-height:1.35;margin:6pt 0 12pt}
+ #modal [data-print-example] .pfExampleNote small:last-child{border-top:.7pt solid;padding-top:8pt;font-size:10pt}
+ #modal [data-print-example]:not([data-picture=ready]) .pfPictureFrame{display:none}
+ #modal [data-print-example]:not([data-picture=ready]) .pfImageAlt{display:block;font-size:11pt}
+}

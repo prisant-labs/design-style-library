@@ -135,6 +135,50 @@ def brief_flow(w):
     p.keyboard.press('Escape')
 
 
+def print_open_example():
+    address=base+'directory.html#view?set=guides&q=Albumen+Street+View&omit=FictionalOrchard'
+    for width in (390,1440):
+        p.set_viewport_size({'width':width,'height':780})
+        p.goto('about:blank')
+        p.goto(address)
+        entry=p.locator('button.lItemTitle[data-id=street]')
+        entry.press('Enter')
+        ready()
+        tap('pfJump','examples')
+        tap('pfExample','transfer')
+        chosen=p.locator('.pfExamples[data-active=transfer][data-picture=ready]')
+        chosen.wait_for()
+        image=chosen.locator('.pfExampleArt').element_handle()
+        before=p.evaluate('[modal.scrollTop,location.href,document.activeElement.dataset.id]')
+        p.evaluate("""()=>{
+          window.addEventListener('beforeprint',()=>{
+            window.printedExample=!!modal.querySelector('[data-print-example][data-active=transfer]')
+          },{once:true})
+        }""")
+        assert p.pdf(format='A4').startswith(b'%PDF')
+        p.wait_for_function("!modal.querySelector('[data-print-example]')")
+        p.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+        assert p.evaluate('printedExample')
+        assert image.evaluate("i=>i.isConnected&&i.naturalWidth>0")
+        after=p.evaluate('[modal.scrollTop,location.href,document.activeElement.dataset.id]')
+        assert before[1:]==after[1:] and abs(before[0]-after[0])<2,(width,before,after)
+        p.go_back()
+        p.wait_for_function("()=>!modal.open")
+        assert p.url==address and entry.evaluate("e=>document.activeElement===e")
+        # Media emulation hides the list without dispatching real print events.
+        # Check the selector separately from returning after a real PDF.
+        entry.press('Enter')
+        ready()
+        try:
+            p.emulate_media(media='print')
+            assert p.evaluate("!content.getClientRects().length")
+            p.go_back()
+            p.wait_for_function("()=>!modal.open")
+            assert p.evaluate('content.getClientRects().length>0')
+        finally:
+            p.emulate_media(media='screen')
+
+
 def first_picture():
     address=base+'directory.html#view?set=guides&q=Albumen+Street+View'
     for mode,width in [('scroll',320),('jump',390),('print',320),('fallback',320)]:
@@ -213,6 +257,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        print_open_example()
         first_picture()
         related_pictures()
         for w in (1440,390):

@@ -770,11 +770,33 @@ const profiles=(()=>{
    revealPreview(image)
   }
  }
- window.addEventListener('beforeprint',()=>{
+ // The paper width can cross the docking breakpoint. Keep the live artwork
+ // and restore the reader's scroll position after the print layout collapses.
+ let printView
+ window.addEventListener('beforeprint',event=>{
   if(!showing())return
   const first=$('.pfExampleArt',modal)
   if(first)first.loading='eager'
   loadPreviews(modal)
+  if(!event.isTrusted||!first)return
+  const example=$('.pfExamples',modal)
+  if(example){
+   const rect=$('.pfPictureFrame',example).getBoundingClientRect()
+   const visible=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,$('.pfBar',modal).getBoundingClientRect().bottom)
+   printView={example,top:modal.scrollTop}
+   example.toggleAttribute('data-print-example',visible>=Math.min(rect.height,innerHeight)*.45)
+  }
+ })
+ window.addEventListener('afterprint',()=>{
+  const view=printView
+  printView=null
+  if(!view)return
+  view.example.removeAttribute('data-print-example')
+  requestAnimationFrame(()=>{
+   if(!view.example.isConnected||!showing())return
+   modal.scrollTop=view.top
+   syncDock()
+  })
  })
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
@@ -1012,9 +1034,11 @@ const profiles=(()=>{
    section.focus({preventScroll:true})
   }
  }
- screen.addEventListener('change',()=>{
-  if(showing()&&canDock())layOut(item(key),embedded)
- })
+ function syncDock(){
+  if(printView||!showing()||!canDock()||matchMedia('print').matches)return
+  if(screen.matches!==!!$('.pfSize',modal))layOut(item(key),embedded)
+ }
+ screen.addEventListener('change',syncDock)
  window.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'&&split()&&!ev.defaultPrevented&&!$('#pictureSearch[open]'))hide()
  })
