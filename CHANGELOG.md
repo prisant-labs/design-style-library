@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Choose **Full page** for a guide in Explore, then go Back and Forward. The guide reopens at full width. Go Back again to return to the selected cover.
+
 - Find the handheld race timer in **Physical objects** and the skate night invitation in **Graphics**. The Synthwave example starts with a description. Choose when to reveal its repeating grid.
 
 - Choose **Physical objects** in the Discipline filter to see how a folding route card, marbled fan, zigzag sock and bound pattern index use folds, seams and edges. The fan, sock and index open with a description so you can choose when to see the pattern.
