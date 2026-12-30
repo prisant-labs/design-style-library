@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Six more designs fitted to objects
+
+- Browse [53 physical objects](directory.html#view?set=guides&Discipline=Physical+objects). The new examples show a longboard, a two-page spread, a bookmark, a round tag, a portfolio and a running patch.
+- Open [Pulled Paste Paper](index.html#style/pulled-paste/example-repair) and switch between Miss and Repair to see why the title moves away from the binding.
+
 ### Eight more ways to use graphics
 
 - Choose [Graphics](directory.html#view?set=guides&Discipline=Graphics) to see 49 examples. Look for a ticket, a book cover, a record sleeve, an assembly sequence, a bus board, two forecasts, a pier sign and a comparison of sign counts.

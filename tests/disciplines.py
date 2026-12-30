@@ -28,6 +28,7 @@ expected = {
         'victorian-conservatory', 'horror', 'saas',
     },
     'Physical objects': {
+        'spot-marbling', 'pulled-paste', 'dutch-gilt', 'shamsa', 'bookplate', 'mola',
         'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
         'gothic-chair', 'tubular-seating', 'bentwood-seating', 'marquetry', 'cloisonne',
         'leaded-lampshade', 'repousse-granulation', 'imari-porcelain', 'coral', 'lacquer',
@@ -49,7 +50,7 @@ cross_checks = (
     ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'stipple', 'rinpa'),
     ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'trestle', 'iso'),
     ('Physical objects', 'ornate', 'p', 'PDF', {
-        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet',
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet', 'shamsa',
     }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
@@ -59,12 +60,17 @@ cross_checks = (
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 129
+assert len(samples) == sum(map(len, expected.values())) == 135
 for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
     assert samples[key].get('example') == 'transfer'
 for key in ('night-rain', 'cyber'):
     assert samples[key].get('example') == 'repair'
 assert not {'postmodernism', 'wet-pavement'} & samples.keys()
+for key in ('spot-marbling', 'shamsa', 'bookplate', 'mola'):
+    assert samples[key].get('example') == 'transfer'
+assert samples['pulled-paste'].get('example') == 'repair'
+assert samples['dutch-gilt'].get('example') == 'variation'
+assert not {'nonpareil', 'illuminate'} & samples.keys()
 assert samples['iso'].get('example') == 'variation'
 assert samples['blue'].get('example') == 'anchor'
 assert samples['art-deco'].get('scene') == 'sconce'
