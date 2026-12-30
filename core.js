@@ -166,7 +166,20 @@ function guideSearch(text,filters={}){
  return {matches,related:related.sort(compare),corrections}
 }
 const rank=(text,filters)=>guideSearch(text,filters).matches
+// A complete museum number includes every digit and, for a part, its suffix.
+// Keep the group discoverable if this collection has parts but no parent record.
+const accessionKeys=new Map(works.map(w=>[w.accession.toLowerCase(),w.key]))
+function accessionMatch(text){
+ const number=text.trim().toLowerCase()
+ if(!/^\d{4}\.\d+(?:\.[a-z0-9]+)*$/.test(number))return null
+ const exact=accessionKeys.get(number)
+ if(exact)return g=>g.key===exact
+ const prefix=number+'.'
+ return g=>!!g.accession&&g.accession.toLowerCase().startsWith(prefix)
+}
 function queryCollection(arr,q){
+ const byNumber=arr!==dictionary&&accessionMatch(q)
+ if(byNumber)return arr.filter(byNumber)
  const s=fmt(q)
  if(!s)return arr
  if(arr===dictionary&&arr.length&&!blobs.has(arr[0].key))for(const v of arr)blobs.set(v.key,lexText(v))

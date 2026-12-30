@@ -33,6 +33,10 @@ Explore and Directory use the same guide search. Try **Ukiyo-e**, **teal** or **
 
 A spelling suggestion changes your search only when you choose it. Try **Art Decco**. A task like **furniture** can suggest Reading room even when no guide matches. **Search the index** carries the words into the design index.
 
+### Find a museum work by number
+
+Choose **Museum works** and enter the dotted accession number by itself. Try **1983.7** to find the spouted bowl, or **2012.121.b** to find the cover of a vegetable bowl. Include the final letter if the museum lists one. When this collection has parts but no separate record for the whole, the shared number lists its parts. Try **2022.150** for two examples.
+
 ### From search to the first result
 
 In Explore, Directory, Moodboard, Catalog and the design index, press **↓** in the search field to focus the first result. You can also press **Tab** and choose **Skip to results**. When a guide search has no matches, the shortcut leads to a spelling correction, project or illustrated term if available. **Search the index** keeps your words. Press **/** from a result to return to search.
