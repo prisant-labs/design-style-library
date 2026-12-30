@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Eight more ways to use graphics
+
+- Choose [Graphics](directory.html#view?set=guides&Discipline=Graphics) to see 49 examples. Look for a ticket, a book cover, a record sleeve, an assembly sequence, a bus board, two forecasts, a pier sign and a comparison of sign counts.
+- The [bus board](index.html#style/future-noir/example-transfer) and [forecasts](index.html#style/desert-ocean-worlds/example-transfer) now spell out the route, destination and station readings below the picture.
+
 ### Keep moving after closing a guide
 
 - Close a guide in Explore with Escape and press Tab or Shift+Tab right away. Focus stays on the control you reached when the browser finishes returning to the results.

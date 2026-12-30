@@ -223,6 +223,54 @@
       "example": "variation",
       "title": "Bounce diagram",
       "note": "Read from 01 to 09. The orange ball sits lowest at 05, so the numbers and the arc tell the same story."
+    },
+    {
+      "key": "gantry",
+      "example": "transfer",
+      "title": "Assembly sequence",
+      "note": "Read CUT, BEND and JOIN along the dark strip. Each verb sits below the part it describes."
+    },
+    {
+      "key": "precisionism",
+      "example": "transfer",
+      "title": "East Depot ticket",
+      "note": "East Depot follows the lower edge of the ticket. The sloping roof stays above the name."
+    },
+    {
+      "key": "chalk-profile",
+      "example": "transfer",
+      "title": "Aster book cover",
+      "note": "A line separates the portrait from the title. The dark letters of Aster stand out on plain blue paper."
+    },
+    {
+      "key": "future-noir",
+      "example": "transfer",
+      "title": "Late bus board",
+      "note": "Read across the amber row. Route 24 to Harbor Steps is here now. The other four rows recede."
+    },
+    {
+      "key": "desert-ocean-worlds",
+      "example": "transfer",
+      "title": "Station forecasts",
+      "note": "Read 46° at Ridge Station and 9° at Harbor Station. The temperatures sit in the same spot on both screens."
+    },
+    {
+      "key": "night-rain",
+      "example": "repair",
+      "title": "East Pier sign",
+      "note": "The rain stops at the dark strip. Read EAST PIER and follow the arrow to the right."
+    },
+    {
+      "key": "cyber",
+      "example": "repair",
+      "title": "Sign counts",
+      "note": "West has two signs and East has five. The yellow flag marks the one count above the usual range of two to three."
+    },
+    {
+      "key": "noir",
+      "example": "transfer",
+      "title": "Record sleeve",
+      "note": "SIDE B fills the space below the microphone. The tilted red stamp keeps 12 OCT separate from the side label."
     }
   ],
   "Interiors": [
