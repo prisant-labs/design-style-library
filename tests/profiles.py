@@ -161,6 +161,7 @@ def first_picture():
             p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
         p.locator('.pfExamples[data-active=anchor][data-picture=ready]').wait_for(state='attached')
         assert img.get_attribute('src')==url and img.get_attribute('data-preview-src') is None
+        assert img.get_attribute('loading')==('eager' if mode=='print' else 'lazy')
         assert img.evaluate('async i=>{await i.decode();return i.isConnected&&i.currentSrc===i.src&&i.naturalWidth>0}')
         p.go_back()
         p.wait_for_function("()=>!modal.open")

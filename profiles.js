@@ -275,10 +275,7 @@ const profiles=(()=>{
   if(!sample&&!retry&&previewWatch&&!matchMedia('print').matches){
    image.dataset.previewSrc=url
    previewWatch.observe(image)
-  }else{
-   image.loading='eager'
-   image.src=url
-  }
+  }else image.src=url
  }
  function retryPicture(){
   const box=$('.pfExamples',modal)
@@ -738,7 +735,8 @@ const profiles=(()=>{
  let previewWatch
  function revealPreview(image){
   if(!image.dataset.previewSrc)return
-  image.loading='eager'
+  // Explicit example choices retain native lazy loading.
+  if(!image.classList.contains('pfExampleArt'))image.loading='eager'
   image.src=image.dataset.previewSrc
   delete image.dataset.previewSrc
  }
@@ -772,7 +770,12 @@ const profiles=(()=>{
    revealPreview(image)
   }
  }
- window.addEventListener('beforeprint',()=>{if(showing())loadPreviews(modal)})
+ window.addEventListener('beforeprint',()=>{
+  if(!showing())return
+  const first=$('.pfExampleArt',modal)
+  if(first)first.loading='eager'
+  loadPreviews(modal)
+ })
  function layOut(g,extra,focus=false){
   const dock=hosted()&&!wide
   // Zoom can move a focused example outside the old dock before this redraw.
