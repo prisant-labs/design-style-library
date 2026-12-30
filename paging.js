@@ -217,8 +217,14 @@ const paging=(()=>{
   const list=peek.guide?$('#results,#libList'):peek.results||main?.end
   if(!list?.isConnected)return false
   if(history.state?.flowAt===peek.id){
+   // Escape closes the dialog before Back returns. A quick Tab may
+   // already have moved focus away from the card in that interval.
+   const next=document.activeElement
+   const moved=peek.returning&&peek.tabFrom&&next!==peek.tabFrom&&next!==document.body
    peek.returning=false
+   peek.tabFrom=null
    hide()
+   if(moved&&next.isConnected&&document.activeElement===next)return true
    align()
    if(peek.button?.isConnected)peek.button.focus({preventScroll:true})
    return true
@@ -229,6 +235,9 @@ const paging=(()=>{
   }
   return false
  }
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='Tab'&&!modal.open&&atRecord())peek.tabFrom=document.activeElement
+ },true)
  document.addEventListener('close',ev=>{
   if(ev.target.id==='pictureSearch'){
    if(!ev.target.open){stop(picture);picture=null}

@@ -7,6 +7,46 @@ work = 'cma-152490'
 term = 'aat-300053242'
 
 
+def quick_tab(browser, width, key, errors):
+    """The next key after Escape belongs to the results, even before Back finishes."""
+    p = browser.new_page(offline=True, reduced_motion='reduce', viewport={'width': width, 'height': 850})
+    try:
+        p.set_default_timeout(6000)
+        p.on('pageerror', lambda e: errors.append(str(e)))
+        p.on('request', lambda r: errors.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
+        p.goto(base + 'index.html#explore')
+        p.fill('#query', 'Risograph')
+        card = p.locator('.cover[data-id=riso]').first
+        card.press('Enter')
+        p.locator('dialog[open] .pinProfile>summary').press('Enter')
+        # Hold only the request. Release it through the original browser method.
+        p.evaluate("""() => {
+            const back = history.back.bind(history)
+            history.back = () => {
+                history.back = back
+                window.finishReturn = back
+            }
+        }""")
+        p.keyboard.press('Escape')
+        p.wait_for_function("() => !modal.open && !!window.finishReturn && !!history.state?.flowDetail")
+        p.keyboard.press(key)
+        assert card.evaluate("""el => {
+            window.nextResult = document.activeElement
+            return nextResult !== el && nextResult !== document.body
+        }""")
+        p.evaluate("() => window.finishReturn()")
+        p.wait_for_function("() => !!history.state?.flowAt")
+        assert p.evaluate("() => document.activeElement === window.nextResult"), (width, key)
+        assert p.input_value('#query') == 'Risograph'
+        p.go_forward()
+        p.locator('dialog[open] .pinProfile>summary').wait_for()
+        p.go_back()
+        p.wait_for_function("() => !modal.open && !!history.state?.flowAt")
+        assert card.evaluate('el => el === document.activeElement')
+    finally:
+        p.close()
+
+
 def results(browser, width, view, errors, grid=False, arrow=False):
     p = browser.new_page(offline=True, reduced_motion='reduce', viewport={'width': width, 'height': 850})
     p.set_default_timeout(6000)
@@ -77,6 +117,8 @@ if __name__ == '__main__':
         browser = pw.chromium.launch()
         try:
             for w in (390, 1366):
+                for key in ('Tab', 'Shift+Tab'):
+                    quick_tab(browser, w, key, failures)
                 if w == 390:
                     results(browser, w, 'catalog', failures, arrow=True)
                 results(browser, w, 'index', failures, grid=True)

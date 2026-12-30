@@ -34,7 +34,15 @@ def open_example(page, key, folder):
     url = base + 'index.html#style/' + key + '/example-repair'
     page.goto('about:blank')
     page.goto(url)
-    page.locator('.pfExampleArt').evaluate('img=>img.decode()')
+    # The empty example image is replaced when the guide notes arrive.
+    image = page.locator(f'.pfExamples[data-active=repair] .pfExampleArt[src="assets/examples/{key}/repair.webp"]')
+    image.scroll_into_view_if_needed()
+    assert image.evaluate("""async img => {
+        await img.decode()
+        return img.isConnected && img.naturalWidth > 0 && img.naturalHeight > 0
+            && img.currentSrc === img.src
+    }""")
+    page.locator('.pfExamples[data-active=repair][data-picture=ready]').wait_for()
     control = page.locator('[data-act=pfStudy][data-id=worked]')
     control.press('Enter')
     assert control.get_attribute('aria-pressed') == 'true'
