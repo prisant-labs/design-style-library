@@ -337,6 +337,12 @@
       "example": "transfer",
       "title": "Low Water cover",
       "note": "The heron’s beak crosses a sliver of bright sky. Its legs almost disappear in the water."
+    },
+    {
+      "key": "synthwave",
+      "example": "transfer",
+      "title": "Skate night invitation",
+      "note": "The word Roll crosses the sunset. A solid strip above the wheels keeps the event time clear of the grid."
     }
   ],
   "Interiors": [
@@ -786,6 +792,12 @@
       "example": "transfer",
       "title": "Bound pattern index",
       "note": "Two brass fittings sit on the dark spine. The teal pattern and the Index label stay to its right."
+    },
+    {
+      "key": "soft",
+      "example": "transfer",
+      "title": "Handheld race timer",
+      "note": "One rounded case holds the display and two controls. Lap and Pause line up just below the digits."
     }
   ],
   "Painting": [

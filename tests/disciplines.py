@@ -11,7 +11,7 @@ base = sys.argv[1] if hosted else root.as_uri() + '/'
 groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
 expected = {
     'Graphics': {
-        'min', 'ency', 'symbolist',
+        'min', 'ency', 'symbolist', 'synthwave',
         'street', 'constructivism', 'stipple', 'aquatint', 'acanthus-cut', 'crow', 'pixel-art', 'mezzotint',
         'gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds',
         'night-rain', 'cyber', 'noir',
@@ -30,7 +30,7 @@ expected = {
         'victorian-conservatory', 'horror', 'saas',
     },
     'Physical objects': {
-        'trestle', 'nonpareil', 'chevron', 'tile',
+        'trestle', 'nonpareil', 'chevron', 'tile', 'soft',
         'lace', 'type', 'moon-window', 'photomontage',
         'spot-marbling', 'pulled-paste', 'dutch-gilt', 'shamsa', 'bookplate', 'mola',
         'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
@@ -64,7 +64,7 @@ cross_checks = (
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 154
+assert len(samples) == sum(map(len, expected.values())) == 156
 for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
     assert samples[key].get('example') == 'transfer'
 for key in ('night-rain', 'cyber'):
@@ -79,7 +79,7 @@ assert samples['pulled-paste'].get('example') == 'repair'
 assert samples['dutch-gilt'].get('example') == 'variation'
 for key in ('nonpareil', 'chevron'):
     assert samples[key]['example'] == 'variation'
-for key in ('tile', 'trestle'):
+for key in ('tile', 'trestle', 'synthwave', 'soft'):
     assert samples[key]['example'] == 'transfer'
 assert not {'lotto', 'illuminate'} & samples.keys()
 assert samples['iso'].get('example') == 'variation'
@@ -144,7 +144,7 @@ def verify_evidence(key):
             assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == 'original'
     p.locator(selector).first.evaluate('el=>el.decode()')
     assert p.evaluate('current') == key
-    if key in ('op-art', 'lace', 'nonpareil', 'chevron', 'tile'):
+    if key in ('op-art', 'lace', 'nonpareil', 'chevron', 'tile', 'synthwave'):
         assert not p.locator(selector).is_visible()
         assert p.locator('.pfPatternAlt').inner_text().strip()
         reveal = p.locator('.pfOptical [data-act=pfPattern]')
@@ -196,7 +196,7 @@ def verify_link_set(discipline):
         assert 'Pattern hidden' in ticket.inner_text()
         assert 'Read description' in ticket.inner_text()
     # Both image cards and compact Catalog rows must keep the description-first choice.
-    guarded = {'Graphics': ['op-art', 'psychedelic-posters'],
+    guarded = {'Graphics': ['op-art', 'psychedelic-posters', 'synthwave'],
                'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste', 'lace',
                                     'nonpareil', 'chevron', 'tile']}
     for ident in guarded.get(discipline, []):
@@ -270,11 +270,12 @@ def run():
     assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length') == p.evaluate('guides.length') - len(samples)
     for *_, withheld, _ in cross_checks:
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
-    for withheld in ('lotto', 'synthwave', 'vaporwave', 'desktop-patterns'):
+    for withheld in ('lotto', 'max', 'tone-scale', 'vaporwave', 'desktop-patterns'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
     # The thistle packet still fits quiet PDFs. Its illustrated use is Graphics.
     assert p.evaluate("searchFields(item('stipple')).Discipline") == ['Graphics']
-    for key in ('prairie', 'art-deco', 'trestle', 'nonpareil', 'chevron', 'tile'):
+    assert p.evaluate("searchFields(item('synthwave')).Discipline") == ['Graphics']
+    for key in ('prairie', 'art-deco', 'trestle', 'nonpareil', 'chevron', 'tile', 'soft'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline", key) == ['Physical objects']
     assert p.evaluate("!('Discipline' in searchFields(works[0]))")
     p.locator('button[data-act=filters]').press('Enter')
@@ -291,6 +292,10 @@ def run():
     all_pages('Physical objects')
     inspect_and_return('trestle')
     inspect_and_return('nonpareil')
+    inspect_and_return('soft')
+    filter_grid('Discipline', 'Graphics')
+    all_pages('Graphics')
+    inspect_and_return('synthwave')
     filter_grid('Discipline', 'Interiors')
     inspect_and_return('bauhaus')
     filter_grid('Mood', 'quiet')
