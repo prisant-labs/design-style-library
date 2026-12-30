@@ -7655,5 +7655,79 @@
         "alt": "The same gold key dominates the sky over the path and doorway. The title THE LOCK stays in place."
       }
     ]
+  },
+  "future-noir": {
+    "rule": "Put weather between the viewer and the light. Rain, steam and haze soften each glow, thin out the distance and leave people as dark shapes with one bright edge.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A counter in the rain",
+        "caption": "The warm box in the middle is the only dry place. Water runs off the roof in front of it, steam rises behind the bowls and the city beyond is a grid of small lights. Three backs and one empty stool invite you in.",
+        "alt": "Three people in coats sit at a glowing noodle counter in heavy rain. A teal Rooms sign and a red Baths sign blur on either side against tower windows."
+      },
+      {
+        "key": "variation",
+        "title": "The room above the street",
+        "caption": "This is the film noir half of the style. A passing light throws the blind across the wall in stripes. The city is only visible in slices, and the desk lamp is the one steady thing in the room.",
+        "alt": "Someone sits with their back to us, facing a window with a slatted blind. Rainy towers and a small coral flower screen glow outside. Striped light crosses the wall."
+      },
+      {
+        "key": "transfer",
+        "title": "Late buses, read through the wet",
+        "caption": "On a screen, keep the weather in the background and put the words on a dark panel. The bus that is here now gets the amber. The other four stay calm, and the street outside keeps the mood.",
+        "alt": "A dark board titled Late buses lists five routes. Bus 24 to Harbor Steps reads Here now in amber. Behind it, a rainy street and a giant flower screen are out of focus."
+      },
+      {
+        "key": "miss",
+        "title": "No weather at all",
+        "caption": "Everything is sharp. The colors are pure, the edges are clean and the far towers are as dark as the near ones. It could work for Cyberpunk. Here the street has lost its depth and its mood.",
+        "alt": "A street of tall buildings under a flat navy sky. Crisp cyan, pink and yellow signs read Rooms, Noodles, Baths and Bar. A person with an umbrella stands on a ledge."
+      },
+      {
+        "key": "repair",
+        "title": "Put the weather back",
+        "caption": "The buildings, the signs and the person have not moved. Haze now fades the distance, the colors settle into teal, amber and red, and each sign glows into the rain. The road shines because there is water on it.",
+        "alt": "The same street and signs in heavy rain. Halos surround each sign, the far towers fade into amber smog and red and white traffic lights streak on the wet road."
+      }
+    ]
+  },
+  "desert-ocean-worlds": {
+    "rule": "Keep the great shape, the horizon and the tiny people the same. Change the light, the edges and the surface to say which world this is.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional design studies.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Walk in the shade",
+        "caption": "This is the desert world. Five people keep to the dark side of a passage while the far wall burns cream. Run a finger along the edge of the shadow. It is as sharp as the stone.",
+        "alt": "Five small figures walk through a passage between two huge leaning walls. The left wall and floor are in rust shadow and the right wall is in bright sun."
+      },
+      {
+        "key": "variation",
+        "title": "The same walls by the sea",
+        "caption": "This is the ocean world. The walls, the slots and the five people have not moved. Rain, wet paving and four small lamps do all the work. Look for the shadow edge and you will find a reflection.",
+        "alt": "The same passage in gray rain. Both walls are slate with moss at the foot, small lamps glow and the wet floor reflects the pale sky over the sea."
+      },
+      {
+        "key": "transfer",
+        "title": "Two forecasts, one layout",
+        "caption": "Every item keeps its place on both phones. The color, the edges and the mist tell you where you are before you read the name. Check the three facts at the bottom. They change with the climate too.",
+        "alt": "Two phones show the same blocky building. Ridge Station reads 46 degrees in cream and rust. Harbor Station reads 9 degrees in misty gray and blue."
+      },
+      {
+        "key": "miss",
+        "title": "A door for a giant",
+        "caption": "The hall should feel immense. The doorway is more than ten times as tall as the visitors, and your eye takes it for an ordinary door. The whole room shrinks to fit it.",
+        "alt": "Two tiny people stand in a patch of light in a stone hall. A dark doorway fills much of the back wall behind them."
+      },
+      {
+        "key": "repair",
+        "title": "A door for a person",
+        "caption": "Only the doorway has changed. It is now a little taller than the visitors, and the blank wall climbs far above it. The light from the well has a long way to fall.",
+        "alt": "The same stone hall and two people. The doorway is now barely taller than they are, at the foot of a high blank wall under a bright ceiling well."
+      }
+    ]
   }
 }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Two looks inspired by films
+
+- Open [Future Noir](index.html#style/future-noir) for a crowded street in the rain, inspired by Blade Runner. Signs blur into halos, towers fade into smog and wet ground repeats every color. Compare it with sharper Cyberpunk in **Look twice**, then switch between **Miss** and **Repair** to take the weather away and put it back.
+- Open [Desert and Ocean Worlds](index.html#style/desert-ocean-worlds) for one huge wall in two climates, inspired by Denis Villeneuve's Dune films. Swap hard desert sun for ocean mist in **Open layers** and see what stays the same.
+- Searching for Blade Runner, Dune, Arrakis or Caladan finds them. Each guide has an editable drawing, five examples and links to interviews with the people who designed and shot the films. The artwork is original.
+
 ### See the whole library
 
 - Open **Library overview** in the footer to browse every style family, inspect a five-picture lesson, see the museum collection and open individual tools and projects. The overview works offline and without JavaScript.

@@ -3520,5 +3520,169 @@
         "note": "The museum describes small spheres on top of gold domes in this eleventh- or twelfth-century earring, which it tentatively attributes to Iran. The tiny lights in the drawing illustrate the scale of individual grains."
       }
     ]
+  },
+  {
+    "key": "future-noir",
+    "name": "Future Noir",
+    "family": "Past & future",
+    "layout": "stage",
+    "font": "block",
+    "era": "Speculative",
+    "density": 2,
+    "moods": [
+      "dark",
+      "cinematic",
+      "atmospheric"
+    ],
+    "materials": [
+      "film",
+      "light",
+      "water"
+    ],
+    "aliases": [
+      "Blade Runner",
+      "Blade Runner 2049",
+      "tech noir",
+      "neo-noir science fiction",
+      "rainy city night"
+    ],
+    "palette": [
+      "#0a1218",
+      "#dfe8de",
+      "#f0923a",
+      "#2f8f95"
+    ],
+    "best": [
+      "w",
+      "d"
+    ],
+    "turn": "cyber",
+    "rule": "Fill the air before you add the lights. Put rain, steam and haze between the viewer and every sign, so the signs bloom, the far towers fade and the wet ground carries the color down to the crowd.",
+    "materialNote": "Night is blue-black here, never pure black. Teal gathers high up and amber gathers near the street, with one red and one coral light between them. Each sign has a soft halo, a duller face and a broken reflection. Grain and rain cover all of it.",
+    "type": "Set signs and headings in a condensed face, upright and slightly dimmed, as if the tubes are old. Use a plain sans for details in sentence case. Give one row the amber light. Skip the glitch effects and code labels that suit Cyberpunk.",
+    "exercise": "In Open layers, isolate Stacked city and find where the towers disappear. Add Signs in haze and count the colors. There are only four. Add the rain last, then blur one sign in your own design until it looks wet and still reads.",
+    "caution": "Haze eats contrast, so keep small type on a dark panel in front of the weather. Too many pure colors at full strength turn this into Cyberpunk. Borrow the films’ light, rain and scale, never their stills, titles, characters, buildings or vehicles.",
+    "variants": "A drowned neon street, after the 1982 film / one orange dust haze over huge plain forms, after the 2017 sequel",
+    "layers": [
+      [
+        "Stacked city",
+        "Walls close in on both sides, hung with pipes, boxes and balconies. The street face is dark. Look down the gap to find a tower so large that its top never appears."
+      ],
+      [
+        "Signs in haze",
+        "A flower as tall as a building glows through scan lines. The signs beside it are red, teal and amber, and every one has a halo. Follow each color down to its broken stripe on the ground."
+      ],
+      [
+        "Street in the rain",
+        "Umbrellas and coats turn black against the light. Only a thin warm or cool edge separates each person from the dark. The largest shapes are cut off by the frame."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "American Cinematographer · Blade Runner: Cronenweth’s Photography, 1982",
+        "url": "https://theasc.com/article/blade-runner-cronenweths-photography/",
+        "note": "Jordan Cronenweth lists contrast, backlight, smoke and rain as the tools behind the film’s mood. He lit the street largely with dozens of neon signs and explains that a shaft of light needs smoke to show. Forma’s street, signs and flower are invented."
+      },
+      {
+        "name": "American Cinematographer · Discussing the Set Design of Blade Runner, 1982",
+        "url": "https://theasc.com/article/blade-runner-set-design/",
+        "note": "Syd Mead describes laying pipes, ductwork and signs over photographs of an existing street set, and the crowded density Ridley Scott wanted at ground level. The walls in the drawing are cluttered in the same order, on different buildings."
+      },
+      {
+        "name": "M+ Magazine · How Blade Runner Cyberpunk-ed Hong Kong, 2019",
+        "url": "https://www.mplus.org.hk/en/magazine/how-blade-runner-cyberpunk-ed-hong-kong/",
+        "note": "Hugh Davies connects the film’s look with vertical buildings, cluttered neon and wet streets that reflect it. The article also shows how closely this film and later cyberpunk are related. The signs here use plain English words and copy no real sign."
+      },
+      {
+        "name": "BFI · Blade Runner, anatomy of a classic",
+        "url": "https://www.bfi.org.uk/features/blade-runner-anatomy-classic",
+        "note": "Stephen Dalton describes constant rain and endless night, crowded street markets, billboard-sized screens and the strong contrast of older film noir. The room in the five examples picks up that last thread."
+      },
+      {
+        "name": "American Cinematographer · Uncanny Valley: Blade Runner 2049",
+        "url": "https://theasc.com/article/uncanny-valley-blade-runner-2049/",
+        "note": "For the 2017 sequel, Roger Deakins describes smog, rain and snow in Los Angeles, and a custom filter that turned the Las Vegas scenes a single overall red. Use it as the source for the second variation."
+      }
+    ]
+  },
+  {
+    "key": "desert-ocean-worlds",
+    "name": "Desert and Ocean Worlds",
+    "family": "Imagined worlds",
+    "layout": "panorama",
+    "font": "serif",
+    "era": "Speculative",
+    "density": 1,
+    "moods": [
+      "spatial",
+      "dramatic",
+      "atmospheric"
+    ],
+    "materials": [
+      "stone",
+      "sand",
+      "water"
+    ],
+    "aliases": [
+      "Dune",
+      "Arrakis",
+      "Caladan",
+      "Denis Villeneuve’s Dune",
+      "desert planet",
+      "monumental science fiction"
+    ],
+    "palette": [
+      "#ede0c8",
+      "#22282b",
+      "#b5652f",
+      "#5d7c80"
+    ],
+    "best": [
+      "w",
+      "m"
+    ],
+    "turn": "concrete",
+    "rule": "Draw one enormous plain shape and keep it, with its horizon, in every scene. Change only the climate. Desert gets hard sun, bleached sky and sharp shadow. Ocean gets mist, wet stone and soft edges. Put a tiny person in both.",
+    "materialNote": "The same blocks stand on both sides of the line. In the desert each block splits into cream and rust with no tone between them. By the sea the two faces nearly match, and the lower courses fade into mist. Leave blue out of the desert sky.",
+    "type": "Set a short title or a single number in a large, light serif with a lot of empty space around it. Use a small plain sans for facts. Keep both in the same position when the world changes.",
+    "exercise": "In Open layers, isolate Shared mass and trace its outline across the center line. Add Desert light, then swap it for Ocean weather. Write down three things that changed and one that did not. Repeat with a card or a screen of your own.",
+    "caution": "Large windows, railings and furniture shrink the building at once. Leave the walls almost blank and check the size against a person. Take the films’ sense of scale and climate, and leave their ships, creatures, costumes, crests and lettering alone.",
+    "variants": "Arrakis: cream and rust under a white sky / Caladan: slate, mist and dark conifers with one warm lamp",
+    "layers": [
+      [
+        "Shared mass",
+        "Six leaning blocks rise toward the center line and step down past it. The outline and the horizon carry straight across. Only two narrow doors give the size away."
+      ],
+      [
+        "Desert light",
+        "Each block breaks into a cream face and a rust one. Follow the shadow along the sand to the dune, then find four people on the ridge."
+      ],
+      [
+        "Ocean weather",
+        "Mist hides the foot of the wall and rain streaks the stone. One lit doorway stretches into a broken line on the water."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "British Cinematographer · Greig Fraser ASC ACS, Dune",
+        "url": "https://britishcinematographer.co.uk/greig-fraser-asc-acs-dune/",
+        "note": "Greig Fraser calls Caladan a rainy, lush planet. Colorist David Cole describes it as cool, with oceans, clouds, rain and fog. On Arrakis he held back the blue in the sky to stress the lack of water. Forma’s two climates follow that contrast."
+      },
+      {
+        "name": "Pushing Pixels · Production design of Dune, interview with Patrice Vermette",
+        "url": "https://www.pushing-pixels.org/2024/04/10/production-design-of-dune-interview-with-patrice-vermette.html",
+        "note": "Production designer Patrice Vermette explains thick stone blocks, angled walls that let the wind pass over, and light wells that bring in light without direct sun. For Caladan he names gray skies, yellow leaves and green pines. The building here is Forma’s own."
+      },
+      {
+        "name": "Dezeen · Patrice Vermette on designing Dune, 2024",
+        "url": "https://www.dezeen.com/2024/03/19/dune-part-two-production-design-patrice-vermette-interview/",
+        "note": "Vermette describes working from the position of an architect who has to answer wind and heat. The article connects the city’s heavy look with Brutalism and with Carlo Scarpa’s Brion Tomb. Compare the Brutalism guide."
+      },
+      {
+        "name": "American Cinematographer · Dune: Part One, Fear Is the Mind Killer",
+        "url": "https://theasc.com/articles/dune-fear-is-the-mind-killer",
+        "note": "The article describes skies meant to look hot and hazy without blue in them, and fortress-like interiors lit by sunlight bounced through wells. The hall in the five examples uses an invented opening to test the same idea."
+      }
+    ]
   }
 ]

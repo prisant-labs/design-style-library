@@ -45,6 +45,9 @@ with sync_playwright() as pw:
                 assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
                 p.keyboard.press('Escape')
                 modal.wait_for(state='hidden')
+                # Escape also steps Back, just after the record closes. Opening an
+                # address before that lands would close the guide it opens.
+                p.wait_for_function("()=>!modal.open && !history.state?.flowDetail")
             for key,field in reviewed.items():
                 p.goto(address+'#style/'+key)
                 p.locator('.pfIntro h1').wait_for()
