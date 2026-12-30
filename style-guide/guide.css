@@ -3,6 +3,24 @@
 .dsl .opening{padding-block:var(--ds-space-block);display:grid;gap:2rem}
 .dsl .opening .ds-title{font-size:clamp(2.5rem,6.8vw,6rem);line-height:1;letter-spacing:-.065em}
 .dsl .opening .ds-lead{max-width:50ch}
+.dsl .opening .rail{grid-template-columns:minmax(0,1fr) auto;gap:1.5rem}
+.dsl .opening .rail .ds-row{max-width:100%}
+.dsl .contents{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem}
+.dsl .contents a,.dsl .spec .ds-link{display:inline-flex;align-items:center;min-height:2.75rem}
+.dsl .contents a{font-size:var(--ds-type-ui);font-weight:600}
+.dsl .comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.dsl .variant{display:grid;align-content:start;gap:1rem;background:var(--ds-color-surface);padding:clamp(.875rem,2vw,1.5rem);border:1px solid var(--ds-color-line);border-radius:.75rem}
+.dsl .wordmark,.dsl .sample-control,.dsl .sample-filters{display:flex;gap:.5rem;align-items:center}
+.dsl .wordmark{font-weight:700;font-size:1.25rem;letter-spacing:-.04em}
+.dsl .wordmark img{width:1.6rem;height:1.6rem}
+.dsl .sample-control,.dsl .sample-filters{font-size:.9rem;flex-wrap:wrap}
+.dsl .sample-control{justify-content:space-between;padding:.625rem .875rem;border:1px solid #dfded8;border-radius:10px}
+.dsl .sample-filters span{padding:.625rem .7rem;border:1px solid var(--ds-color-edge);border-radius:2rem}
+.dsl .sample-filters span:first-child{border-color:var(--ds-color-link);background:var(--ds-color-tint)}
+.dsl details .dependencies{margin-block:.875rem;overflow-wrap:anywhere}
+.dsl details .dependencies + .ds-row{margin-bottom:.875rem}
+.dsl details pre{margin-bottom:1rem}
+@media(max-width:62rem){.dsl .opening .rail{grid-template-columns:minmax(0,1fr)}}
 .dsl .spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.25rem,1vw,1rem)}
 .dsl .spread a{display:grid;gap:.5rem;text-decoration:none;color:inherit}
 .dsl .spread img{width:100%;height:auto;border-radius:6px}
@@ -56,6 +74,9 @@
  .dsl .ds-panel{padding:1rem}
 }
 @media(max-width:24rem){
+ .dsl .opening .rail .ds-btn{width:100%}
+ .dsl .contents{column-gap:.75rem}
+ .dsl .contents a{font-size:.875rem}
  .dsl .spread .meta{display:none}
  .dsl .ds-nav .ds-tab{font-size:.875rem}
 }

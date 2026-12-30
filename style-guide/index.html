@@ -1,24 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product style guide · Design Style Library</title>
-<meta name="description" content="Explore the design of Design Style Library. Try 14 interactive patterns, six example screens and a downloadable starter kit.">
+<title>Interface guide &amp; starter kit · Design Style Library</title>
+<meta name="description" content="Compare the library with its reusable interface kit. Try 14 patterns, explore six demo screens and download a ready-to-edit HTML page.">
 <link rel="canonical" href="https://projects.prisantlabs.com/design-style-library/style-guide/">
 <link rel="icon" href="kit/mark.svg"><link rel="stylesheet" href="kit/controls.css"><link rel="stylesheet" href="guide.css"></head>
 <body class="dsl" id="top"><a class="ds-skip ds-btn ds-primary" href="#main">Skip to content</a>
 <div class="ds-page">
 <header class="ds-head"><a class="ds-brand" href="../index.html"><img alt="" src="kit/mark.svg">Design Style Library</a>
-<nav class="ds-nav" aria-label="Product guide"><a class="ds-tab" href="index.html" aria-current="page">Guide</a><a class="ds-tab" href="components.html">Components</a><a class="ds-tab" href="screens.html#browse">Screens</a></nav></header>
+<nav class="ds-nav" aria-label="Interface guide"><a class="ds-tab" href="index.html" aria-current="page">Guide</a><a class="ds-tab" href="components.html">Components</a><a class="ds-tab" href="screens.html#browse">Screens</a></nav></header>
 <main tabindex="-1" id="main">
 <section class="opening">
-<div class="ds-stack"><p class="ds-tag">Interface design</p><h1 class="ds-title">Product style guide</h1></div>
-<div class="rail"><p class="ds-lead">See how the library uses color, type and controls. Try 14 patterns in six connected screens, then copy the code for your own project.</p>
-<div class="ds-row"><a class="ds-btn ds-primary" href="components.html">Browse components</a><a class="ds-btn" href="screens.html#browse">Try the screens</a></div></div>
+<div class="ds-stack"><h1 class="ds-title">Interface guide &amp; starter kit</h1></div>
+<div class="rail"><p class="ds-lead">Build an interface inspired by Design Style Library. Try 14 reusable patterns, explore six demo screens or start with a blank HTML page.</p>
+<div class="ds-row"><a class="ds-btn ds-primary" href="components.html">Browse components</a><a class="ds-btn" download href="starter.zip">Download starter ZIP</a></div></div>
 <div class="spread"><a class="ds-focus" href="screens.html#guide/break"><img class="ds-art" width="900" height="600" src="art/break.svg" alt="Black jetty and stepped rocks against a large red sun."><span class="meta">Breakwater</span></a><a class="ds-focus" href="screens.html#guide/sound"><img class="ds-art" width="900" height="600" src="art/sound.svg" alt="Amber moon above a midnight inlet drawn in fine contour lines."><span class="meta">Night sound</span></a><a class="ds-focus" href="screens.html#guide/palm"><img class="ds-art" width="900" height="600" src="art/palm.svg" alt="An orange sun and overlapping waves in plum, pink and gold."><span class="meta">Low tide</span></a></div>
-<nav aria-label="In this guide" class="ds-row"><a class="ds-btn" href="#foundations">Foundations</a><a class="ds-btn" href="#patterns">Patterns</a><a class="ds-btn" href="#screens">Screen examples</a><a class="ds-btn" href="#start">Use the kit</a><a class="ds-btn" download href="starter.zip">Download starter ZIP</a></nav>
+<nav aria-label="In this guide" class="contents">
+<a class="ds-link" href="#foundations">Foundations</a>
+<a class="ds-link" href="#screens">Demo screens</a>
+<a class="ds-link" href="#start">Use the kit</a>
+</nav>
 </section>
 <section id="foundations" class="sheet">
 <div class="flow"><span class="ds-tag">Visual language</span>
 <h2 class="ds-section">Foundations</h2></div>
+<section class="rule" id="library">
+<div class="ds-stack">
+<h3 class="ds-sub">In the library today</h3>
+<p class="ds-note">The library and this kit share the orange burst, DM Sans, warm paper and dark ink. The guidelines below describe the kit. Its controls are examples you can adapt.</p>
+</div>
+<div class="ds-stack">
+<div class="comparison">
+<div class="variant">
+<p class="ds-tag">Library · Explore</p>
+<div class="wordmark"><img src="kit/mark.svg" alt="">Forma</div>
+<div class="sample-control" aria-hidden="true"><span>Any mood</span><span>⌄</span></div>
+<p class="ds-copy">Explore uses dropdowns on desktop and a Filters button on phones. A light border separates each field from its neighbors.</p>
+</div>
+<div class="variant">
+<p class="ds-tag">Kit · Coastal prints</p>
+<div class="wordmark"><img src="kit/mark.svg" alt="">Coastal prints demo</div>
+<div class="sample-filters" aria-hidden="true"><span>✓ All</span><span>Graphic</span><span>Line</span></div>
+<p class="ds-copy">Three visible choices suit a small print set. The kit gives inputs a darker edge and marks the active choice with a check.</p>
+</div>
+</div>
+<p class="ds-copy"><b>Search</b> · The library accepts a picture or words. The demo filters six prints as you type. Try “moon”.</p>
+<p class="ds-copy"><b>Phone layout</b> · Explore fits two cards across and uses a bookmark icon. The demo uses one column to keep Save and Compare visible.</p>
+<p class="ds-copy"><b>Dialogs</b> · Opening a style in Explore brings up its guide. The demo gives each print a page and uses a dialog to preview a palette before applying it.</p>
+<div class="ds-row"><a class="ds-link" href="screens.html#browse">Try the print gallery</a><a class="ds-link" href="components.html#filters">Inspect the filter code</a></div>
+</div></section>
 <section class="rule">
 <div class="ds-stack">
 <h3 class="ds-sub">Color & contrast</h3><p class="ds-note">Use ink on warm paper. A white surface brings an active task forward. Reserve the orange burst for recognition.</p></div>
@@ -37,13 +66,14 @@
 <h3 class="ds-sub">Spacing & layout</h3><p class="ds-note">A four-pixel base separates related controls from larger changes of task. Use the space names in the token file. Values shown at 16 px.</p></div>
 <div class="ds-stack"><div class="scale"><span class="meta"><i class="unit" style="width:0.25rem;height:0.25rem"></i>xs · 4</span><span class="meta"><i class="unit" style="width:0.5rem;height:0.5rem"></i>sm · 8</span><span class="meta"><i class="unit" style="width:0.75rem;height:0.75rem"></i>md · 12</span><span class="meta"><i class="unit" style="width:1rem;height:1rem"></i>lg · 16</span><span class="meta"><i class="unit" style="width:1.5rem;height:1.5rem"></i>xl · 24</span><span class="meta"><i class="unit" style="width:2rem;height:2rem"></i>xxl · 32</span></div>
 <p class="ds-copy">Use 8–12 px inside a group, 16 px between actions and 24–32 px between panels. Give sections 40–80 px. Cap the page at 1280 px with fluid 16–64 px gutters.</p>
-<p class="ds-copy">Let 17 rem cards wrap automatically. Collapse split inspection at 60 rem. At 39 rem, prefer one card with visible actions. Keep the same reading order at every width.</p></div></section>
+<p class="ds-copy">Let 17 rem cards wrap automatically. Collapse split inspection at 60 rem. For cards with two actions, use one column at 39 rem and below. Keep the same reading order at every width.</p></div></section>
 <section class="rule">
 <div class="ds-stack">
 <h3 class="ds-sub">Edges & icons</h3><p class="ds-note">Use a quiet 1 px rule for structure, a stronger edge for input and a 10 px corner on controls. Reserve full rounding for filter choices.</p></div>
 <div class="ds-stack"><div class="marks"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7v14H3ZM14 5h7v14h-7Z"/></svg><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></div>
 <p class="ds-copy">Draw on a 24-unit square with round ends and a 1.8-unit stroke. Render at 20 px inside a target at least 44 px high. Pair unfamiliar symbols with visible words and hide decorative SVGs from speech.</p>
 <details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>.</p>
 <div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-icon">Copy code</button><span class="ds-status" role="status"></span></div>
     <pre class="ds-focus" tabindex="0" id="code-icon">&lt;svg class=&quot;ds-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 3h14v18l-7-5-7 5Z&quot;/&gt;&lt;/svg&gt;</pre></details></div></section>
 <section class="rule">
@@ -93,22 +123,27 @@
 <div class="rule" style="border:0;padding:0">
 <div class="ds-stack"><p class="ds-tag">Build</p>
 <h2 class="ds-section">Take one pattern</h2></div>
-<div class="ds-stack"><p class="ds-lead">Extract the <a class="ds-link" download href="starter.zip">starter ZIP</a> and open <code>index.html</code>. Keep the <a class="ds-link" href="kit/controls.css">stylesheet</a>, <a class="ds-link" href="kit/controls.js">script</a>, mark and licensed type folder together under <code>kit/</code>. Open Field notes to see a short example with a route picker and a packing list.</p>
-<p class="ds-copy">Save the HTML below beside <code>kit/</code> and <code>art/</code>. Paste a pattern inside the main region, keep its IDs unique and open the file in a browser.</p>
+<div class="ds-stack"><p class="ds-lead">Extract the <a class="ds-link" download href="starter.zip">starter ZIP</a> and open <code>index.html</code>. Duplicate <a class="ds-link" href="blank.html">blank.html</a> beside the <code>kit/</code> and <code>art/</code> folders. The page already loads the <a class="ds-link" href="kit/controls.css">stylesheet</a> and <a class="ds-link" href="kit/controls.js">script</a>.</p>
+<p class="ds-copy">Copy a <a class="ds-link" href="components.html#dialog">pattern</a>. In a text editor, replace the placeholder comment with its code. Save and open your page in a browser. Keep IDs unique when combining patterns. The <a class="ds-link" href="README.txt">README</a> walks through the dialog example.</p>
 <details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>.</p>
 <div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-setup">Copy code</button><span class="ds-status" role="status"></span></div>
     <pre class="ds-focus" tabindex="0" id="code-setup">&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
-&lt;title&gt;Print collection&lt;/title&gt;
+&lt;title&gt;My collection&lt;/title&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;kit/controls.css&quot;&gt;
+&lt;/head&gt;
 &lt;body class=&quot;dsl&quot;&gt;
 &lt;script src=&quot;kit/controls.js&quot;&gt;&lt;/script&gt;
-&lt;main class=&quot;ds-page ds-stack&quot;&gt;
+&lt;main class=&quot;ds-page ds-stack&quot; style=&quot;padding-block:2rem&quot;&gt;
+  &lt;h1 class=&quot;ds-section&quot;&gt;My collection&lt;/h1&gt;
   &lt;!-- Paste one example here. --&gt;
 &lt;/main&gt;
-&lt;/body&gt;&lt;/html&gt;</pre></details>
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
 <div class="ds-row"><a class="ds-btn" href="consumer.html">Open Field notes</a><a class="ds-link" href="index.html#credits">Credits and licenses</a></div></div></div></section>
 <section class="sheet" id="credits">
 <div class="flow"><span class="ds-tag">Reuse</span>
@@ -120,6 +155,6 @@
 </div>
 </section>
 </main>
-<footer class="ds-bar end"><span class="meta">Design Style Library / Product style guide</span>
+<footer class="ds-bar end"><span class="meta">Design Style Library / Interface guide &amp; starter kit</span>
 <div class="ds-row"><a class="ds-link" href="../index.html">Return to the library</a><a class="ds-link" href="#top">Back to top ↑</a></div></footer>
 </div><script src="kit/controls.js"></script></body></html>
