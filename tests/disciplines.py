@@ -11,6 +11,7 @@ base = sys.argv[1] if hosted else root.as_uri() + '/'
 groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
 expected = {
     'Graphics': {
+        'min', 'ency', 'symbolist',
         'gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds',
         'night-rain', 'cyber', 'noir',
         'swiss-style', 'riso', 'map', 'sachplakat', 'luggage-label',
@@ -28,6 +29,7 @@ expected = {
         'victorian-conservatory', 'horror', 'saas',
     },
     'Physical objects': {
+        'lace',
         'spot-marbling', 'pulled-paste', 'dutch-gilt', 'shamsa', 'bookplate', 'mola',
         'concrete', 'art-nouveau', 'streamline', 'fluted-body', 'y2k',
         'gothic-chair', 'tubular-seating', 'bentwood-seating', 'marquetry', 'cloisonne',
@@ -50,7 +52,7 @@ cross_checks = (
     ('Painting', 'quiet', 'p', 'PDF', {'bamboo', 'rinpa', 'grisaille-gold'}, 'stipple', 'rinpa'),
     ('Interiors', 'spatial', 'w', 'Website', {'iso', 'arcade', 'conversation-pit'}, 'trestle', 'iso'),
     ('Physical objects', 'ornate', 'p', 'PDF', {
-        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet', 'shamsa',
+        'art-nouveau', 'art-deco', 'craft', 'gothic-chair', 'imari-porcelain', 'iznik', 'truck', 'brocade', 'velvet', 'shamsa', 'lace',
     }, 'chintz', 'truck'),
     ('Graphics', 'technical', 'd', 'Desktop app', {
         'blue', 'geological-section', 'gis-layout', 'exploded-axonometric', 'nautical-chart',
@@ -60,13 +62,13 @@ cross_checks = (
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 135
+assert len(samples) == sum(map(len, expected.values())) == 139
 for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
     assert samples[key].get('example') == 'transfer'
 for key in ('night-rain', 'cyber'):
     assert samples[key].get('example') == 'repair'
 assert not {'postmodernism', 'wet-pavement'} & samples.keys()
-for key in ('spot-marbling', 'shamsa', 'bookplate', 'mola'):
+for key in ('spot-marbling', 'shamsa', 'bookplate', 'mola', 'min', 'ency', 'symbolist', 'lace'):
     assert samples[key].get('example') == 'transfer'
 assert samples['pulled-paste'].get('example') == 'repair'
 assert samples['dutch-gilt'].get('example') == 'variation'
@@ -133,13 +135,17 @@ def verify_evidence(key):
             assert p.locator('.pfStrip [aria-pressed=true]').get_attribute('data-id') == 'original'
     p.locator(selector).first.evaluate('el=>el.decode()')
     assert p.evaluate('current') == key
-    if key == 'op-art':
+    if key in ('op-art', 'lace'):
+        assert not p.locator(selector).is_visible()
+        assert p.locator('.pfPatternAlt').inner_text().strip()
         reveal = p.locator('.pfOptical [data-act=pfPattern]')
         assert reveal.get_attribute('aria-expanded') == 'false'
         reveal.press('Enter')
         assert reveal.get_attribute('aria-expanded') == 'true'
+        assert p.locator(selector).is_visible()
         reveal.press('Enter')
         assert reveal.get_attribute('aria-expanded') == 'false'
+        assert not p.locator(selector).is_visible()
     assert not errors, errors
 
 
@@ -182,7 +188,7 @@ def verify_link_set(discipline):
         assert 'Read description' in ticket.inner_text()
     # Both image cards and compact Catalog rows must keep the description-first choice.
     guarded = {'Graphics': ['op-art', 'psychedelic-posters'],
-               'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste']}
+               'Physical objects': ['ribbed-glass', 'fish-repeat', 'combed-paste', 'lace']}
     for ident in guarded.get(discipline, []):
         if p.url.split('#')[0].endswith('catalog.html'):
             tile = p.locator(f'.rowName[data-value="{ident}"]')
@@ -254,7 +260,7 @@ def run():
     assert p.evaluate('guides.filter(g=>!searchFields(g).Discipline.length).length') == p.evaluate('guides.length') - len(samples)
     for *_, withheld, _ in cross_checks:
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
-    for withheld in ('lace', 'tile', 'vaporwave', 'desktop-patterns'):
+    for withheld in ('nonpareil', 'tile', 'vaporwave', 'desktop-patterns'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline.length", withheld) == 0
     for key in ('prairie', 'art-deco'):
         assert p.evaluate("key=>searchFields(item(key)).Discipline", key) == ['Physical objects']

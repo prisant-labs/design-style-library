@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Three graphic applications and a café curtain
+
+- Browse [52 graphics](directory.html#view?set=guides&Discipline=Graphics) including a stair sign, a bell label and the Lost Orbit journal cover. Follow the steps on [the sign](index.html#style/min/example-transfer) to see how one shape gives both the destination and the direction.
+- Find a hanging café curtain among [54 physical objects](directory.html#view?set=guides&Discipline=Physical+objects). [Filet Lace](index.html#style/lace/example-transfer) opens with a description. Choose Show pattern to see the mesh inside the cup handle.
+
 ### Six more designs fitted to objects
 
 - Browse [53 physical objects](directory.html#view?set=guides&Discipline=Physical+objects). The new examples show a longboard, a two-page spread, a bookmark, a round tag, a portfolio and a running patch.

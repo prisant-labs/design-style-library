@@ -271,6 +271,24 @@
       "example": "transfer",
       "title": "Record sleeve",
       "note": "SIDE B fills the space below the microphone. The tilted red stamp keeps 12 OCT separate from the side label."
+    },
+    {
+      "key": "min",
+      "example": "transfer",
+      "title": "Stair sign",
+      "note": "Follow the steps up the left edge. The diagonal underneath turns the staircase into a single arrow."
+    },
+    {
+      "key": "ency",
+      "example": "transfer",
+      "title": "Bell label",
+      "note": "Fig. 3 belongs to the bell. The card beside it gives the definition and names Clapper in a printed cross-reference."
+    },
+    {
+      "key": "symbolist",
+      "example": "transfer",
+      "title": "Lost Orbit cover",
+      "note": "The ringed planet sits on a lamp stand. A band of dark sky separates the base from the title."
     }
   ],
   "Interiors": [
@@ -672,6 +690,12 @@
       "example": "transfer",
       "title": "Running patch",
       "note": "The red edge traces the shield. The shoe fills the widest part. RUN fits below it, above the point."
+    },
+    {
+      "key": "lace",
+      "example": "transfer",
+      "title": "Café curtain",
+      "note": "Loops hang the lace from a rod. Open mesh defines the cup handle above the solid TEA sign."
     }
   ],
   "Painting": [
