@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 guide = root / "style-guide"
@@ -39,6 +39,18 @@ def destinations(page, folder):
     for key, destination in links:
         visit(page, folder, destination)
         assert page.url.endswith(destination) and page.locator(targets[key]).first.is_visible(), key
+        if key == "host":
+            # A visible frame can still be loading its script. Exercise both
+            # studies before leaving the screen, including the hidden phone view.
+            studies = [page.frame_locator(f"#study{i} iframe") for i in (0, 1)]
+            page.locator('[data-command="none"]').press("Enter")
+            for study in studies:
+                expect(study.locator("#total")).to_have_text("0 walks selected")
+            studies[0].locator("input").nth(1).press("Space")
+            expect(studies[1].locator("input").nth(1)).to_be_checked()
+            for study in studies:
+                expect(study.locator("#total")).to_have_text("1 walk selected")
+            expect(page.locator("#count")).to_contain_text("1 of 3 selected")
 
 
 def examples(page, folder):
