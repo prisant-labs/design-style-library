@@ -144,6 +144,50 @@ def recover(browser):
     p.close()
 
 
+def two_tabs(browser):
+    # Same-origin pages share one local record. Opening a work writes recent views.
+    for width in (320, 1440):
+        context = browser.new_context(offline=True, viewport={'width': width, 'height': 844}, reduced_motion='reduce')
+        context.set_default_timeout(10000)
+        first, second = context.new_page(), context.new_page()
+        for page in (first, second):
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(root + 'directory.html')
+        raw = "() => localStorage.getItem('forma.v1')"
+
+        def view(page, query):
+            page.fill('#libSearch', query)
+            link = page.locator('.lOpen').first
+            key = link.get_attribute('data-id')
+            link.press('Enter')
+            page.locator('#modal').wait_for()
+            page.keyboard.press('Escape')
+            page.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
+            return key
+
+        older = view(first, 'paper')
+        newer = view(second, 'glass')
+        assert older != newer
+        assert json.loads(first.evaluate(raw))['history'][:2] == [newer, older]
+        assert not second.locator('#storageNotice').is_visible()
+
+        second.locator('.listing .bookmark').first.press('Enter')
+        changed = second.evaluate(raw)
+        assert json.loads(changed)['saved'] == [newer]
+        view(first, 'paper')
+        assert first.evaluate(raw) == changed
+        assert 'Saved changed elsewhere' in first.inner_text('#storageNotice')
+        first.locator('.listing .bookmark').first.press('Enter')
+        assert first.evaluate(raw) == changed
+        with first.expect_download() as saved:
+            first.locator('#storageNotice [data-act=backup]').press('Enter')
+        assert [g['key'] for g in json.loads(saved.value.path().read_text('utf8'))['saved']] == [older]
+        first.reload()
+        assert first.evaluate('S.saved') == [newer]
+        assert not first.locator('#storageNotice').count()
+        context.close()
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     try:
@@ -152,6 +196,7 @@ with sync_playwright() as pw:
                 bookmark(browser, width, blocked)
             shortlist(browser, blocked)
             mixer(browser, blocked)
+        two_tabs(browser)
         recover(browser)
         search_and_trail(browser)
         assert not errors, errors

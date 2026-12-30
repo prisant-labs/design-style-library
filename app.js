@@ -25,18 +25,19 @@ function storageNotice(){
  if(setState)setState.textContent=visitOnly?'Set added · This visit only':'Set saved'
  if(!visitOnly){bar?.remove();return}
  if(!bar){
+  if(storageChanged&&$('#status'))$('#status').textContent=''
   bar=document.createElement('div')
   bar.id='storageNotice'
   bar.className='wrap'
   bar.setAttribute('role','status')
   $('header').after(bar)
  }
- const reason=storageUnreadable?'Previous saves could not be read.':'Browser storage is unavailable.'
+ const reason=storageChanged?'Saved changed elsewhere.':storageUnreadable?'Previous saves could not be read.':'Browser storage is unavailable.'
  let take=''
  if(page!=='saved'&&(S.saved.length||S.mixes.length)){
   take=S.saved.some(k=>!item(k))?route('saved','Open Saved to export'):btn('backup','Export collection')
  }
- const message='<div><strong>This visit only.</strong> '+reason+' Export picks and mixes before leaving. Keep briefs separately.</div>'+take
+ const message='<div><strong>This visit only.</strong> '+reason+' Export picks and mixes before '+(storageChanged?'reloading':'leaving')+'. Keep briefs separately.</div>'+take
  if(bar.innerHTML!==message)bar.innerHTML=message
 }
 const storageHint='<div class="storageHint">This visit only. Export your collection from Saved before leaving.</div>'

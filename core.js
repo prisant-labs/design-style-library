@@ -231,7 +231,7 @@ function artView(g,cls=''){
 }
 const colorBands=pal=>'<span class="bands">'+html(pal,c=>'<i style="background:'+c+'"></i>')+'</span>'
 const palette=pal=>'<div class="palette">'+html(pal,c=>btn('color','<i style="background:'+c+'"></i>'+c.toUpperCase(),'color',c,'Copy '+c))+'</div>'
-let storageUnreadable=false,visitOnly=false,storedCollection=null
+let storageUnreadable=false,visitOnly=false,storedCollection=null,storageChanged=false
 function stateRead(){
  try{
   storedCollection=localStorage.getItem('forma.v1')
@@ -245,13 +245,32 @@ function stateRead(){
  }
 }
 const defaultMix=['news','synth','map']
-const S={saved:[],compare:[],mix:defaultMix.slice(),locks:[false,false,false],medium:'m',case:'Field guide',selected:0,custom:{title:'',subtitle:'',list:'',brief:''},mixes:[],small:false,history:[],...stateRead()}
+const freshState=()=>({saved:[],compare:[],mix:defaultMix.slice(),locks:[false,false,false],medium:'m',case:'Field guide',selected:0,custom:{title:'',subtitle:'',list:'',brief:''},mixes:[],small:false,history:[]})
+const S={...freshState(),...stateRead()}
+// Check for prior changes from other tabs before replacing the full record.
+// Reconcile recent views only when everything else still matches our last read.
+function recentViews(raw){
+ if(!raw)return null
+ const peer=JSON.parse(raw),before=JSON.parse(storedCollection)||{}
+ if(!peer||typeof peer!=='object'||Array.isArray(peer)||!Array.isArray(peer.history)||
+    !peer.history.every(key=>typeof key==='string'))return null
+ const other=data=>JSON.stringify({...freshState(),mixLocks:[],...data,history:[]})
+ if(other(peer)!==other(before))return null
+ const changed=S.history.filter(key=>!before.history?.includes(key))
+ return uniq([...changed,...peer.history,...S.history]).slice(0,20)
+}
 function persist(){
  const limited=visitOnly
  if(!storageUnreadable){
   try{
-   const next=JSON.stringify(S)
+   const raw=localStorage.getItem('forma.v1')
+   storageChanged=raw!==storedCollection
+   const history=storageChanged?recentViews(raw):S.history
+   if(!history){visitOnly=true;storageNotice();return false}
+   storageChanged=false
+   const next=JSON.stringify({...S,history})
    localStorage.setItem('forma.v1',next)
+   S.history=history
    storedCollection=next
    visitOnly=false
   }
