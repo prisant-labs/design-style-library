@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Keep keyboard focus after closing a preview
+
+- In the [illustrated guide list](directory.html#view?set=guides&Features=Five+examples), press Escape to return to the preview. If you immediately press / to search or move to Preview examples and press Space, the returning page leaves focus on the control you chose.
+
 ### Find the right museum record
 
 - Enter a complete accession number in Explore, Directory, Moodboard or Catalog to find that record. [1983.7](directory.html#view?set=works&q=1983.7) now returns just the spouted bowl.
