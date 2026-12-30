@@ -59,9 +59,14 @@ def check(browser):
     page = browser.new_page(offline=True, viewport={"width": 320, "height": 750})
     page.set_default_timeout(6000)
     page.on("pageerror", lambda error: errors.append(str(error)))
+
     def failed(req):
-        # Chromium can cancel navigation when handing the ZIP to its downloader.
-        if req.url == (guide / "starter.zip").as_uri() and "ERR_ABORTED" in str(req.failure):
+        # Leaving a library page cancels lazy images still loading. Downloading
+        # the ZIP can cancel its navigation too. We compare the ZIP bytes below.
+        library_image = (req.resource_type == "image" and req.url.startswith(root.as_uri() + "/")
+                         and not req.url.startswith(guide.as_uri() + "/"))
+        archive = req.url == (guide / "starter.zip").as_uri()
+        if (library_image or archive) and "ERR_ABORTED" in str(req.failure):
             return
         errors.append((req.url, req.failure))
 
