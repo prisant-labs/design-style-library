@@ -636,6 +636,42 @@
       "example": "transfer",
       "title": "Printed lampshade",
       "note": "The repeat fills the flared shade between two dark rims. A plain green base picks up the color of the leaves."
+    },
+    {
+      "key": "spot-marbling",
+      "example": "transfer",
+      "title": "Marbled longboard",
+      "note": "A pale oval keeps LAVA clear between the silver trucks. The spots run right up to the curved ends of the deck."
+    },
+    {
+      "key": "pulled-paste",
+      "example": "repair",
+      "title": "Two-page spread",
+      "note": "The branching bands stop at the binding. The full word EMBER fits on the left page."
+    },
+    {
+      "key": "dutch-gilt",
+      "example": "variation",
+      "title": "Bookmark with a tassel",
+      "note": "The narrow strip holds two gold flowers. The cord curves past the page edge."
+    },
+    {
+      "key": "shamsa",
+      "example": "transfer",
+      "title": "Hanging index tag",
+      "note": "Four small diamonds mark the rim. The top one sits just below the cord."
+    },
+    {
+      "key": "bookplate",
+      "example": "transfer",
+      "title": "Portfolio cover",
+      "note": "The black label fits between the spine and the strap. A dark gap separates the waves from the edition number."
+    },
+    {
+      "key": "mola",
+      "example": "transfer",
+      "title": "Running patch",
+      "note": "The red edge traces the shield. The shoe fills the widest part. RUN fits below it, above the point."
     }
   ],
   "Painting": [
