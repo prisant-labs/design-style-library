@@ -762,6 +762,30 @@
       "example": "transfer",
       "title": "Portrait medallion",
       "note": "The beaded oval crops the shoulders. The face in back fits between the two heads in front."
+    },
+    {
+      "key": "trestle",
+      "example": "transfer",
+      "title": "Folding route card",
+      "note": "Follow the red bridge across three folds. Each panel holds one numbered stop."
+    },
+    {
+      "key": "nonpareil",
+      "example": "variation",
+      "title": "Marbled fan",
+      "note": "The ribs spread from the pivot. The red and teal points keep their slant across the pleats."
+    },
+    {
+      "key": "chevron",
+      "example": "variation",
+      "title": "Zigzag sock",
+      "note": "The orange bands stop at the green heel and toe. Their spacing stays the same along the foot."
+    },
+    {
+      "key": "tile",
+      "example": "transfer",
+      "title": "Bound pattern index",
+      "note": "Two brass fittings sit on the dark spine. The teal pattern and the Index label stay to its right."
     }
   ],
   "Painting": [

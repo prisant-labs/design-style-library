@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Choose **Physical objects** in the Discipline filter to see how a folding route card, marbled fan, zigzag sock and bound pattern index use folds, seams and edges. The fan, sock and index open with a description so you can choose when to see the pattern.
+
 - When Recreate notes run to a second page, the next sheet keeps a margin. Smaller paper uses closer spacing and keeps the final warning with Variations where space allows.
 
 - Open Recreate in a style guide and print while you’re reading that section. The page includes the guide name, palette codes, materials, type, composition, variations and what to watch for. Scroll back to the top to print the opening view.
