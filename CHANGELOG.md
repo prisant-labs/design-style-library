@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Keep moving after closing a guide
+
+- Close a guide in Explore with Escape and press Tab or Shift+Tab right away. Focus stays on the control you reached when the browser finishes returning to the results.
+
 ### Two looks inspired by films
 
 - Open [Future Noir](index.html#style/future-noir) for a crowded street in the rain, inspired by Blade Runner. Signs blur into halos, towers fade into smog and wet ground repeats every color. Compare it with sharper Cyberpunk in **Look twice**, then switch between **Miss** and **Repair** to take the weather away and put it back.

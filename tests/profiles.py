@@ -33,8 +33,16 @@ def ready():
     assert not errors,errors[:4]
 
 
-def shot(name):
+def shot(name,key):
     ready()
+    # Pin the current guide before decoding all the art in a capture.
+    pic=p.locator(f'.pfExamples[data-active=anchor] .pfExampleArt[src="assets/examples/{key}/anchor.webp"]')
+    assert pic.evaluate("""async img=>{
+        img.loading='eager'
+        await img.decode()
+        return img.isConnected && img.naturalWidth>0 && img.naturalHeight>0 && img.currentSrc===img.src
+    }""")
+    p.locator('.pfExamples[data-active=anchor][data-picture=ready]').wait_for(state='attached')
     p.evaluate("""Promise.all([...modal.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode()}))""")
     p.evaluate("Promise.all([...document.querySelectorAll('main img')].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>{i.loading='eager';return i.decode()}))")
     p.mouse.move(0,0)
@@ -143,7 +151,7 @@ with sync_playwright() as pw:
         card=p.locator('.cover[data-id=y2k]')
         card.focus()
         card.press('Enter')
-        shot('split')
+        shot('split','y2k')
         assert p.evaluate("profiles.split() && !modal.matches(':modal')")
         assert p.locator('main').bounding_box()['width']<width-350
         assert p.locator('.pfStart').bounding_box()['y']<660
@@ -158,7 +166,7 @@ with sync_playwright() as pw:
         assert p.evaluate('modal.scrollTop===0')
         tap('pfView','book')
         tap('pfSize')
-        shot('full')
+        shot('full','natural')
         assert p.evaluate("modal.matches(':modal')")
         assert p.locator('.pfImage .pfCover').is_visible()
         tap('pfZoom')
@@ -223,7 +231,7 @@ with sync_playwright() as pw:
             assert p.locator('.pfScreen .m-w').count()==1
             assert p.locator('.pfStart').bounding_box()['y']<790
             if w==390:
-                shot('phone')
+                shot('phone','natural')
         p.keyboard.press('Escape')
         # Escape closes the dialog first, then returns to the list entry.
         p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")

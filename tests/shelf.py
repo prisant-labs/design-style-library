@@ -335,7 +335,9 @@ def filtered(browser):
     preserved(p, {})
     enter(p, toggle)
     p.keyboard.press('Escape')
-    p.wait_for_function("()=>!modal.open")
+    # Back restores focus to the Explore card after the dialog closes.
+    # Wait for that return before moving focus to Saved.
+    p.wait_for_function("()=>!modal.open && !!history.state?.flowAt")
     assert p.locator('#query').input_value() == 'Risograph'
     enter(p, '#bar [href="#saved"]')
     enter(p, '[data-slot=palette] [data-act=detail]')
