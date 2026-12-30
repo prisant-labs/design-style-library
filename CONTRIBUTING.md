@@ -107,6 +107,12 @@ For [Design tools](toolbox.js), use existing routes, real artwork and the output
 
 Project variations in [the tool finder](toolbox.js) use stable links and real editor settings. Keep their order, short link names and preview filenames in sync. Use `python tools/project-previews.py` to capture the twelve examples in a fresh offline session. Check the fictional poster title, painting credits, wall swatches and scale reference before publishing. Run `python tests/projects.py` to exercise every handoff, a download per editor, direct links, search privacy and Back.
 
+## Product style guide
+
+Edit the [guide](style-guide/index.html), [patterns](style-guide/components.html) and [example screens](style-guide/screens.html) directly. Keep the code shown for each pattern in sync with the working example. Scope shared controls to `.dsl` and keep [tokens](style-guide/kit/tokens.json) aligned with [the stylesheet](style-guide/kit/controls.css). Keep the font licenses and original print credits with the examples.
+
+Run `python tools/style_starter.py` to rebuild the standalone ZIP from its explicit file list, then `python tests/style_guide.py` to try the footer links and extracted guide offline. Open `index.html` inside the unzipped folder to review it. Use [the directory URL](https://projects.prisantlabs.com/design-style-library/style-guide/) when sharing the guide. Internal links include the filename so they also work from disk.
+
 ## Send a change
 
 The [library overview](overview.html) is generated from the public catalog. Edit [the overview builder](tools/overview.cjs) for cover choices, project links or the tool directory, and [overview.css](overview.css) for the layout. Keep its tool entries aligned with [Tools](toolbox.js). Choose one visible cover for each new family and preserve credits. Run `node build.js` and `python tests/overview.py`. The test compares the directory with the live tool cards and checks the page at phone and desktop sizes with scripts off.

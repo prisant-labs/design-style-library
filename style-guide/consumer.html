@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field notes · Design Style Library</title>
+<link rel="stylesheet" href="kit/controls.css">
+<body class="dsl">
+<main class="ds-page ds-stack" style="max-width:40rem;padding-block:3rem">
+<p class="ds-tag">Field notes / Coast</p>
+<h1 class="ds-title">Plan a walk</h1>
+<p class="ds-lead">Pick a route, then check the packing list.</p>
+<div class="ds-row" data-ds-one role="group" aria-label="Walking route">
+<button class="ds-choice" data-ds-toggle aria-pressed="true" value="2.8">Bay path</button>
+<button class="ds-choice" data-ds-toggle aria-pressed="false" value="4.5">Tern cliffs</button>
+</div>
+<p id="distance" class="ds-status" role="status">2.8 km selected</p>
+<div><button class="ds-btn ds-primary" data-ds-open="packing" aria-haspopup="dialog">Packing list</button></div>
+<dialog class="ds-dialog" id="packing" aria-labelledby="packing-title">
+<div class="ds-stack">
+<h2 class="ds-sub" id="packing-title">Packing list</h2>
+<label class="ds-toggle"><input type="checkbox">Water bottle</label>
+<label class="ds-toggle"><input type="checkbox">Sketchbook</label>
+<button class="ds-btn" data-ds-close>Close</button>
+</div>
+</dialog>
+<div><a class="ds-link" href="index.html#start">Return to the product guide</a></div>
+</main>
+<script src="kit/controls.js"></script>
+<script>document.addEventListener('ds-change',e=>DSLControls.status(document.getElementById('distance'),e.detail.value+' km selected'))</script>
+</body></html>

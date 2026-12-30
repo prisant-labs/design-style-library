@@ -23,7 +23,9 @@ def destination(doc, href):
         assert url.scheme == 'https' and not url.path.startswith(urlsplit(SITE).path), (doc, href)
         return None, url
     assert url.scheme == 'https' and url.path.startswith(urlsplit(SITE).path), (doc, href)
-    path = ROOT / (unquote(url.path[len(urlsplit(SITE).path):]) or 'index.html')
+    path = ROOT / unquote(url.path[len(urlsplit(SITE).path):])
+    if url.path.endswith('/'):
+        path = path / 'index.html'
     resolved = path.resolve()
     assert resolved.is_relative_to(ROOT) and resolved.is_file(), (doc, href)
     assert path.as_posix() == resolved.as_posix(), ('Check filename case', doc, href)

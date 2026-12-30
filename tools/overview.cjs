@@ -175,7 +175,7 @@ module.exports=function overview({guides,works,exampleTextFirst,disciplines,pair
     </details>
   </section>
 </main>
-<footer class="wrap"><span>Design Style Library</span><a href="tour.html">Illustrated tour</a><a href="browse.html">Libraries &amp; examples</a><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><span>Design Style Library</span><a href="style-guide/index.html">Product style guide</a><a href="tour.html">Illustrated tour</a><a href="browse.html">Libraries &amp; examples</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 `

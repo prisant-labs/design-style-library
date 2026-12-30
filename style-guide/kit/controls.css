@@ -1,0 +1,121 @@
+/* Keep the .dsl variables in sync with tokens.json. */
+.dsl {
+  --ds-color-paper: #fbfaf7;
+  --ds-color-surface: #ffffff;
+  --ds-color-wash: #efeee8;
+  --ds-color-ink: #1c1c1a;
+  --ds-color-muted: #605f59;
+  --ds-color-line: #d9d8d0;
+  --ds-color-edge: #85847c;
+  --ds-color-mark: #fa5028;
+  --ds-color-link: #a13114;
+  --ds-color-focus: #285fe6;
+  --ds-color-positive: #176341;
+  --ds-color-danger: #a21b32;
+  --ds-color-tint: #ffebe2;
+  --ds-font-body: DSLsans, Arial, sans-serif;
+  --ds-font-code: DSLmono, Consolas, monospace;
+  --ds-type-meta: 0.8125rem;
+  --ds-type-ui: 0.9375rem;
+  --ds-type-body: 1rem;
+  --ds-type-lead: 1.1875rem;
+  --ds-type-sub: 1.5rem;
+  --ds-type-section: clamp(1.75rem, 3.3vw, 2.75rem);
+  --ds-type-title: clamp(2.25rem, 5vw, 4rem);
+  --ds-line-body: 1.5;
+  --ds-line-heading: 1.08;
+  --ds-space-xs: 0.25rem;
+  --ds-space-sm: 0.5rem;
+  --ds-space-md: 0.75rem;
+  --ds-space-lg: 1rem;
+  --ds-space-xl: 1.5rem;
+  --ds-space-xxl: 2rem;
+  --ds-space-block: clamp(2.5rem, 6vw, 5rem);
+  --ds-size-control: 2.75rem;
+  --ds-size-icon: 1.25rem;
+  --ds-size-read: 65ch;
+  --ds-size-page: 80rem;
+  --ds-size-gutter: clamp(1rem, 4vw, 4rem);
+  --ds-size-card: 17rem;
+  --ds-radius-field: 0.625rem;
+  --ds-radius-frame: 0.875rem;
+  --ds-radius-pill: 100rem;
+  --ds-stroke-rule: 1px;
+  --ds-stroke-ring: 3px;
+  --ds-stroke-offset: 3px;
+  --ds-motion-feedback: 150ms;
+  --ds-motion-ease: ease-out;
+}
+/* Public API. Add dsl to the product root. Individual controls opt in.
+   Keep study CSS in its own document. No global reset. */
+@font-face{font-family:DSLsans;src:url(type/DMSans.woff2);font-weight:100 1000;font-display:swap}
+@font-face{font-family:DSLmono;src:url(type/DMMono.woff2);font-display:swap}
+.dsl{background:var(--ds-color-paper);color:var(--ds-color-ink);font:var(--ds-type-body)/var(--ds-line-body) var(--ds-font-body);overflow-wrap:anywhere}
+body.dsl{margin:0}
+.dsl :where([class^="ds-"],[class*=" ds-"]){box-sizing:border-box;min-width:0}
+.dsl [hidden]{display:none!important}
+.dsl .ds-page{width:min(var(--ds-size-page),100% - 2 * var(--ds-size-gutter));margin-inline:auto}
+.dsl .ds-row,.dsl .ds-bar,.dsl .ds-head,.dsl .ds-nav{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ds-space-md)}
+.dsl .ds-bar,.dsl .ds-head{justify-content:space-between;gap:var(--ds-space-lg)}
+.dsl .ds-head{padding-block:var(--ds-space-lg);border-bottom:1px solid var(--ds-color-line)}
+.dsl .ds-stack{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--ds-space-lg)}
+.dsl .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--ds-size-card)),1fr));gap:var(--ds-space-xl);align-items:start}
+.dsl .ds-brand,.dsl .ds-title,.dsl .ds-section,.dsl .ds-sub,.dsl .ds-name{color:inherit;margin:0;font-weight:700;line-height:var(--ds-line-heading);text-wrap:balance;letter-spacing:-.045em}
+.dsl .ds-brand{font-size:1.375rem;display:inline-flex;gap:.5rem;text-decoration:none;align-items:center;min-height:var(--ds-size-control)}
+.dsl .ds-brand img{width:1.875rem;height:1.875rem;flex:none}
+.dsl .ds-title{font-size:var(--ds-type-title);letter-spacing:-.058em}
+.dsl .ds-section{font-size:var(--ds-type-section)}
+.dsl .ds-sub{font-size:var(--ds-type-sub)}
+.dsl .ds-name{font-size:var(--ds-type-lead);letter-spacing:-.025em;line-height:1.25}
+.dsl .ds-note,.dsl .ds-copy,.dsl .ds-lead,.dsl .ds-tag,.dsl .ds-status{margin:0;max-width:var(--ds-size-read)}
+.dsl .ds-note{font-size:var(--ds-type-ui);color:var(--ds-color-muted)}
+.dsl .ds-lead{font-size:var(--ds-type-lead);letter-spacing:-.018em;line-height:1.4}
+.dsl .ds-tag{font:var(--ds-type-meta)/1.45 var(--ds-font-code);color:var(--ds-color-link);letter-spacing:.04em;text-transform:uppercase}
+.dsl .ds-link{color:var(--ds-color-link);text-underline-offset:.18em;text-decoration-thickness:1px}
+.dsl .ds-link:hover{text-decoration-thickness:2px}
+.dsl .ds-nav{gap:var(--ds-space-xs) var(--ds-space-lg)}
+.dsl .ds-tab,.dsl .ds-btn,.dsl .ds-choice,.dsl .ds-input,.dsl .ds-toggle,.dsl .ds-summary{min-height:var(--ds-size-control);max-width:100%;color:inherit;font:600 var(--ds-type-ui)/1.3 var(--ds-font-body);letter-spacing:-.012em;cursor:pointer;touch-action:manipulation}
+.dsl .ds-btn,.dsl .ds-tab,.dsl .ds-toggle,.dsl .ds-choice{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-sm);text-decoration:none;text-align:center}
+.dsl .ds-btn,.dsl .ds-choice,.dsl .ds-tab{background:transparent;transition:background var(--ds-motion-feedback) var(--ds-motion-ease);padding:var(--ds-space-sm) var(--ds-space-lg);border:1px solid var(--ds-color-edge);border-radius:var(--ds-radius-field)}
+.dsl .ds-tab{padding-inline:0;border:0;border-radius:0;border-block:3px solid transparent;color:var(--ds-color-muted)}
+.dsl .ds-tab[aria-current]{color:var(--ds-color-ink);font-weight:750;border-bottom-color:var(--ds-color-mark)}
+.dsl .ds-tab:hover{text-decoration:underline;text-underline-offset:.3em}
+.dsl .ds-choice{border-radius:var(--ds-radius-pill);padding-inline:.875rem}
+.dsl :is(.ds-btn,.ds-choice):hover:where(:not(:disabled)){background:var(--ds-color-wash)}
+.dsl :is(.ds-btn,.ds-choice)[aria-pressed=true]{color:var(--ds-color-link);background:var(--ds-color-tint);border-color:currentColor}
+.dsl :is(.ds-btn,.ds-choice)[aria-pressed=true]::before{content:"✓" / "";font-weight:800}
+.dsl .ds-btn.ds-primary{background:var(--ds-color-ink);color:var(--ds-color-surface);border-color:var(--ds-color-ink)}
+.dsl .ds-btn.ds-primary:hover:where(:not(:disabled)){background:#393935}
+.dsl :is(.ds-btn,.ds-choice,.ds-input):disabled{color:var(--ds-color-muted);background:var(--ds-color-wash);border-color:var(--ds-color-line);cursor:not-allowed}
+.dsl .ds-icon{width:var(--ds-size-icon);height:var(--ds-size-icon);stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dsl .ds-toggle{justify-content:flex-start;text-align:left}
+.dsl .ds-toggle input{width:1.25rem;height:1.25rem;accent-color:var(--ds-color-ink);margin:0;flex:none}
+.dsl .ds-label{display:grid;gap:var(--ds-space-xs);font-size:var(--ds-type-ui);font-weight:650;flex:1 1 14rem}
+.dsl .ds-input{display:block;width:100%;background:var(--ds-color-surface);border:var(--ds-stroke-rule) solid var(--ds-color-edge);padding:.625rem .75rem;border-radius:var(--ds-radius-field);font-size:var(--ds-type-body);font-weight:450;cursor:auto;text-overflow:ellipsis}
+.dsl select.ds-input{cursor:pointer}
+.dsl .ds-input::placeholder{color:var(--ds-color-muted)}
+.dsl .ds-input[aria-invalid=true]{border-color:var(--ds-color-danger);box-shadow:inset 0 0 0 1px var(--ds-color-danger)}
+.dsl .ds-status{color:var(--ds-color-positive);font-weight:600;font-size:var(--ds-type-ui)}
+.dsl .ds-status[data-error]{color:var(--ds-color-danger)}
+.dsl .ds-status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dsl .ds-panel,.dsl .ds-empty{border:1px solid var(--ds-color-line);background:var(--ds-color-surface);padding:clamp(1rem,2.5vw,2rem);border-radius:var(--ds-radius-frame)}
+.dsl .ds-empty{background:var(--ds-color-wash);border-color:transparent}
+.dsl .ds-card{display:grid;gap:var(--ds-space-md);align-content:start}
+.dsl .ds-art{display:block;width:100%;height:auto;border-radius:var(--ds-radius-field);background:var(--ds-color-wash)}
+.dsl .ds-open{color:inherit;display:grid;text-decoration:none;gap:var(--ds-space-md);text-align:left;background:none;padding:0;border:none;font:inherit;border-radius:var(--ds-radius-field);cursor:pointer}
+.dsl .ds-open:hover .ds-name{text-decoration:underline;text-underline-offset:.16em}
+.dsl .ds-summary{display:list-item;padding:.75rem 0}
+.dsl .ds-dialog{color:inherit;max-width:min(35rem,100% - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;scroll-padding:1rem;border:1px solid var(--ds-color-line);padding:clamp(1rem,3vw,2rem);border-radius:var(--ds-radius-frame);background:var(--ds-color-paper)}
+.dsl .ds-dialog::backdrop{background:rgba(25,24,21,.58)}
+.dsl .ds-skip{position:absolute;top:-100vh;left:1rem;z-index:10}
+.dsl .ds-skip:focus{top:1rem}
+.dsl :where(.ds-tab,.ds-btn,.ds-choice,.ds-input,.ds-summary,.ds-open,.ds-brand,.ds-link,.ds-toggle input,.ds-focus):focus-visible{outline:var(--ds-stroke-ring) solid var(--ds-color-focus);outline-offset:var(--ds-stroke-offset);box-shadow:0 0 0 7px #fff;scroll-margin-block:1rem;position:relative;z-index:1}
+.dsl .ds-skip:focus-visible{position:absolute;z-index:10}
+@media(prefers-reduced-motion:reduce){.dsl{--ds-motion-feedback:0ms}}
+@media(forced-colors:active){
+ .dsl :is(.ds-btn,.ds-choice)[aria-pressed=true],.dsl .ds-tab[aria-current]{border-color:ButtonText;text-decoration:underline}
+ .dsl :is(.ds-btn,.ds-choice):disabled{color:GrayText;border-color:GrayText}
+ .dsl :focus-visible{outline-color:Highlight!important;box-shadow:none!important}
+ .dsl .ds-dialog,.dsl .ds-panel{border-color:CanvasText}
+}
+.dsl .ds-btn[aria-disabled=true]{cursor:wait;background:var(--ds-color-wash);color:var(--ds-color-muted)}
