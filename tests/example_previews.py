@@ -240,6 +240,47 @@ def missing(browser):
     print('Missing or stale index, fast opt-out and missing thumbnail keep ordinary gallery access.')
 
 
+def pending_return(browser):
+    # Escape closes the dialog before the return through browser history.
+    # Hold that traversal until another control has received the next key.
+    for shortcut in (True, False):
+        p, _ = fresh(browser, 768, 960)
+        p.goto(route)
+        toggle = p.locator('#lPreviews')
+        toggle.press('Space')
+        card = p.locator('.lPreview[data-id=op-art]')
+        card.press('Enter')
+        p.locator('.pfPatternAlt').wait_for()
+        p.evaluate("""()=>{
+          const back = history.back.bind(history)
+          history.back = ()=>{
+            window.resumeReturn = back
+            document.body.dataset.pending = 'yes'
+          }
+          window.addEventListener('popstate', ()=>document.body.dataset.returned='yes', {once:true})
+        }""")
+        p.keyboard.press('Escape')
+        expect(p.locator('body')).to_have_attribute('data-pending', 'yes')
+        expect(card).to_be_focused()
+        if shortcut:
+            p.keyboard.press('/')
+            destination = p.locator('#libSearch')
+        else:
+            toggle.focus()
+            p.keyboard.down('Space')
+            destination = toggle
+        expect(destination).to_be_focused()
+        p.evaluate('resumeReturn()')
+        expect(p.locator('body')).to_have_attribute('data-returned', 'yes')
+        if not shortcut:
+            p.keyboard.up('Space')
+            expect(toggle).not_to_be_checked()
+        expect(destination).to_be_focused()
+        assert p.url == route and not p.locator('dialog[open]').count()
+        p.close()
+    print('A delayed return preserves search focus and a switch press after Escape.')
+
+
 def delayed(browser):
     p, _ = fresh(browser)
     session = p.context.new_cdp_session(p)
@@ -271,6 +312,7 @@ with sync_playwright() as pw:
         other_views(browser)
         missing(browser)
         delayed(browser)
+        pending_return(browser)
         assert not errors, errors[:4]
     finally:
         browser.close()

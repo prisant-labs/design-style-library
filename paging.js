@@ -217,10 +217,10 @@ const paging=(()=>{
   const list=peek.guide?$('#results,#libList'):peek.results||main?.end
   if(!list?.isConnected)return false
   if(history.state?.flowAt===peek.id){
-   // Escape closes the dialog before Back returns. A quick Tab may
-   // already have moved focus away from the card in that interval.
+   // Escape closes the dialog before Back returns. Keep focus if a Tab,
+   // shortcut or switch press has already moved it away from the card.
    const next=document.activeElement
-   const moved=peek.returning&&peek.tabFrom&&next!==peek.tabFrom&&next!==document.body
+   const moved=peek.returning&&next!==(peek.tabFrom||peek.button)&&next!==document.body&&!modal.contains(next)
    peek.returning=false
    peek.tabFrom=null
    hide()
