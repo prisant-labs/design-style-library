@@ -35,7 +35,8 @@ def ready():
 
 def shot(name,key):
     ready()
-    # Pin the current guide before decoding all the art in a capture.
+    # Request offscreen pictures before checking the exact guide and decoding every file.
+    p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
     pic=p.locator(f'.pfExamples[data-active=anchor] .pfExampleArt[src="assets/examples/{key}/anchor.webp"]')
     assert pic.evaluate("""async img=>{
         img.loading='eager'
@@ -43,8 +44,6 @@ def shot(name,key):
         return img.isConnected && img.naturalWidth>0 && img.naturalHeight>0 && img.currentSrc===img.src
     }""")
     p.locator('.pfExamples[data-active=anchor][data-picture=ready]').wait_for(state='attached')
-    # Ask for all offscreen pictures before decoding every file in this capture.
-    p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
     assert not p.locator('#modal [data-preview-src]').count()
     p.evaluate("""Promise.all([...modal.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode()}))""")
     p.evaluate("Promise.all([...document.querySelectorAll('main img')].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>{i.loading='eager';return i.decode()}))")
@@ -136,6 +135,38 @@ def brief_flow(w):
     p.keyboard.press('Escape')
 
 
+def first_picture():
+    address=base+'directory.html#view?set=guides&q=Albumen+Street+View'
+    for mode,width in [('scroll',320),('jump',390),('print',320),('fallback',320)]:
+        p.set_viewport_size({'width':width,'height':640})
+        p.goto('about:blank')
+        p.goto(address)
+        entry=p.locator('button.lItemTitle[data-id=street]')
+        if mode=='fallback':
+            p.evaluate('window.IntersectionObserver=undefined')
+        entry.press('Enter')
+        ready()
+        img=p.locator('.pfExamples[data-active=anchor] .pfExampleArt')
+        img.wait_for(state='attached')
+        url='assets/examples/street/anchor.webp'
+        assert img.get_attribute('alt')
+        assert img.evaluate('i=>i.getBoundingClientRect().top>innerHeight+320')
+        if mode!='fallback':
+            assert img.get_attribute('src') is None and img.get_attribute('data-preview-src')==url
+        if mode=='scroll':
+            p.locator('.pfExamples .pfPictureFrame').scroll_into_view_if_needed()
+        elif mode=='jump':
+            tap('pfJump','examples')
+        elif mode=='print':
+            p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        p.locator('.pfExamples[data-active=anchor][data-picture=ready]').wait_for(state='attached')
+        assert img.get_attribute('src')==url and img.get_attribute('data-preview-src') is None
+        assert img.evaluate('async i=>{await i.decode();return i.isConnected&&i.currentSrc===i.src&&i.naturalWidth>0}')
+        p.go_back()
+        p.wait_for_function("()=>!modal.open")
+        assert p.url==address and entry.evaluate('e=>document.activeElement===e')
+
+
 def related_pictures():
     p.set_viewport_size({'width':320,'height':640})
     address=base+'directory.html#view?set=guides&Discipline=Graphics&q=Albumen+Street+View'
@@ -181,6 +212,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        first_picture()
         related_pictures()
         for w in (1440,390):
             brief_flow(w)
