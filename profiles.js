@@ -787,11 +787,42 @@ const profiles=(()=>{
   media.prepend(note)
   return note
  }
+ // A jump to Recreate focuses the section. Keep its notes on paper while
+ // the reader is there, but do not let a sliver left on screen take over.
+ function readingRecipe(){
+  const area=$('.pfMake',modal)
+  const active=document.activeElement
+  if(!area?.contains(active))return
+  const top=$('.pfBar',modal).getBoundingClientRect().bottom
+  const box=area.getBoundingClientRect()
+  const visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,top)
+  if(visible<=0)return
+  if(visible>=Math.min(innerHeight-top,box.height)*.55)return area
+  const rect=active.getBoundingClientRect()
+  if(active!==area&&rect.top>=top&&rect.bottom<=innerHeight)return area
+ }
+ function titleRecipe(area){
+  const header=document.createElement('div')
+  header.className='pfPrintTitle'
+  const credit=document.createElement('span')
+  credit.textContent='Design Style Library · Guide notes'
+  const title=document.createElement('strong')
+  title.textContent=$('h1',modal).textContent
+  header.append(credit,title)
+  area.prepend(header)
+  area.setAttribute('data-print-make','')
+  return header
+ }
  // The paper width can cross the docking breakpoint. Keep the live artwork
  // and restore the reader's scroll position after the print layout collapses.
  let printView
  window.addEventListener('beforeprint',event=>{
   if(!showing())return
+  const make=event.isTrusted&&readingRecipe()
+  if(make){
+   printView={make,top:modal.scrollTop,note:titleRecipe(make)}
+   return
+  }
   const first=$('.pfExampleArt',modal)
   if(first)first.loading='eager'
   loadPreviews(modal)
@@ -810,9 +841,10 @@ const profiles=(()=>{
   printView=null
   if(!view)return
   view.note?.remove()
-  view.example.removeAttribute('data-print-example')
+  view.example?.removeAttribute('data-print-example')
+  view.make?.removeAttribute('data-print-make')
   requestAnimationFrame(()=>{
-   if(!view.example.isConnected||!showing())return
+   if(!(view.example||view.make).isConnected||!showing())return
    modal.scrollTop=view.top
    syncDock()
   })
