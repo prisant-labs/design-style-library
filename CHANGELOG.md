@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- When an older tab detects changes to Saved, it keeps your edits in that tab and offers an export before you reload. You can still browse in two tabs and keep recent views.
+
 - If a guide’s opening illustration fails to load, read its description and choose **Retry artwork** in the same frame. The credit stays visible.
 
 - Choose **Full page** for a guide in Explore, then go Back and Forward. The guide reopens at full width. Go Back again to return to the selected cover.

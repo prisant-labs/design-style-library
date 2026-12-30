@@ -409,6 +409,8 @@ At the destination, open **Saved → Back up or restore → Choose file**. Revie
 
 New entries follow existing entries. Duplicates, missing sources and incompatible searches are skipped. Local locks, named searches and existing project text take priority. Choose any incoming display settings, searches and project text explicitly. Find restored text under **Mixer → Your content**. **Undo restore** is available until you dismiss the result or leave the page.
 
+**Saved changed elsewhere** means this tab found newer changes before it could save. Your edits here are temporary. Export any picks or mixes you want to keep and copy your brief separately. Then reload to see the latest browser copy. Use one tab for edits. Simultaneous changes can still conflict.
+
 **This visit only** means changes can disappear on reload. Download what is available before leaving. Restore needs writable browser storage. Keep the original copy, browser profile and backup until you have reloaded the destination and checked Saved. Avoid editing the collection in other tabs during transfer.
 
 Browser rules for local files vary. Moving the folder, clearing site data or switching profiles can hide prior saves. If local files keep separate collections, back up from Saved on each page you used. No image is sent to a service. Outside research links require internet access. The hosted site uses no analytics or upload service. [GitHub Pages logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Storage is shared by browser origin. Use the offline version for sensitive content.
