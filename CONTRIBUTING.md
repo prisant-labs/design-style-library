@@ -56,6 +56,8 @@ For cover loading, run `python tests/grid_covers.py`. Check initial requests, ke
 
 For [infinite scroll](paging.js), run `python tests/paging.py`. Keep the initial manual controls usable without an observer. New cards must append in the same order without moving focus, replacing existing cards or disturbing other lists. Test browser Back over a detail, a changed filter, the last partial batch, Mixer’s dialog and Moodboard columns. Keep the setting out of shared URLs.
 
+Print a guide while its opening illustration is loading and again once it appears. Check the first PDF for the description and credit, the second for the artwork, and the screen for an unchanged view. Use an image with alternative text and keep the guide at the top. Leave personal project previews and deliberately hidden examples out of this fallback.
+
 For guide printing, open a profile from a filtered Directory with a fictional exclusion. Inspect a saved browser PDF at wide and phone widths. Check its extracted text for the filter, repeated headings and the full credit. Try a selected example, a failed image, a covered pattern and the top of the guide. Confirm the original scroll position, focus and choice on return. Browser headers can include the address independently of page content.
 
 When a reader opens a style by title, check that an offscreen first example keeps its label and reserved space until approached. Test Examples, a direct example link, a failed picture and Retry. Print preparation should request a pending picture.

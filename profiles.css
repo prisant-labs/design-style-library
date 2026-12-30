@@ -477,7 +477,13 @@ dialog.pfDock{
 
 /* Exclude the results behind the reader, including text in a PDF's second layer.
    Only isolate an example when the reader has brought its picture into view. */
+.pfPrintDescription{display:none}
 @media print{
+ #modal .pfMedia:has(.pfPrintDescription) .pfShowcase{display:none!important}
+ #modal .pfPrintDescription{
+  display:block;margin:0;padding:10pt 12pt;border:1pt solid;font-size:12pt;line-height:1.38
+ }
+ #modal .pfPrintDescription strong{display:block;margin-bottom:7pt}
  body:has(>#modal.pfPage[open])>:not(#modal){display:none!important}
  body:has(>#modal.pfPage[open]){margin:0!important;padding:0;overflow:hidden}
  #modal.pfPage[open]{

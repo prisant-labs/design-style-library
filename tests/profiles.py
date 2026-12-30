@@ -135,6 +135,38 @@ def brief_flow(w):
     p.keyboard.press('Escape')
 
 
+def print_pending_picture():
+    address=base+'directory.html#view?set=guides&q=Technical+Manual&omit=FictionalOrchard'
+    p.goto('about:blank')
+    p.goto(address)
+    entry=p.locator('button.lItemTitle[data-id=manual]')
+    entry.press('Enter')
+    ready()
+    picture=p.locator('#modal .pfMedia .pfImage img')
+    picture.evaluate('i=>i.decode()')
+    src=picture.get_attribute('src')
+    alt=picture.get_attribute('alt')
+    assert alt
+    # Model an unavailable picture without making a failing request.
+    picture.evaluate("i=>i.removeAttribute('src')")
+    for pending in (True,False):
+        if not pending:
+            picture.evaluate('async (i,src)=>{i.src=src;await i.decode()}',src)
+        p.evaluate("""()=>{
+          window.addEventListener('beforeprint',()=>{
+            const note=modal.querySelector('.pfPrintDescription')
+            window.printedDescription=note?.lastChild.textContent||''
+          },{once:true})
+        }""")
+        assert p.pdf(format='A4').startswith(b'%PDF')
+        assert p.evaluate('printedDescription')==(alt if pending else '')
+        p.wait_for_function("!modal.querySelector('.pfPrintDescription')")
+        assert picture.is_visible()
+    p.go_back()
+    p.wait_for_function('!modal.open')
+    assert p.url==address and entry.evaluate('e=>document.activeElement===e')
+
+
 def print_open_example():
     address=base+'directory.html#view?set=guides&q=Albumen+Street+View&omit=FictionalOrchard'
     for width in (390,1440):
@@ -257,6 +289,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.on('response',lambda r:errors.append((r.url,r.status)) if r.status>=400 else None)
         p.on('console',lambda msg:errors.append(msg.text[:180]) if msg.type=='error' else None)
+        print_pending_picture()
         print_open_example()
         first_picture()
         related_pictures()
