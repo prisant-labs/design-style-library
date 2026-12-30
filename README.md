@@ -8,6 +8,8 @@ The [14-stop tour](https://projects.prisantlabs.com/design-style-library/tour.ht
 
 **Want to make something?** [Try four short projects](#try-four-projects) with a poster, room, bottle or bridge.
 
+**Designing an interface?** Open the [Product style guide](https://projects.prisantlabs.com/design-style-library/style-guide/) for color and type, working components, six example screens and a small offline starter kit.
+
 **Working on Forma?** Read the [architecture map](ARCHITECTURE.md), [catalog authoring guide](catalog/README.md), [contributor checks](CONTRIBUTING.md) or [agent checklist](AGENTS.md).
 
 Start with a feeling, a picture or a museum object. Find a design direction and bring it to life with your own content. There are 206 illustrated guides, including 60 close studies of museum objects and 62 original vector illustrations, 601 open-access works, ten curated trails and a research index of 6,030 terms.

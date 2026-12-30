@@ -3,6 +3,7 @@
 *.woff2 binary
 *.png binary
 *.pdf binary
+*.zip binary
 data.js linguist-generated
 atlas-data.js linguist-generated
 terms.js linguist-generated
