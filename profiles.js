@@ -770,6 +770,23 @@ const profiles=(()=>{
    revealPreview(image)
   }
  }
+ // An opening illustration can still be loading when the reader prints.
+ // Describe only the current artwork. Leave project previews and examples alone.
+ function describePendingArt(){
+  if(scene==='preview')return
+  const media=$('.pfMedia',modal)
+  const image=$('.pfImage img',media)
+  if(!image||!image.alt.trim()||image.closest('[hidden],[aria-hidden="true"]'))return
+  if(image.complete&&image.naturalWidth)return
+  const rect=$('.pfImage',media).getBoundingClientRect()
+  if(!rect.width||!rect.height||rect.top>=innerHeight||rect.bottom<=$('.pfBar',modal).getBoundingClientRect().bottom)return
+  const note=document.createElement('p'),label=document.createElement('strong')
+  note.className='pfPrintDescription'
+  label.textContent='Illustration unavailable for this print'
+  note.append(label,document.createTextNode(image.alt))
+  media.prepend(note)
+  return note
+ }
  // The paper width can cross the docking breakpoint. Keep the live artwork
  // and restore the reader's scroll position after the print layout collapses.
  let printView
@@ -785,12 +802,14 @@ const profiles=(()=>{
    const visible=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,$('.pfBar',modal).getBoundingClientRect().bottom)
    printView={example,top:modal.scrollTop}
    example.toggleAttribute('data-print-example',visible>=Math.min(rect.height,innerHeight)*.45)
+   if(!example.hasAttribute('data-print-example'))printView.note=describePendingArt()
   }
  })
  window.addEventListener('afterprint',()=>{
   const view=printView
   printView=null
   if(!view)return
+  view.note?.remove()
   view.example.removeAttribute('data-print-example')
   requestAnimationFrame(()=>{
    if(!view.example.isConnected||!showing())return

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- If the opening illustration is still loading or unavailable when you print a style guide, the printout includes its description. Print again after the picture loads to include the artwork.
+
 ### Print an open style guide
 
 - Browser printing now leaves out the results and filters behind the open guide. Bring a worked example into view to print its rule, selected artwork, explanation and credit together. Check the preview and turn off browser headers and footers if you want to omit the page address.
