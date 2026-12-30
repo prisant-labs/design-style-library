@@ -481,11 +481,12 @@ dialog.pfDock{
 .pfPrintTitle{display:none}
 /* Only this sheet sets its own inset. Browser margins plus the dialog
    padding otherwise cut off the final warning on long guides. */
-@page guide-notes{margin:0}
+/* Repeat the inset when a guide continues onto another sheet. */
+@page guide-notes{margin:10mm 12mm}
 @media print{
  html:has([data-print-make]){page:guide-notes}
  body:has(#modal [data-print-make]),html:has(#modal [data-print-make]){height:auto!important;overflow:visible!important}
- #modal.pfPage:has(.pfMake[data-print-make]){position:static;height:auto;padding:10mm 12mm;overflow:visible;color:#111;background:#fff}
+ #modal.pfPage:has(.pfMake[data-print-make]){position:static;height:auto;padding:0;overflow:visible;color:#111;background:#fff}
  #modal:has([data-print-make])>:not(.pfBody),#modal .pfBody:has([data-print-make])>:not(.pfMake),
  #modal [data-print-make] :is(.pfObject,.guideBand,.vectorDownload,.pfPalette small,.pfHeading small){display:none!important}
  #modal .pfBody:has([data-print-make]){max-width:none;width:100%;padding:0;margin:0}
@@ -507,7 +508,8 @@ dialog.pfDock{
  #modal [data-print-make] .pfType{display:flex;gap:8pt}
  #modal [data-print-make] .pfType span{height:44pt;width:44pt;font-size:24pt;flex-shrink:0;border:.5pt solid;print-color-adjust:exact}
  #modal [data-print-make] .pfType .pfLine{margin:0;padding:0;border:0}
- #modal [data-print-make] .pfColumns .pfCaution{border:1pt solid;margin-top:11pt;padding:9pt}
+ #modal [data-print-make] .pfColumns .pfCaution{border:1pt solid;margin-top:11pt;padding:9pt;break-before:avoid}
+ #modal [data-print-make] .pfColumns .pfLine:has(+.pfCaution){break-after:avoid}
  #modal .pfMedia:has(.pfPrintDescription) .pfShowcase{display:none!important}
  #modal .pfPrintDescription{
   display:block;margin:0;padding:10pt 12pt;border:1pt solid;font-size:12pt;line-height:1.38
@@ -549,4 +551,16 @@ dialog.pfDock{
  #modal [data-print-make] .pfColumns p{font-size:10.5pt;line-height:1.32}
  #modal [data-print-make] .pfColumns .pfRule{font-size:12pt}
  #modal [data-print-make] .pfPalette .color{font-size:9.5pt}
+}
+@media print and (max-width:156mm),print and (max-height:156mm){
+ #modal .pfPrintTitle{gap:5pt}
+ #modal .pfPrintTitle strong{font-size:21pt}
+ #modal [data-print-make] .pfHeading{margin:6pt 0;padding-top:4pt}
+ #modal [data-print-make] h2{font-size:13pt}
+ #modal [data-print-make] .pfColumns :is(.pfLine,.pfType,.pfPalette){padding-top:4pt;margin-top:5pt}
+ #modal [data-print-make] .pfColumns h3{font-size:10pt;line-height:1.23;margin:0 0 1pt}
+ #modal [data-print-make] .pfColumns p{font-size:10.5pt;line-height:1.25}
+ #modal [data-print-make] .pfColumns .pfRule{font-size:11pt}
+ #modal [data-print-make] .pfColumns .pfCaution{padding:6pt;margin-top:7pt}
+ #modal [data-print-make] .pfPalette .color i{height:15pt}
 }

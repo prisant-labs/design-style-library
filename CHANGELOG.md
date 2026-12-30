@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- When Recreate notes run to a second page, the next sheet keeps a margin. Smaller paper uses closer spacing and keeps the final warning with Variations where space allows.
+
 - Open Recreate in a style guide and print while you’re reading that section. The page includes the guide name, palette codes, materials, type, composition, variations and what to watch for. Scroll back to the top to print the opening view.
 
 - If the opening illustration is still loading or unavailable when you print a style guide, the printout includes its description. Print again after the picture loads to include the artwork.

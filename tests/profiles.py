@@ -162,6 +162,18 @@ def print_recipe():
             }""")
             assert p.pdf(format='Letter',landscape=width>1000,margin=dict.fromkeys(['top','bottom','left','right'],'0.4in')).startswith(b'%PDF')
             assert p.evaluate('printedRecipe')==(label if reading else '')
+            if reading:
+                p.wait_for_function("!modal.querySelector('[data-print-make],.pfPrintTitle')")
+                # Repeat on smaller paper without overriding the page margins.
+                p.evaluate('''() => window.addEventListener('beforeprint', () => {
+                  const notes = modal.querySelector('[data-print-make]')
+                  window.smallPaper = [
+                    notes?.querySelector('.pfPrintTitle strong')?.textContent,
+                    notes?.querySelector('.pfCaution')?.textContent
+                  ]
+                }, {once:true})''')
+                assert p.pdf(format='A5',landscape=width>1000).startswith(b'%PDF')
+                assert p.evaluate('smallPaper')==[label,area.locator('.pfCaution').text_content()]
             p.wait_for_function("!modal.querySelector('[data-print-make],.pfPrintTitle')")
             p.wait_for_function('y=>Math.abs(modal.scrollTop-y)<=1',arg=before[1])
             assert p.url==before[0] and area.evaluate('s=>s===document.activeElement')
