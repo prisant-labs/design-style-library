@@ -1,4 +1,5 @@
 """A public link uses one history entry and restores its record offline."""
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -26,9 +27,7 @@ def check_record(p, key):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
 
 
-def qualified_credit(browser, errors):
-    key = 'cma-133422'
-    credit = 'Workshop of Boucicaut Master (French, Paris, active about 1410–25)'
+def qualified_credit(browser, errors, key, accession, credit):
     p = fresh(browser, 320, '#style/' + key, errors)
     try:
         check_record(p, key)
@@ -38,10 +37,12 @@ def qualified_credit(browser, errors):
         p.locator('dialog[open] [data-act=borrow]').press('Enter')
         p.locator('[data-act=export][data-id=mix]').first.press('Enter')
         brief = p.locator('#brief').input_value()
-        assert credit in brief and '1955.79.2' in brief
-        with p.expect_download() as download:
-            p.locator('dialog[open] [data-act=md]').press('Enter')
-        assert download.value.path().read_text('utf8') == brief
+        assert credit in brief and accession in brief
+        for kind in ('md', 'json'):
+            with p.expect_download() as download:
+                p.locator(f'dialog[open] [data-act={kind}]').press('Enter')
+            text = download.value.path().read_text('utf8')
+            assert (text if kind == 'md' else json.loads(text)['brief']) == brief
     finally:
         p.close()
 
@@ -153,7 +154,10 @@ if __name__ == '__main__':
             for w in (390, 1366):
                 shared(browser, w, failures)
                 tools(browser, w, failures)
-            qualified_credit(browser, failures)
+            qualified_credit(browser, failures, 'cma-133422', '1955.79.2',
+                             'Workshop of Boucicaut Master (French, Paris, active about 1410–25)')
+            qualified_credit(browser, failures, 'cma-170809', '2013.309.a',
+                             'Attributed to Farukh Chela (Indian) or Govardhan (Indian, active c.1596–1645) or Dhanraj (Indian)')
             recovery(browser, failures)
             assert not failures, failures
         finally:
