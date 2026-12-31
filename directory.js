@@ -13,7 +13,17 @@ const library=(()=>{
  const workFacets=['Hue','Kind','Region','When','Process','Light','Contrast','Detail']
  const methods=['woodblock','woodcut','etching','engraving','lithograph','ink','watercolor','gold','albumen','silk','cotton','velvet','linen','porcelain','enamel','silver','bronze','lacquer','embroidery','glaze']
  const palettes=new Map()
- const timeOf=w=>w.year<0?'Before 1 CE':w.year<1000?'1–999':w.year<1500?'1000–1499':Math.floor(w.year/100)*100+'s'
+ // Use an explicit display century for browsing when the museum's numeric
+ // endpoint falls outside it. Leave all other dates and ranges untouched.
+ const browseYear=w=>{
+  if(!/^(?:1[5-9]|20)00s$/.test(w.date))return w.year
+  const start=Number(w.date.slice(0,-1))
+  return w.year>=start&&w.year<start+100?w.year:start
+ }
+ const timeOf=w=>{
+  const y=browseYear(w)
+  return y<0?'Before 1 CE':y<1000?'1–999':y<1500?'1000–1499':Math.floor(y/100)*100+'s'
+ }
  const measurements=new Map(),bank=new Map(),all=[...guides,...works]
  for(const g of all){
   const map=searchFields(g)
@@ -185,7 +195,7 @@ const library=(()=>{
   if(!selected?.length)return true
   return selected[k==='Mood'&&state.allMoods?'every':'some'](value=>values.includes(value))
  }
- const stamp=g=>g.image?g.year:g.art.work?item(g.art.work).year:({Medieval:1200,Historic:1400,'Early modern':1600,Contemporary:2025,Speculative:3000})[g.era]||parseInt(g.era)||0
+ const stamp=g=>g.image?browseYear(g):g.art.work?browseYear(item(g.art.work)):({Medieval:1200,Historic:1400,'Early modern':1600,Contemporary:2025,Speculative:3000})[g.era]||parseInt(g.era)||0
  function filtered(){
   const excluded=words(state.omit).concat(parse(state.text).neg)
   const query=parse(state.text).q, keys=words(query).filter(w=>!['and','or','the','a','of','with','for'].includes(w))

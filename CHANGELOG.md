@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The 1800s filter now finds Rings and Bracelet, Pair of Earrings and Dagger (Katar). The date groups and chronological sorts follow the same century shown beside these works.
+
 - The offline ZIP linked from the library overview, Browse, the GitHub gallery and the README now follows the same main branch as the published site.
 
 - When you tab through the landing lab’s [museum credits](labs/landing-pages/credits.html), the focus outline stays clear of nearby text and the edge of the screen.

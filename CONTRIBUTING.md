@@ -50,6 +50,8 @@ Run `python tests/museum_palette.py` for the [silk velvet study](index.html#styl
 
 Run `python tests/drift.py` and `python tests/resemblance.py` for visual matching. Keep the six guide pairs attached to existing covers. Review the actual shapes, check list positions against the active filter and keep claims about documented influence separate. Verify that **Ignore color** can score without a palette, that **View pictures in gray** only changes the preview and that a featureless frame offers recovery.
 
+Run `python tests/museum_century.py` after changing museum dates or library sorting. Open the Catalog, choose Museum works and compare Oldest first with Newest first. Check that Object date includes works under the century printed beside their names.
+
 Use `python tests/public_links.py`, `python tests/result_returns.py` and `python tests/picture_history.py` for old links, reload and Back. Run `python tests/output_privacy.py` to check field notices against actual downloads and copied links.
 
 Run `python tests/shelf.py` when changing guide pins or recipe sharing. Test with missing guides and blocked writes. Include the opt-in version 2 restore and the default version 1 backup.
