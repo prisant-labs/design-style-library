@@ -13,9 +13,8 @@
 .dsl .wordmark,.dsl .sample-control,.dsl .sample-filters{display:flex;gap:.5rem;align-items:center}
 .dsl .wordmark{font-weight:700;font-size:1.25rem;letter-spacing:-.04em}
 .dsl .wordmark img{width:1.6rem;height:1.6rem}
-.dsl .wordmark.stacked{flex-wrap:wrap;margin-block:-.0625rem;font-size:1rem;font-weight:760;line-height:1}
-.dsl .wordmark.stacked img{width:1.75rem;height:1.75rem}
-.dsl .wordmark.stacked span span::before{content:"\A" / "";white-space:pre}
+.dsl .wordmark.library-mark{min-height:2rem;margin-block:-.0625rem;font-size:1rem;font-weight:760;line-height:1}
+.dsl .wordmark.library-mark img{width:1.75rem;height:1.75rem}
 .dsl .sample-control,.dsl .sample-filters{font-size:.9rem;flex-wrap:wrap}
 .dsl .sample-control{justify-content:space-between;padding:.625rem .875rem;border:1px solid #dfded8;border-radius:10px}
 .dsl .sample-filters span{padding:.625rem .7rem;border:1px solid var(--ds-color-edge);border-radius:2rem}

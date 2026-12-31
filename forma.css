@@ -49,8 +49,7 @@ header{border-bottom:1px solid var(--line)}
 #bar nav :is(a,button){min-width:max-content;align-self:stretch;height:auto}
 #bar .actions{flex-wrap:wrap}
 @media(max-width:800px){#bar nav{min-height:48px}}
-.logo{display:inline-flex;flex:none;align-items:center;min-height:44px;font:760 18px/1 DM,Arial,sans-serif;letter-spacing:-.045em;gap:9px;text-align:left}
-.logo span span{display:block}
+.logo{display:inline-flex;flex:none;max-width:100%;align-items:center;min-height:44px;font:760 18px/1 DM,Arial,sans-serif;letter-spacing:-.045em;gap:9px;text-align:left}
 .logo img{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
 .logo:hover img{transform:rotate(90deg)}
 .logo:hover{color:var(--ink)}

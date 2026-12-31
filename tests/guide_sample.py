@@ -7,7 +7,6 @@ from playwright.sync_api import sync_playwright
 
 guide = Path(__file__).resolve().parents[1] / "style-guide"
 name = "Design Style Library"
-lines = ["Design Style", "Library"]
 
 MEASURE = """card => {
   const mark = card.querySelector('.wordmark'), walk = document.createTreeWalker(mark, NodeFilter.SHOW_TEXT), lines = [];
@@ -50,7 +49,8 @@ def check(browser, folder):
             assert page.locator("header .ds-brand").inner_text() == name, where
             ours, theirs = library.evaluate(MEASURE), kit.evaluate(MEASURE)
             assert " ".join(ours["lines"]) == name, (where, "split word", ours["lines"])
-            assert ours["lines"] == lines, (where, ours["lines"])
+            if size == 16 or width >= 821:
+                assert ours["lines"] == [name], (where, ours["lines"])
             assert ours["right"] <= ours["edge"], (where, ours)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), where
             if width == 1440:
