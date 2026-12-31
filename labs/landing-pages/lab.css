@@ -122,7 +122,8 @@ summary:hover{color:var(--accent)}
 .prompt .line{display:inline;min-height:0}
 .options{display:inline-block;font-size:12px;margin:10px 0 10px 16px}
 /* Workbench and task list */
-.bench{color-scheme:dark;--paper:#16191b;--card:#222729;--ink:#f0f3ee;--sub:#b6c0bf;--line:#404648;--accent:#c6fc60;--head:Space}
+.bench{color-scheme:light;--paper:#f8faf7;--card:#e9efea;--ink:#10241c;--sub:#45574d;--line:#a9bbae;--accent:#00634f;--head:Space}
+.bench .finder button:hover{background:var(--accent);color:white}
 .bench .back{border-radius:4px}
 .primary{padding-top:clamp(24px,3.4vw,58px)}
 .primary h1{font-size:clamp(52px,5.7vw,92px)}

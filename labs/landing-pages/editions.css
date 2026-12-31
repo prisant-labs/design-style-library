@@ -1,0 +1,35 @@
+/* The lab is a shelf of full-page previews. */
+.editions{--paper:#fbfaf6;--ink:#21211d;color-scheme:light}
+.opening{display:flex;justify-content:space-between;gap:24px;align-items:center;margin:clamp(32px,4vw,70px) auto}
+.opening h1{font-size:clamp(64px,7.4vw,110px);letter-spacing:-.08em}
+.opening p{max-width:36ch;font-size:clamp(18px,1.5vw,23px);line-height:1.36}
+.edition{display:block;color:var(--ink)}
+.edition p{line-height:1.45;margin:10px 0 0;max-width:43ch}
+.edition p+p{font-size:15px;color:var(--sub)}
+.edition h3{display:flex;justify-content:space-between;gap:10px;font-size:clamp(25px,2.5vw,40px);margin:18px 0 0;letter-spacing:-.05em}
+.edition i{font-size:.78em}
+.print{border:1px solid #1c1c1c22;box-shadow:0 6px 15px -7px #19191026}
+.edition:hover .print{border-color:var(--accent)}
+.lead{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:6%;padding:clamp(26px,3vw,48px);background:#ecebe0}
+.lead h3{font-size:clamp(36px,4.6vw,78px);letter-spacing:-.068em;margin-top:0}
+.lead i{display:none}
+.lead p{font-size:clamp(17px,1.5vw,22px);margin-top:18px}
+.lead strong{display:inline-block;margin-top:28px;padding-bottom:4px;border-bottom:2px solid}
+.editions .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);margin-top:clamp(32px,4vw,64px)}
+@media(max-width:840px){
+ .opening{display:block}
+ .opening p{margin-top:16px}
+ .lead{grid-template-columns:1.15fr 1fr;padding:18px;gap:22px}
+ .lead strong,.lead p{margin-top:10px}
+ .editions .grid{grid-template-columns:1fr;gap:32px}
+ .editions .grid .edition{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:24px}
+ .edition h3{margin-top:0}
+}
+@media(max-width:600px){
+ .opening h1{font-size:13.6vw}
+ .lead,.editions .grid .edition{display:block}
+ .edition h3{margin-top:20px;font-size:30px}
+ .lead h3{font-size:36px}
+ .lead{margin-inline:-10px}
+ .opening p{font-size:17px}
+}
