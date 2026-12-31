@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Thirteen museum works now keep qualifications such as “Workshop of” and “Attributed to” with the artist’s name when you open a work or download a design brief.
+
 - When an older tab detects changes to Saved, it keeps your edits in that tab and offers an export before you reload. You can still browse in two tabs and keep recent views.
 
 - If a guide’s opening illustration fails to load, read its description and choose **Retry artwork** in the same frame. The credit stays visible.

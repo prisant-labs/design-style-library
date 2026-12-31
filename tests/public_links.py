@@ -26,6 +26,26 @@ def check_record(p, key):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
 
 
+def qualified_credit(browser, errors):
+    key = 'cma-133422'
+    credit = 'Workshop of Boucicaut Master (French, Paris, active about 1410–25)'
+    p = fresh(browser, 320, '#style/' + key, errors)
+    try:
+        check_record(p, key)
+        label = p.locator('dialog[open] .detail h1 + p')
+        assert label.is_visible() and label.inner_text() == credit
+        assert label.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+        p.locator('dialog[open] [data-act=borrow]').press('Enter')
+        p.locator('[data-act=export][data-id=mix]').first.press('Enter')
+        brief = p.locator('#brief').input_value()
+        assert credit in brief and '1955.79.2' in brief
+        with p.expect_download() as download:
+            p.locator('dialog[open] [data-act=md]').press('Enter')
+        assert download.value.path().read_text('utf8') == brief
+    finally:
+        p.close()
+
+
 def copy_record(p, key):
     p.locator('dialog[open] [data-act=share]').first.press('Enter')
     p.wait_for_function('k=>window.copied?.endsWith("#style/"+k)', arg=key)
@@ -133,6 +153,7 @@ if __name__ == '__main__':
             for w in (390, 1366):
                 shared(browser, w, failures)
                 tools(browser, w, failures)
+            qualified_credit(browser, failures)
             recovery(browser, failures)
             assert not failures, failures
         finally:

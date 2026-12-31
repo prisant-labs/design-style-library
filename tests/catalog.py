@@ -124,6 +124,28 @@ for key,l in lessons.items():
  for title,url,note in l['sources']:
   assert urlparse(url).scheme=='https' and title and note
   assert refs.count(dict(name=title,url=url,note=note))==1
+# Keep the museum's qualification with the artist. Each accession links the
+# display credit to its object page, where the wording can be rechecked.
+qualified_credits = {
+ '1922.175': 'Attributed to Kubo Shunman',
+ '1955.79.2': 'Workshop of Boucicaut Master',
+ '1962.279.207.a': 'Attributed to Basavana',
+ '1962.279.215.a': 'Attributed to Bihzad',
+ '1970.6.1': 'Attributed to Kano Motonobu',
+ '1970.70': 'Style of Qian Xuan',
+ '1985.242': 'Style of Torii Kiyomasu',
+ '1985.295': 'After Utagawa Hiroshige',
+ '1985.50': 'Attributed to Asteas/Python Workshop',
+ '2005.1.a': 'Attributed to Nainsukh',
+ '2013.331': 'Probably by Bichitr',
+ '2018.149': 'Possibly by Ghasi',
+ '2020.433': 'Attributed to Sanju',
+}
+by_accession = {w['accession']: w for w in works}
+for accession, credit in qualified_credits.items():
+ w = by_accession[accession]
+ assert w['artist'].split(' (', 1)[0] == credit, (accession, w['artist'])
+ assert urlparse(w['url']).path == '/art/' + accession
 for w in works:
  assert w['license']=='CC0' and urlparse(w['source']).netloc=='openaccess-cdn.clevelandart.org'
  assert asset(w['image']).suffix=='.webp'
