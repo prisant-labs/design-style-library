@@ -81,6 +81,51 @@ def controls(page, enabled, actual, outputs):
     return len(outputs)
 
 
+def check_credit_focus(page):
+    # Use ordinary tabbing. Centering the link would hide clipped outlines.
+    links = page.locator('p:has(> a[href^="https://clevelandart.org/art/"]) > a.line')
+    count = links.count()
+    assert count
+    for _ in range(page.locator('a').count() + 1):
+        page.keyboard.press('Tab')
+        if links.first.evaluate('a => a === document.activeElement'):
+            break
+    else:
+        raise AssertionError('Museum credits unreachable by keyboard')
+
+    for step in range(2 * count - 1):
+        if step:
+            page.keyboard.press('Tab' if step < count else 'Shift+Tab')
+        index = step if step < count else 2 * count - 2 - step
+        link = links.nth(index)
+        assert link.evaluate('a => a === document.activeElement')
+        bounds = link.evaluate(r'''a => {
+            const box = a.getBoundingClientRect(), style = getComputedStyle(a);
+            const gap = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+            const visible = a.matches(':focus-visible') && style.outlineStyle !== 'none'
+                && box.left >= gap && box.right + gap <= innerWidth
+                && box.top >= gap && box.bottom + gap <= innerHeight;
+            const overlap = [];
+            for (const node of a.parentNode.childNodes) {
+                const text = node.textContent;
+                if (node === a || !text.trim()) continue;
+                const range = new Range();
+                range.selectNodeContents(node);
+                if (node.nodeType === Node.TEXT_NODE) {
+                    range.setStart(node, text.search(/\S/));
+                    range.setEnd(node, text.trimEnd().length);
+                }
+                for (const r of range.getClientRects()) {
+                    const dx = Math.min(r.right, box.right + gap) - Math.max(r.left, box.left - gap);
+                    const dy = Math.min(r.bottom, box.bottom + gap) - Math.max(r.top, box.top - gap);
+                    if (dx > 0.1 && dy > 0.1) overlap.push([text.trim().slice(0, 18), dx, dy]);
+                }
+            }
+            return {visible, overlap, target: box.height >= 44 && box.width >= 44};
+        }''')
+        assert bounds['visible'] and bounds['target'] and not bounds['overlap'], (index, bounds)
+
+
 def check():
     totals = check_counts()
     visits = filters = 0
@@ -125,6 +170,7 @@ def check():
                                 page.locator('input[value=graphic]').press('ArrowRight')
                                 assert page.locator('.job:visible').get_attribute('data-job') == 'interiors'
                             if name == 'credits':
+                                check_credit_focus(page)
                                 works = {w['url']: w for w in catalog('objects')}
                                 records = page.locator('a[href^="https://clevelandart.org/art/"]')
                                 assert records.count()
