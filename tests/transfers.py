@@ -62,6 +62,7 @@ with sync_playwright() as pw:
                 p.locator('.pfCredit summary').tap()
                 assert '1993.45' in p.locator('.pfCredit a').get_attribute('href')
                 assert 'CC0' in p.locator('.pfCredit').inner_text()
+                assert 'Published by Bradbury and Evans' in p.locator('.pfCredit').inner_text()
                 assert p.locator('.pfImage img').get_attribute('src').endswith('/157153.webp')
             button('pfTest',drawing).click()
             check_view(drawing)
@@ -79,7 +80,7 @@ with sync_playwright() as pw:
             assert tree.get('viewBox')=='0 0 640 640'
             assert not any(el.tag.endswith(('image','script','foreignObject')) for el in tree.iter())
             if key=='natural':
-                assert b'CC0' in data and b'1993.45' in data and b'Bradbury' in data
+                assert b'CC0' in data and b'1993.45' in data and b'Published by Bradbury and Evans' in data
             p.reload()
             check_view(drawing)
             p.set_viewport_size({'width':320,'height':790})

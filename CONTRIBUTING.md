@@ -107,6 +107,8 @@ For [Transit Atlas](transit.js), run `python tests/transit.py`. Test the line an
 
 For changes to project data or print layout, `python tests/registers.py` exercises a field survey, 200 identically titled records with distinct captions, and an empty list. Inspect the resulting `_local/verification/register.pdf` for repeated headings, row breaks and readable notes. Keep this evidence local.
 
+For a change to the fern credit in Natural History Illustration, run `node tools/transfers.cjs` before `node build.js`. The first command updates the SVG. The second includes that file in the offline kit. Check the expanded source credit and open the downloaded SVG. Run `python tests/transfers.py` to check both copies.
+
 Run `node build.js` after authoring changes. Review the generated diff before staging it. Content or artwork changes may also require the cover and measurement steps in the catalog guide. Avoid changing expected counts without reconciling the underlying records.
 
 For guide keys or cover images that change, regenerate the [Atlas](catalog/README.md#atlas) after the covers. Run `python tests/atlas.py` to check map coverage, filters, keyboard and pointer selection, links, paper output, saved guides and Mixer. Review the field sheet in print preview and compare phone and desktop widths.

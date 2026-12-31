@@ -146,6 +146,23 @@ for accession, credit in qualified_credits.items():
  w = by_accession[accession]
  assert w['artist'].split(' (', 1)[0] == credit, (accession, w['artist'])
  assert urlparse(w['url']).path == '/art/' + accession
+# Artist names contain commas. Keep the museum's roles, connectors and order
+# together when reading the object page and when building a portable credit.
+role_examples = {
+ '2005.337': 'Printer Francis Sansom · After Sydenham Edwards · Publisher Thomas Curtis',
+ '2013.309.a': 'Attributed to Farukh Chela (Indian) or Govardhan (Indian, active c.1596–1645) or Dhanraj (Indian)',
+ '2013.323.a': 'Attributed to Govardhan (Indian, active c.1596–1645) · Calligrapher Abd al-Rahim, the Anbarin-Qalam (Indian, active c. 1590–1630)',
+ '2006.154.8.b': 'Miniatures by Bartolommeo Caporali (Italian, c. 1420–1503) · Assisted by Giapeco Caporali (Italian, d. 1478)',
+ '2015.457': 'Painter Shiken Saidō (Japanese, 1486–1581) · Calligraphy by Ekkei Reikaku (Japanese, d. 1609)',
+ '1986.11': 'Designed by Alexander Jackson Davis (American, 1803–1892) · Made by William Burns (American, 1805?–1867)',
+ '2012.166': 'Louis Haghe (British, 1806–1885) · Published by F. G. Moon, 20 Threadneedle Street, London · After David Roberts (Scottish, 1796–1864)',
+ '1948.156.5': 'Pierre Bonnard (French, 1867–1947), Published by Ambroise Vollard; Printed by Auguste Clot',
+ '2022.239.2': 'Seifū Yohei III (Japanese, 1851–1914)',
+}
+for accession,expected in role_examples.items():
+ work = by_accession[accession]
+ assert work['artist']==expected, (accession,work['artist'])
+ assert urlparse(work['url']).path=='/art/'+accession
 for w in works:
  assert w['license']=='CC0' and urlparse(w['source']).netloc=='openaccess-cdn.clevelandart.org'
  assert asset(w['image']).suffix=='.webp'
