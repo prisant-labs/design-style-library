@@ -9,7 +9,7 @@ if (!museum || museum.license!=='CC0' || museum.accession!=='1993.45') throw Err
 const rows = (n, fn)=>Array.from({length:n}, (_,i)=>fn(i)).join('\n')
 const n = x=>+x.toFixed(2)
 const svg = (title, desc, body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
-<title>${title} · Forma</title>
+<title>${title} · Design Style Library</title>
 <desc>${desc}</desc>
 ${body}
 </svg>

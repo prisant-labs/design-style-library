@@ -38,7 +38,7 @@ async function build(){
  const sorted=guides.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'))
  const families=[...new Set(guides.map(g=>g.family))].sort()
  const count=kind=>guides.filter(g=>g.art[kind]).length
- const lines=['# Forma visual directory','Browse all '+guides.length+' guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.','','[Directory]('+base+'directory.html) · [Atlas]('+base+'#atlas) · [Moodboard]('+base+'wall.html) · [Catalog]('+base+'catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/main)','',count('sheet')+' concepts use AI illustrations. '+count('vector')+' original vector studies include editable SVGs. The '+count('work')+' museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.','',families.map(f=>'['+f+'](#'+slug(f)+')').join(' · ')]
+ const lines=["<a name=\"forma-visual-directory\"></a>",'','# Design Style Library visual directory','Browse all '+guides.length+' guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.','','[Directory]('+base+'directory.html) · [Atlas]('+base+'#atlas) · [Moodboard]('+base+'wall.html) · [Catalog]('+base+'catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/main)','',count('sheet')+' concepts use AI illustrations. '+count('vector')+' original vector studies include editable SVGs. The '+count('work')+' museum studies use open-access works from the Cleveland Museum of Art. Museum links point to the original records. Era labels are visual cues.','',families.map(f=>'['+f+'](#'+slug(f)+')').join(' · ')]
  for(const family of families){
   lines.push('','## '+family,'','| Preview | Style and qualities | What to try |','|---|---|---|')
   for(const g of sorted.filter(g=>g.family===family)){
@@ -60,7 +60,7 @@ async function build(){
    const alt=(art.sheet?art.alt:g.name).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('|','&#124;')
    lines.push('| [<img src="../'+dest+'" alt="'+alt+'" width="260">](../'+(w?w.image:art.vector||dest)+') | **['+g.name+']('+base+'#style/'+g.key+')**<br>'+g.era+' · '+g.moods.join(', ')+'<br>'+g.best.map(k=>labels[k]).join(' / ')+'<br>'+link+' | '+g.rule+' |')
   }
-  lines.push('','[Back to the top](#forma-visual-directory)')
+  lines.push('','[Back to the top](#design-style-library-visual-directory)')
  }
  const file='catalog/gallery.md', markdown=lines.join('\n')+'\n'
  if(check){

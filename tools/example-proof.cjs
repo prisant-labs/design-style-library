@@ -19,7 +19,7 @@ function proof([key,set],index){
    <figcaption><b>${titles[i]} · ${escape(item.title)}</b>
    <p>${escape(item.caption)}</p><small>Alt text · ${escape(item.alt)}</small>
    <small>${escape(item.credit||set.credit)} · ${escape(item.rights||set.rights)} · ${Math.ceil(size/1024)} KiB</small>
-   <a href="../../index.html#style/${key}/example-${item.key}">Open in Forma</a></figcaption></figure>`
+   <a href="../../index.html#style/${key}/example-${item.key}">Open in the library</a></figcaption></figure>`
  }).join('')
  return `<section id="${key}"><h2><span>${index+1}</span> <a href="#${key}">${name}</a></h2>
  <p>${escape(set.rule)}</p><div class="row">${cells}</div>
@@ -31,7 +31,7 @@ function proof([key,set],index){
 const rows=Object.entries(sets).map(proof).join('\n')
 const page=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma · Review example sets</title>
+<title>Review example sets · Design Style Library</title>
 <style>
 *{box-sizing:border-box}
 body{background:#faf9f5;color:#211f1a;font:16px/1.48 system-ui;margin:0 auto;padding:0 3vw 60px;max-width:1840px}

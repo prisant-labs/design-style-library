@@ -142,7 +142,7 @@ const playbill=(()=>{
   }
   const body=side==='cover'?cover():side==='back'?ticket():inside(side==='right')
   const title=clean(p.title)+' · '+side+' · '+structure(tag(s)).name
-  const source='Forma · Original program study. References for the lesson · '+item('art-deco').lesson.sources.map(r=>r[1]).join(' · ')
+  const source='Design Style Library · Original program study. References for the lesson · '+item('art-deco').lesson.sources.map(r=>r[1]).join(' · ')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 640" role="img" aria-label="${e(title)}" data-side="${side}" data-short="${short}"><title>${e(title)}</title><desc>${e(source)}</desc>${box(0,0,452,640,bg)+frame+body}</svg>`
  }
  const faces=['cover','inside','back']
@@ -353,8 +353,8 @@ const playbill=(()=>{
   if([...faces,'left','right'].includes(key))turn(key)
   if(key==='jump')jump()
   if(key==='link')copy(publicLink('#'+address(state)))
-  if(key==='svg')download('forma-program-cover.svg',panel(project(),select(),state,'cover'),'image/svg+xml')
-  if(key==='sheet')download('forma-program.html',sheet(project(),select()),'text/html')
+  if(key==='svg')download('design-style-library-program-cover.svg',panel(project(),select(),state,'cover'),'image/svg+xml')
+  if(key==='sheet')download('design-style-library-program.html',sheet(project(),select()),'text/html')
  }
  document.addEventListener('change',event=>{
   if(event.target.id==='programEntry'){face='back';choose(+event.target.value)}

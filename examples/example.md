@@ -59,7 +59,7 @@ Test a very long title, an unavailable date and the empty state. Keep all names 
 ## Reference paths
 
 - New-York Daily Times · 18 September 1851 · https://commons.wikimedia.org/wiki/File:The_New-York_Daily_Times_first_issue.jpg
-  On the first issue, the name spans several columns. The thin row beneath carries the date and price. In Forma, a short description takes that position.
+  On the first issue, the name spans several columns. The thin row beneath carries the date and price. In our study, a short description takes that position.
 
 - Library of Congress · Chronicling America · https://www.loc.gov/collections/chronicling-america/about-this-collection/
 
@@ -68,7 +68,7 @@ Test a very long title, an unavailable date and the empty state. Keep all names 
 - Fonts In Use · https://fontsinuse.com/
 
 - Moog · Minimoog Model D manual, p. 15 · https://cdn.inmusicbrands.com/Moog/Model%20D/Minimoog_Model_D_Manual.pdf#page=15
-  Moog groups the front panel by function, with separate banks for oscillators, mixing and output. Forma borrows the grouping for a silent selector. The amber key is our invention.
+  Moog groups the front panel by function, with separate banks for oscillators, mixing and output. Our study borrows the grouping for a silent selector. The amber key is our invention.
 
 - Design Museum · London Transport · https://designmuseum.org/london-transport
   In the 1933 pocket diagram, Harry Beck gave central stations more space and used diamonds for interchanges. The double ring here marks your position on one line.

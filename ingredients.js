@@ -142,7 +142,7 @@ const parts=(()=>{
  }
  function colorReading(key){
   const reading=textile(key)
-  return reading?reading.name+' · Warp Ikat. Forma arranged colors from the digital image for this design. They do not identify the original dyes.':''
+  return reading?reading.name+' · Warp Ikat. Colors arranged from the digital image for this design. They do not identify the original dyes.':''
  }
  function visitTextile(key){
   if(!textile(key))return
@@ -256,7 +256,7 @@ const parts=(()=>{
   const all=i===3?paletteList(found):found
   catalog.list=!q&&catalog.filter!=='near'&&(scope==='guides'||i===3)?distinct(all,i):all
   const samples=catalog.list.slice(0,catalog.limit)
-  const title=project().title||'Forma'
+  const title=project().title||'Your title'
   const note=missing(S.mix)?'Choose a replacement for the missing part.':i===3?'Paper, ink, accent and secondary color. The ratio compares ink to paper before textures.':i===0?'Your title in each display face. Open a sample to see the full design.':'Open a sample to preview it with your other ingredients.'
   const count=scope==='saved'?'No saved items match this role. Try Guides.':'No matches. Try a broader search.'
   const option=g=>{
@@ -311,7 +311,7 @@ const parts=(()=>{
   $('.sharedRecipe h1,.recipeError h1').focus({preventScroll:true})
  }
  function card(){
-  document.title='Recipe card · Forma'
+  document.title='Recipe card · '+siteName
   if(!shared)return `<section class="recipeError"><h1 tabindex="-1">This recipe is incomplete.</h1><p>Check the link for missing ingredients. Your mix is unchanged.</p>${route('mixer','Open your Mixer','black')}</section>`
   const rules=mixDescription(shared)
   const sources=html(shared,(key,i)=>{
@@ -445,7 +445,7 @@ const parts=(()=>{
    const key=mix[i],g=mixItem(key)
    const work=g.image?g:g.art.work?item(g.art.work):null
    const reading=i===3&&colorReading(key)
-   const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0',reading].filter(Boolean).join(' · '):'Forma · design interpretation'
+   const credit=work?[work.name,work.artist||work.place,work.date,'Cleveland Museum of Art',work.accession,work.credit,'CC0',reading].filter(Boolean).join(' · '):siteName+' · design interpretation'
    return {version:1,role,key,label:label(i,mix),name:g.name,credit,...(g.edition?{edition:g.edition}:{}),...(g.program?{program:g.program}:{}),...(g.drawer?{drawer:g.drawer}:{}),url:work?.url||publicLink(g.drawer?'#'+nightRegister.address(g.drawer):g.program?'#'+playbill.address(g.program):g.edition?'#'+inkPress.address(g.edition):'#style/'+key)}
   })
  }
@@ -463,7 +463,7 @@ const parts=(()=>{
   if(ed)vars.push('  /* Illustration inks and offsets in the 960 × 640 study grid */',
    '  --forma-ink-first: '+ed.firstInk+';','  --forma-ink-second: '+ed.secondInk+';',
    '  --forma-plate-x: '+ed.amount+';','  --forma-plate-y: '+ed.vertical+';')
-  return ['/* Forma · recipe v1',...sources.map(s=>'   '+s.replaceAll('*/','* /')),'   Font names use local fallbacks. No fonts or images are embedded.','   Use a query container for the fluid spacing value.','*/',':root {',...vars,'}',''].join('\n')
+  return ['/* '+siteName+' · recipe v1',...sources.map(s=>'   '+s.replaceAll('*/','* /')),'   Font names use local fallbacks. No fonts or images are embedded.','   Use a query container for the fluid spacing value.','*/',':root {',...vars,'}',''].join('\n')
  }
  function pick(key,i){
   if(!valid(key,i))return
@@ -492,7 +492,7 @@ const parts=(()=>{
   savedMix:i=>{update(S.mixes[+i],S.mixLocks[+i]);persist();go('mixer')},
   contrastPart:(_,b)=>preview(b.getAttribute('aria-pressed')!=='true'),
   undo:()=>restore(true),redo:()=>restore(false),
-  css:()=>download('forma-tokens.css',css(mixForExport),'text/css'),
+  css:()=>download('design-style-library-tokens.css',css(mixForExport),'text/css'),
   rejoin:()=>refresh(S.mix.slice(0,3),S.locks.slice(0,3)),
   fillParts:()=>{
    const mix=S.mix.slice(0,3).map((k,i)=>valid(k,i)?k:defaultMix[i])
@@ -555,7 +555,7 @@ const parts=(()=>{
    const r=record([g.key,g.key,g.key,g.key])[roles.indexOf(role)]
    const work=g.art.work&&item(g.art.work)
    return work?`<details class="pinSource"><summary>Artwork credit · CC0</summary>
-    <p>Forma interpretation based on ${e(r.credit)}</p>${external(r.url,'Museum record')}</details>`:
+    <p>Our interpretation based on ${e(r.credit)}</p>${external(r.url,'Museum record')}</details>`:
     '<small class="pinCredit">'+e(r.credit)+'</small>'
   }
   function profile(g){
@@ -590,15 +590,15 @@ const parts=(()=>{
   function credits(){
    const m=mix()
    if(!m)return
-   const lines=['Forma · Ingredient shelf',publicLink(fragment(m)),
-    'Offline · open index.html'+fragment(m)+' in a copy of Forma.','']
+   const lines=[siteName+' · Ingredient shelf',publicLink(fragment(m)),
+    'Offline · open index.html'+fragment(m)+' in a copy of the library.','']
    for(const r of record(m)){
     const material=r.role==='material',g=guide(r.key)
     lines.push((material?'Fixed surface':names[r.role])+' · '+r.name)
     if(!material)lines.push(describe(g,r.role))
-    lines.push((g.art.work?'Forma interpretation · source artwork · ':'')+r.credit,r.url,'')
+    lines.push((g.art.work?'Our interpretation · source artwork · ':'')+r.credit,r.url,'')
    }
-   download('forma-recipe.txt',lines.join('\n'))
+   download('design-style-library-recipe.txt',lines.join('\n'))
   }
   function board(open=!!entries().length||!readable()){
    const ready=mix()
@@ -606,7 +606,7 @@ const parts=(()=>{
     ${!readable()?warning:`${visitOnly?'<p class="pinWarning">This visit only. Include shelf pins in your backup.</p>':''}
      ${ready?`<div class="pinReady"><p>${btn('previewShelf','Preview recipe '+icon('arrow'),'black')}
        ${btn('copyShelf',icon('copy')+' Copy link','outline','','Copy link to recipe')}</p>
-       <p>Fixed surface · ${e(guide(surface).name)} by Forma. Change it in Mixer.<br>The link shares ingredient keys only. Project text stays here.</p>
+       <p>Fixed surface · ${e(guide(surface).name)}. Change it in Mixer.<br>The link shares ingredient keys only. Project text stays here.</p>
        ${btn('shelfCredits',icon('download')+' Recipe &amp; credits','text','','Recipe & credits · download text file')}</div>`:
        '<p>Combine guides here or pin inside a guide. Fill all three slots to preview or share a recipe.</p>'}
      <div class="pinGrid">${html(slots,tile)}</div>`}

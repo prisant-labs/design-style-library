@@ -63,7 +63,7 @@ def open_example(page, key, folder):
     with page.expect_download() as download:
         links.last.press('Enter')
     file = Path(folder, download.value.suggested_filename)
-    assert file.name == 'forma-' + key + '.html'
+    assert file.name == 'design-style-library-' + key + '.html'
     download.value.save_as(file)
     assert page.url == url and control.get_attribute('aria-pressed') == 'true'
     assert file.read_text('utf8') == (root/path).read_text('utf8')

@@ -3,7 +3,6 @@
 #bar .tkLaunch .ic{display:block;color:#ce3e17;stroke-width:2.2;width:17px}
 [data-view=wall] #bar .tkLaunch .ic{color:#ff805e}
 #bar .tkLaunch[aria-current],#bar .tkLaunch:hover{color:#b43012}
-#bar .actions{flex-wrap:nowrap}
 @media(min-width:801px) and (max-width:1190px){
  #bar{gap:8px}
  body[data-view=""] #bar nav{gap:clamp(10px,1.4vw,20px);margin-left:8px}
@@ -12,7 +11,7 @@
 @media(min-width:801px) and (max-width:1000px){
  body[data-view=""] #bar nav{gap:1.45vw;margin-left:12px}
  #bar a:not(.logo){font-size:13px;gap:5px}
- #bar .logo{font-size:24px;gap:6px}
+ #bar .logo{font-size:16px;gap:6px}
  #bar .logo img{width:28px;height:28px}
  #bar .actions .outline{padding-inline:8px}
  body[data-view] #bar .actions{gap:9px}
@@ -32,7 +31,7 @@
  #bar .actions a{font-size:13px}
  #bar .actions .tkLaunch .ic{display:none}
  #bar .actions .outline{padding:0 6px;min-height:34px}
- #bar .logo{gap:5px;font-size:22px}
+ #bar .logo{gap:5px;font-size:15px}
  #bar .logo img{width:25px;height:25px}
 }
 @media(max-width:345px){

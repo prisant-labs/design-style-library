@@ -110,7 +110,7 @@ with sync_playwright() as pw:
         assert p.locator('.rmCredit').inner_text().startswith(paintings['cma-138008']['name'][:45])
         with p.expect_download() as download:
             press('rmBoard')
-        assert download.value.suggested_filename == 'forma-room-cma-138008.png'
+        assert download.value.suggested_filename == 'design-style-library-room-cma-138008.png'
         board = out/'reading-long-title.png'
         download.value.save_as(board)
         png = board.read_bytes()

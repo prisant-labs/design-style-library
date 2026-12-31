@@ -104,7 +104,7 @@ def download(p, legacy=False):
             p.locator('[data-act=backup]').press('Enter')
         else:
             press(p)
-    assert event.value.suggested_filename == ('forma-collection.json' if legacy else 'forma-backup.json')
+    assert event.value.suggested_filename == ('design-style-library-collection.json' if legacy else 'design-style-library-backup.json')
     return json.loads(event.value.path().read_text('utf8'))
 
 

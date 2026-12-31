@@ -111,7 +111,7 @@ const atlas=(()=>{
    <details class="atInfo"><summary>How to read this map</summary>
     <p>Color runs from warm to cool, with darker pictures at the top. Strong colors carry more weight. Detail runs from low to high contrast. Pictures with more sharp edges gather at the bottom. Select Squint to soften the pictures and see the larger shapes.</p>
     <p>Each guide has a place. Nearby covers share visual qualities, even when they come from different centuries. Search highlights matches without moving them. The map adapts to the space available.</p>
-    <p>Start a path and pick a second picture. Forma looks for three different matches near the quarter, halfway and three-quarter points. Copy the path to keep those five stops on another screen. Mix path uses the first guide’s type, the middle guide’s material and the last guide’s structure.</p>
+    <p>Start a path and pick a second picture. The library looks for three different matches near the quarter, halfway and three-quarter points. Copy the path to keep those five stops on another screen. Mix path uses the first guide’s type, the middle guide’s material and the last guide’s structure.</p>
    </details>
   </section>`
  }
@@ -346,7 +346,7 @@ const atlas=(()=>{
   const cards=html(stops,(k,i)=>{
    const g=item(k),work=g.art.work&&item(g.art.work)
    const credit=work?link(work.url,'Cleveland Museum of Art · '+work.accession+' · CC0'):g.art.vector?
-    link('https://github.com/prisant-labs/design-style-library/blob/HEAD/LICENSE','Forma contributors · MIT'):'Forma · AI illustration'
+    link('https://github.com/prisant-labs/design-style-library/blob/HEAD/LICENSE','Forma contributors · MIT'):'AI illustration'
    return `<article><div><img src="${view(k)}" alt="${e(g.art.alt||g.name)}"><small>${credit}</small></div>
     <div><small>0${i+1} &nbsp; / &nbsp; ${e(g.family)}</small>
      <h3>${link(publicLink('#style/'+k),g.name)}</h3>
@@ -357,7 +357,7 @@ const atlas=(()=>{
   const mix=stops.filter((_,i)=>i%2===0)
   const button=btn('print',icon('pdf')+'Print / PDF','black','','Print or save a PDF','disabled')
   show('Field sheet',`<div class="atPaper">
-    <div class="atByline"><strong>Forma / Atlas</strong>
+    <div class="atByline"><strong>Design Style Library / Atlas</strong>
      <a class="atResume" target="_blank" rel="noreferrer" href="${publicLink(fragment())}">Reopen this path ↗</a></div>
     <h2>${e(item(stops[0]).name)} <span>→</span> ${e(item(stops[4]).name)}</h2>
     ${cards}
@@ -384,7 +384,7 @@ const atlas=(()=>{
   if(navigate)history.pushState({atlasVisit:visit},'',fragment())
   else history.replaceState({atlasVisit:visit},'')
   document.body.dataset.view=''
-  document.title='Atlas · Forma'
+  document.title='Atlas · '+siteName
   header()
   content.innerHTML=shell()
   root=$('.atlas',content)

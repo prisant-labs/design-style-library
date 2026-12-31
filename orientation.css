@@ -54,8 +54,8 @@
 .layoutLinks+.way[open]>div{position:absolute;z-index:12;top:100%;right:0;width:100%;max-height:min(65dvh,620px);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:0 20px 12px;box-shadow:0 14px 28px #0002;border:1px solid var(--line)}
 [data-view=wall] .layoutLinks+.way[open]>div{background:#1b1b19}
 @media(max-width:700px){
- body:has(#orientation .layoutLinks) header #bar{height:auto;padding-top:7px;gap:2px}
- body:has(#orientation .layoutLinks) header #bar nav{height:39px;font-size:13px;gap:0;justify-content:space-between}
+ body:has(#orientation .layoutLinks) header #bar{height:auto;padding-top:3px;gap:2px}
+ body:has(#orientation .layoutLinks) header #bar nav{min-height:39px;font-size:13px;gap:0;justify-content:space-between}
  body:has(#orientation .layoutLinks) header #bar nav :is(a,button){font-size:14px}
  #orientation:has(.layoutLinks){gap:0 5px}
  .layoutLinks{gap:13px;font-size:13px}

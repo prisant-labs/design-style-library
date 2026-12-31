@@ -110,7 +110,7 @@ dialog.pfDock{
  .pfSteps button{padding:5px;min-width:39px}
  #pfStudyBody{padding:12px}
 }
-/* Isolated optional comparison. Shared type families are already present in Forma. */
+/* Isolated optional comparison. Shared type families are already present in the app. */
 .fcStudy{box-sizing:border-box;min-width:0;max-width:34rem;margin-inline:auto;color:#182b2a;background:#fffefb;font:400 16px/1.45 DM,Arial,sans-serif;text-align:left;letter-spacing:normal;overflow-wrap:anywhere;color-scheme:light}
 .fcStudy *{box-sizing:border-box}
 .fcStudy h3{margin:0;color:inherit;font:720 23px/1.14 DM,Arial,sans-serif;letter-spacing:-.035em;text-transform:none}

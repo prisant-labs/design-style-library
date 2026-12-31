@@ -220,7 +220,7 @@ const pottery=(()=>{
   hide();cancelAnimationFrame(pending);read(path)
   page='vessel';queue=studies
   if(navigate&&location.hash!==address())history.pushState({},'',address())
-  document.body.dataset.view='';document.title=g.name+' · Vessel studio · Forma'
+  document.body.dataset.view='';document.title=g.name+' · Vessel studio · '+siteName
   header();desk()
   if(returning)$('[data-act=vsPick][aria-pressed=true]').focus({preventScroll:true})
   if(!returning)window.scrollTo(0,0)
@@ -237,7 +237,7 @@ const pottery=(()=>{
    <small>Forma contributors · <a href="LICENSE" target="_blank" rel="noopener">MIT license</a> · ${external(item(g.art.work).url,'Museum reference')}</small></div>`)
  }
  async function save(kind){
-  const file='forma-'+g.key+(kind==='shelf'?'-shelf.png':'.'+kind)
+  const file='design-style-library-'+g.key+(kind==='shelf'?'-shelf.png':'.'+kind)
   if(kind==='svg')download(file,vesselShape.section(form,g),'image/svg+xml')
   else if(kind==='obj')download(file,vesselShape.object(form,g),'text/plain')
   else{

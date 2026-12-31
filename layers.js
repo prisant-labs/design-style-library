@@ -119,7 +119,7 @@ const layers=(()=>{
   page='layers'
   queue=series
   document.body.dataset.view=''
-  document.title=guide.name+' · Open layers · Forma'
+  document.title=guide.name+' · Open layers · '+siteName
   const url='#layers/'+key+(mask?'/'+bits():'')
   if(navigate&&location.hash!==url)history.pushState({},'',url)
   header()
@@ -139,7 +139,7 @@ const layers=(()=>{
    if(on)$('#partsSlider').focus({preventScroll:true})
   },
   shareLayers:()=>copy(publicLink(fragment())),
-  saveLayers:()=>download('forma-'+currentStudy.guide.key+'-'+bits()+'.svg',drawing(currentStudy,currentStudy.mask),'image/svg+xml')
+  saveLayers:()=>download('design-style-library-'+currentStudy.guide.key+'-'+bits()+'.svg',drawing(currentStudy,currentStudy.mask),'image/svg+xml')
  }
  return {open,actions}
 })()

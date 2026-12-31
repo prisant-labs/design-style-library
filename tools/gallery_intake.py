@@ -160,10 +160,10 @@ def sheet(rows, works, names=None):
     guides = [key.split('/')[0] for key in rows if key.endswith('/anchor')]
     html = ['<!doctype html><html lang="en"><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            '<title>Forma gallery review</title><style>body{margin:3vw;font:16px/1.45 system-ui;background:#f5f4ee;color:#182728}',
+            '<title>Gallery review · Design Style Library</title><style>body{margin:3vw;font:16px/1.45 system-ui;background:#f5f4ee;color:#182728}',
             'article{background:white;padding:1em}section{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}',
             'img{width:100%;height:auto}small{display:block}nav{line-height:2}summary{cursor:pointer;font-weight:700}p{max-width:75ch}a{color:#234e69}</style><body>',
-            '<h1>Forma gallery review</h1>',
+            '<h1>Gallery review</h1>',
             f'<p>{len(rows)} local pictures and {len(works)} separate source records. '
             'Check each image at full size. Review the caption, visible words, alternative text, credit and rights.</p>']
     html.append('<details id="contents" open><summary>Jump to a guide</summary><nav>')

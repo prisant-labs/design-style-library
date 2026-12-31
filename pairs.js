@@ -43,7 +43,7 @@ const pairs=(()=>{
   const src=g.art.vector||'assets/covers/'+g.key+'.webp'
   const overlay='<svg class="trace" viewBox="0 0 300 200" aria-hidden="true"><path d="'+d+'"/><path d="'+d+'"/></svg>'
   const source=g.look?external(item(g.art.work).url,'Cleveland Museum of Art · CC0'):g.art.vector?
-   '<a data-vector="'+g.key+'" href="'+src+'" download="forma-'+g.key+'.svg">'+icon('download')+' Editable SVG</a>':'AI illustration'
+   '<a data-vector="'+g.key+'" href="'+src+'" download="design-style-library-'+g.key+'.svg">'+icon('download')+' Editable SVG</a>':'AI illustration'
   const art=active.diagram?'<span class="structure" aria-hidden="true">'+diagrams.draw(g)+'</span>':''
   const describe=active.diagram?' aria-describedby="pairReading'+index+'"':''
   return `<article>
@@ -83,7 +83,7 @@ const pairs=(()=>{
   page='pair'
   queue=studies
   document.body.dataset.view=''
-  document.title=active.question+' · Look twice · Forma'
+  document.title=active.question+' · Look twice · '+siteName
   if(navigate&&location.hash!=='#pair/'+key)history.pushState({},'','#pair/'+key)
   header()
   content.innerHTML=`<section class="paired">
@@ -156,7 +156,7 @@ const pairs=(()=>{
  const actions={
   seePhoto:()=>reveal(0,true),
   seeDiagram:()=>reveal(100,true),
-  saveDiagram:key=>download('forma-'+key+'-diagram.svg',diagrams.draw(item(key)),'image/svg+xml'),
+  saveDiagram:key=>download('design-style-library-'+key+'-diagram.svg',diagrams.draw(item(key)),'image/svg+xml'),
   traces:(_,b)=>{
    const on=$('#pairArt').classList.toggle('traced')
    b.setAttribute('aria-pressed',String(on))

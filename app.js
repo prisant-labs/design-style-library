@@ -114,7 +114,7 @@ function header(){
  if(visitOnly)storageNotice()
  pictureFinder.followPage()
  orientation.render(page)
- $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt="">Forma','logo')+
+ $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt=""><span>Design Style <span>Library</span></span>','logo')+
  '<nav aria-label="Main">'+route('explore','Explore',['explore','library'].includes(page)?'active':'')+
  btn('discover','Discover '+icon('down'),['atlas','drift','trails'].includes(page)?'active':'','','','aria-haspopup="dialog"')+
  html([['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
@@ -599,8 +599,9 @@ function enlarge(k){
  show(mixName(getRecipe(k)),`<div class="stage">${proof(getRecipe(k))}</div><div class="line actions">${btn('print','Print preview','outline')}${btn('brief','Get brief','black',k)}</div>`,'wide enlarging')
 }
 
+const viewTitles={drift:'Drift',compare:'Compare',mixer:'Mixer',index:'Design index',saved:'Saved',trails:'Visual trails',recipe:'Recipe card'}
 function draw(){
- if(page!=='library')document.title='Forma · Design Style Library'
+ if(page!=='library')document.title=(viewTitles[page]?viewTitles[page]+' · ':'')+siteName
  document.body.dataset.view=page==='library'?document.documentElement.dataset.library:''
  header()
  cutaway.release()
@@ -736,7 +737,7 @@ const actions={
  discover,
  saveBand:k=>{
   const mix=k?getMix(k):mixForExport
-  download('forma-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
+  download('design-style-library-'+mix[1]+'-border.svg',diagrams.band(mix,true),'image/svg+xml')
  },
  ...driftActions,...pairs.actions,...signals.actions,...layers.actions,...printRoom.actions,...posterBench.actions,...atlas.actions,...research.actions,...parts.actions,...cutaway.actions,...bindery.actions,...readingRoom.actions,...pottery.actions,...profiles.actions,
  picture:key=>pictureFinder.open(key),close:hide,detail:(key,button)=>{
@@ -766,7 +767,7 @@ const actions={
   if(button?.dataset.act!=='savedPick')toast(S.compare.includes(k)?'Added to comparison':'Removed from comparison')
  },
  portable:()=>portableSaves.open(),
- backup:()=>download('forma-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
+ backup:()=>download('design-style-library-collection.json',JSON.stringify({saved:S.saved.map(item),mixes:S.mixes.map(m=>m.map(mixItem)),sourceKeys:S.mixes,locks:S.mixLocks},null,2),'application/json'),
  firstResult,reset:()=>reset(),
  preset:k=>{filterOpen=false;reset(presets[k]||'quiet uncanny')},
  section:k=>{section=k;limit=32;filters={};filterOpen=false;draw()},
@@ -842,11 +843,11 @@ const actions={
  edit,brief:showBrief,expand:enlarge,ticket:openTicket,
  prototype:async()=>{try{await exportPrototype(mixForExport,$('#briefMedium').value,$('#briefPanel').draft);toast('Prototype exported')}catch(err){toast(err.message)}},
  export:showBrief,copyBrief:()=>copy($('#brief').value),
- md:()=>download('forma-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
- json:()=>download('forma-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:$('#briefPanel').draft.p,brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
+ md:()=>download('design-style-library-'+$('#briefMedium').value+'.md',$('#brief').value,'text/markdown'),
+ json:()=>download('design-style-library-project.json',JSON.stringify({direction:mixForExport.map(mixItem),ingredients:parts.record(mixForExport),content:$('#briefPanel').draft.p,brief:$('#brief').value,medium:$('#briefMedium').value,tokens:tokens(mixForExport)},null,2),'application/json'),
  print:()=>window.print(),
  keys:()=>show('Keyboard shortcuts','<div class="reading">'+html([['/','Focus search'],['↓','Jump from search to results in Explore, Libraries or Index'],['T','Open design tools'],['Esc','Close a panel'],['← →','Move through open entries'],['S','Save an open entry'],['↑ ↓','Step through preview records'],['Ctrl + Z','Undo an ingredient change in Mixer'],['Ctrl + Shift + Z','Redo an ingredient change'],['?','Show shortcuts']],([k,v])=>'<p><kbd>'+k+'</kbd> '+v+'</p>')+'</div>'),
- about:()=>show('About Forma',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
+ about:()=>show('About the library',`<div class="reading"><p>${guides.length} design guides with art studies, ${works.length} museum works and ${number(LIBRARY.researchIndex.count)} historical index terms. No generated combinations count toward those totals.</p>
  <h3>Design guides</h3><p>The collection includes original interpretations and ${guides.filter(g=>g.art.vector).length} editable vector drawings by Forma contributors (MIT). Eras are visual cues. Generated illustrations and code drawings are illustrative, including any lettering. The ${guides.filter(g=>g.look).length} object studies pair original design advice with specific museum works. Drift uses measured visual resemblance. No historical connection is implied.</p>
  <h3>Museum works</h3><p>${external('https://www.clevelandart.org/open-access','Cleveland Museum of Art')} · CC0 open-access web images and metadata. Full object details and credits accompany each work. Thumbnail framing, palette analysis and design suggestions are local interpretations.</p>
  <h3>Historical index</h3><p>Contains information from the ${external('https://data.getty.edu/vocabularies/docs/','Getty Art & Architecture Thesaurus')} (CC0). Consulted December 2026. Selected English scope notes may reflect older cataloging language. Study the original context before adapting a motif.</p>

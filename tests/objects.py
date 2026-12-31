@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         assert page.locator('dialog .guideBand .materialBand').count() == 1
         with page.expect_download() as grab:
             page.locator('dialog .guideBand [data-act=saveBand]').click()
-        assert grab.value.suggested_filename == 'forma-millefleurs-border.svg'
+        assert grab.value.suggested_filename == 'design-style-library-millefleurs-border.svg'
         page.locator('dialog [href="#pair/lotto"]').click()
         ready()
         page.go_back()

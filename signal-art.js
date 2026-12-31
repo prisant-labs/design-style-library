@@ -195,7 +195,7 @@ function createSignalArt(){
   const i=keys.indexOf(guide.key)
   const d=settings||fresh(keys[i-i%2])
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
-<title>${esc(guide.name)} · Forma</title>
+<title>${esc(guide.name)} · Design Style Library</title>
 <desc>${esc(description[i](d))}</desc>
 <metadata>${esc(license.trim())}</metadata>
 ${illustrations[i](d)}

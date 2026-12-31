@@ -1,6 +1,8 @@
-# Forma changelog
+# Design Style Library changelog
 
 ## Unreleased
+
+- The site and interface guide now use Design Style Library. New downloads use the design-style-library prefix. Saved collections, earlier backups and links still work.
 
 - The [landing page lab](labs/landing-pages/index.html) now has seven light homepage studies. Open studio connects examples to projects and exports. Color index, Close look and Field trips start with a swatch, a comparison and a walk. Workbench now uses a light background.
 
@@ -197,7 +199,7 @@
 ### Take a working example with you
 
 - In twelve guided sets, choose **Four formats**. Select a film, find a specimen or change trains. Keep the selection while switching between Website, Phone, Desktop and Print.
-- **Open example** opens a separate tab. **Download HTML** saves a complete offline copy of the starting example. Each file has a keyboard exercise and a printable page or register. Your Forma project stays separate.
+- **Open example** opens a separate tab. **Download HTML** saves a complete offline copy of the starting example. Each file has a keyboard exercise and a printable page or register. Your library project stays separate.
 - The Transit Atlas comparison uses the same dashed blue Hill line and solid red Tide branch as the station picture and route example.
 
 ### Paper labels, display readings and rooms
@@ -213,7 +215,7 @@
 
 - In a five-picture set, choose **Look closer** to trace three details. Use **Try it** for a question, a text reading, an answer and a task in another format.
 - Open **Compare one change** to switch between two original drawings. Move a venue onto the right line, inspect overlapping ink or see why closing an empty drawer slot gives a specimen the wrong address.
-- **Context and sources** connects observations to the original records. Each note separates the source from the example you see in Forma.
+- **Context and sources** connects observations to the original records. Each note separates the source from the example you see in the library.
 
 ### Keep keyboard focus on the task
 
@@ -267,7 +269,7 @@
 - See how neighboring colors combine in a Pointillism study. Compare a measured zero with a missing observation on a simulated weather station dashboard.
 - Each guide has a new editable SVG, three independent layers, a practical exercise and a comparison with another guide.
 
-### Carry Saved between copies of Forma
+### Carry Saved between copies of the library
 
 - Back up saved items, mixes, locks and display settings as JSON. Include specific searches and project text only when you choose them.
 - Review the additions and skipped entries before restoring a backup or older collection. Local work takes priority. Undo is available until you close the result.
@@ -342,7 +344,7 @@
 
 ### Choosing a view and keeping a drawing
 
-- Added **Which view?** to compare the ways to explore Forma. Every tool card now includes a **How it works** explanation.
+- Added **Which view?** to compare the ways to explore the library. Every tool card now includes a **How it works** explanation.
 - Added a public architecture map and expanded contributor and agent guidance.
 - Fixed exporting a sketch from Overlay. Choose the sketch, study or a side-by-side sheet with tone estimates and source credit. Grayscale now updates both drawings.
 
@@ -420,7 +422,7 @@
 
 ### Signal systems
 
-- Added six original illustrated guides and three hands-on comparisons. Forma now includes 156 guides, 24 editable vector originals and 21 visual pairs.
+- Added six original illustrated guides and three hands-on comparisons. The library now includes 156 guides, 24 editable vector originals and 21 visual pairs.
 - Draw one mark as a teletext mosaic and a one-bit icon. Change a ferry time on a split-flap board and a seven-segment clock. Draw a ridge as a punched card and a light-pen study.
 - Export new SVGs, a transparent icon, a twelve-point CSV or an offline clock that follows local time. The fictional destination stays out of shared links and Mixer recipes.
 

@@ -74,7 +74,7 @@ const cutaway=(()=>{
    (parts.missing(S.mix)?'':btn('audition','Borrow '+study.role.toLowerCase()+' '+icon('arrow'),'text',focus+'|'+defaultMix.indexOf(focus)))+'</div>'
  }
  function card(mix,media){
-  document.title='Inside the mix · Forma'
+  document.title='Inside the mix · '+siteName
   const palette=mix[3]?btn('detail','Color from '+e(item(mix[3]).name)+' '+icon('out'),'cutPalette',mix[3]):''
   return `<section class="sharedRecipe cutDesk">
    <div class="title"><h1 tabindex="-1">Inside the mix</h1><div class="line">
@@ -160,7 +160,7 @@ const cutaway=(()=>{
   const body=html(order,key=>{
    const g=item(key),study=g.recipeStudy,ref=g.refs[0]
    return '<article class="cutCard" data-key="'+key+'"><div>'+plate(key)+
-    '<small>Forma · '+study.role+' / '+labels[key]+'</small><strong>'+e(g.name)+'</strong></div>'+
+    '<small>'+study.role+' / '+labels[key]+'</small><strong>'+e(g.name)+'</strong></div>'+
     '<div><h3>'+e(study.title)+'</h3><p>'+e(study.transfer)+'</p>'+
     '<p class="cutTask">'+e(study.test)+'</p>'+external(ref.url,ref.name)+'</div></article>'
   })

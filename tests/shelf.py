@@ -74,7 +74,7 @@ def raw(p):
 def export_backup(p):
     with p.expect_download() as download:
         enter(p, '#modal [data-confirm]')
-    assert download.value.suggested_filename == 'forma-backup.json'
+    assert download.value.suggested_filename == 'design-style-library-backup.json'
     return json.loads(download.value.path().read_text('utf8'))
 
 
@@ -142,7 +142,7 @@ def journey(browser, width):
     assert marker not in copy and 'file:' not in copy
     with p.expect_download() as event:
         enter(p, '[data-act=shelfCredits]')
-    assert event.value.suggested_filename == 'forma-recipe.txt'
+    assert event.value.suggested_filename == 'design-style-library-recipe.txt'
     recipe = event.value.path().read_text('utf8')
     assert all(s in recipe for s in [expected['credit'], expected['url'], copy, 'Newspaper', 'Transit Atlas',
                                       'Rain Screen', 'Grenze Gotisch / Georgia', 'Fixed surface'])

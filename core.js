@@ -1,4 +1,5 @@
 "use strict"
+const siteName='Design Style Library'
 const {guides,works,media}=LIBRARY
 const dictionary=[]
 const byKey=new Map([...guides,...works].map(v=>[v.key,v]))

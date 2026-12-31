@@ -136,8 +136,8 @@ const readingRoom=(()=>{
   ctx.font='21px Arial'
   ctx.fillText('Cleveland Museum of Art   /   '+work.accession+'   /   CC0   /   '+work.credit,48,h+473,w-96)
   ctx.fillText(work.url,48,h+508,690)
-  ctx.fillText('Forma   /   Reading room      •      Screen samples from the painting. Check real finishes in your light.',48,h+542,w-96)
-  const file='forma-room-'+work.key+'.png'
+  ctx.fillText('Design Style Library   /   Reading room      •      Screen samples from the painting. Check real finishes in your light.',48,h+542,w-96)
+  const file='design-style-library-room-'+work.key+'.png'
   board.toBlob(blob=>blob?download(file,blob,'image/png'):toast('Could not make a PNG.'),'image/png')
  }
  const address=()=>'#room/'+work.key+'/'+points.join('-')
@@ -272,7 +272,7 @@ const readingRoom=(()=>{
   const chosen=!!$('#rmStage')
   hide()
   page='room';queue=paintings
-  document.body.dataset.view='';document.title='Reading room · Forma'
+  document.body.dataset.view='';document.title='Reading room · '+siteName
   if(navigate&&location.hash!=='#'+path)history.pushState({},'','#room/'+g.key)
   header()
   content.innerHTML='<div class="title"><h1>Reading room</h1><p role="status">Preparing the paintings…</p></div>'
