@@ -1,0 +1,20 @@
+<div class="case">
+ <div class="console noPrint">
+  <form id="finder" autocomplete="off" role="search">
+   <label for="lookup">Find by number, name or address</label>
+   <div class="pair"><input id="lookup" maxlength="32" placeholder="Lantern or 07 A2" type="search" list="inventory" spellcheck="false" aria-describedby="feedback"><button>Find</button></div>
+   <datalist id="inventory"></datalist>
+  </form>
+  <div class="shortcuts" role="group" aria-label="Jump to a place">
+   <button type="button" data-go="38"><span>038</span> Lantern</button><button type="button" data-go="42"><span>042</span> Empty</button><button type="button" data-go="200"><span>200</span> Last</button>
+  </div>
+  <p id="feedback" role="alert" hidden></p>
+ </div>
+ <div class="movement noPrint">
+  <button type="button" data-step="-1" aria-label="Previous place">‹ <span>Previous</span></button>
+  <p role="status" aria-atomic="true" id="address"></p>
+  <button type="button" data-step="1" aria-label="Next place"><span>Next</span> ›</button>
+ </div>
+ <div id="inside"></div>
+ <div class="keyline noPrint"><span>Fictional collection · 200 places</span><span>On a mount, use arrow keys or Home and End.</span></div>
+</div>

@@ -1,0 +1,114 @@
+/* Interactive studies */
+.studyInvite{display:flex;justify-content:space-between;border:1px solid #d5c6ac;background:#f7f0df;border-radius:10px;gap:20px;padding:15px 18px;font-size:18px;line-height:1.27;margin-bottom:20px;letter-spacing:-.03em}
+.studyInvite small,.lesson small{display:block;font:12px/1.45 DMMono,monospace;text-transform:uppercase;letter-spacing:.045em;color:#8b3d1c;margin:0 0 6px}
+.studyInvite .ic{width:24px;height:24px}
+.sourceLook{display:block;margin:3px 0 12px}
+.lesson{max-width:1510px;margin:0 auto 40px}
+.lesson :is(a,button){line-height:1.25}
+.studyNav,.studyNav>div,.studyTitle,.studyCaption,.studyActions,.studyDesk label,.studyPoints,.studyOptions,.studyMedia,.studyTabs,.nextStudy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studyNav,.studyTitle,.studyCaption,.studyDesk label,.studyActions{justify-content:space-between}
+.studyNav{padding:18px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.studyNav span{font-weight:630;color:var(--ink)}
+.studyNav a{padding:8px 14px;border-radius:20px}
+.studyNav a[aria-current]{color:white;background:var(--ink)}
+.studyTitle{padding:clamp(20px,2.5vw,40px) 0}
+.studyTitle .line{flex:none}
+.studyTitle h1{font-size:clamp(38px,4.5vw,74px);line-height:1.06}
+.studyMain,.studyFoot{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);gap:clamp(26px,4vw,82px);align-items:start}
+#plate{position:relative;isolation:isolate;border-radius:10px;overflow:hidden}
+#plateDrawing svg{width:100%;height:auto;display:block}
+.mountTarget{position:absolute;width:29.8%;height:37.8%;border-radius:0}
+.mountTarget:is(:focus-visible,:hover){outline:3px dashed white;outline-offset:-7px;box-shadow:inset 0 0 0 6px #171b1f}
+.lessonMark{pointer-events:none;position:absolute;display:grid;place-items:center;background:white;border:2px solid #13120e;color:#13120e;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);font:18px DMMono,monospace;box-shadow:0 0 0 5px #ff673f,0 0 0 7px white}
+.lessonAxis{pointer-events:none;position:absolute;left:50%;inset-block:0;border-left:2px dashed white;filter:drop-shadow(0 0 2px #12110f)}
+.lesson button:disabled{opacity:.52;cursor:default}
+.lesson input:disabled{cursor:default}
+.studyCaption{margin:9px 0 22px;gap:4px}
+.studyCaption small{margin:0;text-transform:none;color:var(--muted);letter-spacing:0}
+.studyCaption button{min-height:36px}
+.studyCaption button:hover,.lessonSources a:hover{color:#a52e10}
+.studyPoints button,.studyOptions button,.studyMedia button{border:1px solid var(--line);border-radius:24px;min-height:40px;padding:7px 14px}
+.studyPoints button b{font:13px DMMono;color:#b44020}
+.studyPoints button[aria-pressed=true],.studyMedia button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.studyPoints button[aria-pressed=true] b{color:#ffbc95}
+#studyObservation{font-size:17px;color:#44443f;margin-top:15px;max-width:64ch;line-height:1.55}
+#studyObservation.focused{border-left:2px solid var(--hot);padding-left:16px}
+.lesson section h2{font-size:clamp(28px,2.55vw,43px);line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+.lesson section p{font-size:17px;letter-spacing:-.015em;line-height:1.5;margin:14px 0 23px}
+.studyDesk{padding-top:4px}
+.studyDesk h3,.studyDesk label{font-size:15px;font-weight:640;letter-spacing:-.01em}
+.studyTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#eeece6;gap:2px;padding:4px;border-radius:9px;margin:9px 0 12px}
+.studyTabs button{padding:10px 4px;border-radius:6px;color:#5c5a53}
+.studyTabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #38280925;color:var(--ink)}
+.studyOptions{margin-bottom:20px}
+.studyOptions span{color:#53514d}
+.studyOptions button{border-radius:7px}
+.studyOptions button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.studyOptions button[aria-pressed=true]:after{content:'✓'}
+.lesson[data-key=riso] .studyOptions button:before{content:'';width:15px;height:15px;background:var(--spot);border-radius:50%}
+.studyDesk label{border-top:1px solid var(--line);padding-top:18px;cursor:pointer}
+.studyDesk output{font:14px DMMono}
+#adjustStudy{width:100%;accent-color:#262623;cursor:ew-resize;padding:0;min-height:38px;margin:4px 0;border:none}
+.lesson .studyDesk #plateStatus{font-size:15px;margin:0 0 20px;color:#56534e;min-height:3em}
+.studyActions button[aria-pressed=true]{background:var(--ink);color:white}
+.lesson #studyProblem{font-size:15px;border-left:3px solid var(--hot);padding-left:14px;color:#752910}
+.studyFoot{border-top:1px solid var(--line);margin:38px 0 0;padding:42px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7vw}
+.lessonSources>div{border-top:1px solid var(--line);padding-top:14px}
+.lessonSources a{font-size:16px;font-weight:650}
+.lessonSources>div p,.lesson .studyReplace{font-size:15px;margin:6px 0 17px}
+.lesson .studyReplace{border-top:1px solid var(--line);padding-top:16px}
+.nextStudy{border-top:1px solid var(--line);padding-top:30px;gap:28px}
+.nextStudy a{flex:1;gap:15px;justify-content:flex-start;text-align:left}
+.nextStudy img{width:98px;border-radius:6px}
+.nextStudy strong,.nextStudy span{display:block}
+.nextStudy span{font-size:14px;color:var(--muted);font-weight:450;margin-top:4px}
+.nextStudy strong{font-size:18px}
+.nextStudy .ic{margin-left:auto}
+@media(max-width:1030px){
+ .lesson .studyCaption{margin-bottom:12px}
+ .studyPoints,.studyMedia{gap:6px}
+ .studyPoints button,.studyMedia button{padding:7px 11px}
+ .nextStudy h2{width:100%}
+}
+@media(max-width:800px){
+ .studyMain,.studyFoot{grid-template-columns:minmax(0,1fr);gap:25px}
+ .studyMain>div:first-child{display:contents}
+ #plate{grid-row:1}
+ .studyCaption{grid-row:2}
+ .studyMain{gap:0}
+ .studyDesk{grid-row:3;border-bottom:1px solid var(--line);margin:7px 0 18px;padding-bottom:18px}
+ .studyPoints{grid-row:4}
+ .lesson section p{margin:10px 0 16px;font-size:16px}
+ .lesson .studyDesk #plateStatus{margin-bottom:12px;min-height:0}
+ .studyNav{padding:12px 0;gap:8px}
+ .studyNav>div{gap:3px}
+ .studyNav a{font-size:13px;padding:8px 10px}
+ .studyTitle .outline{min-height:35px}
+ .studyFoot{margin-top:24px;padding:30px 0}
+ .nextStudy{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .lessonMark{width:24px;height:24px;font-size:14px;box-shadow:0 0 0 3px #ff673f,0 0 0 4px white}
+}
+@media(max-width:800px) and (min-height:550px) and (max-aspect-ratio:1/1){
+ #plate{position:sticky;top:0;z-index:2;width:min(100%,60svh);justify-self:center;box-shadow:0 0 0 5px var(--paper)}
+ .studyMain :is(button,input){scroll-margin-top:min(67vw,42svh)}
+}
+@media(max-width:640px),(min-width:801px) and (max-width:1030px){
+ #plate .shortSlip{display:inline}
+ #plate .fullSlip{display:none}
+}
+@media(max-width:530px){
+ .studyNav span{display:none}
+ .studyTitle{gap:7px;padding:15px 0 12px}
+ .studyTitle h1{font-size:34px}
+ .studyTitle .line{gap:5px}
+ .studyTitle small{font-size:11px}
+ .studyCaption small{font-size:11px}
+ .studyCaption button{font-size:13px;min-height:30px}
+ .studyPoints button{font-size:13px;gap:4px;padding:6px 9px}
+ .studyDesk h2{font-size:26px}
+ .studyOptions{margin-bottom:14px}
+ .studyDesk label{padding-top:12px}
+ .studyNav a{font-size:12px;padding:8px}
+}
+@media(max-width:375px){.studyNav a{font-size:11px;padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.lesson *{transition:none}}

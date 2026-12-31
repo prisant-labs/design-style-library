@@ -1,0 +1,99 @@
+/* The source stays in its original proportions even on narrow screens. */
+.rm>.title{align-items:end;margin:clamp(20px,2.2vw,38px) 0 22px}
+.rm>.title h1{font-size:clamp(39px,4.1vw,66px)}
+.rm>.title p{margin:6px 0 0}
+.rm>.title .line{gap:10px}
+.rmGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,30%);gap:clamp(32px,3.7vw,70px);align-items:start}
+.rmView{position:sticky;top:10px;min-width:0}
+#rmStage{width:100%;display:block;border-radius:9px;background:#dbd5c9}
+.rmRoles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,1.2vw,21px)}
+.rmRole{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:38% 1fr;text-align:left;gap:clamp(10px,1vw,22px)}
+.rmRole[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.rmRole:hover{background:var(--soft)}
+.rmRole i{width:100%;background:var(--sample);border-radius:4px;align-self:stretch;min-height:60px;box-shadow:inset 0 0 0 1px #00000013}
+.rmRole span{display:grid;gap:2px;padding:4px 0}
+.rmRole strong{font-size:16px}
+.rmRole code{font:13px DMMono}
+.rmBar,.rmHint,.rmCredit,.rmSource .between{display:flex;justify-content:space-between;align-items:center}
+.rmBar{padding:12px 0;gap:10px}
+.rmBar .line{gap:clamp(12px,1.6vw,28px)}
+.rmBar button{min-height:34px}
+.rmBar button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.rmSource{min-width:0}
+.rmSource h2{font-size:22px}
+.rmPicks{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:16px 2px 21px}
+.rmChoice{width:100%;aspect-ratio:1;border-radius:5px;overflow:hidden;display:block;position:relative}
+.rmChoice img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.rmChoice:hover,.rmChoice[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.rmMat{display:grid;place-items:center;background:#ebe7dc;border-radius:7px;padding:20px;--max:clamp(236px,19vw,360px);height:calc(var(--max) + 40px)}
+#rmSource{position:relative;width:min(calc(var(--max) * var(--ratio)),100%);max-width:100%;box-shadow:0 3px 8px #271e1225;cursor:crosshair;display:block;touch-action:pan-y}
+#rmSource img{width:100%;display:block;user-select:none}
+#rmSource:active{transform:none}
+.rmPin,#rmLens{display:flex;position:absolute;pointer-events:none;align-items:center;transform:translate(-50%,-50%);background:#211f1c;color:white;box-shadow:0 1px 5px #1118}
+.rmPin{justify-content:center;width:21px;height:21px;font:600 12px DM,sans-serif;border-radius:50%;border:1.5px solid white}
+.rmPin.chosen{background:white;color:var(--ink);border-color:var(--ink);outline:2px solid white;z-index:1}
+#rmLens{display:grid;border-radius:9px;z-index:3;font:12px DMMono;overflow:hidden;border:2px solid var(--ink)}
+#rmLens code{padding:6px;font:12px DMMono;color:white;border-top:6px solid var(--sample);text-align:center}
+#rmLens[hidden]{display:none}
+.rmMat:has(#rmLens:not([hidden])) .rmPin{opacity:.38}
+.rmHint{justify-content:start;gap:4px;font-size:14px;margin-top:13px;flex-wrap:wrap}
+.rmHint small{margin-left:auto}
+.rmTip{line-height:1.42;margin:12px 0 18px}
+.rmCredit{align-items:start;padding:15px 0 9px;gap:7px;border-top:1px solid var(--line)}
+.rmCredit .text{text-align:left;justify-content:start;display:inline;font:600 17px/1.3 DM;overflow-wrap:anywhere}
+.rmCredit p{margin:5px 0 0;font-size:14px}
+.rmSource small a{font-size:inherit}
+.rmNote{display:block;margin-top:22px}
+.rmGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(143px,100%),1fr));gap:20px}
+.rmGallery button{display:flex;flex-direction:column;align-items:start;justify-content:start;text-align:left}
+.rmGallery img{width:100%;object-fit:contain;aspect-ratio:1;background:var(--soft)}
+.rmGallery button[aria-pressed=true] img,.rmGallery button:hover img{outline:2px solid var(--ink);outline-offset:3px}
+.rmGallery span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:1090px){
+ .rmRole{grid-template-columns:1fr;gap:6px}
+ .rmRole i{min-height:38px}
+ .rmRole small{display:none}
+ .rmRole strong{font-size:15px}
+}
+@media(max-width:900px){
+ .rmGrid{grid-template-columns:100%;gap:22px}
+ .rmView{position:static}
+ .rmSource{max-width:600px;width:100%;margin:auto}
+ .rmPicks{margin:11px 2px 15px}
+ .rmMat{--max:clamp(195px,46vw,320px)}
+ .rmGallery{grid-template-columns:repeat(auto-fill,minmax(114px,1fr));gap:16px}
+ .rmRole{padding:6px;gap:2px}
+ .rmRole span{padding:4px}
+ .rmRole i{min-height:30px}
+ .rmRole code{font-size:12px}
+ .rmBar{padding:6px 0 10px}
+}
+@media(max-width:560px){
+ .rm>.title{margin:14px 0;display:block}
+ .rm>.title .line{margin-top:12px}
+ .rm>.title p{font-size:14px}
+ .rm>.title .line>*{min-height:36px;padding:0 14px;font-size:13px}
+ .rmBar button{font-size:12px}
+ .rmBar .line{gap:10px}
+ .rmRole strong{font-size:14px}
+ .rmRole span{padding:4px 1px}
+ .rmHint small{font-size:12px}
+ .rmSource h2{font-size:20px}
+ .rmGrid{gap:16px}
+ .rmGallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px) and (min-height:605px) and (max-aspect-ratio: 2/3){
+ .rmGrid{display:block}
+ .rmView{display:contents}
+ .rmSource{padding-top:18px}
+ #rmStage{position:sticky;top:0;z-index:4;box-shadow:0 -16px 0 16px var(--paper),0 5px 8px #0001}
+ .rmGrid button{scroll-margin-top:64vw}
+}
+@media(max-width:370px){
+ .rmBar,.rmHint{flex-wrap:wrap;gap:0 6px}
+ .rmHint small{margin-left:0}
+ .rmBar .line{gap:7px}
+ .rmRole strong{font-size:13px}
+ .rmRole code{font-size:11px}
+ .rmRoles{gap:6px}
+}

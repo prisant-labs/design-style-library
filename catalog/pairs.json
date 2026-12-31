@@ -1,0 +1,776 @@
+[
+  {
+    "key": "googie",
+    "other": "streamline",
+    "theme": "Motion",
+    "question": "Can a building look fast?",
+    "reads": [
+      "Follow the striped roof. Its sharp turn points up to the sign while the counter below stays level.",
+      "The deck sweeps into a rounded bow. The white rim takes your eye forward in one uninterrupted curve."
+    ],
+    "traces": [
+      "M9 95L104 99L239 50 M21 154H194",
+      "M58 147C102 94 205 12 242 9Q283 2 277 39"
+    ],
+    "recipe": "010",
+    "task": "Draw a route to the first action. Use a change of angle for a sudden stop or a continuous sweep to carry the eye past it."
+  },
+  {
+    "key": "geological-section",
+    "other": "topo",
+    "theme": "Terrain",
+    "question": "What does a mountain hide?",
+    "reads": [
+      "The dotted sandstone sinks below the ridge, rises and dips again. Cut into a landscape to see what continues underneath.",
+      "The red path crosses clusters of contour lines. Look down on the land to see where a route meets a steep climb."
+    ],
+    "traces": [
+      "M30 61C70 56 79 117 120 93S183 9 227 53S275 85 282 80",
+      "M47 159L58 155L67 143L87 145L123 128L151 123L152 104L168 95L180 94L193 85L222 87L245 55L260 56L270 29L290 19"
+    ],
+    "recipe": "001",
+    "task": "Show a journey from two angles. Give a map the route and a section the hidden layers. Keep one shared landmark in both."
+  },
+  {
+    "key": "filete",
+    "other": "art-nouveau",
+    "theme": "Ornament",
+    "question": "Where does the frame end?",
+    "reads": [
+      "The curls turn inward from both edges of the sign. The name has its own open space, even with four flowers around it.",
+      "Follow the long curve from the hair to the shoulder. The figure and the surrounding leaves share the same sweeping line."
+    ],
+    "traces": [
+      "M51 59C69 46 81 77 59 84Q46 85 51 71 M249 59C231 46 219 77 241 84Q254 85 249 71",
+      "M139 28Q108 48 145 88C177 124 110 122 96 169Q93 182 125 195"
+    ],
+    "recipe": "101",
+    "task": "Draw a border for a title. First leave an open field for the words. Then let the last stroke of a letter grow into the frame."
+  },
+  {
+    "key": "luggage-label",
+    "other": "riso",
+    "theme": "Depth",
+    "question": "How far away is the sun?",
+    "reads": [
+      "A hard edge hides the disc behind the peak. The flat colors hold their distance even on a small sticker.",
+      "Look at the band where the pink disc reaches the mountains. A fine screen lets the ink colors mingle along the ridge."
+    ],
+    "traces": [
+      "M87 95L108 102L139 77L156 90 M120 40Q88 41 87 78",
+      "M157 48L178 58L210 63L230 74Q240 61 244 52"
+    ],
+    "recipe": "010",
+    "task": "Start with two overlapping shapes. Try a solid cutout, then let one shape show through. Check the edge again at thumbnail size."
+  },
+  {
+    "key": "oscilloscope",
+    "other": "term",
+    "theme": "Signals",
+    "question": "What does a grid measure?",
+    "reads": [
+      "The dashed cursors span four equal divisions. At two milliseconds per division, one cycle takes eight milliseconds.",
+      "The grid recedes toward a green ridge. Its narrowing gaps suggest depth even before you read the coordinates."
+    ],
+    "traces": [
+      "M78 53V121 M78 101H163 M163 53V121",
+      "M28 187L113 132L151 113 M157 188L155 143L160 115 M267 188L209 140L178 120"
+    ],
+    "recipe": "100",
+    "task": "Make one distance countable and another look deep. Keep the scale beside the measured line so readers know which reading to trust."
+  },
+  {
+    "key": "katagami",
+    "other": "mola",
+    "theme": "Openings",
+    "question": "What can a cut reveal?",
+    "reads": [
+      "A narrow bridge separates each reed in the stencil. Paste passing through an opening protects the cloth underneath from dye.",
+      "On this Guna panel from Panamá, narrow colored contours appear between nested shapes. Trace the material revealed by each turn."
+    ],
+    "traces": [
+      "M13 22L38 43L65 23 M13 100L38 121L65 101 M13 177L38 196L65 177",
+      "M88 97L151 55L212 99L151 145Z"
+    ],
+    "recipe": "010",
+    "task": "Cut the same shape from two sheets. Use one as a stencil, then stack the sheets so that a narrow rim of the lower color shows through."
+  },
+  {
+    "key": "seed-packet",
+    "other": "natural",
+    "theme": "Specimen",
+    "question": "How much can a crop leave out?",
+    "reads": [
+      "The lower bloom runs into the frame. Two clear centers above it are enough to tell us what grows here.",
+      "Space around the moth leaves both wing tips intact. Look for the smaller silhouettes under its wings."
+    ],
+    "traces": [
+      "M87 139Q102 101 126 125Q148 128 133 154L103 158Q88 157 87 139 M111 76L124 68L138 74",
+      "M2 26Q15-8 93 19L133 44M164 44Q259-12 295 22L290 40"
+    ],
+    "recipe": "100",
+    "task": "Use a generous crop where the image promises an experience. Leave a full outline wherever someone needs to identify the subject."
+  },
+  {
+    "key": "chicha",
+    "other": "psychedelic-posters",
+    "theme": "Letterforms",
+    "question": "What holds a loud word together?",
+    "reads": [
+      "The bright faces lean as a group. A dark gap protects the accent above the Í and the opening inside the O.",
+      "Trace the pink passage around the word. It narrows to a thread between the letters and widens again at the corners."
+    ],
+    "traces": [
+      "M135 33L152 17L175 14L153 31Z M129 93L136 35L162 32L155 91Z",
+      "M100 30Q138 62 183 32Q217 6 266 22M130 150Q167 167 194 122"
+    ],
+    "recipe": "011",
+    "task": "Sketch the space between two large letters first. Keep that channel open when the lettering bends or gains a shadow."
+  },
+  {
+    "key": "metabolism",
+    "other": "bento",
+    "theme": "Modules",
+    "question": "Where does a module belong?",
+    "reads": [
+      "A dark shaft connects the cream boxes. Turn two rooms in opposite directions and their shared support still shows.",
+      "These tiles hold together along the narrow seams. The longer tile below the circle spans two of the widths above."
+    ],
+    "traces": [
+      "M154 4V13M153 52V65M154 92V110M154 139V155M154 185V200 M122 103L166 113L196 103",
+      "M91 4V68M226 4V68M91 70H234V135H91Z"
+    ],
+    "recipe": "010",
+    "task": "Give a group of cards one organizing constraint. Compare attaching them to a rail with packing them into a fixed rectangle."
+  },
+  {
+    "key": "epaper",
+    "other": "news",
+    "theme": "Reading",
+    "question": "How do you find your place?",
+    "reads": [
+      "One line separates the book from the controls. The mark on the progress bar stays below the prose.",
+      "A double rule separates the nameplate from the stories. A thin vertical line keeps the narrow report on the right apart."
+    ],
+    "traces": [
+      "M37 31H263M37 157H263M37 170H130",
+      "M2 47H298M2 51H298M254 58V190"
+    ],
+    "recipe": "100",
+    "task": "Keep a landmark fixed at the outer edge. Use lighter rules for divisions inside the reading area."
+  },
+  {
+    "key": "isotype",
+    "other": "data",
+    "theme": "Counting",
+    "question": "Can you count a change?",
+    "reads": [
+      "The rows begin together. Each jump adds three ferries. Find the same end point again in the totals.",
+      "In the small chart above the main field the end of each bar carries the value. The lengths show the differences."
+    ],
+    "traces": [
+      "M69 98H114V90M69 132H185V124M69 166H256V158",
+      "M120 8H132M120 14H138M120 20H134M120 26H129M120 32H138"
+    ],
+    "recipe": "001",
+    "task": "Use one mark per unit while the total is small enough to count. Switch to a continuous length when the reader needs to compare many values."
+  },
+  {
+    "key": "rinpa",
+    "other": "bamboo",
+    "theme": "Intervals",
+    "question": "Can a gap carry the scene?",
+    "reads": [
+      "The shortest spray ends above the opening. The branch on the right cuts into the moon just enough to hold it in place.",
+      "The leaves taper to a pointed edge. Follow the unpainted wedge between the cluster and the inscription."
+    ],
+    "traces": [
+      "M170 98Q194 111 207 87M244 86Q261 136 235 146M235 146Q188 152 187 117",
+      "M143 162Q202 144 226 90L231 120L247 163"
+    ],
+    "recipe": "010",
+    "task": "Reserve an open area before drawing. Give it one irregular edge and check whether a quiet title can sit there without covering a leaf."
+  },
+  {
+    "key": "lotto",
+    "other": "millefleurs",
+    "theme": "Anchors",
+    "question": "Where can the eye come to rest?",
+    "reads": [
+      "Follow the line from one junction to the next. Each offers the same invitation to keep going.",
+      "Look for the two brightest shapes. The field continues behind them, but the eye keeps coming back to those two points."
+    ],
+    "traces": [
+      "M92 21L147 72L205 21 M92 21V121L147 72L205 121V21 M92 121L147 173L205 121",
+      "M55 81L80 81L80 101Q68 120 55 101Z M221 81L246 81L246 101Q233 120 221 101Z"
+    ],
+    "recipe": "101",
+    "task": "Give a festival program a repeating ground. Break the rhythm twice, once for each stage. Check that the two breaks still stand out at thumbnail size.",
+    "diagram": true
+  },
+  {
+    "key": "black-figure",
+    "other": "red-figure",
+    "theme": "Figure",
+    "question": "Which side of the line is the figure?",
+    "reads": [
+      "The dark curve of the shield meets a pale ground. Within the circle a thin, lighter line draws a second shape.",
+      "Here the bodies are light. Watch the dark ground reach up between two legs and turn into a sharp wedge."
+    ],
+    "traces": [
+      "M161 102C161 143 104 143 104 102C104 62 161 62 161 102Z M124 82Q145 75 127 94T140 104T139 119",
+      "M105 152L122 121L128 111L126 129L114 152 M144 152L167 126L172 119L166 135L156 152"
+    ],
+    "recipe": "011",
+    "task": "Draw the same two walkers in ink on paper, then as openings in a dark band. Keep the stride readable in both versions.",
+    "diagram": true
+  },
+  {
+    "key": "boteh",
+    "other": "chintz",
+    "theme": "Borders",
+    "question": "How much room can a border leave?",
+    "reads": [
+      "Watch the thin band turn a corner. Most of the blue stays free, even with several rows of ornament.",
+      "Follow the cream arch up to its point. The sides step in to give the flowers a shape of their own."
+    ],
+    "traces": [
+      "M14 26H285V175H14Z M14 26L28 40 M285 26L272 40 M14 175L27 162 M285 175L272 162",
+      "M88 192V84L103 73L110 54L124 50L131 37L143 35L151 23L159 35L171 37L178 50L192 54L199 73L213 84V192"
+    ],
+    "recipe": "100",
+    "task": "Frame a title twice. In the first version keep the middle completely open. In the second, shape the opening around a single image.",
+    "diagram": true
+  },
+  {
+    "key": "glass-trail",
+    "other": "ribbed-glass",
+    "theme": "Glass",
+    "question": "What makes a line feel like glass?",
+    "reads": [
+      "Look through the long bend at the left. One edge catches the light while its neighbor falls into shadow. Each loop takes a different path.",
+      "The bright and dark edges run in pairs here too. Follow one from the lip at the shoulder to the widest part of the bottle."
+    ],
+    "traces": [
+      "M72 6C61 78 54 104 76 92C98 80 82 0 100 6C120 10 145 95 167 105 M184 104C152 56 155 20 170 20S181 77 206 70Q220 66 220 15",
+      "M109 76Q150 84 191 76 M118 80Q85 136 85 192 M134 82Q117 142 117 192 M166 82Q183 142 183 192 M182 80Q215 136 215 192"
+    ],
+    "recipe": "010",
+    "task": "Keep two strokes a fixed distance apart as they bend. Try a loose line on a transparent panel, then repeat the same bend to make a ribbed screen.",
+    "diagram": true
+  },
+  {
+    "key": "mezzotint",
+    "other": "chiaroscuro",
+    "theme": "Tone",
+    "question": "How few tones will hold a shape?",
+    "reads": [
+      "Let the sky darken until the peak is barely visible. There is still one sliver of light above the water at the right.",
+      "Start on the pale strip that runs down the arm. The adjacent browns change direction abruptly at the wrist."
+    ],
+    "traces": [
+      "M12 91L44 91L74 84L108 86L140 76L151 77L164 82L199 87L218 97L244 98L288 90 M167 82L288 75",
+      "M189 0L158 27L142 30L123 52L109 51L94 69 M209 37L189 46L162 49L139 57L114 54 M141 78L165 86L189 81"
+    ],
+    "recipe": "100",
+    "task": "Make a cover with just four swatches. Cluster three together for a dusk scene, then space all four apart to describe a sharp fold.",
+    "diagram": true
+  },
+  {
+    "key": "photomontage",
+    "other": "fish-repeat",
+    "theme": "Spacing",
+    "question": "When do many shapes read as one?",
+    "reads": [
+      "Try to follow a single row across the crowd. Shoulders interlock. The pale dots of faces are easier to count than the bodies.",
+      "Start at the middle of a fish. Drop to the next row and look for the gap between nose and tail. The stagger keeps the bodies apart."
+    ],
+    "traces": [
+      "M48 79L69 68L91 75L110 64L125 70L144 56L164 66L183 59L201 69L219 61L234 76L255 67",
+      "M74 56H183L133 112H240L184 162H291 M74 56L23 112H133L77 162H184"
+    ],
+    "recipe": "001",
+    "task": "Arrange a cast of twelve. First let the shoulders overlap into one group, then open up the gaps and offset every second row. Which version makes a missing member easier to spot?",
+    "diagram": true
+  },
+  {
+    "key": "teletext",
+    "other": "one-bit",
+    "theme": "Pixels",
+    "question": "How small can a beacon get?",
+    "reads": [
+      "Pick out a group of six little blocks. The yellow roof fits into a single horizontal band of these groups. Move the top of the tower up by one square and watch where the color changes.",
+      "Look at the empty row just below the roof. It keeps the lantern distinct from the cap, even in the tiny black proof at the foot of the page."
+    ],
+    "traces": [
+      "M62 57H91V80H62Z M62 80H91V102H62Z M121 80H135V102H121Z",
+      "M59 55H139V65H59Z M199 170H208V179H199Z"
+    ],
+    "recipe": "010",
+    "task": "Build a forecast with an icon and a line of text. Let the page grid set the size of the symbol. Reserve a single clear opening that will survive the smallest version."
+  },
+  {
+    "key": "split-flap",
+    "other": "seven-segment",
+    "theme": "Digits",
+    "question": "What changes at the next minute?",
+    "reads": [
+      "The line through the time continues across the destination. Even a blank tile has the same hinge. Watch which tile has to turn when the minute changes.",
+      "Follow the last digit. An unlit bar is still visible. When a 6 becomes a 7, compare the bars that go dark with those that stay bright."
+    ],
+    "traces": [
+      "M18 74H284 M84 59V91H99V59Z",
+      "M222 68H253L250 97H219Z M219 97H250L247 127H216Z"
+    ],
+    "recipe": "010",
+    "task": "Set up a departures page. Give each time a fixed place, even at 11:11. Use a word alongside the strongest color so people can still spot the active call in grayscale."
+  },
+  {
+    "key": "punch-card",
+    "other": "light-pen",
+    "theme": "Coordinates",
+    "question": "Can you read a ridge through holes?",
+    "reads": [
+      "The sixth digit is an 8. Drop straight down to the slot, then follow that row left. The top line and the cutout record the same observation.",
+      "Find point six under the pen. Follow the pale edge through its neighbors. The slope changes on both sides if you move just that one point."
+    ],
+    "traces": [
+      "M133 39V78H23 M126 74H139V80H126Z",
+      "M103 100L123 69L143 79 M123 69V163"
+    ],
+    "recipe": "101",
+    "task": "Pair a profile with a plain table of readings. Keep the same ordering and labels. Check that a reader can verify the highest point without guessing from the picture."
+  },
+  {
+    "key": "spot-marbling",
+    "other": "nonpareil",
+    "theme": "Ink on water",
+    "question": "What does a comb do to a drop?",
+    "reads": [
+      "Start with the wine-colored pool left of center. A fine warm rim follows it, then widens as it approaches the next drop.",
+      "Pick a single tooth. Its point is repeated in cream, pink and dark green. The slant travels across many teeth at once."
+    ],
+    "traces": [
+      "M55 65C67 52 72 41 87 40Q114 39 114 75C112 96 92 117 83 117C68 117 53 109 54 91Q65 84 55 71Z",
+      "M117 50L129 73L138 44L149 66L159 41L171 61L180 34"
+    ],
+    "recipe": "010",
+    "task": "Make an index of paper samples. Keep the close rhythm for section breaks and give each sample a wide patch of its own. Check the rhythm at thumbnail size."
+  },
+  {
+    "key": "pulled-paste",
+    "other": "combed-paste",
+    "theme": "In the paste",
+    "question": "Where did the tool change direction?",
+    "reads": [
+      "Follow the two brown branches out from the center. They meet their reflections at the crease. A smaller twig forks away on each side.",
+      "Trace one blue arch up and over. The bands open near the crest and meet again where the comb turns. The next arch starts at that same low point."
+    ],
+    "traces": [
+      "M39 58Q85 45 150 66Q215 45 261 58M150 24V174",
+      "M34 102C54 22 85 20 94 112C112 26 146 22 154 121"
+    ],
+    "recipe": "101",
+    "task": "Open a book of field recordings. Use the fold to divide the recording notes from the selected scene. Use a wave as a divider between days."
+  },
+  {
+    "key": "italian-block",
+    "other": "dutch-gilt",
+    "theme": "Printed and gilt",
+    "question": "How much paper shows through?",
+    "reads": [
+      "In the gaps between four dark leafy stamps, red petals turn around a tiny green center. The open spaces link up on the diagonal.",
+      "Follow a vein through a gold petal. The dark ground reappears inside a much larger mark. Two leaves sit at the crossing of the stems."
+    ],
+    "traces": [
+      "M74 71L124 70L125 118L75 120ZM88 96L99 84L112 95L100 107Z",
+      "M74 65L86 88L110 69M64 106L88 88L113 103M183 96L193 81L199 75"
+    ],
+    "recipe": "010",
+    "task": "Choose a cover for a set of seasonal notebooks. Use the smaller unit to set the spacing of the list. Use the broadest leaf to size the title label."
+  },
+  {
+    "key": "library-checkout",
+    "other": "apothecary",
+    "theme": "Names and dates",
+    "question": "What stays fixed when the record changes?",
+    "reads": [
+      "The book title occupies one long space above the rule. The ring in the right column marks one entry among many. A new stamp can follow without moving the title.",
+      "The stag and the name share the center of the label. The smaller line sits in its own strip. Cover that line and the bottle keeps its identity."
+    ],
+    "traces": [
+      "M107 58L215 50M166 131C164 121 236 116 238 128C239 139 168 144 166 131Z",
+      "M135 96C132 68 170 60 174 86C178 110 139 117 135 96ZM97 142L215 132"
+    ],
+    "recipe": "010",
+    "task": "Make a refill log for a seed library. Borrow the bottle’s green and cream, use the card’s evenly spaced numbers and leave several spaces open for future dates."
+  },
+  {
+    "key": "victorian-conservatory",
+    "other": "prairie",
+    "theme": "Ribs and eaves",
+    "question": "Where does a long line change direction?",
+    "reads": [
+      "Begin at a dark post on the left. It runs straight up, then bends toward the crown. Compare the next post. Both rise the same distance before their curves begin.",
+      "The roof projects past the windows in a straight line. A second long edge below the sills repeats the first. The chimney rises straight through the upper edge."
+    ],
+    "traces": [
+      "M79 150V92C79 49 110 25 150 25M93 150V92C93 49 118 25 150 25",
+      "M53 65L283 65M49 93L267 93M123 65V16H149V65"
+    ],
+    "recipe": "101",
+    "task": "Design a garden calendar. Use a low band for the month, repeat the house’s wide spacing across the dates and carry the glasshouse greens through the growing season."
+  },
+  {
+    "key": "nautical-chart",
+    "other": "gis-layout",
+    "theme": "Points and areas",
+    "question": "Does a mark describe one place or a whole area?",
+    "reads": [
+      "The tilted 3 describes one spot inside the inner loop. The upright 5 sits on the boundary. Follow that line around the spot and the other readings inside come into view.",
+      "Find the stripes beside Housing and then look across the river. The stripes fill an entire parcel. Narrow cream gaps separate it from its neighbors."
+    ],
+    "traces": [
+      "M222 126C222 118 232 118 232 126C232 134 222 134 222 126ZM195 140C195 130 204 121 217 116C233 109 249 112 253 123C258 133 249 147 233 153C220 159 208 158 201 153",
+      "M18 103H35V115H18ZM205 77H234V102H205Z"
+    ],
+    "recipe": "011",
+    "task": "Map a neighborhood tree survey. Set individual tree heights in evenly spaced numerals. Put a hatched park boundary and its swatch beside the map so the two scales of information stay distinct."
+  },
+  {
+    "key": "suprematism",
+    "other": "sachplakat",
+    "theme": "Shape and object",
+    "question": "When do separate planes begin to look like a thing?",
+    "reads": [
+      "Follow the long edge of the red plane and the short tip of the ochre bar. The pale spaces keep the two forms apart. A second gap separates the tip from the dark stroke.",
+      "The red faces of the sharpener share a corner. One line meets another, and a hole in the front face makes a small object recognizable."
+    ],
+    "traces": [
+      "M82 147L183 81M102 150L203 83L207 90M214 88L233 31",
+      "M76 100L170 59L217 73L219 136L126 175L81 157ZM76 100L117 116L217 73M117 116L126 175"
+    ],
+    "recipe": "100",
+    "task": "Make a recital program with one large title above a field of floating planes. Borrow the poster’s heavy letters. Leave a clear band between the title and the first shape."
+  },
+  {
+    "key": "shaker-peg-rail",
+    "other": "gothic-chair",
+    "theme": "Regular intervals",
+    "question": "Where does a repeated gap belong?",
+    "reads": [
+      "Read the rail from left to right. The four empty pegs mark equal intervals between hanging objects, even though the objects have different widths.",
+      "Three openings share a lower edge. The two smaller pointed arches flank the large one. The size of the central opening changes the rhythm."
+    ],
+    "traces": [
+      "M28 41H269M28 34V26M108 34V26M188 34V26M268 34V26",
+      "M113 104V69Q113 54 124 47Q134 56 134 69V104M134 104V69Q134 52 150 42Q166 52 166 69V104M166 104V69Q166 54 176 47Q188 54 188 69V104"
+    ],
+    "recipe": "100",
+    "task": "Make an inventory strip for three tools. Keep the rail’s even spacing. Set the names in the chair guide’s serif and leave wood visible between silhouettes."
+  },
+  {
+    "key": "conversation-pit",
+    "other": "architectural-cutaway",
+    "theme": "Stepping down",
+    "question": "How do you show two levels in one room?",
+    "reads": [
+      "Follow the upper floor to the opening between the seats. Three light treads cross the dark gap. The front edge of the rug lies on the lower level.",
+      "The bright horizontal strip goes all the way through the house. A floor divides two rooms, each with its own furniture."
+    ],
+    "traces": [
+      "M8 69H275M183 81H211M184 94H211M185 107H201M70 181H230",
+      "M62 115H194M62 116V175H194V116"
+    ],
+    "recipe": "100",
+    "task": "Lay out an illustrated directory for a gallery with a lower reading room. Borrow the section’s level labels and mark the conversation area with one band of warm upholstery color."
+  },
+  {
+    "key": "marquetry",
+    "other": "lacquer",
+    "theme": "Across a joint",
+    "question": "What happens when a line meets a seam?",
+    "reads": [
+      "Start at the small point above the lock. Follow three grain directions as they spread through the fan. Each blade turns a little farther than the last.",
+      "Look for the gold branches at the left of the drawers. Their line continues on the other side of a straight joint. A longer scene stretches over separate parts."
+    ],
+    "traces": [
+      "M150 129L102 72M150 129L113 64M150 129L126 57",
+      "M57 120Q82 108 72 89Q68 73 71 65L84 50M48 84H121"
+    ],
+    "recipe": "010",
+    "task": "Design a folding invitation. Let a thin drawing continue over the crease, then change the angle of the hatching on each side. Keep the date on the straight outer border."
+  },
+  {
+    "key": "cloisonne",
+    "other": "imari-porcelain",
+    "theme": "Cells and panels",
+    "question": "Which side of a line owns the edge?",
+    "reads": [
+      "The lower edge of a red wing cell is also the upper edge of a blue cell. The same metal line defines both shapes.",
+      "A painted border bends around the central flower panel. The motif inside can cross the white field while the larger boundary frames the scene."
+    ],
+    "traces": [
+      "M96 105Q110 116 145 109L125 89Q111 107 96 105ZM96 105Q104 129 122 127L145 109",
+      "M150 74C161 74 164.3 83 177.3 80.3Q180 89 188.3 90Q183.3 97.3 193.3 105.7Q184.3 115.7 191.3 125.7Q182 127.7 182 137.7Q165.7 134 150 145.7Q134.3 134 118 137.7Q118 127.7 108.7 125.7Q115.7 115.7 106.7 105.7Q116.7 97.3 111.7 90Q120 89 122.7 80.3C135.7 83 139 74 150 74Z"
+    ],
+    "recipe": "001",
+    "task": "Draw a small badge. Take the pendant’s two bright wing colors and compact capitals. Use the jar’s broad central panel to reserve a quiet space for a single symbol."
+  },
+  {
+    "key": "pointillism",
+    "other": "stipple",
+    "theme": "Color at a distance",
+    "question": "Which small marks still read when you step back?",
+    "reads": [
+      "Gold, peach and pale dots merge into a path as the image shrinks. Deep purple rows on both sides keep the path visible.",
+      "Look at the blue flower on the left. Fine marks model the folded petals, with clear paper immediately beyond the outside edge."
+    ],
+    "traces": [
+      "M131 100L134 109L137 118L139 127L140 136L141 145L140 154L139 163L136 172L133 181L128 190L123 199M137 100L142 109L147 118L151 127L155 136L157 145L159 154L159 163L159 172L157 181L155 190L152 199",
+      "M45 122Q43 95 67 84Q96 77 111 110Q117 134 95 151Q69 174 48 139ZM62 95L85 121L67 151"
+    ],
+    "recipe": "101",
+    "task": "Build a plant guide. Borrow the print’s serif labels and page divisions. Keep the dotted color mixture inside a generous panel and leave open paper around the caption."
+  },
+  {
+    "key": "weather-station",
+    "other": "desktop-patterns",
+    "theme": "An unavailable value",
+    "question": "Can you still read the state without color?",
+    "reads": [
+      "Compare the ring at 07 with the opening at 09. Zero has a plotted point. The missing reading keeps a place in the sequence without receiving a point.",
+      "A check marks the current scene. The locked row has a padlock and a striped border. The two shapes still tell different stories when the patterns disappear."
+    ],
+    "traces": [
+      "M87 116Q87 108 95 108Q103 108 103 116Q103 124 95 124Q87 124 87 116ZM140 64V136M179 64V136M148 173H172",
+      "M248 77H268V92H248ZM247 102H267V120H247Z"
+    ],
+    "recipe": "010",
+    "task": "Plan a room availability display. Keep the status column in a fixed place, mark unavailable hours with a pattern and words, and give zero bookings their own numeral."
+  },
+  {
+    "key": "ghana-cinema",
+    "other": "rotulo",
+    "theme": "One dominant shape",
+    "question": "Which shape tells the story from a distance?",
+    "reads": [
+      "The huge eye is wider than the entire train. The difference in scale makes the little engine look watched. Read the title only after following the beam.",
+      "The word SOL is much wider than the single loaf. The name and the bread each have a place on the wall, with a vertical frame between them."
+    ],
+    "traces": [
+      "M62 69Q90 31 132 30Q186 27 236 64Q202 98 156 101Q95 101 62 69ZM62 131H202",
+      "M25 138L174 126M209 79Q206 45 246 41Q278 40 287 75Q257 98 213 93Z"
+    ],
+    "recipe": "010",
+    "task": "Design an announcement for a midnight bakery screening. Enlarge one loaf above a tiny street. Give the event a short sloping title and borrow the warm wall and blue shadows of the bakery sign."
+  },
+  {
+    "key": "matchbox-label",
+    "other": "bookplate",
+    "theme": "A small emblem",
+    "question": "What keeps the name separate from the mark?",
+    "reads": [
+      "A pale gap keeps the telephone clear of the red corners. The short name fits in its own yellow rectangle below the base.",
+      "A thin pale rule separates the mark from the lower row of letters. The paper also shows through the small spaces inside the mark."
+    ],
+    "traces": [
+      "M77 85Q103 58 137 56Q157 54 164 65L169 72M92 127L165 114L168 129L95 142Z",
+      "M46 14H251M46 178H251M81 93Q83 134 111 143Q127 147 149 129L190 143L210 91"
+    ],
+    "recipe": "010",
+    "task": "Plan a one-ink package label. Keep the short name under a simple object. Borrow the bookplate’s dark field and let the paper draw a gap between object and lettering."
+  },
+  {
+    "key": "bogolanfini",
+    "other": "lace",
+    "theme": "A pale silhouette",
+    "question": "Where does the light shape come from?",
+    "reads": [
+      "The dark ground stops at the edges of the upper handle and resumes inside its loop. One vertical seam crosses both the pale and dark areas.",
+      "Follow the stem through the mesh. The flower appears where pale threads gather more densely, with the darker background showing through around them."
+    ],
+    "traces": [
+      "M89 80Q76 55 43 64Q21 71 37 92Q46 105 83 97M60 53V109M43 80Q55 62 73 78Q77 87 59 91Q41 91 43 80Z",
+      "M37 149Q76 152 109 133L153 115Q170 98 159 61M158 62Q127 48 147 35Q159 26 168 38Q190 18 190 44Q179 61 158 62Z"
+    ],
+    "recipe": "100",
+    "task": "Draw a fabric care card. Reserve a pale loop against a dark field and carry two stitched bands across it. Borrow the lace guide’s book serif for a separate caption."
+  },
+  {
+    "key": "concertina-panorama",
+    "other": "procession",
+    "theme": "Reading across a strip",
+    "question": "What carries your eye from one group to the next?",
+    "reads": [
+      "Follow the dark edge of the river. It changes direction at each fold and stays continuous under the separate buildings.",
+      "Three riders stand above the lower ranks. Their raised heads and the directions of their mounts carry the eye across the open intervals."
+    ],
+    "traces": [
+      "M15 103Q30 108 60 125L105 108L150 123L195 105L240 123L285 96",
+      "M62 64Q69 45 78 55L81 68M132 88Q137 67 148 76L150 89M226 83Q231 63 242 76L244 88M84 67L119 77M157 80L214 79"
+    ],
+    "recipe": "100",
+    "task": "Make a foldout route for a parade. Let one continuous edge cross the creases. Set one short stop name in capitals on each panel. Check that every stop still makes sense by itself."
+  },
+  {
+    "key": "leaded-lampshade",
+    "other": "grisaille-gold",
+    "theme": "Locating the light",
+    "question": "How far does the warm color reach?",
+    "reads": [
+      "The bright sky crosses many panes above the peaks. A few warm pieces repeat along the rim. The dark joints remain visible through the change of light.",
+      "Only the leaf is gold. A pale edge down the pear shows which side catches the light, even if you cover the leaf."
+    ],
+    "traces": [
+      "M71 84L87 68L93 70L109 51L121 78L134 82L151 65L166 82L182 81L190 69L192 54L211 69L219 62L226 84M118 122L135 126L152 124L169 126L187 122",
+      "M154 39Q164 23 188 29L208 24Q187 56 154 39ZM138 61Q135 87 119 99Q103 119 110 137"
+    ],
+    "recipe": "010",
+    "task": "Sketch a reading lamp in a gray room. Reuse the joined panes and centered stem, then limit the pear guide’s gold to one narrow band. Test whether the outline survives with the light off."
+  },
+  {
+    "key": "pochoir",
+    "other": "swan",
+    "theme": "An edge in common",
+    "question": "Where must two shapes meet?",
+    "reads": [
+      "The red cuff has to meet the blue sleeve at both ends. The second cuff repeats the same test in reverse. A small shift would leave a sliver of paper.",
+      "The lower edge of the swan meets the water. Below it a few broken bands can suggest a reflection without lining up with every feather."
+    ],
+    "traces": [
+      "M82 89L105 102M79 95L84 85M102 107L107 98M191 101L215 88M188 96L194 106M212 84L218 94",
+      "M98 148Q172 160 247 142M84 165Q106 167 123 165M164 170L194 165M196 185L225 180"
+    ],
+    "recipe": "010",
+    "task": "Lay out a costume card with a matching bag. Keep the two large stencil shapes. Use the swan’s dark ground and pale subject, then check the cuff edges separately from any broken reflection."
+  },
+  {
+    "key": "aquatint",
+    "other": "wash-distance",
+    "theme": "A change of tone",
+    "question": "How much of a boundary can you see?",
+    "reads": [
+      "Follow the bottom of the dark cloud bank to the moon. The line resumes on the far side of the circle. The paler sky below gives the lower rim less contrast.",
+      "The distant ridge is close in tone to the sky. Follow the paler strip just below the ridge, then find the much darker band above the riders."
+    ],
+    "traces": [
+      "M56 60L86 50L90 51M125 52Q140 60 159 49M88 56Q88 37 107 37Q126 37 126 56Q126 75 107 75Q88 75 88 56Z",
+      "M4 91L34 84L65 92L125 88Q155 74 178 83L203 88L266 88M12 119Q76 127 143 116L262 111"
+    ],
+    "recipe": "010",
+    "task": "Make a night landscape card. Keep three grained tones in the sky. Borrow the wash study’s muted colors and frame the whole scene with a clear paper margin and a short caption."
+  },
+  {
+    "key": "tinted-daguerreotype",
+    "other": "street",
+    "theme": "Drawing the eye",
+    "question": "What leads you through a picture with little color?",
+    "reads": [
+      "One red flower breaks the gray of the portrait. The white collar points down toward it. Cover the rosette and see whether your gaze returns to the face.",
+      "The pale path runs from the lower edge to the figures in the distance. Darker signs and building fronts narrow the strip of light on both sides."
+    ],
+    "traces": [
+      "M187 114L206 129L238 109M195 122Q195 112 205 112Q215 112 215 122Q215 132 205 132Q195 132 195 122Z",
+      "M129 197L134 161L146 129M188 197L181 166L161 135M116 14L129 112M190 12L180 113"
+    ],
+    "recipe": "100",
+    "task": "Design an album spread. Keep one muted portrait and a small tinted detail. Set the caption in the street guide’s plain sans and keep a strip of light paper clear for the text."
+  },
+  {
+    "key": "vienna-secession",
+    "other": "wood-type-broadside",
+    "theme": "Fitting a title",
+    "question": "What stays the same when the letters change?",
+    "reads": [
+      "Read the fourth column from top to bottom. A narrow I, a flower and a D share one center. The dividers stay fixed, leaving more space around the I.",
+      "BOOK needs four letters, MARKET six and SATURDAY eight. Each line starts and ends near the same two rules, so the letter widths have to change."
+    ],
+    "traces": [
+      "M150 20V152M190 20V152M170 27V53M170 66V99M170 119V146",
+      "M28 25V174M273 25V174M32 78H268M32 130H268"
+    ],
+    "recipe": "010",
+    "task": "Lay out a two-word fair notice. Set each word in four equal bays with a small symbol between corresponding letters. Try the broadside’s dark ink, red accent and warm paper."
+  },
+  {
+    "key": "precisionism",
+    "other": "gantry",
+    "theme": "An industrial view",
+    "question": "Which shapes give the buildings their depth?",
+    "reads": [
+      "Two colors meet at the upright corner of the tower. Follow the long edge of the orange roof down to the front corner of the low hall. Five flat planes carry both buildings.",
+      "Two dark braces frame the cranes in the distance. Follow the diagonal openings on either side of the bright gap. The repeated marks beyond the braces are much finer."
+    ],
+    "traces": [
+      "M58 41L129 18L165 30M129 18V92M23 125L179 77L249 101L93 149L23 125M93 149V188",
+      "M4 176L119 0M165 0L231 199M5 136L96 0M182 0L283 199"
+    ],
+    "recipe": "010",
+    "task": "Plan a small poster for an industrial history walk. Keep five planes and a geometric title. Borrow the crossbeams’ dark ink on light paper and reserve the largest gap for the route name."
+  },
+  {
+    "key": "bentwood-seating",
+    "other": "tubular-seating",
+    "theme": "Following a support",
+    "question": "Where does the curve change direction?",
+    "reads": [
+      "The long sweep rises from one rear foot and comes down to the other. A second, shorter arch leaves an opening above the cane seat.",
+      "Starting at the near back corner on the floor, follow the runner to the front. The tube turns upward and doubles back under the seat before rising to the backrest."
+    ],
+    "traces": [
+      "M109 163Q122 119 120 89C120 75 106 58 109 37C110 21 130 13 160 17C193 20 206 35 203 57C200 77 194 81 192 97Q190 122 206 166M125 82C132 57 141 45 156 46C175 47 181 69 187 90",
+      "M225 153L117 177Q106 179 111 166L124 134Q126 127 134 125L217 108Q225 107 227 99L244 48"
+    ],
+    "recipe": "100",
+    "task": "Make a seating index. Keep the warm wood and the open arch against a plain wall. Borrow the steel chair’s compact sans for the inventory names. Test every chair at thumbnail size."
+  },
+  {
+    "key": "repousse-granulation",
+    "other": "brocade",
+    "theme": "Points of light",
+    "question": "Where do the bright marks gather?",
+    "reads": [
+      "A wide highlight follows each raised petal. Along the rim the marks become separate beads, each with a small light edge and a shadow.",
+      "Many fine glints cluster in the yellow flower. They change direction at the petal edges. The spaces between flowers are much darker."
+    ],
+    "traces": [
+      "M150 43Q124 68 150 81Q173 70 150 43ZM99 31Q150 18 201 31M97 35Q150 23 203 35",
+      "M80 64Q85 42 106 44Q114 34 124 44Q145 42 148 64Q140 78 127 79Q111 99 96 82Q83 80 80 64ZM113 45L112 84M88 56L113 65L139 56"
+    ],
+    "recipe": "010",
+    "task": "Draw a decorative mark for a fabric label. Use one ring of small lights around broad petals. Borrow the textile’s deep blue ground and a warm metallic accent. Check the smallest version first."
+  },
+  {
+    "key": "future-noir",
+    "other": "cyber",
+    "theme": "Two rainy cities",
+    "question": "What sits between you and the light?",
+    "reads": [
+      "Haze does. Each sign has a soft halo and a dimmed face, and the far towers fade out. Four colors cover the whole street. The people nearest to you are black shapes that block the view.",
+      "Almost nothing does. Signs stay sharp and bright all the way down the street, in many strong colors. The wet pavement repeats them clearly, and one figure stands alone in the middle."
+    ],
+    "traces": [
+      "M57 27H76V85H57ZM208 7H269V81H208ZM0 176Q6 147 32 147Q62 148 69 179M228 180Q236 148 268 148Q292 149 300 160",
+      "M71 11H90V79H71ZM103 0L142 8V88L103 52ZM232 21Q252 10 270 28V68Q250 76 232 62ZM0 85H72V165H0Z"
+    ],
+    "recipe": "100",
+    "task": "Make a status page for a night shift. Take the fixed-pitch codes from Cyberpunk and the blue-black, amber and teal from Future Noir. Let one row glow through the haze. If a second row starts to glow, decide which of them can wait."
+  },
+  {
+    "key": "desert-ocean-worlds",
+    "other": "concrete",
+    "theme": "Weight and weather",
+    "question": "What tells you how big it is?",
+    "reads": [
+      "The blocks have almost no detail. A narrow door and a few tiny figures set the size. The weather changes from side to side and the outline does not.",
+      "A box juts out over a flight of stairs. The steps give you a human measure, and the marks in the concrete bring the wall close enough to touch."
+    ],
+    "traces": [
+      "M34 141L49 79L66 76L78 82L83 49L103 46L116 52L120 25L142 22L156 28L160 37L181 34L194 40L197 61L214 58L226 65L229 88L242 85L251 91L263 141Z",
+      "M75 72L225 1L226 45L75 110ZM226 45L268 88L201 124L75 110M84 134L166 199"
+    ],
+    "recipe": "001",
+    "task": "Design a cover for a report about a dam. Borrow the modular blocks from Brutalism and keep the pale ground and large serif. Add one person at the true scale, then remove every detail that competes with them."
+  }
+]

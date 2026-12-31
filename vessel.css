@@ -1,0 +1,116 @@
+.vs{--clay:#ac4424}
+.vs>.title{margin:clamp(17px,2vw,38px) 0 20px;align-items:end}
+.vs>.title h1{font-size:clamp(40px,4vw,68px)}
+.vs>.title p{margin:7px 0 0}
+.vsDesk{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,31%);gap:clamp(32px,4vw,79px);align-items:start}
+.vsLeft{position:sticky;top:5px;min-width:0}
+.vsModes,.vsBar,.vsModes label,.vsColors [role=group],.vsPlate{display:flex;align-items:center;gap:8px}
+.vsModes{padding:2px 0 12px}
+.vsModes button{font-size:14px;min-height:34px;padding:4px 15px;border-radius:24px}
+.vsModes button:hover{background:var(--soft)}
+.vsModes button[aria-pressed=true]{background:var(--ink);color:white}
+.vsModes label{margin-left:auto;cursor:pointer;font-size:14px}
+.vsModes input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+#vsStage{container-type:size;isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;border-radius:9px;background:radial-gradient(ellipse at 28% 10%,#fffbef,#ddd1bf 90%);overflow:hidden;height:min(48vw,60vh,800px)}
+#vsScene{position:relative;aspect-ratio:5/4;width:min(100%,125cqh);height:auto;flex:none}
+#vsCanvas,#vsCut,#vsCut svg,#vsMuseum img{width:100%;height:100%;display:block}
+#vsCanvas,#vsCut{position:absolute;inset:0}
+#vsCut,#vsMuseum,[data-mode=section] #vsCanvas{display:none}
+[data-mode=section] #vsCut{display:block;background-image:linear-gradient(#7657380c 1px,transparent 1px),linear-gradient(90deg,#7657380c 1px,transparent 1px);background-size:4% 5%}
+[data-mode=source] #vsMuseum{display:block;flex:none;width:48%;height:100%;background:#292826}
+#vsMuseum img{object-fit:contain}
+#vsStage[data-mode=scale]{background:#3d2e23}
+[data-mode=scale] #vsScene{background:#e8dbca center / cover var(--shelf,none)}
+[data-mode=scale] .vsPlate small{background:#2a1a10ca;color:#fff;border-radius:3px;padding:3px 5px}
+#vsLimit:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;background:#f1ede5da;padding:16px}
+.vsOversize #vsCanvas{visibility:hidden}
+[data-mode=source] #vsScene{width:min(52%,125cqh);height:auto}
+.vsHandle{position:absolute;width:36px;height:36px;transform:translate(-50%,-50%);touch-action:none;cursor:ew-resize;z-index:1;border-radius:100%}
+.vsHandle[hidden]{display:none}
+.vsHandle:active:not(.cover){transform:translate(-50%,-50%)}
+.vsHandle:before{content:"";width:11px;height:11px;background:var(--ink);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #312716aa,0 2px 7px #37200a38}
+.vsHandle:is(:focus-visible,.vsActive):before{background:var(--clay);width:17px;height:17px;box-shadow:0 0 0 7px #ac44242c}
+.vsPlate{position:absolute;bottom:13px;left:18px;right:18px;justify-content:space-between;pointer-events:none}
+.vsPlate small{color:#504736;font:12px DMMono,monospace}
+[data-mode=source] .vsPlate small:first-child{color:white;background:#25231cce;padding:4px 7px}
+.vsBar{justify-content:space-between;margin:8px 0 15px}
+.vsBar .line{gap:18px;flex:none}
+.vsBar .line button{min-height:34px}
+.vsShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,22px);padding:0 3px}
+.vsShelf button{display:block}
+.vsShelf img{width:100%;aspect-ratio:1.48;display:block;object-fit:contain;background:#2d2c2a;border-radius:5px}
+.vsShelf button:is(:hover,[aria-pressed=true]) img{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.vsShelf span{margin-top:9px;display:block;font-size:13px}
+.vsEdit{min-width:0}
+.vsEdit h2{font-size:clamp(26px,2.1vw,39px)}
+.vsEdit .between{justify-content:space-between}
+.vsEdit>div+div{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}
+.vsIntro p{margin:7px 0 13px}
+.vsIntro .line{gap:24px}
+.vsColors [role=group]{gap:12px;margin:13px 0 0;padding:2px}
+.vsColors button{flex:1;height:40px;border-radius:8px;overflow:hidden;display:flex}
+.vsColors i{display:block;width:100%;height:100%;background-image:radial-gradient(ellipse at 28% 13%,#ffffff90,transparent 38%),linear-gradient(130deg,transparent 60%,#170b0638);box-shadow:inset 0 0 0 1px #16151219;border-radius:7px}
+.vsColors button:is(:hover,[aria-pressed=true]){box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+#vsGlaze,.vsExtra label,.vsSlider{font-size:14px}
+.vsWidths .between{margin:0 0 8px}
+.vsSlider{display:grid;grid-template-columns:84px 1fr 78px;gap:8px;align-items:center;min-height:37px;cursor:pointer}
+.vsSlider.vsActive{color:var(--clay)}
+.vsSlider input{width:100%;margin:0;cursor:ew-resize;accent-color:var(--ink);min-height:30px}
+.vsSlider.vsActive input{accent-color:var(--clay)}
+.vsSlider input:disabled{cursor:default;opacity:.5}
+.vs output{font:13px DMMono,monospace;text-align:right;white-space:nowrap}
+.vsExtra select{cursor:pointer;padding:5px 8px;background:var(--paper);border:1px solid var(--line);border-radius:7px}
+.vsExtra .between{margin-top:6px}
+.vsReference p{margin:6px 0}
+.vsReference p a{text-align:left;justify-content:start}
+.vsLegal{margin-top:23px;font-size:13px;max-width:95ch}
+.vsFiles{display:grid;gap:10px}
+.vsExport{padding:17px;display:flex;gap:16px;justify-content:space-between;text-align:left;border:1px solid var(--line);border-radius:12px}
+.vsExport:hover{background:var(--soft)}
+.vsExport strong,.vsExport small{display:block;line-height:1.4}
+.vsExport strong{font-size:17px;margin-bottom:4px}
+@media(max-width:1150px){.vsShelf span{font-size:12px}.vsModes{gap:3px}.vsModes button{padding:3px 11px}.vsSlider{min-height:36px}.vsShelf img{aspect-ratio:1.22}}
+@media(max-width:940px){
+ .vsDesk{grid-template-columns:1fr;gap:27px}
+ .vsLeft{position:static}
+ #vsStage{height:min(67vw,60vh)}
+ .vsShelf img{aspect-ratio:1.5}
+ .vsEdit{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+ .vsEdit>div+div{padding:0;border:0;margin:0}
+ .vsReference{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .vs>.title{display:flex;flex-wrap:wrap;margin:16px 0}
+ .vs>.title .line{gap:8px}
+ .vs>.title button{min-height:36px;font-size:13px}
+ .vs>.title p{font-size:14px}
+ .vsModes button,.vsModes label{font-size:12px;gap:4px;padding:4px 5px}
+ .vsModes label{padding-right:0}
+ .vsModes input{width:13px;height:13px}
+ .vsModes{padding-bottom:10px;flex-wrap:wrap;gap:2px}
+ .vsBar small{font-size:12px}
+ .vsBar .line{gap:9px}
+ .vsBar button{font-size:13px}
+ .vsBar{margin:8px 0 12px}
+ .vsShelf span{display:none}
+ .vsShelf img{aspect-ratio:1}
+ .vsDesk{gap:20px}
+ #vsStage{height:auto;aspect-ratio:1.25}
+ #vsScene{width:100%;height:auto}
+ .vsPlate{left:9px;right:9px;bottom:7px}
+ .vsPlate small{font-size:10px}
+ .vsEdit{display:block}
+ .vsEdit>div+div{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+ .vsSlider{grid-template-columns:82px 1fr 71px}
+ .vsSlider output{font-size:12px}
+ .vsColors [role=group]{gap:9px}
+ .vsIntro .line{gap:15px}
+ .vsHandle{width:29px;height:29px}
+}
+@media(max-width:640px) and (min-height:600px) and (max-aspect-ratio:2/3){
+ .vsDesk{display:block}
+ .vsLeft{display:contents}
+ #vsStage{position:sticky;top:0;z-index:5;box-shadow:0 4px 14px #46351a1a}
+ .vsEdit{margin-top:20px}
+ .vsEdit :is(input,button,select),.vsShelf button{scroll-margin-top:76vw}
+}

@@ -1,0 +1,576 @@
+/* Two reading sizes share one profile. A docked profile is non-modal. */
+body:has(.pfDock[open]):not(:has(dialog:modal)){
+ overflow:visible;
+ --rail:clamp(465px,38vw,660px);
+ margin-right:var(--rail)
+}
+dialog.pfPage{
+ position:fixed;inset:0;margin:0;width:100%;height:100dvh;
+ max-height:none;max-width:none;border-radius:0;overflow:auto;
+ box-shadow:none;scroll-padding-top:78px;overscroll-behavior:contain;
+ --pfPad:clamp(20px,4.5vw,90px);--pfWidth:1390px;
+ background:#fbfaf7;color:#1c1c1a;container-type:inline-size
+}
+dialog.pfDock{
+ z-index:40;inset:0 0 0 auto;width:var(--rail);--pfPad:clamp(18px,1.7vw,32px);
+ box-shadow:-7px 0 24px #2119000c;border-left:1px solid #c8c7c0;
+ animation:pfEnter .17s ease-out
+}
+@keyframes pfEnter{from{opacity:0;transform:translateX(22px)}}
+@media(prefers-reduced-motion:reduce){dialog.pfPage[open]{animation:none}}
+.pfBody,.pfBarInner{width:calc(100% - var(--pfPad) * 2);max-width:var(--pfWidth);margin-inline:auto}
+.pfBar{position:sticky;top:0;background:#fbfaf7f7;border-bottom:1px solid var(--line);z-index:6;backdrop-filter:blur(9px)}
+.pfBarInner,.pfLeft,.pfUtils,.pfJumps,.pfFurther,.pfCompare,.pfLaunch,.pfTags,.pfHeading{display:flex;align-items:center}
+.pfBarInner{justify-content:space-between;min-height:68px;gap:8px}
+.pfLeft,.pfJumps{gap:22px}
+.pfUtils{gap:4px}
+.pfBar .ib{width:36px;height:36px}
+.pfUtils [data-act=close]{margin-left:10px;background:var(--soft)}
+.pfUtils [data-act=close]:hover{background:var(--ink);color:white}
+.pfJumps button,.pfSize{min-height:36px}
+.pfJumps button:hover,.pfSize:hover,.pfRelative:hover strong{color:#ad3015}
+.pfSize{font-weight:640;border:1px solid var(--line);padding:0 13px;border-radius:8px;background:white}
+.pfBody{padding:clamp(24px,3vw,50px) 0 75px;overflow-wrap:anywhere}
+.pfHero{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(26px,4.2cqi,84px);align-items:start}
+.pfIntro{grid-column:2}
+.pfIntro>small,.pfHeading>small,.pfRelative small,.pfPath small{font:12px/1.4 DMMono;letter-spacing:.045em;text-transform:uppercase;color:#a33215}
+.pfIntro h1{font-size:clamp(37px,4.1cqi,68px);line-height:1.01;margin:10px 0 14px;text-wrap:balance}
+.pfIntro p{font-size:clamp(16px,1.32cqi,21px);letter-spacing:-.02em;line-height:1.41;color:#343432}
+.pfTags{gap:5px;flex-wrap:wrap;margin:14px 0 6px}
+.pfTags span{font-size:13px;background:var(--soft);border-radius:5px;padding:3px 8px}
+.pfMedia{grid-column:1;grid-row:1/3;min-width:0}
+.pfShowcase{display:grid;gap:16px}
+.pfImage{width:100%;display:block;position:relative;border-radius:12px;overflow:hidden;min-width:0}
+.pfImage>.art,.pfImage>.pfScene,.pfImage>.pfDemo{width:100%;aspect-ratio:1.5}
+.pfZoom{color:white;position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#171716c9;border:1px solid #fff4;backdrop-filter:blur(8px);border-radius:8px;font-size:13px}
+.pfImage:hover .pfZoom{background:#161614}
+.pfStrip{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pfThumb{flex-direction:column;gap:8px;font-size:13px;min-width:0;font-weight:600}
+.pfThumb>span{display:block;width:100%;aspect-ratio:1.5;border-radius:7px;overflow:hidden;position:relative;pointer-events:none}
+.pfThumb[aria-pressed=true]>span{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.pfThumb:hover>span{outline:2px solid var(--ink);outline-offset:1px}
+.pfCaption{display:block;margin:16px 0 0;line-height:1.35}
+.pfDo{grid-column:2}
+.pfSpecial{margin-top:10px;display:flex;width:100%;justify-content:space-between;background:#f1ede3;color:#63260f;border-radius:8px;padding:10px 13px}
+.pfSpecial:hover{background:#ebdec5}
+.pfSpecial .ic{width:15px}
+.pfPage #status{right:24px}
+/* Miss and repair swap in one fixed frame. The controls stay before the variable caption. */
+.pfExampleGrid{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(26px,4.2cqi,84px);align-items:start}
+.pfExampleRule{margin:0;line-height:1.32;letter-spacing:-.025em;font-size:clamp(18px,1.7cqi,26px);color:var(--ink)}
+.pfExamples .line{column-gap:20px;row-gap:0;flex-wrap:wrap}
+.pfOptical{grid-column:1;grid-row:1/3;min-width:0}
+.pfOpticalBar{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.pfOpticalBar button{min-height:44px}
+.pfOpticalFrame{display:grid;align-items:stretch;border-radius:10px;background:var(--soft)}
+.pfOpticalFrame .pfPictureFrame,.pfPatternAlt{grid-area:1/1}
+.pfPatternAlt{align-self:center;color:var(--ink);max-width:36em;margin:auto;padding:clamp(14px,5cqi,40px);line-height:1.5;font-size:clamp(15px,2cqi,19px)}
+.pfOptical:not(.isRevealed) .pfPictureFrame{visibility:hidden}
+.pfPictureFrame{position:relative;grid-column:1;grid-row:1/3;min-width:0;align-self:start;width:100%;aspect-ratio:3/2;background:var(--soft);border-radius:10px}
+.pfExamples:not([data-picture=ready]) .pfExampleArt{visibility:hidden}
+.pfPictureState:not(:empty){position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:center;color:var(--ink);padding:12px;text-align:center}
+.pfPictureState button{min-height:44px}
+.pfExamples[data-picture=error] .pfExampleNote .pfImageAlt{display:block;margin-bottom:14px}
+.pfImageAlt{display:none}
+.pfOptical.isRevealed .pfPatternAlt{display:none}
+.pfExampleArt{grid-column:1;grid-row:1/3;display:block;background:var(--soft);width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:10px}
+.pfExampleChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pfExampleChoices button{display:flex;flex-direction:column;gap:2px;min-height:55px;line-height:1.3;font-size:14px;border:1px solid var(--line);border-radius:8px;font-weight:600}
+.pfExampleChoices span{font:12px DMMono}
+.pfExampleChoices button:hover{border-color:var(--ink)}
+.pfExampleChoices [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+/* Guided reading shares the current picture and never obscures it with labels. */
+.pfStudy{margin-top:12px}
+.pfStudyBar,.pfSteps:not([hidden]){display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pfStudyBar button{border:1px solid var(--line);border-radius:22px;padding:8px 14px;min-height:43px;font-size:15px;line-height:1.15;font-weight:600}
+.pfStudyBar button:hover{border-color:var(--ink)}
+.pfStudyBar button[aria-pressed=true]{background:#913819;color:#fff;border-color:#913819}
+.pfSteps button{min-width:43px;font:14px DMMono;padding:6px}
+.pfSteps{margin-left:auto}
+.pfExamples[data-picture=ready] .pfRegion{position:absolute;pointer-events:none;border:2px solid white;outline:2px solid #171716;box-shadow:0 0 0 3px #fff7,inset 0 0 0 1px #0006;border-radius:3px}
+#pfStudyBody{margin-top:12px;padding:14px 18px;background:#f2ede2;border-radius:10px;color:#241f17}
+#pfStudyBody h3{margin:0;letter-spacing:-.02em;font-size:19px}
+#pfStudyBody h4{margin:16px 0 0;font-size:16px}
+#pfStudyBody p,.pfEvidence p{margin:6px 0 0;line-height:1.45;font-size:16px}
+#pfStudyBody details{border-top:1px solid #cdc7b8;margin-top:10px}
+#pfStudyBody summary,.pfEvidence summary{cursor:pointer;font-weight:600;font-size:16px;line-height:1.4;min-height:44px;padding:11px 0}
+#pfStudyBody summary:hover,.pfEvidence summary:hover{text-decoration:underline}
+#pfStudyBody details p:first-of-type{margin:0}
+.pfEvidence{margin-top:20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.pfEvidence>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
+.pfEvidence>p{margin:0 0 18px;max-width:70ch}
+.pfEvidence>.pfStudyOrigin{margin:0 0 6px;color:#853113}
+.pfEvidence article{max-width:68ch}
+.pfEvidence article h3{margin:0 0 8px;letter-spacing:-.025em;font-size:20px}
+.pfEvidence a{text-decoration:underline;text-underline-offset:3px}
+.pfEvidence small{display:block;line-height:1.5;margin:10px 0;font-size:14px}
+@container (max-width:440px){
+ .pfStudyBar,.pfSteps:not([hidden]){gap:3px}
+ .pfStudyBar button{font-size:14px;padding:8px 9px}
+ .pfSteps button{padding:5px;min-width:39px}
+ #pfStudyBody{padding:12px}
+}
+/* Isolated optional comparison. Shared type families are already present in Forma. */
+.fcStudy{box-sizing:border-box;min-width:0;max-width:34rem;margin-inline:auto;color:#182b2a;background:#fffefb;font:400 16px/1.45 DM,Arial,sans-serif;text-align:left;letter-spacing:normal;overflow-wrap:anywhere;color-scheme:light}
+.fcStudy *{box-sizing:border-box}
+.fcStudy h3{margin:0;color:inherit;font:720 23px/1.14 DM,Arial,sans-serif;letter-spacing:-.035em;text-transform:none}
+.fcStudy p{margin:0;color:inherit;font:inherit;letter-spacing:inherit}
+.fcStudy .fcQuestion{margin:.4em 0 .8em}
+.fcStudy figure{display:block;width:100%;margin:0}
+.fcStudy .fcFrame{display:block;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:6px}
+.fcStudy .fcFrame svg{display:block;width:100%;height:auto;max-width:none;aspect-ratio:4/3;overflow:hidden;forced-color-adjust:none}
+.fcStudy .fcFrame text{text-transform:none;text-rendering:geometricPrecision}
+.fcStudy figcaption{display:block;margin-top:7px;color:#354e50;font:550 14px/1.35 DM,Arial,sans-serif}
+.fcStudy .fcSwitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.fcStudy .fcSwitch button{display:flex;justify-content:center;align-items:center;gap:.3em;cursor:pointer;min-width:0;min-height:46px;white-space:normal;text-align:center;padding:8px 4px;line-height:1.22;font-size:15px;font-family:inherit;font-weight:650;letter-spacing:-.012em;border:1px solid #78938e;border-radius:6px;background:#fffefb;color:#1b3d39;transition:none}
+.fcStudy .fcSwitch button:hover{background:#edf1e8}
+.fcStudy .fcSwitch button[aria-pressed=true]{color:#fffefb;background:#163d39;border-color:#163d39}
+.fcStudy .fcSwitch button[aria-pressed=true]::before{content:'';width:.58em;height:.28em;border:solid currentColor;border-width:0 0 .15em .15em;transform:rotate(-45deg) translateY(-.09em);flex-shrink:0}
+.fcStudy .fcRead{display:block;margin:10px 0 0;border-top:1px solid #c7d3c8}
+.fcStudy .fcRead summary{display:list-item;min-height:44px;padding:11px 0 8px;cursor:pointer;font:600 15px/1.3 DM,Arial,sans-serif;color:#234a49}
+.fcStudy .fcRead p{margin:0 0 9px;color:#284846;font-size:15px}
+.fcStudy :is(button,summary):focus-visible{outline:3px solid #175bd8;outline-offset:3px}
+@media(forced-colors:active){.fcStudy .fcSwitch button[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:-5px}.fcStudy .fcSwitch button:focus-visible{outline:3px solid Highlight;outline-offset:3px}}
+
+.pfMagnify>div{margin:0 auto 8px;width:100%;border-radius:5px;background-repeat:no-repeat;background-color:var(--soft)}
+.pfExamples:not([data-picture=ready]) .pfMagnify{display:none}
+.pfEvidence .pfHere{display:block;margin-top:10px;font-size:14px;color:#823018}
+.pfOneChange{margin:18px 0 0;border-top:1px solid var(--line)}
+.pfOneChange>summary{cursor:pointer;min-height:44px;padding:12px 0;font-size:16px;font-weight:600}
+.pfOneChange>summary:hover{text-decoration:underline}
+.pfOneChange+.pfEvidence{margin-top:0}
+.fcChoose>label{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:4px 0 12px;font-size:15px}
+.fcChoose>label select{background:#fffefa;color:#211f1a;border:1px solid #aaa496;border-radius:6px;padding:7px;max-width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;line-height:1.25}
+.fcChoose>label select:focus-visible{outline:3px solid #2349cb;outline-offset:2px}
+/* Portable examples open only on request. */
+.pfWorkedLinks{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;margin-top:12px}
+.pfWorkedLinks a{font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:620;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.pfWorkedLinks a:first-child{color:#fff;background:#292720;padding:9px 14px;border-radius:7px;text-decoration:none}
+.pfWorkedLinks a:first-child:hover{background:#803719}
+.pfWorkedLinks a:focus-visible{outline:3px solid #2349cb;outline-offset:2px}
+.pfWorkedNote{display:block;margin-top:8px;font-size:14px;line-height:1.45}
+.pfStudyBar:has([data-id=worked]) .pfSteps{flex-basis:100%}
+@media(max-width:440px){
+ .pfStudyBar:has([data-id=worked])>button{padding-inline:7px;font-size:14px}
+ #pfStudyBody:has(.pfWorkedLinks){padding-inline:12px}
+}
+
+.pfOneChange>small{display:block;margin:14px auto;max-width:34rem;line-height:1.4;font-size:14px}
+.pfOneChange .fcStudy{padding:12px 10px 5px}
+
+.pfExampleNote{margin-top:22px}
+.pfExampleNote small{display:block;line-height:1.4}
+.pfExampleNote small:first-child{color:#973215;letter-spacing:.045em;text-transform:uppercase;font:12px/1.4 DMMono}
+.pfExampleNote h3{margin:4px 0 0;font-size:clamp(21px,2cqi,32px);letter-spacing:-.04em}
+.pfExampleNote p{font-size:clamp(16px,1.2cqi,20px);line-height:1.45;margin:8px 0 14px;color:#3f3f3a}
+.pfExamples .text{margin-top:8px;min-height:42px}
+@container (max-width:960px){
+ .pfExampleGrid{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ .pfExampleNote{margin-top:16px}
+}
+@container (max-width:440px){
+ .pfExampleChoices{gap:4px}
+ .pfExampleChoices button{font-size:12px;min-height:48px}
+ .pfExampleChoices span{font-size:11px}
+ .pfExampleRule{font-size:16px}
+ .pfExamples .pfHeading small{display:none}
+}
+.pfPage .pfIntro,.pfDo{min-width:0}
+.pfStart{border-top:1px solid var(--line);padding-top:20px;margin-top:18px}
+.pfStart h2,.pfPage .partTray>strong{font-size:19px;letter-spacing:-.045em}
+.pfFormats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0 10px}
+.pfFormats button{flex-direction:column;gap:6px;min-height:72px;font-size:13px;font-weight:600;line-height:1.1;background:white;border:1px solid #d7d6d1;border-radius:9px}
+.pfFormats button .ic{width:23px;height:23px}
+.pfFormats button{position:relative}
+.pfFit{position:absolute;right:5px;top:3px;color:#a04323;font-size:11px}
+.pfAncestor{margin-bottom:15px}
+.pfPage:has(.pfAncestor) .pfBody{padding-top:12px}
+.pfFormats button:hover,.pfFormats button[aria-pressed=true]{border-color:#292925;background:#f1efe7}
+.pfFormats button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.pfLaunch{gap:8px}
+.pfLaunch .black{flex:1}
+.pfLaunch button{font-size:14px;padding-inline:12px;min-height:46px}
+.pfStart>small{display:block;margin-top:8px;font-size:14px;line-height:1.4}
+.pfContext{margin:12px 0 18px;line-height:1.5}
+.pfDo>[data-id=examples]{min-height:44px}
+.pfPage .partTray{padding:20px 0;margin-bottom:8px}
+.pfCompare{justify-content:space-between;gap:4px;flex-wrap:wrap}
+.pfPage .pfCompareLink{color:#943014}
+.pfHeading{border-top:1px solid var(--ink);padding:26px 0;justify-content:space-between;gap:14px}
+.pfHeading h2,.pfRefs h2{font-size:clamp(27px,2.7cqi,46px);letter-spacing:-.05em}
+.pfHeading small{color:var(--muted);white-space:nowrap}
+.pfBody>section{margin-top:46px}
+.pfBody>section:focus{outline:0}
+.pfColumns{display:grid;grid-template-columns:1fr 1fr;gap:5cqi}
+.pfColumns>div{min-width:0}
+.pfColumns .pfRule{font-size:clamp(19px,1.9cqi,30px);line-height:1.26;margin:0;letter-spacing:-.034em;text-wrap:pretty;color:var(--ink)}
+.pfObject{text-decoration:underline;text-underline-offset:4px}
+.pfLine p,.pfExercise p{font-size:16px;line-height:1.5;margin:7px 0}
+.pfLine+.pfLine,.pfType+.pfLine{margin-top:22px}
+.pfPalette{margin:24px 0}
+.pfPage .color{min-width:56px}
+.pfPage .color i{height:52px}
+.pfPage .palette{flex-wrap:nowrap}
+.pfType{display:flex;gap:18px;align-items:center}
+.pfType>span{font-size:42px;display:grid;place-items:center;flex:none;width:88px;height:94px;border-radius:12px}
+.pfCaution{padding:15px 18px;border-radius:10px;background:var(--soft);margin:20px 0 0}
+.pfCaution strong{color:var(--ink);margin-right:6px}
+.pfRelated{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pfRelative,.pfPath{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;line-height:1.35;color:#565650;font-weight:440}
+.pfRelative{gap:6px}
+.pfRelative .art{border-radius:9px}
+.pfRelative small{margin-top:7px}
+.pfRelative strong,.pfPath strong{display:block;font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+.pfFurther{margin-top:24px;flex-wrap:wrap;gap:12px}
+.pfPaths,.pfStudios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+.pfStudios{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.pfStudios:empty{display:none}
+.pfStudios .pairInvite{display:grid;grid-template-columns:75px 1fr 18px;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.pfStudios :is(.studyInvite,.pairInvite,.cutInvite):hover{box-shadow:0 0 0 1px currentColor}
+.pfStudios .pairInvite .art{width:75px}
+.pfPage .pfCompareLink[hidden]{display:none}
+.pfStudios :is(.studyInvite,.cutInvite,.pairInvite,.drawerLink){margin:0;display:flex;text-decoration:none}
+.pfPath{position:relative;border:1px solid var(--line);border-radius:11px;padding:20px 45px 22px 20px;color:#565650}
+.pfPath strong{margin:8px 0}
+.pfPath:hover{background:var(--soft);color:var(--ink)}
+.pfPath .ic{position:absolute;right:17px;top:20px;color:var(--ink)}
+.pfExercise{padding:20px 24px;border-radius:11px;background:var(--soft)}
+.pfExercise p{margin-bottom:0;max-width:90ch}
+.pfPage .tag .ic{width:14px}
+.pfPage .line{margin-top:10px}
+.pfRefs{border-top:1px solid var(--line);padding-top:24px}
+.pfRefs .between{margin-bottom:22px}
+.pfRefs .reference{margin-bottom:14px}
+.pfRefs a{display:inline;text-decoration:underline;text-underline-offset:3px}
+.pfRefs .ic{width:14px}
+.pfReturn{margin-right:12px;color:#92341c}
+.pfZoomed{max-width:1080px;margin:auto}
+.pfDemo{display:grid;place-items:center;background:#e3e1da;overflow:hidden;container-type:inline-size}
+.pfScreen{display:block;position:relative;overflow:hidden;width:87%;aspect-ratio:1.48;box-shadow:0 8px 24px #18160a28;border-radius:1.1cqi;pointer-events:none}
+.pfScreen>.viewport{position:absolute;inset:0 auto auto 0;background:white;transform-origin:0 0;max-width:none}
+.pfDemo[data-format=m] .pfScreen{width:30%;aspect-ratio:.54;border:1cqi solid #141413;border-radius:3cqi}
+.pfDemo[data-format=p] .pfScreen{width:80%;border-radius:0}
+.pfDemo[data-format=d] .pfScreen{border-top:2cqi solid #21211f}
+.pfDemo[data-format=w] .pfScreen{border-top:2cqi solid white}
+.pfDemo[data-format=p] .pfScreen{aspect-ratio:1.37}
+/* Original physical applications, scaled to the same frame as the source. */
+.pfScene{display:block;position:relative;aspect-ratio:1.5;width:100%;container-type:inline-size;isolation:isolate;overflow:hidden;
+ background:linear-gradient(130deg,#ffffff28,#28211020),color-mix(in srgb,var(--ps) 22%,#dfded7);color:var(--pf)}
+.pfSet{position:absolute;inset:0;transform:rotate(-9deg);font:500 1.5cqi/1 DMMono}
+.pfCover,.pfJacket,.pfDisc,.pfLeaves{position:absolute;box-shadow:.3cqi .9cqi .7cqi #271c1135,1.4cqi 2.1cqi 2.5cqi #291b1544}
+.pfCover,.pfLeaves{width:38%;height:78%;top:10%;left:31%;border-radius:.3cqi .7cqi .7cqi .3cqi}
+.pfLeaves{transform:translate(.3cqi,1.3cqi);background:repeating-linear-gradient(#f7f3ea 0 .13cqi,#d1cbbf .17cqi .25cqi);border-bottom:.35cqi solid var(--pf)}
+.pfCover{background:var(--pp);overflow:hidden;box-shadow:0 .3cqi .6cqi #120f0633}
+.pfSpine{position:absolute;inset:0 auto 0 0;width:11%;background:linear-gradient(90deg,#0004,#fff2 26%,#1111 48%,#0003 55%,#fff3 74%,transparent);z-index:3}
+.pfCover:after,.pfJacket:after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,#fff2,transparent 55%,#0001),repeating-linear-gradient(90deg,transparent,transparent .14cqi,#fff1 .17cqi);z-index:2;box-shadow:inset 0 0 .28cqi #0003}
+.pfImprint,.pfSide,.pfEdition,.pfScene b{position:absolute;z-index:1}
+.pfCover .pfImprint{top:5%;left:11%;font-size:1.1cqi}
+.pfCover .art{position:absolute;top:34%;left:11%;width:80%;border-radius:0}
+.pfCover .pfEdition{bottom:7%;left:11%;font-size:1.25cqi}
+.pfScene b{font:700 var(--title)/.98 var(--pt);letter-spacing:-.055em;text-align:left;overflow-wrap:normal}
+.pfCover b{left:11%;top:13%;font-size:min(6cqi,calc(var(--title)*.45));max-width:82%;text-wrap:balance}
+.pf-plate .pfCover .art,.pf-folio .pfCover .art{outline:.12cqi solid var(--pf);outline-offset:.9cqi}
+.pfKey-natural .pfCover .art{aspect-ratio:360/210}
+.pf-stage .pfCover .art,.pf-poster .pfCover .art,.pf-gallery .pfCover .art{width:100%;left:0;top:30%;aspect-ratio:1.24}
+.pf-sleeve{background:linear-gradient(115deg,#0002,#fff2 58%,#0001),color-mix(in srgb,var(--pa) 26%,#c6c3be)}
+.pf-sleeve .pfSet{transform:rotate(7deg)}
+.pfDisc{width:49%;aspect-ratio:1;top:12%;left:36%;border-radius:50%;box-shadow:.25cqi .35cqi .58cqi #231d17aa;
+ background:repeating-radial-gradient(circle,transparent 0 .15cqi,#fff2 .17cqi .22cqi),repeating-conic-gradient(#101010,#333 30deg,#171717 55deg,#454545 68deg,#101010 85deg,#070707 91deg,#212121 125deg,#555 155deg,#151515 180deg)}
+.pfDisc i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(var(--pf) 0 3%,var(--pa) 3.5% 57%,var(--pp) 57.5% 63%,var(--pa) 63.5%)}
+.pfJacket{width:51%;aspect-ratio:1;top:13%;left:14%;background:var(--pf);color:var(--pp);overflow:hidden;text-align:left}
+.pfJacket .art{position:absolute;bottom:0;width:100%;aspect-ratio:1.42}
+.pfJacket b{top:6%;left:5%;width:90%;font-size:min(8cqi,calc(var(--title)*.55))}
+.pfJacket .pfImprint,.pfJacket .pfSide{left:5%;bottom:73%;font-size:1.25cqi}
+.pfJacket .pfSide{right:5%;left:auto}
+.pf-stage .pfJacket .art,.pf-seal .pfJacket .art,.pfKey-y2k .pfJacket .art{inset:0;width:100%;aspect-ratio:1;opacity:.96}
+.pf-stage .pfJacket,.pf-seal .pfJacket,.pfKey-y2k .pfJacket{color:var(--pf)}
+.pf-stage .pfJacket b,.pf-seal .pfJacket b,.pfKey-y2k .pfJacket b{background:var(--pp);padding:.45cqi 1cqi;width:fit-content;max-width:92%}
+.pf-stage .pfJacket .pfImprint,.pf-seal .pfJacket .pfImprint,.pf-stage .pfJacket .pfSide,.pf-seal .pfJacket .pfSide{bottom:4%;background:var(--pp);padding:.36cqi}
+.pfKey-y2k .pfDisc{background:repeating-conic-gradient(#5f707c,#a2aebb,#f4ece7,#d9fbfd,#8e9eac,#b193aa,#dfd6f0,#fcffdf,#60738d 180deg)}
+.pfKey-y2k b{font-style:italic;text-transform:uppercase;letter-spacing:-.09em;transform:scaleX(1.14);transform-origin:left}
+.pfKey-y2k .pfJacket b{font-size:10cqi;background:none}
+.pfKey-y2k .pfJacket .art .sheet{width:300%;left:-50%}
+.pfKey-y2k .pfCover b{font-size:8cqi}
+.pfKey-y2k .pfCover .art{top:32%;aspect-ratio:1.5}
+.pfKey-y2k .pfEdition{font-size:1.35cqi;letter-spacing:.08em}
+.pfKey-y2k .pfJacket:before{content:'';position:absolute;z-index:1;inset:0;border:.65cqi solid #fff6;box-shadow:inset 1cqi -.8cqi 1.12cqi #160f357d,inset -.4cqi .5cqi .7cqi #fff9}
+@container (max-width:960px){
+ .pfBarInner{min-height:55px}
+ .pfUtils{gap:0}
+ .pfHero{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+ .pfBody{padding-top:20px;max-width:710px}
+ .pfIntro h1{font-size:clamp(30px,7.4cqi,48px);margin:5px 0 8px}
+ .pfIntro p{font-size:16px;margin:7px 0}
+ .pfTags{margin:10px 0 0}
+ .pfTags span{font-size:12px;padding:2px 7px}
+ .pfStart{margin-top:0;padding:0;border:0}
+ .pfDo>[data-id=examples]:first-child{margin-top:0}
+ .pfDo>[data-id=examples]+.pfStart{margin-top:12px}
+ .pfCaption{margin-top:8px;font-size:12px}
+ .pfShowcase{grid-template-columns:minmax(0,1fr) 18%;gap:12px}
+ .pfStrip{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}
+ .pfThumb{gap:6px;font-size:11px;line-height:1}
+ .pfThumb>span{max-width:83%}
+ .pfThumb[aria-pressed=true]>span{box-shadow:0 0 0 1px var(--paper),0 0 0 2.5px var(--ink)}
+ .pfFormats{margin:9px 0}
+ .pfFormats button{min-height:60px}
+ .pfFormats button .ic{width:19px;height:19px}
+ .pfColumns,.pfPaths{grid-template-columns:1fr}
+ .pfRelated{grid-template-columns:1fr 1fr;gap:20px 13px}
+ .pfPage .partTray{margin:14px 0 8px;padding:14px 0}
+ .pfHeading{padding:18px 0}
+ .pfBody>section{margin-top:26px}
+ .pfRelative strong{font-size:17px}
+ .pfExercise{padding:15px}
+ .pfJumps{gap:12px}
+}
+@container (max-width:670px){
+ .pfPage .pfSize+.pfJumps [data-id=top]{display:none}
+ .pfPage .pfSize+.pfJumps{gap:10px}
+ .pfPage .pfSize+.pfJumps button{font-size:12px}
+ .pfBarInner .pfLeft{gap:14px}
+ .pfBarInner .pfSize{font-size:13px;padding-inline:9px}
+ .pfLaunch button{padding-inline:9px;font-size:13px}
+ .pfFormats{gap:5px}
+ .pfFormats button{font-size:12px}
+ .pfPage .partTray>small{font-size:12px}
+ .pfUtils [data-act=close]{margin-left:5px}
+ .pfUtils .ib{width:32px;height:32px}
+ .pfIntro>small{font-size:11px}
+}
+@container (max-width:520px){
+ .pfBarInner{width:calc(100% - 22px)}
+ .pfJumps [data-id=top]{display:none}
+ .pfBarInner .pfSize{gap:5px}
+ .pfBarInner .pfSize+.pfJumps{gap:7px}
+ .pfBarInner .pfLeft{gap:9px}
+ .pfJumps button{font-size:13px}
+ .pfImage{border-radius:8px}
+ .pfZoom{font-size:11px;padding:4px 8px;right:7px;bottom:7px}
+ .pfLaunch .black .ic:first-child{display:none}
+ .pfFormats button{min-height:60px;font-size:13px;white-space:normal;line-height:1.15;padding-inline:2px}
+ .pfIntro p{font-size:15px}
+ .pfFit{top:4px;right:4px;font-size:9px}
+ .pfStart .between small{font-size:13px}
+ .pfStart>small{font-size:14px;line-height:1.4;color:#4d4d47}
+ .pfPage .color{font-size:11px}
+ .pfType>span{width:62px;height:76px;font-size:32px}
+}
+@container (max-width:390px){
+ .pfBarInner{width:calc(100% - 14px)}
+ .pfJumps{gap:8px}
+ .pfUtils .ib{width:28px;height:32px}
+ .pfJumps button{font-size:12px}
+ .pfBarInner .pfUtils [data-act=share]{width:26px}
+ .pfLaunch{gap:6px}
+ .pfLaunch button{font-size:13px;gap:4px;padding-inline:5px;white-space:normal;line-height:1.2}
+ .pfThumb>span{max-width:77%;border-radius:4px}
+ .pfStrip{gap:5px}
+ .pfPage .color{font-size:10px}
+ .pfPage .partTray>strong{font-size:16px}
+ .pfPage .partTray>small{font-size:11px}
+ .pfMedia .pfZoom .ic{display:none}
+}
+@media(min-width:1120px){
+ body:has(.pfDock[open]){
+  --gap:18px
+ }
+ body:has(.pfDock[open]) header #bar{height:auto;min-height:65px;flex-wrap:wrap;gap:5px 12px;padding:10px 0}
+ body:has(.pfDock[open]) #bar nav{margin:0;order:3;width:100%;justify-content:flex-start;gap:20px;overflow:auto;padding-block:2px}
+ body:has(.pfDock[open]) .title{gap:12px;margin:24px 0}
+ body:has(.pfDock[open]) .title h1{font-size:40px}
+ body:has(.pfDock[open]) .tools{flex-wrap:wrap}
+ body:has(.pfDock[open]) .quick{display:none}
+ body:has(.pfDock[open]) #results .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:has(.pfDock[open]) #results .grid.compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body:has(.pfDock[open]) .flowDock{right:calc(var(--rail) + 20px)}
+ body:has(.pfDock[open]) :is(.cover,.lOpen,.rowName).pfCurrent{outline:3px solid #f14c23;outline-offset:2px}
+ body:has(.pfDock[open]) .libTitle{flex-wrap:wrap;padding-block:20px}
+ body:has(.pfDock[open]) .fiveSearch{flex:1 1 100%;max-width:none}
+ body:has(.pfDock[open]) .libBody{grid-template-columns:185px minmax(0,1fr);gap:18px}
+ body:has(.pfDock[open]) #libTools{flex-wrap:wrap;gap:6px}
+ body:has(.pfDock[open]) .lGrid:not(.fiveList){grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ body:has(.pfDock[open]) .lSub{flex-wrap:wrap}
+ body:has(.pfDock[open]) .lShelf{display:block}
+ body:has(.pfDock[open]) .lSpecimen{display:none}
+ body:has(.pfDock[open]) .rowName{grid-template-columns:66px 1fr 80px}
+ body:has(.pfDock[open]) .rowName small:first-of-type{display:none}
+ body:has(.pfDock[open]) .libLaunch{flex-wrap:wrap}
+ body:has(.pfDock[open]) .fiveList{display:flex;flex-direction:column}
+ body:has(.pfDock[open]) .fiveList .listing{width:100%}
+ body:has(.pfDock[open]) .lToolsRight{flex-wrap:wrap}
+ body:has(.pfDock[open]) .libTitle h1{font-size:39px}
+ body:has(.pfDock[open]) .pinTitle{padding:14px 8px 6px;flex-wrap:wrap}
+ body:has(.pfDock[open]) .pinTitle .lDots{display:none}
+ body:has(.pfDock[open]) .jumpBar{flex-wrap:wrap}
+ body:has(.pfDock[open]) .libSources{gap:13px}
+}
+@media(min-width:1650px){
+ body:has(.pfDock[open]) .lGrid:not(.fiveList){grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:has(.pfDock[open]) #results .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+.pfFour .pfStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pfRender{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#ecebe5}
+.pfRender.pf-mono{filter:grayscale(1)}
+.pfRender:is(.pf-fan,.pf-dial){padding:2.7%;background:#f1ebdc}
+.pfZoomed>.pfRender{max-height:77vh}
+.pfTests{margin:18px 0 0;font-size:14px}
+.pfTests small{display:block;line-height:1.4}
+.pfTests p{margin:3px 0 0;line-height:1.45}
+.pfSwitch,.pfSwitch>div,.pfSwitch a{display:flex;align-items:center;gap:4px}
+.pfSwitch{justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.pfSwitch>div{padding:4px;border-radius:8px;background:#eeede8;gap:0}
+.pfSwitch button,.pfSwitch a{font-weight:580;min-height:34px;font-size:13px;border-radius:6px;padding:0 13px}
+.pfSwitch a{padding:0 10px;border:1px solid #d9d8d1;background:white}
+.pfSwitch a:hover,.pfSwitch button:hover{background:#e2dfd8}
+.pfSwitch button[aria-pressed=true]{background:#201f1d;color:#fff}
+.pfCredit{margin-top:8px}
+.pfCredit a{text-decoration:underline;display:inline}
+.pfCredit .ic{width:13px;height:13px;vertical-align:middle}
+@container (max-width:960px){
+ .pfFour .pfStrip{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));contain:size;align-self:stretch;gap:5px}
+ .pfFour .pfThumb{gap:3px;overflow:visible}
+ .pfFour .pfThumb>span{width:auto;height:calc(100% - 16px);flex:none}
+ .pfTests{margin-top:10px;font-size:13px}
+}
+@container (max-width:520px){
+ .pfFour{grid-template-columns:minmax(0,1fr) 30%;gap:10px}
+ .pfFour .pfStrip{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+ .pfFour .pfThumb{gap:6px;font-size:10px}
+ .pfFour .pfThumb>span{height:auto;width:100%;max-width:100%}
+ .pfSwitch button,.pfSwitch a{padding:0 9px;font-size:12px}
+}
+@container (max-width:380px){
+ .pfFour .pfThumb{font-size:9px}
+ .pfSwitch button,.pfSwitch a{padding:0 6px;font-size:11px}
+ .pfSwitch .ic{width:14px}
+}
+.pfTraced{position:relative;min-width:0}
+.pfZoomed .pfTraced{max-width:115.5vh;margin:auto}
+.pfTrace{position:absolute;left:12px;top:12px;background:#141411de;color:white;font-size:13px;min-height:34px;border-radius:7px;padding:0 12px;border:1px solid #ffffff66}
+.pfTrace:hover{background:#141411}
+.pfOn .pfTrace{background:#fff27f;color:#1c1c17;border-color:#473e20}
+.pfLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.pfOn .pfLines{display:block}
+.pfCredit{font-size:12px;color:#535350;line-height:1.4}
+.pfCredit summary{cursor:pointer;padding-block:4px}
+@container (max-width:520px){
+ .pfTrace{left:5px;top:5px;font-size:11px;min-height:28px;padding:0 7px}
+ .pfSwitch a,.pfSwitch button{padding-inline:6px}
+ .pfSwitch a span{display:none}
+}
+@container (max-width:380px){
+ .pfSwitch a,.pfSwitch button{padding-inline:4px}
+}
+.pfDetailPair{margin:12px 0;color:var(--ink)}
+.pfDetailPair summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600;line-height:1.35}
+.pfDetailPair[open] summary{margin-bottom:10px}
+.pfDetailPair summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pfDetailViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;max-width:460px}
+.pfDetailViews figure{margin:0;min-width:0}
+.pfDetailViews figure>div{position:relative;overflow:hidden;background:var(--soft);border-radius:6px}
+.pfDetailViews img{display:block;position:absolute;max-width:none;height:auto}
+.pfDetailViews figcaption{font-size:15px;line-height:1.35;margin-top:6px}
+.pfDetailViews b{display:block}
+.pfDetailViews small{grid-column:1/-1;line-height:1.4}
+
+/* Exclude the results behind the reader, including text in a PDF's second layer.
+   Only isolate an example when the reader has brought its picture into view. */
+.pfPrintDescription{display:none}
+.pfPrintTitle{display:none}
+/* Only this sheet sets its own inset. Browser margins plus the dialog
+   padding otherwise cut off the final warning on long guides. */
+/* Repeat the inset when a guide continues onto another sheet. */
+@page guide-notes{margin:10mm 12mm}
+@media print{
+ html:has([data-print-make]){page:guide-notes}
+ body:has(#modal [data-print-make]),html:has(#modal [data-print-make]){height:auto!important;overflow:visible!important}
+ #modal.pfPage:has(.pfMake[data-print-make]){position:static;height:auto;padding:0;overflow:visible;color:#111;background:#fff}
+ #modal:has([data-print-make])>:not(.pfBody),#modal .pfBody:has([data-print-make])>:not(.pfMake),
+ #modal [data-print-make] :is(.pfObject,.guideBand,.vectorDownload,.pfPalette small,.pfHeading small){display:none!important}
+ #modal .pfBody:has([data-print-make]){max-width:none;width:100%;padding:0;margin:0}
+ #modal [data-print-make]{border:0;margin:0;padding:0;outline:none}
+ #modal [data-print-make] .pfPrintTitle{display:flex;flex-direction:column;gap:8pt;background:none;position:static;align-items:start;border:0;padding:0;margin:0}
+ #modal .pfPrintTitle span{font-size:10pt;letter-spacing:.08em;color:#293c54}
+ #modal .pfPrintTitle strong{font:bold 25pt/1.09 Georgia,serif;letter-spacing:-.03em}
+ #modal [data-print-make] .pfHeading{border-top:2pt solid;margin:11pt 0 8pt;padding:7pt 0 0}
+ #modal [data-print-make] h2{font-size:15pt;line-height:1.18}
+ #modal [data-print-make] h3{font-size:11pt;line-height:1.3;font-weight:700;letter-spacing:0;margin:0 0 3pt}
+ #modal [data-print-make] .pfColumns{display:block}
+ #modal [data-print-make] .pfColumns p{margin:0;color:#111;font-size:11pt;line-height:1.36}
+ #modal [data-print-make] .pfColumns .pfRule{font-size:13pt;font-weight:550;letter-spacing:-.01em;margin:0 0 6pt}
+ #modal [data-print-make] :is(.pfLine,.pfType,.pfPalette){margin:8pt 0 0;padding:6pt 0 0;border:0;border-top:.65pt solid #99a4af}
+ #modal [data-print-make] :is(.pfPalette,.pfLine,.pfCaution,.pfType){break-inside:avoid}
+ #modal [data-print-make] .pfPalette .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:4pt}
+ #modal [data-print-make] .pfPalette .color{min-width:0;min-height:0;padding:0;display:block;font:10.5pt/1.3 monospace;color:black;outline:none!important;box-shadow:none!important}
+ #modal [data-print-make] .pfPalette .color i{display:block;width:100%;height:22pt;border:.5pt solid #7b7f87;border-radius:2pt;print-color-adjust:exact}
+ #modal [data-print-make] .pfType{display:flex;gap:8pt}
+ #modal [data-print-make] .pfType span{height:44pt;width:44pt;font-size:24pt;flex-shrink:0;border:.5pt solid;print-color-adjust:exact}
+ #modal [data-print-make] .pfType .pfLine{margin:0;padding:0;border:0}
+ #modal [data-print-make] .pfColumns .pfCaution{border:1pt solid;margin-top:11pt;padding:9pt;break-before:avoid}
+ #modal [data-print-make] .pfColumns .pfLine:has(+.pfCaution){break-after:avoid}
+ #modal .pfMedia:has(.pfPrintDescription) .pfShowcase{display:none!important}
+ #modal .pfPrintDescription{
+  display:block;margin:0;padding:10pt 12pt;border:1pt solid;font-size:12pt;line-height:1.38
+ }
+ #modal .pfPrintDescription strong{display:block;margin-bottom:7pt}
+ body:has(>#modal.pfPage[open])>:not(#modal){display:none!important}
+ body:has(>#modal.pfPage[open]){margin:0!important;padding:0;overflow:hidden}
+ #modal.pfPage[open]{
+  width:100%;inset:0;border:none;box-shadow:none;outline:0;background:white;
+ }
+ #modal.pfPage[open]::backdrop{display:none}
+ #modal.pfPage:has([data-print-example]){
+  --pfPad:0;overflow:hidden;height:100%;padding:12mm;
+ }
+ #modal.pfPage:has([data-print-example])>:not(.pfBody),
+ #modal .pfBody:has([data-print-example])>:not(.pfExamples),
+ #modal [data-print-example] :is(.pfExampleChoices,.line,.pfStudy,.pfDetailPair,.pfHeading small,.pfOpticalBar,.pfRegion,button){
+  display:none!important
+ }
+ #modal .pfBody:has([data-print-example]){width:100%;padding:0;margin:0}
+ #modal [data-print-example]{margin:0;padding:0;border:0;outline:none}
+ #modal [data-print-example] .pfHeading{padding:0 0 9pt;margin-bottom:12pt;border:0;border-bottom:1pt solid}
+ #modal [data-print-example] h2{font:700 24pt/1.07 Georgia,serif;letter-spacing:-.035em}
+ #modal [data-print-example] .pfExampleGrid{display:block}
+ #modal [data-print-example] .pfExampleRule{font-size:12pt;line-height:1.35;margin:0 0 12pt}
+ #modal [data-print-example] .pfPictureFrame{
+  width:min(100%,63vh);margin:auto;break-inside:avoid
+ }
+ #modal [data-print-example] .pfExampleNote{margin-top:14pt}
+ #modal [data-print-example] h3{font-size:17pt;line-height:1.12}
+ #modal [data-print-example] .pfExampleNote p{font-size:11.5pt;line-height:1.35;margin:6pt 0 12pt}
+ #modal [data-print-example] .pfExampleNote small:last-child{border-top:.7pt solid;padding-top:8pt;font-size:10pt}
+ #modal [data-print-example]:not([data-picture=ready]) .pfPictureFrame{display:none}
+ #modal [data-print-example]:not([data-picture=ready]) .pfImageAlt{display:block;font-size:11pt}
+}
+@media print and (orientation:landscape){
+ #modal [data-print-make] .pfColumns{display:grid;grid-template-columns:1.06fr 1fr;gap:21pt}
+ #modal [data-print-make] .pfColumns .pfType{border:0;padding:0;margin:0}
+ #modal [data-print-make] .pfColumns p{font-size:10.5pt;line-height:1.32}
+ #modal [data-print-make] .pfColumns .pfRule{font-size:12pt}
+ #modal [data-print-make] .pfPalette .color{font-size:9.5pt}
+}
+@media print and (max-width:156mm),print and (max-height:156mm){
+ #modal .pfPrintTitle{gap:5pt}
+ #modal .pfPrintTitle strong{font-size:21pt}
+ #modal [data-print-make] .pfHeading{margin:6pt 0;padding-top:4pt}
+ #modal [data-print-make] h2{font-size:13pt}
+ #modal [data-print-make] .pfColumns :is(.pfLine,.pfType,.pfPalette){padding-top:4pt;margin-top:5pt}
+ #modal [data-print-make] .pfColumns h3{font-size:10pt;line-height:1.23;margin:0 0 1pt}
+ #modal [data-print-make] .pfColumns p{font-size:10.5pt;line-height:1.25}
+ #modal [data-print-make] .pfColumns .pfRule{font-size:11pt}
+ #modal [data-print-make] .pfColumns .pfCaution{padding:6pt;margin-top:7pt}
+ #modal [data-print-make] .pfPalette .color i{height:15pt}
+}
+
+/* Keep the same button and focus while an opening illustration recovers. */
+.pfArtStatus:empty,.pfArtMessage:empty{display:none}
+.pfArtStatus{margin:8px 0 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.pfArtMessage{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:var(--paper);color:var(--ink);border:1px solid;border-radius:inherit;font-weight:600}
+.pfImage[data-unavailable] .pfArtMessage{text-decoration:underline;text-underline-offset:4px}
+.pfImage[data-unavailable] .pfZoom{display:none}
+.pfThumb .pfNoThumb img{visibility:hidden}
+.pfThumb .pfNoThumb::after{content:'×';display:grid;place-items:center;position:absolute;inset:0;background:var(--paper);color:var(--ink);border:1px solid}
+@media print{.pfArtStatus,.pfArtMessage{display:none}}

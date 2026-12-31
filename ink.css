@@ -1,0 +1,86 @@
+/* Risograph field cards and a live trial on the visitor's project */
+.inkJump{margin-top:14px;gap:14px}
+.inkFrame{position:relative}
+.partPhoto .inkImprint,.partPhoto .inkImprint svg{height:100%;width:100%}
+.inkStep [data-ink=lens]{flex:none;padding:0 11px;min-height:36px;font-size:13px}
+.inkStep [data-ink=lens][aria-pressed=true]{background:var(--ink);color:white}
+#inkCard.examining{cursor:crosshair;touch-action:none}
+#inkLoupe{position:absolute;box-sizing:border-box;pointer-events:none;isolation:isolate;transform:translate(-50%,-50%);width:40%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:white;box-shadow:0 0 0 2px #fff,0 0 0 5px #171917,0 8px 26px #0006}
+#inkLoupe svg{display:block;width:100%;height:100%}
+#inkHelp{font-size:14px;margin-top:8px}
+#inkRecord{flex:1;text-align:left;margin-left:4px}
+.inkConsole .inkRun{font-size:14px;justify-content:flex-start;gap:9px;font-weight:500;letter-spacing:normal;cursor:pointer;margin:12px 0 18px}
+.inkConsole .inkRun[hidden]{display:none}
+#inkSeries{margin:0;min-height:auto;accent-color:var(--ink);width:18px;height:18px;flex:none}
+@media(max-width:480px){
+ #inkRecord{display:none}
+ .inkStep [data-ink=lens]{padding-inline:9px}
+ #inkHelp{font-size:13px}
+}
+.inkJump .ic{transform:rotate(90deg)}
+.inkEdition,.inkPractice{margin-top:40px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.inkHead,.inkStep,.inkConsole label,.inkPairs,.inkLayers{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inkHead{flex-wrap:wrap;margin-bottom:24px}
+.inkHead .line,.inkConsole .line{gap:8px}
+.inkBoard{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(316px,1fr);align-items:start;gap:clamp(20px,4vw,80px)}
+.inkBoard>div,.inkConsole{min-width:0}
+.inkMount{background:#e7e4dd;padding:5.5%;border-radius:12px}
+#inkCard{background:white;box-shadow:0 1px 4px #34280224,0 10px 22px -3px #3326062b}
+#inkCard svg{display:block;width:100%;height:auto}
+.inkStep{margin-top:11px}
+.inkStep .line{display:flex;flex:none;font:13px DMMono,monospace;gap:3px}
+#inkRecord{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:580}
+.inkConsole h3,.inkConsole label{font-size:17px;font-weight:630;letter-spacing:-.025em;margin:0 0 12px}
+.inkPairs,.inkLayers{gap:6px}
+.inkPairs{padding-bottom:20px;margin-bottom:19px;border-bottom:1px solid var(--line)}
+.inkPairs button,.inkLayers button{border-radius:8px;min-width:0;border:1px solid var(--line);padding:9px 5px;flex:1;min-height:42px;font-size:14px;gap:6px}
+.inkPairs button:hover,.inkLayers button:hover{background:var(--soft)}
+.inkPairs [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.inkPairs span{isolation:isolate;display:flex}
+.inkPairs span:before,.inkPairs span:after{content:"";background:var(--a);width:18px;height:18px;border-radius:50%}
+.inkPairs span:after{background:var(--b);margin-left:-6px;mix-blend-mode:multiply}
+.inkLayers button[aria-pressed=true]{background:var(--ink);color:white}
+#inkOffset{font:14px DMMono,monospace;letter-spacing:normal}
+#inkShift:disabled{cursor:default;opacity:.5}
+#inkShift{margin:0 0 14px;width:100%;accent-color:var(--ink);padding:0;min-height:35px;cursor:ew-resize;border:none}
+.inkConsole :is(.black,.outline){padding-inline:14px}
+.lesson .inkConsole p{font-size:15px;margin:13px 0 19px}
+.lesson .inkEdition .inkConsole p:last-child{font-size:13px;color:#64645d}
+#inkTrim{padding-left:10px;border-left:2px solid var(--hot)}
+.inkPractice .inkConsole h3{font-size:24px;letter-spacing:-.045em}
+.inkPractice .inkConsole{padding-top:12px}
+.inkPractice .stage{max-height:82vh;overflow:auto}
+.inkPractice .proof .caption p{font-size:1em;line-height:1.36;margin:.6em 0;letter-spacing:normal}
+.inkPractice .proof small{font:normal .82em/1.32 DMMono,monospace;color:inherit;text-transform:none;letter-spacing:0;margin:0}
+.inkPractice .proof button{line-height:inherit}
+.inkEdit{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.lesson[data-key=riso] .studyFoot{display:block}
+.lesson[data-key=riso] .lessonSources{display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
+.lesson[data-key=riso] .lessonSources :is(h2,small),.lesson[data-key=riso] .lessonSources>p{grid-column:1/-1}
+@media(max-width:1030px){
+ .inkPairs button{flex-direction:column}
+ .inkConsole .line>*{font-size:13px;padding-inline:12px}
+ .inkPractice .stage{padding:16px}
+}
+@media(max-width:800px){
+ .inkBoard,.lesson[data-key=riso] .lessonSources{display:block}
+ .inkConsole{margin-top:20px}
+ .inkHead{gap:16px;margin-bottom:18px}
+ .inkHead .outline{min-height:39px;font-size:13px;padding-inline:11px}
+ .inkEdition,.inkPractice{padding-top:22px;margin-top:25px}
+ .inkPairs button{flex-direction:row}
+ .inkStep{margin-top:6px}
+ .inkPairs{margin-bottom:12px;padding-bottom:12px}
+ .inkPractice .stage{max-height:70svh}
+ .inkConsole h3,.inkConsole label{margin-bottom:6px}
+}
+@media(max-width:460px){
+ .inkPairs button{flex-direction:column;font-size:13px}
+ .inkLayers button{font-size:13px}
+ .inkHead .outline{padding-inline:8px}
+ .inkPractice .studyMedia{gap:5px}
+ .inkPractice .studyMedia button{font-size:13px;padding:7px 10px}
+ .inkConsole .line>*{padding-inline:9px}
+ .inkStep .line{font-size:12px}
+}
+@media(max-width:370px){.inkPractice .studyMedia button{font-size:12px;padding-inline:7px}.inkHead .outline .ic{display:none}}

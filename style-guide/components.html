@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Components · Design Style Library</title>
+<meta name="description" content="Try 14 working interface patterns. Inspect each example, check the files it uses and copy its HTML.">
+<link rel="icon" href="kit/mark.svg"><link rel="stylesheet" href="kit/controls.css"><link rel="stylesheet" href="guide.css"></head>
+<body class="dsl" id="top"><a class="ds-skip ds-btn ds-primary" href="#main">Skip to content</a>
+<div class="ds-page">
+<header class="ds-head"><a class="ds-brand" href="../index.html"><img alt="" src="kit/mark.svg">Design Style Library</a>
+<nav class="ds-nav" aria-label="Interface guide"><a class="ds-tab" href="index.html">Guide</a><a class="ds-tab" href="components.html" aria-current="page">Components</a><a class="ds-tab" href="screens.html#browse">Screens</a></nav></header>
+<main tabindex="-1" id="main">
+<section class="opening">
+<div class="rail">
+<div class="ds-stack">
+<p class="ds-tag">Pattern library</p><h1 class="ds-title">Components</h1><p class="ds-lead">Try a control, read the behavior, then copy the exact example. Reload to clear the demonstrations.</p></div>
+<div class="ds-row"><a class="ds-btn ds-primary" href="#start">Set up a page</a><a class="ds-btn" href="screens.html">See full screens</a></div></div>
+<noscript>Scripts are blocked. Read the static examples and expand the code using each disclosure. Live controls require local scripts.</noscript>
+<nav aria-label="Patterns" class="choices">
+<a class="ds-focus jump" href="#navigation"><span class="ds-name">Navigation & title</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#actions"><span class="ds-name">Actions & states</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#search"><span class="ds-name">Search & recovery</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#filters"><span class="ds-name">Filters & views</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#card"><span class="ds-name">Gallery card</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#profile"><span class="ds-name">Profile & inspection</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#dialog"><span class="ds-name">Dialog & return</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#collection"><span class="ds-name">Saved & empty</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#compare"><span class="ds-name">Comparison</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#ingredient"><span class="ds-name">Ingredient picker</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#feedback"><span class="ds-name">Loading & failure</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#validation"><span class="ds-name">Validation</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#export"><span class="ds-name">Export & credit</span><span aria-hidden="true" class="arrow">↓</span></a>
+<a class="ds-focus jump" href="#host"><span class="ds-name">Interfaces controls</span><span aria-hidden="true" class="arrow">↓</span></a></nav></section>
+<section class="spec" id="navigation">
+<div class="ds-stack"><span class="ds-tag">Pattern / 01</span>
+<h2 class="ds-section">Navigation & title</h2>
+<p class="ds-copy">Orient a visitor and offer real destinations. Use links for movement and buttons for state changes.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#browse">Try the gallery navigation ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><header class="ds-head">
+  <a class="ds-brand" href="index.html"><img src="kit/mark.svg" alt="">Design Style Library</a>
+<nav class="ds-nav" aria-label="Collection">
+    <a class="ds-tab" href="screens.html#browse" aria-current="page">Explore</a>
+    <a class="ds-tab" href="screens.html#saved">Saved</a>
+    <a class="ds-tab" href="screens.html#compare">Compare</a>
+  </nav>
+</header>
+<h2 class="ds-title">Coastal prints</h2></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Product mark, named navigation, visible current page and one descriptive heading.</p>
+<p class="ds-copy"><b>Interaction</b> · Tab follows the visual order. Enter opens a real link. Touch users see the same routes.</p>
+<p class="ds-copy"><b>Limits</b> · Keep to one short word per route. Wrap complete labels, then compress gaps. The specimen uses a section heading inside this manual.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>index.html</code>, <code>kit/mark.svg</code>, <code>screens.html#browse</code>, <code>screens.html#saved</code>, <code>screens.html#compare</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-navigation">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-navigation">&lt;header class=&quot;ds-head&quot;&gt;
+  &lt;a class=&quot;ds-brand&quot; href=&quot;index.html&quot;&gt;&lt;img src=&quot;kit/mark.svg&quot; alt=&quot;&quot;&gt;Design Style Library&lt;/a&gt;
+  &lt;nav class=&quot;ds-nav&quot; aria-label=&quot;Collection&quot;&gt;
+    &lt;a class=&quot;ds-tab&quot; href=&quot;screens.html#browse&quot; aria-current=&quot;page&quot;&gt;Explore&lt;/a&gt;
+    &lt;a class=&quot;ds-tab&quot; href=&quot;screens.html#saved&quot;&gt;Saved&lt;/a&gt;
+    &lt;a class=&quot;ds-tab&quot; href=&quot;screens.html#compare&quot;&gt;Compare&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;h2 class=&quot;ds-title&quot;&gt;Coastal prints&lt;/h2&gt;</pre></details></div></section>
+<section class="spec" id="actions">
+<div class="ds-stack"><span class="ds-tag">Pattern / 02</span>
+<h2 class="ds-section">Actions & states</h2>
+<p class="ds-copy">Put one clear next step beside its alternatives. Try selecting and clearing Save.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#browse">Save a print ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-row">
+  <a class="ds-btn ds-primary" href="screens.html#guide/break">Open print</a>
+  <button type="button" class="ds-btn" data-ds-toggle aria-pressed="false"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>Save</button>
+  <button type="button" class="ds-btn" disabled aria-describedby="why">Download set</button>
+</div>
+<p id="why" class="ds-note">Set downloads need two or more prints.</p></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Ink action, independent pressed state, disabled action with an explanation.</p>
+<p class="ds-copy"><b>Interaction</b> · Enter, Space or a tap toggles Save. The check and accessible pressed state change together. The disabled action stays out of Tab order.</p>
+<p class="ds-copy"><b>Limits</b> · Use a verb and a short object. Let the row wrap before shortening the label.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>screens.html#guide/break</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-actions">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-actions">&lt;div class=&quot;ds-row&quot;&gt;
+  &lt;a class=&quot;ds-btn ds-primary&quot; href=&quot;screens.html#guide/break&quot;&gt;Open print&lt;/a&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; data-ds-toggle aria-pressed=&quot;false&quot;&gt;&lt;svg class=&quot;ds-icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 3h14v18l-7-5-7 5Z&quot;/&gt;&lt;/svg&gt;Save&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; disabled aria-describedby=&quot;why&quot;&gt;Download set&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id=&quot;why&quot; class=&quot;ds-note&quot;&gt;Set downloads need two or more prints.&lt;/p&gt;</pre></details></div></section>
+<section class="spec" id="search">
+<div class="ds-stack"><span class="ds-tag">Pattern / 03</span>
+<h2 class="ds-section">Search & recovery</h2>
+<p class="ds-copy">Use when people know a title or a visual clue. Try an impossible query, then clear it.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#browse">Search the prints ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-row">
+  <label class="ds-label">Search prints
+    <input class="ds-input" id="query" type="search" placeholder="Try night" maxlength="100">
+  </label>
+  <button class="ds-btn" id="clear" type="button" style="align-self:end">Clear</button>
+</div>
+<p class="ds-status" id="count" role="status">3 matches</p>
+<ul id="matches"><li>Breakwater</li><li>Night sound</li><li>Low tide</li></ul>
+<script>
+(() => {
+  const q=document.getElementById('query');
+  const rows=[...document.querySelectorAll('#matches li')];
+  function filter(){
+    for(const li of rows) li.hidden=!li.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+    const n=rows.filter(li=>!li.hidden).length;
+    document.getElementById('count').textContent=n?n+(n===1?' match':' matches'):'No matches. Clear the search or try tide.';
+    document.getElementById('matches').hidden=!n;
+  }
+  q.addEventListener('input',filter);
+  document.getElementById('clear').onclick=()=>{q.value='';filter();q.focus()};
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Persistent label, search field, clear button, result count and live list.</p>
+<p class="ds-copy"><b>Interaction</b> · Typing filters locally. Escape uses native search clearing where supported. Clear always brings focus back to the input.</p>
+<p class="ds-copy"><b>Limits</b> · Keep hints to a few examples. Put the field on its own line on narrow screens. Avoid echoing typed text into URLs.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-search">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-search">&lt;div class=&quot;ds-row&quot;&gt;
+  &lt;label class=&quot;ds-label&quot;&gt;Search prints
+    &lt;input class=&quot;ds-input&quot; id=&quot;query&quot; type=&quot;search&quot; placeholder=&quot;Try night&quot; maxlength=&quot;100&quot;&gt;
+  &lt;/label&gt;
+  &lt;button class=&quot;ds-btn&quot; id=&quot;clear&quot; type=&quot;button&quot; style=&quot;align-self:end&quot;&gt;Clear&lt;/button&gt;
+&lt;/div&gt;
+&lt;p class=&quot;ds-status&quot; id=&quot;count&quot; role=&quot;status&quot;&gt;3 matches&lt;/p&gt;
+&lt;ul id=&quot;matches&quot;&gt;&lt;li&gt;Breakwater&lt;/li&gt;&lt;li&gt;Night sound&lt;/li&gt;&lt;li&gt;Low tide&lt;/li&gt;&lt;/ul&gt;
+&lt;script&gt;
+(() =&gt; {
+  const q=document.getElementById(&#x27;query&#x27;);
+  const rows=[...document.querySelectorAll(&#x27;#matches li&#x27;)];
+  function filter(){
+    for(const li of rows) li.hidden=!li.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+    const n=rows.filter(li=&gt;!li.hidden).length;
+    document.getElementById(&#x27;count&#x27;).textContent=n?n+(n===1?&#x27; match&#x27;:&#x27; matches&#x27;):&#x27;No matches. Clear the search or try tide.&#x27;;
+    document.getElementById(&#x27;matches&#x27;).hidden=!n;
+  }
+  q.addEventListener(&#x27;input&#x27;,filter);
+  document.getElementById(&#x27;clear&#x27;).onclick=()=&gt;{q.value=&#x27;&#x27;;filter();q.focus()};
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="filters">
+<div class="ds-stack"><span class="ds-tag">Pattern / 04</span>
+<h2 class="ds-section">Filters & views</h2>
+<p class="ds-copy">Use independent checkboxes for additive filters and a single selection for layout.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#browse">Filter the gallery ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-stack" id="options">
+  <label class="ds-toggle"><input type="checkbox">Saved only</label>
+<div class="ds-row" role="group" aria-label="View" data-ds-one>
+    <button type="button" class="ds-choice" data-ds-toggle value="Grid" aria-pressed="true">Grid</button>
+    <button type="button" class="ds-choice" data-ds-toggle value="List" aria-pressed="false">List</button>
+  </div>
+  <p class="ds-note" role="status">Grid · All prints</p>
+</div>
+<script>
+(() => {
+  const box=document.getElementById('options');
+  function show(){
+    box.querySelector('p').textContent=box.querySelector('[aria-pressed=true]').value+
+      (box.querySelector('input').checked?' · Saved prints':' · All prints');
+  }
+  box.addEventListener('ds-change',show);
+  box.addEventListener('change',show);
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Named groups, descriptive labels, an active check and a live summary.</p>
+<p class="ds-copy"><b>Interaction</b> · Tap a label or use Space. Grid and List keep exactly one active option. Saved only can be toggled separately. In Explore, switch views after filtering.</p>
+<p class="ds-copy"><b>Limits</b> · Show two to four frequent choices. Use a disclosure for secondary filters. Keep the selection visible even if its result count is zero.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-filters">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-filters">&lt;div class=&quot;ds-stack&quot; id=&quot;options&quot;&gt;
+  &lt;label class=&quot;ds-toggle&quot;&gt;&lt;input type=&quot;checkbox&quot;&gt;Saved only&lt;/label&gt;
+  &lt;div class=&quot;ds-row&quot; role=&quot;group&quot; aria-label=&quot;View&quot; data-ds-one&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ds-choice&quot; data-ds-toggle value=&quot;Grid&quot; aria-pressed=&quot;true&quot;&gt;Grid&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ds-choice&quot; data-ds-toggle value=&quot;List&quot; aria-pressed=&quot;false&quot;&gt;List&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;ds-note&quot; role=&quot;status&quot;&gt;Grid · All prints&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(() =&gt; {
+  const box=document.getElementById(&#x27;options&#x27;);
+  function show(){
+    box.querySelector(&#x27;p&#x27;).textContent=box.querySelector(&#x27;[aria-pressed=true]&#x27;).value+
+      (box.querySelector(&#x27;input&#x27;).checked?&#x27; · Saved prints&#x27;:&#x27; · All prints&#x27;);
+  }
+  box.addEventListener(&#x27;ds-change&#x27;,show);
+  box.addEventListener(&#x27;change&#x27;,show);
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="card">
+<div class="ds-stack"><span class="ds-tag">Pattern / 05</span>
+<h2 class="ds-section">Gallery card</h2>
+<p class="ds-copy">Use one navigable artwork with independent actions below it.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#browse">Browse the cards ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><article class="ds-card" style="max-width:22rem">
+  <a class="ds-open" href="screens.html#guide/sound">
+    <img class="ds-art" width="900" height="600" src="art/sound.svg" alt="Amber moon above a midnight inlet drawn in fine contour lines.">
+<h3 class="ds-name">Night sound</h3>
+  </a>
+  <p class="ds-note">Engraving · Coastal prints</p>
+<div class="ds-row">
+    <button class="ds-btn" type="button" data-ds-toggle aria-pressed="false" aria-label="Save Night sound">Save</button>
+    <button class="ds-btn" type="button" data-ds-toggle aria-pressed="false" aria-label="Compare Night sound">Compare</button>
+  </div>
+</article></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Image link with title, one medium label and named actions. The save state belongs to the print.</p>
+<p class="ds-copy"><b>Interaction</b> · Open with Enter or a tap. Tab past the image to save or compare without navigating. The local example resets on reload.</p>
+<p class="ds-copy"><b>Limits</b> · Show the complete title, even on two lines. Preserve the art ratio. In a list, reduce the picture before dropping the title.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>screens.html#guide/sound</code>, <code>art/sound.svg</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-card">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-card">&lt;article class=&quot;ds-card&quot; style=&quot;max-width:22rem&quot;&gt;
+  &lt;a class=&quot;ds-open&quot; href=&quot;screens.html#guide/sound&quot;&gt;
+    &lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/sound.svg&quot; alt=&quot;Amber moon above a midnight inlet drawn in fine contour lines.&quot;&gt;
+    &lt;h3 class=&quot;ds-name&quot;&gt;Night sound&lt;/h3&gt;
+  &lt;/a&gt;
+  &lt;p class=&quot;ds-note&quot;&gt;Engraving · Coastal prints&lt;/p&gt;
+  &lt;div class=&quot;ds-row&quot;&gt;
+    &lt;button class=&quot;ds-btn&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;false&quot; aria-label=&quot;Save Night sound&quot;&gt;Save&lt;/button&gt;
+    &lt;button class=&quot;ds-btn&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;false&quot; aria-label=&quot;Compare Night sound&quot;&gt;Compare&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre></details></div></section>
+<section class="spec" id="profile">
+<div class="ds-stack"><span class="ds-tag">Pattern / 06</span>
+<h2 class="ds-section">Profile & inspection</h2>
+<p class="ds-copy">Let the learner examine a rule, then reveal a small exercise.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#guide/palm">Inspect Low tide ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><article class="ds-grid">
+<div class="ds-stack">
+    <img class="ds-art" width="900" height="600" src="art/palm.svg" alt="An orange sun and overlapping waves in plum, pink and gold.">
+    <p class="ds-note">Original study · Design Style Library</p>
+  </div>
+<div class="ds-stack">
+<h3 class="ds-sub">Low tide</h3>
+<p class="ds-copy">The repeated arch makes three inks read as waves.</p>
+<details><summary class="ds-summary">Try the rule</summary>Cover one row. Does the rhythm survive?</details>
+    <a class="ds-link" href="screens.html#guide/palm">Open Low tide</a>
+  </div>
+</article></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Full study, visible credit, short observation, optional practice and link to the complete guide.</p>
+<p class="ds-copy"><b>Interaction</b> · Use Enter, Space or tap on the disclosure. A normal link lets the visitor return using Back.</p>
+<p class="ds-copy"><b>Limits</b> · One observable rule per section. Stack the image above the explanation when the columns no longer fit.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>art/palm.svg</code>, <code>screens.html#guide/palm</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-profile">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-profile">&lt;article class=&quot;ds-grid&quot;&gt;
+  &lt;div class=&quot;ds-stack&quot;&gt;
+    &lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/palm.svg&quot; alt=&quot;An orange sun and overlapping waves in plum, pink and gold.&quot;&gt;
+    &lt;p class=&quot;ds-note&quot;&gt;Original study · Design Style Library&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-stack&quot;&gt;
+    &lt;h3 class=&quot;ds-sub&quot;&gt;Low tide&lt;/h3&gt;
+    &lt;p class=&quot;ds-copy&quot;&gt;The repeated arch makes three inks read as waves.&lt;/p&gt;
+    &lt;details&gt;&lt;summary class=&quot;ds-summary&quot;&gt;Try the rule&lt;/summary&gt;Cover one row. Does the rhythm survive?&lt;/details&gt;
+    &lt;a class=&quot;ds-link&quot; href=&quot;screens.html#guide/palm&quot;&gt;Open Low tide&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre></details></div></section>
+<section class="spec" id="dialog">
+<div class="ds-stack"><span class="ds-tag">Pattern / 07</span>
+<h2 class="ds-section">Dialog & return</h2>
+<p class="ds-copy">Use a dialog for a short interruption with a clear exit.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#mix">Open Mixer and choose “Try another palette” ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><div>
+  <button type="button" class="ds-btn" data-ds-open="about" aria-haspopup="dialog">What gets saved?</button>
+  <dialog class="ds-dialog" id="about" aria-labelledby="about-title">
+<div class="ds-stack">
+<h3 class="ds-sub" id="about-title">Your demo collection</h3>
+<p class="ds-copy">Bookmarks last until you reload this example. Downloaded prints stay on your device.</p>
+      <button type="button" class="ds-btn" autofocus data-ds-close>Close</button>
+    </div>
+  </dialog>
+</div></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Named dialog, explanatory text and a real Close button. Initial focus lands on Close.</p>
+<p class="ds-copy"><b>Interaction</b> · Tap or press Enter to open. Tab stays inside. Escape or Close returns focus to the opener.</p>
+<p class="ds-copy"><b>Limits</b> · Keep one task per dialog. Let the contents scroll on short screens. Use a page for long, linkable content.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-dialog">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-dialog">&lt;div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; data-ds-open=&quot;about&quot; aria-haspopup=&quot;dialog&quot;&gt;What gets saved?&lt;/button&gt;
+  &lt;dialog class=&quot;ds-dialog&quot; id=&quot;about&quot; aria-labelledby=&quot;about-title&quot;&gt;
+    &lt;div class=&quot;ds-stack&quot;&gt;
+      &lt;h3 class=&quot;ds-sub&quot; id=&quot;about-title&quot;&gt;Your demo collection&lt;/h3&gt;
+      &lt;p class=&quot;ds-copy&quot;&gt;Bookmarks last until you reload this example. Downloaded prints stay on your device.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; autofocus data-ds-close&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/dialog&gt;
+&lt;/div&gt;</pre></details></div></section>
+<section class="spec" id="collection">
+<div class="ds-stack"><span class="ds-tag">Pattern / 08</span>
+<h2 class="ds-section">Saved & empty</h2>
+<p class="ds-copy">Offer a useful route out of an empty collection. Remove the last item and restore it.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#saved">View Saved ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<section class="ds-stack">
+<h3 class="ds-sub">Saved prints</h3>
+  <div class="ds-bar" id="item">Breakwater<button type="button" class="ds-btn" id="discard">Remove</button></div>
+  <div class="ds-empty ds-stack" id="empty" hidden>
+<p class="ds-copy">Nothing saved. Restore the last print or explore the collection.</p>
+<div class="ds-row"><button type="button" class="ds-btn" id="undo">Restore Breakwater</button></div>
+  </div>
+  <p role="status" class="ds-status" id="saved-count">1 saved print</p>
+</section>
+<script>
+(() => {
+  const get=id=>document.getElementById(id);
+  function set(on){
+    get('item').hidden=!on;
+    get('empty').hidden=on;
+    get('saved-count').textContent=on?'1 saved print':'No saved prints';
+    get(on?'discard':'undo').focus();
+  }
+  get('discard').onclick=()=>set(false);
+  get('undo').onclick=()=>set(true);
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · A named item, a removal action and an empty state with one way back.</p>
+<p class="ds-copy"><b>Interaction</b> · Enter or tap Remove. Focus moves to Restore. Restoring brings focus back to Remove. No browser storage is used.</p>
+<p class="ds-copy"><b>Limits</b> · Use two short sentences at most. With several rows, move to the closest surviving item. Keep comparison order separate.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-collection">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-collection">&lt;section class=&quot;ds-stack&quot;&gt;
+  &lt;h3 class=&quot;ds-sub&quot;&gt;Saved prints&lt;/h3&gt;
+  &lt;div class=&quot;ds-bar&quot; id=&quot;item&quot;&gt;Breakwater&lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; id=&quot;discard&quot;&gt;Remove&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-empty ds-stack&quot; id=&quot;empty&quot; hidden&gt;
+    &lt;p class=&quot;ds-copy&quot;&gt;Nothing saved. Restore the last print or explore the collection.&lt;/p&gt;
+    &lt;div class=&quot;ds-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; id=&quot;undo&quot;&gt;Restore Breakwater&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p role=&quot;status&quot; class=&quot;ds-status&quot; id=&quot;saved-count&quot;&gt;1 saved print&lt;/p&gt;
+&lt;/section&gt;
+&lt;script&gt;
+(() =&gt; {
+  const get=id=&gt;document.getElementById(id);
+  function set(on){
+    get(&#x27;item&#x27;).hidden=!on;
+    get(&#x27;empty&#x27;).hidden=on;
+    get(&#x27;saved-count&#x27;).textContent=on?&#x27;1 saved print&#x27;:&#x27;No saved prints&#x27;;
+    get(on?&#x27;discard&#x27;:&#x27;undo&#x27;).focus();
+  }
+  get(&#x27;discard&#x27;).onclick=()=&gt;set(false);
+  get(&#x27;undo&#x27;).onclick=()=&gt;set(true);
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="compare">
+<div class="ds-stack"><span class="ds-tag">Pattern / 09</span>
+<h2 class="ds-section">Comparison</h2>
+<p class="ds-copy">Give two directions equal space. Change one without disturbing the other.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#compare">Swap a print ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><div class="ds-grid">
+<div class="ds-stack">
+<h3 class="ds-name">A · Breakwater</h3><img class="ds-art" width="900" height="600" src="art/break.svg" alt="Black jetty and stepped rocks against a large red sun."></div>
+<div class="ds-stack">
+    <label class="ds-label">Position B
+      <select class="ds-input" id="other">
+        <option value="sound">Night sound</option><option value="palm">Low tide</option>
+      </select>
+    </label>
+    <div id="sound"><img class="ds-art" width="900" height="600" src="art/sound.svg" alt="Amber moon above a midnight inlet drawn in fine contour lines."></div><div id="palm" hidden><img class="ds-art" width="900" height="600" src="art/palm.svg" alt="An orange sun and overlapping waves in plum, pink and gold."></div>
+  </div>
+</div>
+<script>
+document.getElementById('other').onchange=function(){
+  for(const id of ['sound','palm']) document.getElementById(id).hidden=this.value!==id;
+};
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Named positions, matched images and a native selector. The alternatives exclude the fixed print.</p>
+<p class="ds-copy"><b>Interaction</b> · Use the keyboard or tap to select a replacement. The label and alternative text change with the artwork. The full screen accepts three slots.</p>
+<p class="ds-copy"><b>Limits</b> · Two or three for still images. Stack at narrow widths. Use a pane switcher for dense working interfaces.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>art/break.svg</code>, <code>art/sound.svg</code>, <code>art/palm.svg</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-compare">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-compare">&lt;div class=&quot;ds-grid&quot;&gt;
+  &lt;div class=&quot;ds-stack&quot;&gt;&lt;h3 class=&quot;ds-name&quot;&gt;A · Breakwater&lt;/h3&gt;&lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/break.svg&quot; alt=&quot;Black jetty and stepped rocks against a large red sun.&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-stack&quot;&gt;
+    &lt;label class=&quot;ds-label&quot;&gt;Position B
+      &lt;select class=&quot;ds-input&quot; id=&quot;other&quot;&gt;
+        &lt;option value=&quot;sound&quot;&gt;Night sound&lt;/option&gt;&lt;option value=&quot;palm&quot;&gt;Low tide&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+    &lt;div id=&quot;sound&quot;&gt;&lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/sound.svg&quot; alt=&quot;Amber moon above a midnight inlet drawn in fine contour lines.&quot;&gt;&lt;/div&gt;&lt;div id=&quot;palm&quot; hidden&gt;&lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/palm.svg&quot; alt=&quot;An orange sun and overlapping waves in plum, pink and gold.&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+document.getElementById(&#x27;other&#x27;).onchange=function(){
+  for(const id of [&#x27;sound&#x27;,&#x27;palm&#x27;]) document.getElementById(id).hidden=this.value!==id;
+};
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="ingredient">
+<div class="ds-stack"><span class="ds-tag">Pattern / 10</span>
+<h2 class="ds-section">Ingredient picker</h2>
+<p class="ds-copy">Separate trying a change from accepting it. Keep the committed value in view.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#mix">Change the layout in Mixer ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><label class="ds-label">Preview palette
+  <select class="ds-input" id="palette"><option>Night sound</option><option>Low tide</option></select>
+</label>
+<div class="ds-row"><button type="button" class="ds-btn ds-primary" id="commit" disabled>Apply</button>
+<button type="button" class="ds-btn" id="cancel" disabled>Cancel</button></div>
+<p id="current" class="ds-note" role="status">Applied · Night sound</p>
+<script>
+(() => {
+  const get=id=>document.getElementById(id),field=get('palette');
+  let applied=field.value;
+  function update(){
+    get('commit').disabled=get('cancel').disabled=applied===field.value;
+    get('current').textContent='Applied · '+applied+(field.value===applied?'':' / Preview · '+field.value);
+  }
+  field.onchange=update;
+  get('commit').onclick=()=>{applied=field.value;update();field.focus()};
+  get('cancel').onclick=()=>{field.value=applied;update();field.focus()};
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · A named ingredient, temporary selection, Apply and Cancel. The disabled state prevents a redundant commit.</p>
+<p class="ds-copy"><b>Interaction</b> · Select another value and tap Cancel, then try Apply. A keyboard user can use native select keys and Tab. Applying returns focus to the field.</p>
+<p class="ds-copy"><b>Limits</b> · Use one ingredient at a time. Keep the named source beside the value. In Mixer, the dialog previews actual artwork.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-ingredient">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-ingredient">&lt;label class=&quot;ds-label&quot;&gt;Preview palette
+  &lt;select class=&quot;ds-input&quot; id=&quot;palette&quot;&gt;&lt;option&gt;Night sound&lt;/option&gt;&lt;option&gt;Low tide&lt;/option&gt;&lt;/select&gt;
+&lt;/label&gt;
+&lt;div class=&quot;ds-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ds-btn ds-primary&quot; id=&quot;commit&quot; disabled&gt;Apply&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; id=&quot;cancel&quot; disabled&gt;Cancel&lt;/button&gt;&lt;/div&gt;
+&lt;p id=&quot;current&quot; class=&quot;ds-note&quot; role=&quot;status&quot;&gt;Applied · Night sound&lt;/p&gt;
+&lt;script&gt;
+(() =&gt; {
+  const get=id=&gt;document.getElementById(id),field=get(&#x27;palette&#x27;);
+  let applied=field.value;
+  function update(){
+    get(&#x27;commit&#x27;).disabled=get(&#x27;cancel&#x27;).disabled=applied===field.value;
+    get(&#x27;current&#x27;).textContent=&#x27;Applied · &#x27;+applied+(field.value===applied?&#x27;&#x27;:&#x27; / Preview · &#x27;+field.value);
+  }
+  field.onchange=update;
+  get(&#x27;commit&#x27;).onclick=()=&gt;{applied=field.value;update();field.focus()};
+  get(&#x27;cancel&#x27;).onclick=()=&gt;{field.value=applied;update();field.focus()};
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="feedback">
+<div class="ds-stack"><span class="ds-tag">Pattern / 11</span>
+<h2 class="ds-section">Loading & failure</h2>
+<p class="ds-copy">Tell people what is happening and leave a route to recovery. This demo deliberately fails once per cycle.</p>
+<div class="ds-row"><span class="ds-note">Choose “Load preview”, then retry here.</span><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-stack" id="loader">
+  <div id="preview-image" aria-busy="false" hidden><img class="ds-art" width="900" height="600" src="art/dune.svg" alt="A small clay sun and a winding trail through green dunes."></div>
+  <p role="status" class="ds-status" id="progress">Ready to load Dune path.</p>
+  <div><button type="button" class="ds-btn" id="request">Load preview</button></div>
+</div>
+<script>
+(() => {
+ const get=id=>document.getElementById(id);
+ const action=get('request'),box=get('preview-image');
+ let fail=true;
+ action.onclick=async()=>{
+   if(action.getAttribute('aria-disabled')==='true')return;
+   action.setAttribute('aria-disabled','true');
+   box.hidden=true;
+   box.setAttribute('aria-busy','true');
+   DSLControls.status(get('progress'),'Loading Dune path…');
+   await new Promise(done=>setTimeout(done,550));
+   try{
+     if(fail)throw Error('demonstration');
+     await box.querySelector('img').decode();
+     box.hidden=false;
+     DSLControls.status(get('progress'),'Dune path ready.');
+     action.textContent='Run again';
+     fail=true;
+   }catch{
+     DSLControls.status(get('progress'),'Preview unavailable. Retry to load Dune path.',true);
+     action.textContent='Retry';fail=false;
+   }finally{
+     action.removeAttribute('aria-disabled');box.setAttribute('aria-busy','false');
+   }
+ };
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Status region, busy state and a retry action beside the message.</p>
+<p class="ds-copy"><b>Interaction</b> · Press Load first. During the delay, repeated actions are ignored. Retry restores the image and keeps the action available.</p>
+<p class="ds-copy"><b>Limits</b> · For failure, name the missing object and recovery. Avoid timed dismissal. A real loader must wait for image decoding.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>art/dune.svg</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-feedback">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-feedback">&lt;div class=&quot;ds-stack&quot; id=&quot;loader&quot;&gt;
+  &lt;div id=&quot;preview-image&quot; aria-busy=&quot;false&quot; hidden&gt;&lt;img class=&quot;ds-art&quot; width=&quot;900&quot; height=&quot;600&quot; src=&quot;art/dune.svg&quot; alt=&quot;A small clay sun and a winding trail through green dunes.&quot;&gt;&lt;/div&gt;
+  &lt;p role=&quot;status&quot; class=&quot;ds-status&quot; id=&quot;progress&quot;&gt;Ready to load Dune path.&lt;/p&gt;
+  &lt;div&gt;&lt;button type=&quot;button&quot; class=&quot;ds-btn&quot; id=&quot;request&quot;&gt;Load preview&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(() =&gt; {
+ const get=id=&gt;document.getElementById(id);
+ const action=get(&#x27;request&#x27;),box=get(&#x27;preview-image&#x27;);
+ let fail=true;
+ action.onclick=async()=&gt;{
+   if(action.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+   action.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);
+   box.hidden=true;
+   box.setAttribute(&#x27;aria-busy&#x27;,&#x27;true&#x27;);
+   DSLControls.status(get(&#x27;progress&#x27;),&#x27;Loading Dune path…&#x27;);
+   await new Promise(done=&gt;setTimeout(done,550));
+   try{
+     if(fail)throw Error(&#x27;demonstration&#x27;);
+     await box.querySelector(&#x27;img&#x27;).decode();
+     box.hidden=false;
+     DSLControls.status(get(&#x27;progress&#x27;),&#x27;Dune path ready.&#x27;);
+     action.textContent=&#x27;Run again&#x27;;
+     fail=true;
+   }catch{
+     DSLControls.status(get(&#x27;progress&#x27;),&#x27;Preview unavailable. Retry to load Dune path.&#x27;,true);
+     action.textContent=&#x27;Retry&#x27;;fail=false;
+   }finally{
+     action.removeAttribute(&#x27;aria-disabled&#x27;);box.setAttribute(&#x27;aria-busy&#x27;,&#x27;false&#x27;);
+   }
+ };
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="validation">
+<div class="ds-stack"><span class="ds-tag">Pattern / 12</span>
+<h2 class="ds-section">Validation</h2>
+<p class="ds-copy">Preserve entered text and show how to correct it. Submit an empty title or spaces.</p>
+<div class="ds-row"><span class="ds-note">Try a blank title here.</span><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo"><form id="title-form" class="ds-stack">
+  <label class="ds-label">Print title
+    <input id="title-input" class="ds-input" maxlength="60" required aria-describedby="hint result">
+  </label>
+  <p class="ds-note" id="hint">Up to 60 characters. Checking does not save your title.</p>
+  <div><button class="ds-btn" type="submit">Check title</button></div>
+  <p id="result" class="ds-status" role="status"></p>
+</form>
+<script>
+(() => {
+ const form=document.getElementById('title-form'),field=form.querySelector('input');
+ const out=document.getElementById('result');
+ form.noValidate=true;
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const bad=!field.value.trim();
+   field.setAttribute('aria-invalid',String(bad));
+   DSLControls.status(out,bad?'Enter a title with at least one visible character.':'Title ready.',bad);
+   if(bad)field.focus();
+ };
+ field.oninput=()=>{field.removeAttribute('aria-invalid');DSLControls.status(out,'')};
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Persistent label, character limit, field error and success region.</p>
+<p class="ds-copy"><b>Interaction</b> · Enter or tap Check. An invalid value returns focus to the input. Editing clears stale feedback. Validation stays in this page.</p>
+<p class="ds-copy"><b>Limits</b> · Keep errors with their fields. Trim whitespace for validation and avoid putting personal text in links or status messages.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-validation">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-validation">&lt;form id=&quot;title-form&quot; class=&quot;ds-stack&quot;&gt;
+  &lt;label class=&quot;ds-label&quot;&gt;Print title
+    &lt;input id=&quot;title-input&quot; class=&quot;ds-input&quot; maxlength=&quot;60&quot; required aria-describedby=&quot;hint result&quot;&gt;
+  &lt;/label&gt;
+  &lt;p class=&quot;ds-note&quot; id=&quot;hint&quot;&gt;Up to 60 characters. Checking does not save your title.&lt;/p&gt;
+  &lt;div&gt;&lt;button class=&quot;ds-btn&quot; type=&quot;submit&quot;&gt;Check title&lt;/button&gt;&lt;/div&gt;
+  &lt;p id=&quot;result&quot; class=&quot;ds-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+(() =&gt; {
+ const form=document.getElementById(&#x27;title-form&#x27;),field=form.querySelector(&#x27;input&#x27;);
+ const out=document.getElementById(&#x27;result&#x27;);
+ form.noValidate=true;
+ form.onsubmit=e=&gt;{
+   e.preventDefault();
+   const bad=!field.value.trim();
+   field.setAttribute(&#x27;aria-invalid&#x27;,String(bad));
+   DSLControls.status(out,bad?&#x27;Enter a title with at least one visible character.&#x27;:&#x27;Title ready.&#x27;,bad);
+   if(bad)field.focus();
+ };
+ field.oninput=()=&gt;{field.removeAttribute(&#x27;aria-invalid&#x27;);DSLControls.status(out,&#x27;&#x27;)};
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="spec" id="export">
+<div class="ds-stack"><span class="ds-tag">Pattern / 13</span>
+<h2 class="ds-section">Export & credit</h2>
+<p class="ds-copy">Identify the file and what it carries before download. The full Mixer exports the current print and recipe.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#mix">Download a print in Mixer ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-stack">
+<h3 class="ds-name">Breakwater credit</h3>
+  <p class="ds-note">Text file with the title, medium and creator. No collection or search data.</p>
+  <div><a class="ds-btn ds-primary" href="data:text/plain;charset=utf-8,Breakwater%20%2F%20Cut%20paper%20%2F%20Original%20print%20study%20by%20Design%20Style%20Library.%0A" download="breakwater-credit.txt">Download TXT</a></div>
+</div></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · A visible description, file type and local download with attribution.</p>
+<p class="ds-copy"><b>Interaction</b> · Use the link with a tap or Enter. Reopen the file offline and compare it with the label. The browser controls where it lands.</p>
+<p class="ds-copy"><b>Limits</b> · Name the format. Separate a single print from a backup. Confirm inclusion of personal text explicitly.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-export">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-export">&lt;div class=&quot;ds-stack&quot;&gt;
+  &lt;h3 class=&quot;ds-name&quot;&gt;Breakwater credit&lt;/h3&gt;
+  &lt;p class=&quot;ds-note&quot;&gt;Text file with the title, medium and creator. No collection or search data.&lt;/p&gt;
+  &lt;div&gt;&lt;a class=&quot;ds-btn ds-primary&quot; href=&quot;data:text/plain;charset=utf-8,Breakwater%20%2F%20Cut%20paper%20%2F%20Original%20print%20study%20by%20Design%20Style%20Library.%0A&quot; download=&quot;breakwater-credit.txt&quot;&gt;Download TXT&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</pre></details></div></section>
+<section class="spec" id="host">
+<div class="ds-stack"><span class="ds-tag">Pattern / 14</span>
+<h2 class="ds-section">Interfaces controls</h2>
+<p class="ds-copy">Let the host handle labels and pane choice. Keep each working study in its own document.</p>
+<div class="ds-row"><a class="ds-link example-link" href="screens.html#interfaces">Compare the walking lists ↗</a><a class="ds-link" href="#top">All patterns ↑</a></div></div>
+<div class="ds-stack"><div class="ds-panel demo">
+<div class="ds-stack" id="workspace">
+<div class="ds-row" data-ds-one role="group" aria-label="Study">
+    <button type="button" class="ds-choice" data-ds-toggle aria-pressed="true" value="0">Ledger</button>
+    <button type="button" class="ds-choice" data-ds-toggle aria-pressed="false" value="1">Notebook</button>
+  </div>
+  <iframe style="border:0;width:100%;height:28rem" title="Ledger walks" src="study-0.html"></iframe>
+  <iframe style="border:0;width:100%;height:28rem" title="Notebook walks" src="study-1.html" hidden></iframe>
+</div>
+<script>
+(() => {
+ const host=document.getElementById('workspace');
+ const frames=[...host.querySelectorAll('iframe')],checks=[true,false,true];
+ host.addEventListener('ds-change',e=>frames.forEach((f,i)=>f.hidden=i!==Number(e.detail.value)));
+ addEventListener('message',e=>{
+   const f=frames.find(x=>x.contentWindow===e.source);
+   if(!f||!e.data)return;
+   const {height,row,on,ready}=e.data;
+   if(Number.isInteger(height)&&height>0&&height<8000)f.style.height=height+'px';
+   if(Number.isInteger(row)&&row>=0&&row<3&&typeof on==='boolean')checks[row]=on;
+   if(ready||row!==undefined)frames.forEach(x=>x.contentWindow.postMessage({checks},'*'));
+ });
+})();
+</script></div>
+<div class="flow">
+<p class="ds-copy"><b>Parts</b> · Named pane buttons, titled frames and a shared selection. These two frames use their own type and color.</p>
+<p class="ds-copy"><b>Interaction</b> · Change a checkbox, then switch the pane with Enter or a tap. The full screen adds reverse order, a shared count and a desktop pair.</p>
+<p class="ds-copy"><b>Limits</b> · Show one dense panel at a time on a phone. Send only the three synthetic check states to the known frames. The sample files must remain together.</p></div>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>, <code>study-0.html</code>, <code>study-1.html</code>, <code>study.js</code>. Copy the inline script with the markup.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-host">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-host">&lt;div class=&quot;ds-stack&quot; id=&quot;workspace&quot;&gt;
+  &lt;div class=&quot;ds-row&quot; data-ds-one role=&quot;group&quot; aria-label=&quot;Study&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ds-choice&quot; data-ds-toggle aria-pressed=&quot;true&quot; value=&quot;0&quot;&gt;Ledger&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ds-choice&quot; data-ds-toggle aria-pressed=&quot;false&quot; value=&quot;1&quot;&gt;Notebook&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;iframe style=&quot;border:0;width:100%;height:28rem&quot; title=&quot;Ledger walks&quot; src=&quot;study-0.html&quot;&gt;&lt;/iframe&gt;
+  &lt;iframe style=&quot;border:0;width:100%;height:28rem&quot; title=&quot;Notebook walks&quot; src=&quot;study-1.html&quot; hidden&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(() =&gt; {
+ const host=document.getElementById(&#x27;workspace&#x27;);
+ const frames=[...host.querySelectorAll(&#x27;iframe&#x27;)],checks=[true,false,true];
+ host.addEventListener(&#x27;ds-change&#x27;,e=&gt;frames.forEach((f,i)=&gt;f.hidden=i!==Number(e.detail.value)));
+ addEventListener(&#x27;message&#x27;,e=&gt;{
+   const f=frames.find(x=&gt;x.contentWindow===e.source);
+   if(!f||!e.data)return;
+   const {height,row,on,ready}=e.data;
+   if(Number.isInteger(height)&amp;&amp;height&gt;0&amp;&amp;height&lt;8000)f.style.height=height+&#x27;px&#x27;;
+   if(Number.isInteger(row)&amp;&amp;row&gt;=0&amp;&amp;row&lt;3&amp;&amp;typeof on===&#x27;boolean&#x27;)checks[row]=on;
+   if(ready||row!==undefined)frames.forEach(x=&gt;x.contentWindow.postMessage({checks},&#x27;*&#x27;));
+ });
+})();
+&lt;/script&gt;</pre></details></div></section>
+<section class="sheet" id="start">
+<div class="rule" style="border:0;padding:0">
+<div class="ds-stack"><p class="ds-tag">Build</p>
+<h2 class="ds-section">Take one pattern</h2></div>
+<div class="ds-stack"><p class="ds-lead">Extract the <a class="ds-link" download href="starter.zip">starter ZIP</a> and open <code>index.html</code>. Duplicate <a class="ds-link" href="blank.html">blank.html</a> beside the <code>kit/</code> and <code>art/</code> folders. The page already loads the <a class="ds-link" href="kit/controls.css">stylesheet</a> and <a class="ds-link" href="kit/controls.js">script</a>.</p>
+<p class="ds-copy">Copy a <a class="ds-link" href="components.html#dialog">pattern</a>. In a text editor, replace the placeholder comment with its code. Save and open your page in a browser. Keep IDs unique when combining patterns. The <a class="ds-link" href="README.txt">README</a> walks through the dialog example.</p>
+<details><summary class="ds-summary">View and copy code</summary>
+<p class="ds-note dependencies">Keep <code>kit/controls.css</code>, <code>kit/controls.js</code>.</p>
+<div class="ds-row"><button type="button" class="ds-btn" data-ds-copy="code-setup">Copy code</button><span class="ds-status" role="status"></span></div>
+    <pre class="ds-focus" tabindex="0" id="code-setup">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;My collection&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;kit/controls.css&quot;&gt;
+&lt;/head&gt;
+&lt;body class=&quot;dsl&quot;&gt;
+&lt;script src=&quot;kit/controls.js&quot;&gt;&lt;/script&gt;
+&lt;main class=&quot;ds-page ds-stack&quot; style=&quot;padding-block:2rem&quot;&gt;
+  &lt;h1 class=&quot;ds-section&quot;&gt;My collection&lt;/h1&gt;
+  &lt;!-- Paste one example here. --&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+<div class="ds-row"><a class="ds-btn" href="consumer.html">Open Field notes</a><a class="ds-link" href="index.html#credits">Credits and licenses</a></div></div></div></section></main>
+<footer class="ds-bar end"><span class="meta">Design Style Library / Interface guide &amp; starter kit</span>
+<div class="ds-row"><a class="ds-link" href="../index.html">Return to the library</a><a class="ds-link" href="#top">Back to top ↑</a></div></footer>
+</div><script src="kit/controls.js"></script></body></html>

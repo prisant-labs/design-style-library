@@ -1,0 +1,15 @@
+{
+  "TITLE": "The Lantern · Market and Garden",
+  "GUIDE": "Newspaper",
+  "HEAD": "Keep the caption with its story",
+  "INTRO": "Choose which story leads The Lantern. Follow the two pears from West Row as the layout changes, then try moving their caption.",
+  "CHALLENGE": "Misplace the pear caption",
+  "CREDIT": "The Lantern, its desks, the fair and the glasshouse are fictional. The lettering and illustrations are original.",
+  "TRANSFER": "Write a short running head for an article. Set the story in one column and place the byline and date directly below the full headline. If the picture moves, take its caption with it.",
+  "GUIDANCE": {
+    "w": "The larger column carries the lead story. The paper keeps its own lettering above a double rule.",
+    "m": "Read from the short running head to the full headline. The byline, date, picture and caption should follow in order.",
+    "d": "Use the desk notes to check each picture against its caption. A missing caption and an extra one flag a mismatch.",
+    "p": "Read the lead across the page, then the smaller archive story below the rule. Check that each caption stays with its illustration."
+  }
+}

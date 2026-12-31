@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Lake studies · Frame selector · Analog Synthesizer study · Forma</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--base:#f6f4ee;--ink:#1e211e;--edge:#cccac1;--link:#19443b}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:44px;line-height:1.28;background:none;border:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #034acc;outline-offset:3px;box-shadow:0 0 0 4px white}
+header.shell,footer.shell,.page{max-width:1180px;margin:auto;padding-inline:clamp(14px,4vw,60px)}
+header.shell{display:flex;align-items:center;gap:14px;min-height:76px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--edge)}
+.brand{letter-spacing:-.065em;font-weight:800;font-size:1.6rem}
+.brand svg{vertical-align:-3px;margin-right:7px}
+.kicker{font-size:14px;letter-spacing:-.01em;line-height:1.24}
+.tools{margin-left:auto}
+.print{border:1px solid var(--ink);border-radius:24px;font-size:.9rem;padding:10px 17px;font-weight:600}
+.print:hover{background:white}
+.page{margin-block:clamp(24px,3.5vw,52px)}
+h1{font-size:clamp(30px,4vw,50px);font-weight:650;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.intro{font-size:clamp(16px,1.8vw,20px);max-width:58ch;line-height:1.4;margin-top:12px}
+.modes{display:flex;margin-top:26px;gap:5px;flex-wrap:wrap}
+.modes button{flex:auto;min-width:0;padding:10px 5px;border:1px solid var(--edge);border-radius:6px;font-size:clamp(.83rem,1.6vw,1rem);font-weight:570}
+.modes button:hover{border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.notes{display:flex;align-items:flex-start;gap:20px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+#cue{max-width:60ch}
+.option{display:flex;align-items:center;font-size:15px;min-height:40px;padding:0 3px;gap:9px;font-weight:600;cursor:pointer}
+.option input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+#stage{margin-inline:auto;position:relative;max-width:100%;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+[data-mode=m] #stage{max-width:380px}
+.credit{margin-block:16px;font-size:13px;line-height:1.42;max-width:75ch}
+footer.shell{border-top:1px solid var(--edge);padding-block:20px 42px;font-size:15px;color:#454844}
+footer.shell b{display:block;font-weight:700}
+footer.shell p{max-width:75ch}
+@media(max-width:600px){header.shell{gap:8px}.brand{font-size:22px}.kicker{max-width:8em;font-size:13px}.print{padding:8px 10px}.notes{gap:4px}.modes{gap:4px}.modes button{padding:8px 2px}.page{margin-block:22px}.intro{font-size:16px}}
+@media(max-width:360px){.kicker{max-width:6.8em}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid ButtonText}}
+[hidden]{display:none!important}
+/* On small screens the cue stays beside the choice and the longer brief follows the example. */
+@media screen and (max-width:600px){
+ .page{display:flex;flex-direction:column;margin-block:14px}
+ .page>h1{font-size:1.58rem;line-height:1.1}
+ header.shell{min-height:60px;padding-block:6px}
+ #stage{width:100%}
+ .intro{order:1;margin-top:16px}
+ .credit{order:2}
+ .modes{margin-top:12px}
+ .notes{margin:10px 0;gap:2px}
+ #cue{font-size:.95rem;line-height:1.4}
+ .kicker span{display:none}
+}
+@media screen and (max-width:360px){
+ header.shell{gap:6px}
+ .print{padding-inline:8px}
+ .brand{font-size:20px}
+ .kicker{max-width:7.2em}
+}
+#stage{--metal:#272926;--cream:#fff2d4;--amber:#ffc26a;--coal:#101312;--mono:ui-monospace,Consolas,monospace;color:var(--cream)}
+.instrument{background:repeating-linear-gradient(2deg,#f9cf7a18 0 1px,transparent 1px 8px),linear-gradient(90deg,#542c21,#aa6942 23%,#915537 60%,#512d23 100%);padding:clamp(7px,1.4cqw,18px);border:2px solid #49291d;border-radius:10px;box-shadow:inset 0 1px #f3ca94,0 7px 15px #311c151a}
+.rackHead,.extras,#banks{background:var(--metal);box-shadow:inset 2px 0 #141612,inset -2px 0 #141612}
+.rackHead,.extras{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px clamp(12px,2cqw,24px);flex-wrap:wrap}
+.rackHead{font:700 clamp(16px,2.4cqw,29px)/1.2 var(--mono);border-block:2px solid #10120f;border-radius:6px 6px 0 0}
+.rackHead span{text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:12px}
+.rackHead span:before,.rackHead:after{content:"";display:block;width:12px;height:12px;border-radius:50%;box-shadow:0 1px 2px #070707;background:linear-gradient(135deg,#eedec5,#89857f 42%,#151713 43% 57%,#e8ddc3 58%,#766b5b)}
+#frameStatus{color:var(--amber);font-size:clamp(16px,1.9cqw,23px);margin-left:auto}
+.extras{border-top:1px solid #66665a;border-bottom:2px solid #141614;font-size:14px;border-radius:0 0 6px 6px}
+.extras label{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer}
+.extras input{accent-color:var(--amber);width:19px;height:19px}
+#banks{padding:clamp(10px,2.3cqw,25px);display:grid;gap:18px}
+.panel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(230px,1fr);gap:12px 22px;align-items:stretch}
+.full{min-width:0}
+.landscape{display:block;max-width:100%;width:100%;height:auto}
+.full .landscape{border:6px solid #e5d5b1;outline:3px solid #0f1212;border-radius:3px}
+figcaption{display:grid;gap:4px;padding:13px 0 0}
+figcaption b{font:600 clamp(17px,2.1cqw,25px)/1.25 var(--mono)}
+figcaption span{font-size:clamp(15px,1.6cqw,18px);line-height:1.4}
+.bank{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;border:1px solid #838274;background:linear-gradient(110deg,#373832,#22241f);border-radius:6px;padding:17px 12px}
+.readout{display:grid;justify-items:center;gap:8px;font:600 clamp(14px,1.8cqw,21px)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+#number{font:500 clamp(36px,6.1cqw,74px)/1 var(--mono);padding:6px 30px;color:var(--amber);background:#111711;border:3px solid #0a0c08;border-radius:6px;box-shadow:0 1px #646352,inset 0 2px 9px #000}
+#dial{cursor:crosshair;display:block;width:min(310px,100%);border-radius:50%}
+#dial svg{display:block;width:100%;height:auto}
+#stage :is(#dial,button):focus-visible{outline:3px solid #6ae9fc;outline-offset:3px;box-shadow:0 0 0 2px #041b25}
+.steps{display:flex;gap:15px;align-items:center;font:16px var(--mono)}
+.steps button{border:1px solid #c1b595;background:#172121;min-width:48px;border-radius:5px;font:bold 24px var(--mono)}
+.steps button[aria-disabled=true]{opacity:.45;cursor:default}
+.steps button:not([aria-disabled=true]):hover{background:#5b4532}
+.keys{grid-row:2;grid-column:1;align-self:end;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.keys button{padding:0;display:grid;gap:11px;justify-items:center;position:relative;min-width:0}
+.keys i{display:block;width:13px;height:13px;border-radius:50%;background:#090e0c;border:1px solid #797c70}
+#stage:not(.covered) .keys [aria-pressed=true] i{background:radial-gradient(ellipse at 50% 50%,#fffcce 20%,#ffc55c 45%,#f27911 74%);box-shadow:0 0 8px 3px #ed882b99,0 0 22px 3px #ffbc47ac;border-color:#fdaf4f}
+.keys b{display:grid;place-items:center;width:100%;min-height:54px;background:linear-gradient(#fff7e5,#ddcfaa);color:#18211d;box-shadow:inset 0 -7px #928972,0 3px 0 #0b0e0c;border:2px solid #0b100c;border-radius:6px;padding:3px 0 9px;font:700 clamp(16px,2.4cqw,29px)/1 var(--mono)}
+.keys button[aria-pressed=true] b{transform:translateY(7px);box-shadow:inset 0 3px 5px #6e411b88,0 -6px 0 #0c100e;background:#ffbe72;border-style:double;border-width:4px;padding-block:4px}
+.keys button:hover b{outline:2px solid #f6edf0;outline-offset:0}
+.roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}
+.roll button{position:relative;text-align:left;min-width:0;padding:6px;border:1px solid #858174;border-radius:3px;background:#151815}
+.roll button[aria-pressed=true]{outline:3px double var(--amber);outline-offset:-2px}
+.roll button:hover{border-color:#fff7cb}
+.roll span{display:block;padding-top:7px;font-size:14px}
+.roll b{position:absolute;top:8px;right:8px;font:700 12px system-ui;background:#fff2d1;color:#192522;padding:3px 6px}
+[data-mode=d] #banks{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+[data-mode=d] .panel,[data-mode=m] .panel{grid-template-columns:1fr;gap:17px}
+[data-mode=d] .bank,[data-mode=m] .bank{grid-row:3;grid-column:1;padding:10px}
+[data-mode=d] #dial,[data-mode=m] #dial{max-width:208px}
+[data-mode=m] .panel{grid-template-columns:minmax(0,1fr)}
+[data-mode=m] .full .thumbNav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.thumbNav button{border:1px solid #cfb684;border-radius:4px;font-weight:600;background:#0d1514}
+.thumbNav small{display:block;font-size:13px;color:var(--amber);margin-top:3px}
+.thumbNav button[aria-disabled=true]{opacity:.48}
+[data-mode=m] .bank .steps{display:none}
+[data-mode=m] .bank{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+[data-mode=m] .readout{display:flex;align-items:center;gap:11px}
+[data-mode=m] #number{font-size:29px}
+[data-mode=p] .roll{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media screen{
+ @container(max-width:770px){
+  .panel,[data-mode=d] #banks{grid-template-columns:1fr;gap:18px}
+  .bank{grid-column:1;grid-row:3}
+  [data-mode=d] .roll{grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rackHead:after,.rackHead span:before{display:none}
+  .extras{justify-content:center}
+ }
+ @container(max-width:480px){
+  .rackHead{padding:12px}
+  .rackHead span{font-size:14px;letter-spacing:.01em}
+  #frameStatus{font-size:14px}
+  .full .landscape{border-width:4px}
+  .keys{gap:3px}
+  .keys b{min-height:48px}
+  .keys i{width:11px;height:11px}
+  #stage .bank{padding:12px 8px;gap:7px}
+  #stage .bank #dial{max-width:202px}
+  .readout{display:flex;align-items:center}
+  .steps{gap:20px;justify-content:center}
+  .steps button{min-width:64px;font-size:22px}
+  .steps span{display:none}
+  #number{font-size:30px;padding:6px 14px}
+  [data-mode=p] .roll,[data-mode=d] .roll{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .roll b{font-size:11px}
+  #stage .extras{padding:5px 9px 14px;text-align:center;gap:4px}
+ }
+}
+@media(forced-colors:active){#stage .keys [aria-pressed=true] b,#stage .roll [aria-pressed=true]{outline:4px double Highlight}}
+@page{margin:12mm}
+@media print{
+ #stage :is(button,#dial):focus-visible{box-shadow:none;outline:none}
+ #stage{container-type:normal;color:black;--amber:#111}
+ #stage *{box-shadow:none!important;text-shadow:none!important}
+ .instrument,#banks,.bank,.keys b,#number,.rackHead,.roll button,.roll b{background:white;color:black;border-color:#111}
+ .instrument{padding:0;border:none;break-inside:avoid}
+ .rackHead{border-block:2px solid;padding:3mm 0}
+ .rackHead span:before,.rackHead:after{display:none}
+ #banks{padding:4mm 0;gap:5mm}
+ .panel{grid-template-columns:minmax(0,1fr) 57mm;gap:3mm}
+ .bank{padding:2mm;gap:1mm}
+ .steps{display:none}
+ .readout{font-size:11pt;gap:1mm}
+ #number{font-size:24pt;border-width:1px;padding:1mm 6mm}
+ #dial{width:51mm}
+ .full .landscape{border:1px solid;outline:none}
+ figcaption{padding-top:2mm}figcaption b{font-size:12pt}figcaption span{font-size:10pt}
+ .keys button{min-height:0;gap:1.2mm}
+ .keys b{min-height:9mm;font-size:12pt;padding:0;border-width:1px}
+ .keys button[aria-pressed=true] b{outline:3px double black;outline-offset:-3px;transform:translateY(1.5mm);padding:0;border-width:0;background:white}
+ .keys i{width:3mm;height:3mm;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .roll{gap:2mm}
+ .roll button{padding:1.4mm;border-radius:0}
+ #stage .roll button[aria-pressed=true]{outline:4px double black}
+ .roll span{padding:1mm 0 0;font-size:9pt}
+ .roll b{print-color-adjust:exact;-webkit-print-color-adjust:exact;border:1px solid;top:2mm;right:2mm;font-size:8pt}
+}
+@media print{
+ .shell,.page>h1,.intro,.modes,.notes,.noPrint{display:none!important}
+ html,body,.page{margin:0;padding:0;width:auto;max-width:none;background:white;color:black}
+ body{font-size:10pt}
+ #stage{max-width:none!important}
+ .credit{font-size:9pt;margin-top:4mm;max-width:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-mode="w">
+<header class="shell"><span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zm12 0h10L13 11zM1 13h10L1 23z" fill="currentColor"/><circle cx="18" cy="18" r="5" fill="#ae431d"/></svg>Forma</span><span class="kicker">Analog Synthesizer<span><br>Worked example</span></span><div class="tools"><button type="button" class="print" id="print">Print / PDF</button></div></header>
+<main class="page">
+<h1>Choose one of six lake views</h1>
+<p class="intro">Press 5 to select the fifth frame. Cover the lamp and check the number, pointer and pressed key. The selector is silent.</p>
+<nav class="modes" aria-label="See this example in four formats">
+<button type="button" data-view="w" aria-pressed="true">Website</button><button type="button" data-view="m" aria-pressed="false">Phone</button><button type="button" data-view="d" aria-pressed="false">Desktop</button><button type="button" data-view="p" aria-pressed="false">Print</button>
+</nav>
+<div class="notes"><p id="cue" role="status"></p><label class="option"><input id="challenge" type="checkbox">Cover the amber lamp</label></div>
+<section id="stage" aria-label="Lake studies · Frame selector"><div class="instrument">
+ <div class="rackHead"><span>Lake studies</span><b id="frameStatus" role="status" aria-atomic="true"></b></div>
+ <div id="banks"></div>
+ <div class="extras noPrint"><label><input type="checkbox" id="shortcuts" checked> Number keys 1–6</label><span>Arrow keys change the frame.</span></div>
+</div></section>
+<p class="credit">Analog Synthesizer · Lake studies · Frame selector · Forma contributors · Original fictional design · MIT where rights exist. Six original landscape drawings stand in for photographs. This silent control panel has no audio output.</p>
+</main>
+<footer class="shell"><b>Try it on your own</b><p>Design a selector for six choices in your own project. Give the value a fixed place above the control. Switch off the light and find a second way to tell what is selected.</p></footer>
+<script>
+'use strict'
+const stage=document.querySelector('#stage'),challenge=document.querySelector('#challenge')
+const buttons=[...document.querySelectorAll('[data-view]')]
+const guidance={"w":"Press a key below the picture or choose a position on the dial. The readout stays above the pointer.","m":"Step through the views with the thumb controls. The frame number and dial stay together beneath the picture.","d":"Compare all six pictures on the contact sheet. Choose a thumbnail and check the larger preview on the control panel.","p":"The large proof and its number identify your choice. Use the smaller strip to find the same view among all six."}
+let mode='w'
+const part=s=>stage.querySelector(s)
+let frame=4
+const digits=i=>String(i).padStart(2,'0')
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const views=[
+ ['First light','Two hills open onto pink morning light behind a boathouse.','#756890','#f9c6a1','#e5a98d','#ab807e','#574a60','#2d3445',158,103,'M0,108L50,88 134,134 188,115 250,124 314,89 411,109 480,68V190H0Z'],
+ ['Reed cove','A low wooded island crosses a green cove. Reeds frame the near shore.','#389699','#dbf6d0','#79c6b6','#72a6a0','#377784','#143f4a',350,63,'M0,93L90,134 158,113 180,136 298,73 361,118 480,56V190H0Z'],
+ ['Rock arch','A dark arch frames the lake and terraced red cliffs beyond it.','#517890','#ffe4b7','#59959f','#d88c63','#984935','#4a2b32',211,102,'M0 81H80V116H168L205 155 273 130 315 72H410L421 50H480V190H0Z'],
+ ['Sunset inlet','The low sun disappears behind warm ridges. Pines flank the orange reflection.','#763342','#ffa55b','#ef9a50','#b25332','#693e39','#102f31',289,114,'M0,116L48,126 100,91 141,102 207,56 237,73 302,129 399,61 442,76 480,60V190H0Z'],
+ ['Snow ridge','A pale snowcap catches the last light above two dark foothills and a blue lake.','#4c7996','#efceb2','#78a1b1','#52677c','#2c4557','#112a37',360,78,'M0,112L48,67 111,103 181,30 225,67 245,54 302,112 366,88 438,135 480,116V190H0Z'],
+ ['Moonrise','Stars cross a violet sky above a full moon and a small tent by the water.','#17204b','#936aa4','#504878','#4e4077','#2d315d','#111b35',337,58,'M0,78L109,48 223,130 257,114 300,149 410,95 480,107V190H0Z']
+]
+function picture(n,uid,preview=false){
+ const [name,desc,top,bottom,lake,far,mid,near,sx,sy,peak]=views[n-1]
+ const sun=n===6?'#f5f2d8':'#ffecb2'
+ const rnd=i=>Math.abs(Math.sin((i+3)*(n+71))*4531)%1
+ const gradient=(id,a,b)=>`<linearGradient id="${uid+id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+ const pine=(x,y,h)=>`<path transform="translate(${x} ${y}) scale(${h/100})" d="M-2 0V-14L-24 -10L-13 -29L-19 -25L-11 -47L-15 -43L-6 -67L-8 -64L0 -100L8 -64L6 -66L15 -42L10 -46L20 -23L12 -29L24 -11L2 -14V0Z"/>`
+ const trees=(start,len,y,count,height)=>many(count,i=>pine(+(start+len*i/count).toFixed(1),y,Math.round(height*(.18+.82*rnd(i+7)))))
+ const details=([
+  `<path d="M0 208L126 213 153 217H0Z" fill="${near}"/><path d="M39 211V185H100V213ZM104 210V184H128V212Z" fill="${mid}"/><path d="M31 187L68 166 99 166 137 187ZM49 191H70V213H49Z" fill="${near}"/><path d="M79 192H92V201H79Z" fill="${sun}"/>`,
+  `<g fill="${near}"><ellipse cx="217" cy="201" rx="117" ry="7"/>${trees(116,206,202,46,53)}${many(42,i=>'<path d="M'+Math.round(rnd(i)*120)+' 300q-4 -42 '+Math.round(35*rnd(i+1)-15)+' -'+Math.round(20+80*rnd(i+2))+'" fill="none" stroke="'+near+'" stroke-width="3"/>')}</g>`,
+  `<path d="M0,0H480V50L378,39 316,52 290,45 186,56 136,92 97,161 116,237 155,278 137,300H0Z" fill="${near}"/><path d="M0,0H237L150,23 87,92 59,180 82,215 57,270 0,294Z" fill="${mid}"/>`,
+  `<g fill="${near}"><path d="M0 179L138 212 210 237 0 259ZM480 209L429 226 374 266 397 300H480Z"/>${trees(0,144,219,24,94)+pine(53,220,173)+pine(105,223,111)+trees(393,95,267,16,77)+pine(453,265,119)}</g>`,
+  `<g fill="${near}"><path d="M0 258Q110 237 210 279L384 300H0Z"/>${trees(0,146,271,26,64)+pine(28,266,128)+pine(78,263,96)}</g>`,
+  `<g fill="${near}"><path d="M480 202L418 217 320 262 190 300H480Z"/>${trees(359,133,243,26,97)}</g><path d="M297 267L329 229 347 267Z" fill="#ffd89a"/><path d="M329 229L366 236 385 263 347 267Z" fill="#ed8841"/>`
+ ])[n-1]
+ return `<svg viewBox="0 0 480 300" class="landscape" ${preview?'aria-hidden="true"':'role="img" aria-label="'+desc+'"'}>
+ <defs>${gradient('sky',top,bottom)}${gradient('water',lake,mid)}<radialGradient id="${uid}glow"><stop stop-color="${sun}" stop-opacity=".84"/><stop offset="1" stop-color="${sun}" stop-opacity="0"/></radialGradient></defs>
+ <rect width="480" height="186" fill="url(#${uid}sky)"/>
+ ${n===6?many(65,i=>'<circle cx="'+Math.round(rnd(2*i)*480)+'" cy="'+Math.round(rnd(2*i+1)*110)+'" r="'+(.55+rnd(i)*.9).toFixed(1)+'" fill="#f9ebcf"/>'):''}
+ <circle cx="${sx}" cy="${sy}" r="104" fill="url(#${uid}glow)"/>
+ <circle cx="${sx}" cy="${sy}" r="${n===4?50:28}" fill="${sun}"/>
+ <path d="${peak}" fill="${far}"/>
+ ${n===5?'<path d="M130,83L181,30 225,67 245,54 277,87 246,73 231,92 194,59 192,88 178,56 156,86 157,70Z" fill="#fff3db"/>':''}
+ <path d="M0,127L78,109 170,152 226,133 281,157 335,144 387,115 480,144V190H0Z" fill="${mid}"/>
+ <path d="M0,157L98,136 212,175 318,169 406,143 480,162V190H0Z" fill="${near}" opacity=".72"/>
+ <g fill="${near}">${trees(0,480,185,82,19)}</g>
+ <rect y="185" width="480" height="115" fill="url(#${uid}water)"/>
+ <g stroke="${sun}" stroke-width="1.4">
+ ${many(53,i=>'<path d="M'+Math.round(sx+(rnd(i)-.6)*74)+' '+Math.round(186+(i*7)%112)+'h'+Math.round(6+rnd(i+7)*35)+'" opacity="'+(.25+rnd(i)*.68).toFixed(2)+'"/>')}
+ </g>
+ <path d="M0 199H75M86 201H131M340 231H441M337 200H393M87 230H176M197 278H267M124 259H195M409 267H480" stroke="${near}" opacity=".43"/>
+ ${n!==6?'<path d="M361 33q5 -4 9 1q4 -4 10 -2M334 46q4 -4 7 1q3 -3 8 -1M384 41q4 -3 6 1q4 -4 9 -1" fill="none" stroke="'+near+'" stroke-width="1.6"/>':''}
+ ${details}</svg>`
+}
+function dial(){
+ const angle=-130+(frame-1)*52
+ return `<div class="bank">
+ <div class="readout"><b>Frame</b><span id="number">${digits(frame)}</span></div>
+ <div id="dial" role="slider" tabindex="0" aria-label="Frame dial" aria-valuemin="1" aria-valuemax="6" aria-valuenow="${frame}" aria-valuetext="Frame ${frame} of 6 · ${views[frame-1][0]}">
+ <svg viewBox="-120 -120 240 240" aria-hidden="true">
+ <defs><linearGradient id="steel" x2=".7" y2="1"><stop stop-color="#576067"/><stop offset=".35" stop-color="#eee8db"/><stop offset=".53" stop-color="#989893"/><stop offset=".77" stop-color="#deddd6"/><stop offset="1" stop-color="#646763"/></linearGradient></defs>
+ ${many(26,i=>'<path transform="rotate('+(-130+i*10.4)+')" d="M0 -79V-'+(i%5?83:91)+'" stroke="currentColor" stroke-width="'+(i%5?1.5:3)+'"/>')}
+ ${many(6,i=>{const t=(-130+i*52)*Math.PI/180;return '<text x="'+104*Math.sin(t)+'" y="'+(6-104*Math.cos(t))+'" text-anchor="middle" font-size="17" font-family="monospace" fill="currentColor">'+digits(i+1)+'</text>'})}
+ <circle r="74" stroke="#050606" stroke-width="4" fill="#252828"/>
+ <circle r="68" stroke="#87847a" stroke-dasharray="2.6 3.2" stroke-width="8" fill="none"/>
+ <circle r="60" fill="url(#steel)" stroke="#171818" stroke-width="2"/>
+ ${many(20,i=>'<circle r="'+(i*2.8+2)+'" stroke="#462f18" stroke-opacity=".13" fill="none"/>')}
+ <g id="pointer" transform="rotate(${angle})"><path d="M0 -18V-76" stroke="#141614" stroke-width="9" stroke-linecap="round"/><path d="M0 -18V-76" stroke="#ff952c" stroke-width="4.5" stroke-linecap="round"/></g></svg>
+ </div>
+ <div class="steps"><button type="button" data-adjust="-1" aria-disabled="${frame===1}" aria-label="Previous frame">−</button><span>1 – 6</span><button type="button" data-adjust="1" aria-disabled="${frame===6}" aria-label="Next frame">+</button></div>
+ </div>`
+}
+function keys(){
+ return '<div class="keys" role="group" aria-label="Frame keys">'+many(6,i=>`<button type="button" data-key="${i+1}" aria-pressed="${frame===i+1}" aria-label="Frame ${i+1} · ${views[i][0]}"><i aria-hidden="true"></i><b>${digits(i+1)}</b></button>`)+'</div>'
+}
+function full(){
+ return `<figure class="full">${picture(frame,'large')}<figcaption><b>${digits(frame)} · ${views[frame-1][0]}</b><span>${views[frame-1][1]}</span></figcaption>${mode==='m'?`<div class="thumbNav"><button data-thumb-move="-1" aria-disabled="${frame===1}">‹ Previous<small>${views[frame-2]?.[0]||'First frame'}</small></button><button data-thumb-move="1" aria-disabled="${frame===6}">Next ›<small>${views[frame]?.[0]||'Last frame'}</small></button></div>`:''}</figure>`
+}
+function sheet(){
+ return '<section class="roll" aria-label="Contact sheet">'+many(6,i=>`<button type="button" data-thumb="${i+1}" aria-pressed="${frame===i+1}" aria-label="Choose ${views[i][0]}">${picture(i+1,'frame'+i,true)}<span>${digits(i+1)} · ${views[i][0]}</span>${frame===i+1?'<b>Selected</b>':''}</button>`)+'</section>'
+}
+function refresh(){
+ part('#frameStatus').textContent='Frame '+frame+' of 6'
+ stage.classList.toggle('covered',challenge.checked)
+ const consolePanel='<div class="panel">'+full()+dial()+keys()+'</div>'
+ part('#banks').innerHTML=mode==='d'?sheet()+consolePanel:mode==='p'?consolePanel+sheet():consolePanel
+}
+function setFrame(n,focus){
+ if(n<1||n>6)return
+ frame=n
+ refresh()
+ if(focus)part(focus)?.focus({preventScroll:true})
+}
+function aim(e){
+ const box=part('#dial').getBoundingClientRect(),x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2
+ if(Math.hypot(x,y)<box.width*.09)return
+ const a=Math.atan2(x,-y)*180/Math.PI
+ setFrame(1+Math.round((Math.max(-130,Math.min(130,a))+130)/52),'#dial')
+}
+stage.addEventListener('click',e=>{
+ if(e.target.closest('#dial')){aim(e);return}
+ const touch=e.target.closest('[data-thumb-move]')
+ if(touch){setFrame(frame+Number(touch.dataset.thumbMove),'[data-thumb-move="'+touch.dataset.thumbMove+'"]');return}
+ const b=e.target.closest('[data-key],[data-thumb],[data-adjust]')
+ if(!b)return
+ const k=b.dataset
+ if(k.adjust)setFrame(frame+(+k.adjust),'[data-adjust="'+k.adjust+'"]')
+ else if(k.thumb)setFrame(+k.thumb,'[data-thumb="'+k.thumb+'"]')
+ else setFrame(+k.key,'[data-key="'+k.key+'"]')
+})
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.repeat||e.target.isContentEditable)return
+ const el=e.target.closest('#dial,[data-key],[data-adjust],[data-thumb],[data-thumb-move]')
+ const dialFocus=el?.id==='dial'
+ let n
+ if(/^[1-6]$/.test(e.key)&&part('#shortcuts').checked)n=+e.key
+ else if(el)n=({ArrowRight:frame+1,ArrowLeft:frame-1,ArrowUp:frame+(dialFocus?1:-1),ArrowDown:frame+(dialFocus?-1:1),Home:1,End:6})[e.key]
+ if(!n||n>6)return
+ e.preventDefault()
+ const target=dialFocus?'#dial':el?.dataset.thumbMove?'[data-thumb-move="'+el.dataset.thumbMove+'"]':el?.dataset.thumb?'[data-thumb="'+n+'"]':el?.dataset.adjust?'[data-adjust="'+el.dataset.adjust+'"]':el?'[data-key="'+n+'"]':null
+ setFrame(n,target)
+ if(target)document.activeElement.scrollIntoView({block:'nearest'})
+})
+function render(){
+ document.body.dataset.mode=mode
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ document.getElementById('cue').textContent=guidance[mode]
+ refresh()
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{mode=b.dataset.view;render()})
+ b.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[event.key]
+  if(n===undefined)return
+  event.preventDefault()
+  buttons[n].focus()
+  buttons[n].click()
+ })
+})
+challenge.addEventListener('change',render)
+document.getElementById('print').addEventListener('click',()=>window.print())
+let fromPrint
+window.addEventListener('beforeprint',()=>{if(fromPrint)return;fromPrint=mode;mode='p';render()})
+window.addEventListener('afterprint',()=>{if(!fromPrint)return;mode=fromPrint;fromPrint=null;render()})
+render()
+</script>
+</body></html>

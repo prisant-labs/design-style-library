@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Browse Forma · Design Style Library</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="forma.css">
+<link rel="stylesheet" href="orientation.css?v=3">
+<style>
+body{background:#fbfaf6}
+main,header div,footer{width:min(92%,1480px);margin:auto}
+header div,section>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{min-height:72px}
+h1{padding:clamp(36px,4.7vw,78px) 0 14px;font-size:clamp(40px,5.1vw,78px)}
+h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.055em}
+.introduction{font-size:clamp(16px,1.4vw,21px);letter-spacing:-.022em;margin:0}
+section{margin:34px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;align-items:start}
+article a{display:block;isolation:isolate}
+article img{display:block;width:100%;height:auto;aspect-ratio:1440/975;object-fit:cover;outline:1px solid #15120a29;outline-offset:-1px;border-radius:9px;transition:transform .28s}
+article a:hover img{transform:translateY(-5px)}
+article strong{display:flex;align-items:center;justify-content:space-between;font-size:clamp(21px,1.8vw,32px);letter-spacing:-.05em;margin-top:18px}
+article p{font-size:16px;line-height:1.46;letter-spacing:-.01em;margin:7px 0}
+article small{display:block;font:12px DMMono;text-transform:uppercase;color:#a63718;margin:16px 0 -7px}
+section+section{border-top:1px solid var(--line);padding-top:28px;margin-top:46px}
+.start{display:flex;justify-content:flex-start;margin-top:15px;gap:9px}
+.start a:not(.black){background:white;border-color:#d1d1c8;min-height:38px;border-radius:7px}
+.examples .cards{margin-top:20px}
+.atlasIntro{display:grid;grid-template-columns:1fr 1.7fr;gap:4vw;align-items:center}
+.atlasIntro>div{display:block}
+.atlasIntro p{font-size:clamp(16px,1.35vw,20px);margin-block:16px 22px;letter-spacing:-.022em}
+.atlasIntro img{display:block;width:100%;border:1px solid var(--line);border-radius:10px}
+.atlasIntro .start{flex-wrap:wrap}
+@media(max-width:820px){.atlasIntro{grid-template-columns:1fr;gap:20px}}
+.examples img{aspect-ratio:2/1;object-position:center 35%}
+.examples strong{font-size:23px}
+.signals .twins{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.signals .twins img{aspect-ratio:3/2}
+.signals p{max-width:74ch}
+.signals .cards{margin:20px 0 10px}
+.signals strong{font-size:clamp(21px,1.8vw,28px)}
+footer{padding-block:23px 40px}
+@media(max-width:820px){.cards{grid-template-columns:1fr;gap:24px}main,header div,footer{width:min(91%,600px)}.start{gap:6px}.start a{padding:0 9px;font-size:13px}article strong{font-size:26px}.logo{font-size:24px}.logo img{width:28px}header div{min-height:60px}header .outline{padding:0 12px;min-height:36px}}
+</style>
+</head>
+<body>
+<header><div><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="32">Forma</a><a href="index.html#tools" class="outline">All design tools ↗</a></div></header>
+<main>
+<div id="orientation"></div>
+<script src="orientation.js?v=6"></script>
+<script>orientation.render("library")</script>
+<h1>Browse the library</h1>
+<p class="introduction">Three views of the same 206 design guides and 601 museum works. Start with Directory if you have a brief in mind.</p>
+<section aria-label="Library views">
+<div class="cards">
+<article><a href="directory.html"><img src="tour/directory.png" alt="Thumbnail grid with filters, palettes and style names"><strong>Directory <span>↗</span></strong></a>
+<p>Pick a medium, mood, material, or type style. Choose Find five, keep a favorite and swap in new ideas.</p></article>
+<article><a href="wall.html"><img src="tour/wall.png" alt="A dark pinboard of prints, patterns and design examples"><strong>Moodboard <span>↗</span></strong></a>
+<p>Scan the pictures, choose a color, or find images that resemble a favorite. Turn titles on whenever you want names.</p></article>
+<article><a href="catalog.html"><img src="tour/catalog.png" alt="Alphabetical style list with a large reading pane"><strong>Catalog <span>↗</span></strong></a>
+<p>Browse alphabetically, by era, or by family. Select a row for the design rule and palette, then open the full guide.</p></article>
+</div></section>
+<section class="atlasIntro">
+<div><h2>Where else does this blue appear?</h2>
+<p>Start with a butterfly wing. Pick the blue at its tip or follow the whole palette into a geological diagram. Choose <b>Why?</b> to compare a match, then move the frame to the leaves.</p>
+<div class="start"><a class="black" href="index.html#picture/bouquet">Follow the butterfly ↗</a><a href="index.html#picture" class="outline">Try your picture ↗</a></div></div>
+<a href="index.html#picture/bouquet"><img width="730" height="426" style="height:auto" loading="lazy" src="tour/picture.png" alt="A butterfly from the Cleveland Museum of Art beside a diagram of rock layers, with both palettes and light maps"></a></section>
+<section class="signals">
+<h2>Make one change in two pictures</h2>
+<p>Six ways to build an image from small parts. Open a pair to draw, set a time or reshape a landscape. Save both results as editable SVGs.</p>
+<div class="cards">
+<article><a href="index.html#pair/teletext/010/edit"><span class="twins"><img src="assets/covers/teletext.webp" alt="A teletext weather bulletin"><img src="assets/covers/one-bit.webp" alt="A matching lighthouse on graph paper"></span><small>Teletext &amp; one-bit icons</small><strong>Draw a mark <span>↗</span></strong></a><p>Turn a few squares into a signal. Test the tiny icon in reverse.</p></article>
+<article><a href="index.html#pair/split-flap/010/edit"><span class="twins"><img src="assets/covers/split-flap.webp" alt="Ferry departures on hinged tiles"><img src="assets/covers/seven-segment.webp" alt="An orange seven-segment clock"></span><small>Split flaps &amp; seven segments</small><strong>Set a departure <span>↗</span></strong></a><p>Name the destination and take home a working clock.</p></article>
+<article><a href="index.html#pair/punch-card/101/edit"><span class="twins"><img src="assets/covers/punch-card.webp" alt="Index card with numbered slots"><img src="assets/covers/light-pen.webp" alt="A luminous ridge with a pen at the peak"></span><small>Punched cards &amp; light pens</small><strong>Draw a ridge <span>↗</span></strong></a><p>Drag across twelve heights. Follow each peak back to its hole.</p></article>
+</div>
+<div class="start"><a class="outline" href="directory.html#view?set=guides&amp;Family=Signal+systems">Browse all six guides ↗</a></div>
+</section>
+<section class="atlasIntro">
+<div><h2>Paint the space between trees</h2>
+<p>Start with three tones. Open a gap in the tree line, draw a bridge across it and bring the sky back under the span. Try your own sketch or print a sheet for the easel.</p>
+<div class="start"><a class="black" href="index.html#values/sky-shape/study/3">Open Value studio ↗</a><a href="directory.html#view?set=guides&amp;Features=Value+studio" class="outline">Six painting &amp; drawing guides ↗</a></div></div>
+<a href="index.html#values/sky-shape/study/3"><img width="1285" height="492" style="height:auto" loading="lazy" src="tour/values.png" alt="A landscape in oil beside a drawing of the same bridge in three flat tones"></a></section>
+<section class="atlasIntro">
+<div><h2>Turn a bottle into a jar</h2>
+<p>Pull the shoulder out or pinch the lip. Try the shape against a museum photograph, cut it in half or see how tall it looks beside a stack of books. Take the 3D model with you.</p>
+<div class="start"><a class="black" href="index.html#vessel">Open Vessel studio ↗</a><a href="directory.html#view?set=guides&amp;Features=Vessel+studio" class="outline">See all six forms ↗</a></div></div>
+<a href="index.html#vessel/bottle-form/ink.12.320.11/0,0,0,0,0/scale"><img width="691" height="553" style="height:auto" loading="lazy" src="tour/vessel.png" alt="A deep blue bottle with twelve ribs on a shelf beside three books and a ruler"></a></section>
+<section class="atlasIntro">
+<div><h2>Bring a painting home</h2>
+<p>See a painting in a furnished room. Pick colors from a leaf, a patch of sky or a shadow to try on the wall, chair and vase. Take the room and the swatches with you.</p>
+<div class="start"><a class="black" href="index.html#room">Open Reading room ↗</a><a href="wall.html#view?set=works&amp;Kind=Painting" class="outline">Browse paintings ↗</a></div></div>
+<a href="index.html#room"><img width="828" height="552" style="height:auto" loading="lazy" src="tour/room.png" alt="A green chair and red vase echo the leaves and flowers in a framed painting"></a></section>
+<section class="atlasIntro">
+<div><h2>One notebook, six papers</h2>
+<p>Take a marbled sheet off the shelf. See where a fold divides the pattern, size a jacket to fit your own book or print six swatches to try beside a fabric or finish.</p>
+<div class="start"><a class="black" href="index.html#bindery/shelf">Open Bindery ↗</a><a href="index.html#bindery/swatches" class="outline">See the swatches ↗</a></div></div>
+<a href="index.html#bindery/shelf"><img width="907" height="601" style="height:auto" loading="lazy" src="tour/bindery.png" alt="Six copies of River Studies, each with its own patterned jacket"></a></section>
+<section class="atlasIntro">
+<div><h2>One title, three posters</h2>
+<p>Move a Swiss grid, bend an Art Nouveau frame and crop a waterside view. Pin all three posters to a station wall to see which title reads from across the platform.</p>
+<div class="start"><a class="black" href="index.html#compose">Open Poster Bench ↗</a><a href="index.html#compose/platform" class="outline">Try the platform ↗</a></div></div>
+<a href="index.html#compose/platform"><img width="1129" height="618" style="height:auto" loading="lazy" src="tour/composition.png" alt="Hidden Flora posters on a tiled platform wall with a fan of leaves, curling poppies and reeds overlooking a sailboat"></a></section>
+<section class="atlasIntro">
+<div><h2>Draw a path through 206 guides</h2>
+<p>Start at a bakery sign. End at a star chart. See which pictures connect them, then turn the five stops into a printable field sheet or a project in Mixer.</p>
+<div class="start"><a class="black" href="index.html#atlas">Open Atlas ↗</a><a href="index.html#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere" class="outline">Bakery to stars ↗</a></div></div>
+<a href="index.html#atlas/color/planisphere/rotulo,streamline,wood,millefleurs,planisphere"><img width="1440" height="773" style="height:auto" loading="lazy" src="tour/atlas.png" alt="A dotted path connects five guides across a map of warm and cool colors"></a></section>
+<section class="atlasIntro">
+<div><h2>Print a two-ink edition</h2>
+<p>Slide the sun through a field of dots. Check the overlap with a loupe, set your own words on the fixed plate and print a series of field cards.</p>
+<div class="start"><a class="black" href="index.html#lesson/riso/lagoon/4">Make a field card ↗</a><a class="outline" href="index.html#recipe/news,riso~dune~-10,map">See a Dune recipe ↗</a></div></div>
+<a href="index.html#lesson/riso/lagoon/4"><img width="809" height="540" style="height:auto" loading="lazy" src="tour/ink-edition.png" alt="A loupe reveals blue halftone dots overlapping a pink wave on the Hidden Flora field card"></a></section>
+<section class="atlasIntro">
+<div><h2>Open the Night Archive</h2>
+<p>Scan 601 museum works by color. Pin one, follow its palette into another drawer, then turn down the light. Take home a printable color index.</p>
+<div class="start"><a class="black" href="index.html#lesson/cabinet/velvet/43">Open the archive ↗</a><a class="outline" href="index.html#recipe/news,riso~reef~-11,cabinet~archive~24">Try a two-ink register ↗</a></div></div>
+<a href="index.html#lesson/cabinet/velvet/43/cma-95381"><img width="1229" height="886" style="height:auto" loading="lazy" src="tour/night-archive.png" alt="A drawer of six prints from the Cleveland Museum of Art with a selected waterfall"></a></section>
+<section class="atlasIntro">
+<div><h2>Fold an Art Deco program</h2>
+<p>Put your title above the doors. Open the cover, set the running order and pick an entry for the ticket on the back. Try the whole sheet in one ink.</p>
+<div class="start"><a class="black" href="index.html#lesson/art-deco/gala/4/color">Fold a program ↗</a><a class="outline" href="index.html#recipe/news,riso~reef~-12,art-deco~seaside~3~color">Mix it with Risograph ↗</a></div></div>
+<a href="index.html#lesson/art-deco/gala/4/color"><img width="817" height="620" style="height:auto" loading="lazy" src="tour/folded-program.png" alt="Hidden Flora in gold on dark green under a stepped cinema crown"></a></section>
+<section class="examples"><h2>Print Room</h2>
+<p>See how your title fits a poster, a storefront, a star chart and three more illustrations. Change the inks, then download the set.</p>
+<div class="cards">
+<article><a href="index.html#print-room"><img loading="lazy" src="assets/covers/sachplakat.webp" alt="A sharpener and an orange curl of pencil shaving"><small>Sachplakat</small><strong>Try all six prints <span>↗</span></strong></a></article>
+<article><a href="index.html#print-room/rotulo"><img loading="lazy" src="assets/covers/rotulo.webp" alt="Painted letters and a concha on a bakery wall"><small>Rótulo mexicano</small><strong>Name a bakery <span>↗</span></strong></a></article>
+<article><a href="index.html#print-room/planisphere"><img loading="lazy" src="assets/covers/planisphere.webp" alt="Two discs of stars on a dark blue field"><small>Celestial Planisphere</small><strong>Letter a night sky <span>↗</span></strong></a></article>
+</div>
+<div class="start"><a class="outline" href="directory.html#view?set=guides&amp;Features=Print+Room">Read the six guides ↗</a></div></section>
+<section class="examples"><h2>Words in pictures</h2>
+<p>Follow a word from the Getty thesaurus into a museum record. Inspect the work and take both sources into a brief.</p>
+<div class="cards">
+<article><a href="index.html#style/aat-300053233"><img loading="lazy" src="assets/index/cma-148143.webp" alt="A dark hillside reflected in the water"><small>Mezzotint · Technique</small><strong>Read the shadows <span>↗</span></strong></a></article>
+<article><a href="index.html#style/aat-300021430"><img loading="lazy" src="assets/index/cma-124961.webp" alt="Repeating flowers woven into pale silk"><small>Art Nouveau · Title</small><strong>Follow a stem <span>↗</span></strong></a></article>
+<article><a href="index.html#style/aat-300019031"><img loading="lazy" src="assets/index/cma-154765.webp" alt="Figures framed by a red painted border"><small>Bundi · Place or period</small><strong>Look inside the border <span>↗</span></strong></a></article>
+</div>
+<div class="start"><a class="outline" href="index.html#index/pictures">Browse all 234 pictures ↗</a><a class="outline" href="index.html#index">Search 6,030 terms ↗</a></div></section>
+<section class="examples"><h2>From object to diagram</h2>
+<p>Slide from a museum photograph to a drawing of its structure. Take the editable SVG with you.</p>
+<div class="cards">
+<article><a href="index.html#pair/lotto"><img loading="lazy" src="assets/covers/lotto.webp" alt="A gold lattice between two dark borders on a red carpet"><small>Carpet &amp; tapestry</small><strong>Find two places to rest <span>↗</span></strong></a></article>
+<article><a href="index.html#pair/black-figure"><img loading="lazy" src="assets/covers/red-figure.webp" alt="A row of warm figures against a black vessel"><small>Black-figure &amp; red-figure</small><strong>Reverse the silhouette <span>↗</span></strong></a></article>
+<article><a href="index.html#pair/glass-trail"><img loading="lazy" src="assets/covers/ribbed-glass.webp" alt="Vertical ribs spreading down the side of a cobalt bottle"><small>Loops &amp; ribs</small><strong>Draw the light in glass <span>↗</span></strong></a></article>
+</div>
+<div class="start"><a class="outline" href="directory.html#view?set=guides&amp;Features=Structure+diagram">All 12 structure diagrams ↗</a></div></section>
+<section>
+<h2>Try a filtered view</h2>
+<div class="start">
+<a class="outline" href="index.html#atlas/detail/wood">Map by detail and contrast</a>
+<a class="outline" href="directory.html#view?set=guides&amp;clues=1">Search by eye with Three clues</a>
+<a class="outline" href="directory.html#view?set=guides&amp;five=1">Find five directions</a>
+<a class="outline" href="directory.html#view?set=guides&amp;Features=Editable+SVG">Editable SVGs</a>
+<a class="outline" href="directory.html#view?set=guides&amp;Medium=Desktop+app&amp;Mood=Quiet&amp;Density=Dense&amp;omit=neon&amp;five=1">Quiet museum desktop</a>
+<a class="outline" href="directory.html#view?set=guides&amp;Mood=Quiet&amp;Density=Airy">Quiet &amp; spacious</a>
+<a class="outline" href="directory.html#view?set=guides&amp;Medium=Desktop+app&amp;Density=Dense&amp;omit=neon">Dense desktop, no neon</a>
+<a class="outline" href="wall.html#view?set=works&amp;Process=Woodblock">Woodblock prints</a>
+<a class="outline" href="wall.html#view?set=all&amp;near=%23123465">Midnight blue</a>
+<a class="outline" href="catalog.html#view?set=guides&amp;group=era">Styles by era</a>
+<a class="outline" href="catalog.html#view?set=guides&amp;group=family&amp;Source=Object+study">Museum studies by family</a>
+</div></section>
+<section class="examples"><h2>Borrow one part</h2>
+<p>Put newspaper type, synthesizer controls and a transit map together. Try a different palette without changing the other parts.</p>
+<div class="start">
+<a class="outline" href="index.html#recipe/news,synth,map,riso">Try the Risograph recipe</a>
+<a class="outline" href="index.html#style/riso">Borrow from Risograph</a>
+<a class="outline" href="index.html#mixer">Open your Mixer</a>
+</div></section>
+<section class="examples"><h2>Look twice</h2>
+<p>Compare two pictures, trace a shared idea and choose which parts to use in your own design.</p>
+<div class="cards">
+<article><a href="index.html#pair/googie"><img loading="lazy" src="assets/covers/googie.webp" alt="A diner roof reaching toward a roadside sign"><small>Googie &amp; Streamline Moderne</small><strong>Follow the roofline <span>↗</span></strong></a></article>
+<article><a href="index.html#pair/geological-section"><img loading="lazy" src="assets/covers/geological-section.webp" alt="A cross section through a folded ridge"><small>Geological Cross Section &amp; Topographic</small><strong>Look inside a mountain <span>↗</span></strong></a></article>
+<article><a href="index.html#pair/filete"><img loading="lazy" src="assets/covers/filete.webp" alt="Gold lettering between mirrored flowers"><small>Filete porteño &amp; Art Nouveau</small><strong>Read the frame <span>↗</span></strong></a></article>
+</div></section>
+<section class="examples"><h2>Open layers</h2>
+<p>Take a drawing apart. Hide one layer, isolate another and slide the original over your edit. Share the view or save the visible layers as a new SVG.</p>
+<div class="cards">
+<article><a href="index.html#layers/rinpa"><img loading="lazy" src="assets/covers/rinpa.webp" alt="Wisteria hanging over a gold folding screen"><small>Rinpa Folding Screen</small><strong>Find a pause in the flowers <span>↗</span></strong></a></article>
+<article><a href="index.html#layers/chicha/101"><img loading="lazy" src="assets/covers/chicha.webp" alt="Colorful lettering on a concert poster"><small>Peruvian Chicha Poster</small><strong>Start with the shadow <span>↗</span></strong></a></article>
+<article><a href="index.html#layers/metabolism"><img loading="lazy" src="assets/covers/metabolism.webp" alt="Modular rooms with circular windows"><small>Metabolist Capsules</small><strong>Take the rooms away <span>↗</span></strong></a></article>
+</div></section>
+<section class="examples"><h2>Interactive studies</h2>
+<p>Change one decision in a live drawing. Download your version as an SVG or borrow an ingredient for a project.</p>
+<div class="cards">
+<article><a href="index.html#lesson/art-deco"><img loading="lazy" src="assets/covers/art-deco.webp" alt="Fans of golden lines"><small>Art Deco</small><strong>Take away the gold <span>↗</span></strong></a><p>Rebuild a cinema crown one step at a time, then proof the program in a single ink.</p></article>
+<article><a href="index.html#lesson/riso"><img loading="lazy" src="assets/covers/riso.webp" alt="A pink and blue landscape"><small>Risograph</small><strong>Separate the inks <span>↗</span></strong></a><p>Slide two colors across a coastline. Find the third color where the inks meet.</p></article>
+<article><a href="index.html#lesson/cabinet"><img loading="lazy" src="assets/covers/cabinet.webp" alt="An illustrated collection drawer"><small>Museum After Hours</small><strong>Light the drawer <span>↗</span></strong></a><p>Pick a specimen and dim the lights. Can you still find the empty mount?</p></article>
+</div></section>
+<section class="examples"><h2>Tours &amp; example projects</h2>
+<p>Follow a curated route through the library, or open a finished example to see how the same content changes across screens and print.</p>
+<div class="cards">
+<article><a href="index.html#trail/0"><img src="tour/trail.png" loading="lazy" alt="Five illustrated stops in a curated sequence"><small>Guided trail</small><strong>When the lights go out <span>↗</span></strong></a><p>Travel from natural history illustration to Mission Control in five images.</p></article>
+<article><a href="examples/field-guide.html"><img src="tour/instrument.png" loading="lazy" alt="A botanical field guide with synthesizer controls"><small>Example project</small><strong>Hidden Flora <span>↗</span></strong></a><p>A botanical field guide made with newspaper lettering, synthesizer controls and a transit map. Choose Mobile app to play the keys.</p></article>
+<article><a href="examples/night-archive.html"><img src="tour/register.png" loading="lazy" alt="A dark collection register displaying a museum work"><small>Example project</small><strong>Night Archive <span>↗</span></strong></a><p>A dense museum register for the desktop. Select an object to study the image, date and credit together.</p></article>
+</div></section>
+</main>
+<footer><a href="overview.html">Library overview</a><a href="style-guide/index.html">Interface guide &amp; starter kit</a><a href="tour.html">Take the full tour ↗</a><a href="https://github.com/prisant-labs/design-style-library/blob/HEAD/catalog/gallery.md">Browse on GitHub ↗</a><a href="https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma">Download offline ZIP ↓</a></footer>
+</body></html>

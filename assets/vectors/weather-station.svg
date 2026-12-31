@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Weather station dashboard</title>
+  <desc id="description">Six readings over seven hours at a fictional weather station. At 07 a circled point sits on zero. At 09 the line breaks around a striped gap marked No data. The row below shows −2, 0, 3, missing, 6, 4 and 1 degrees Celsius.</desc>
+  <metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+  <defs>
+<linearGradient id="housing" x1="0.04" y1="0.12" x2="0.97" y2="0.9">
+<stop offset="0" stop-color="#c0c6bb"/>
+<stop offset="0.33" stop-color="#e2e4d2"/>
+<stop offset="0.67" stop-color="#a0adae"/>
+<stop offset="1" stop-color="#758a92"/>
+</linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#385367"/>
+<stop offset="0.33" stop-color="#202e3e"/>
+<stop offset="0.67" stop-color="#425a65"/>
+<stop offset="1" stop-color="#1d2d39"/>
+</linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="0.75" y2="0.75">
+<stop offset="0" stop-color="#102339"/>
+<stop offset="0.5" stop-color="#102435"/>
+<stop offset="1" stop-color="#0b192b"/>
+</linearGradient>
+<pattern width="12" height="12" patternUnits="userSpaceOnUse" id="hatching">
+<path d="M-2 2L2 -2M0 12L12 0M10 14L14 10" fill="none" stroke="#ffb348" stroke-width="2" opacity="0.44"/>
+</pattern>
+<pattern width="6" height="5" patternUnits="userSpaceOnUse" id="ribbing">
+<path d="M0 1H6" fill="none" stroke="#7298ad" stroke-width="0.6" opacity="0.09"/>
+</pattern>
+</defs>
+  <g id="instrument">
+<rect x="0" y="0" width="900" height="600" rx="0" fill="url(#metal)"/>
+<rect x="6" y="6" width="888" height="588" rx="22" fill="url(#housing)" stroke="#080f1c" stroke-width="4"/>
+<rect x="41" y="29" width="818" height="542" rx="25" fill="url(#metal)" stroke="#080f1c" stroke-width="3"/>
+<rect x="55" y="44" width="790" height="512" rx="13" fill="url(#screen)" stroke="#080f1c" stroke-width="5"/>
+<rect x="55" y="44" width="790" height="512" rx="13" fill="url(#ribbing)"/>
+<g transform="translate(27 27) rotate(10) scale(1 1)">
+<circle cx="0" cy="0" r="13" fill="#080f1c"/>
+<circle cx="0" cy="0" r="11" fill="url(#housing)"/>
+<path d="M-8 0H8" fill="none" stroke="#101e30" stroke-width="4"/>
+</g>
+<g transform="translate(873 27) rotate(43) scale(1 1)">
+<circle cx="0" cy="0" r="13" fill="#080f1c"/>
+<circle cx="0" cy="0" r="11" fill="url(#housing)"/>
+<path d="M-8 0H8" fill="none" stroke="#101e30" stroke-width="4"/>
+</g>
+<g transform="translate(27 573) rotate(76) scale(1 1)">
+<circle cx="0" cy="0" r="13" fill="#080f1c"/>
+<circle cx="0" cy="0" r="11" fill="url(#housing)"/>
+<path d="M-8 0H8" fill="none" stroke="#101e30" stroke-width="4"/>
+</g>
+<g transform="translate(873 573) rotate(109) scale(1 1)">
+<circle cx="0" cy="0" r="13" fill="#080f1c"/>
+<circle cx="0" cy="0" r="11" fill="url(#housing)"/>
+<path d="M-8 0H8" fill="none" stroke="#101e30" stroke-width="4"/>
+</g>
+<g transform="translate(26 204) rotate(0) scale(1 1)">
+<rect x="-6" y="0" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="15" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="30" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="45" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="60" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="75" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="90" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="105" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="120" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="135" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="150" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="165" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="180" width="12" height="9" rx="3" fill="#080f1c"/>
+</g>
+<g transform="translate(874 204) rotate(0) scale(1 1)">
+<rect x="-6" y="0" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="15" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="30" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="45" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="60" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="75" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="90" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="105" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="120" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="135" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="150" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="165" width="12" height="9" rx="3" fill="#080f1c"/>
+<rect x="-6" y="180" width="12" height="9" rx="3" fill="#080f1c"/>
+</g>
+<g transform="translate(104 88) rotate(0) scale(1 1)">
+<circle cx="0" cy="0" r="27" fill="#ffb348"/>
+<path d="M-21 12L-5 -13L4 -3L12 -15L23 12Z" fill="#101e30"/>
+<path d="M-17 17H17" fill="none" stroke="#101e30" stroke-width="3"/>
+</g>
+<text x="148" y="95" font-weight="700" font-size="37" fill="#e2f1ec" font-family="sans-serif" letter-spacing="2" text-anchor="start">MOSS RIDGE</text>
+<rect x="553" y="65" width="265" height="44" rx="5" fill="none" stroke="#7298ad" stroke-width="2"/>
+<text x="686" y="94" font-weight="700" font-size="21" fill="#e2f1ec" font-family="monospace" letter-spacing="2" text-anchor="middle">SIMULATED DATA</text>
+<path d="M80 126H820" fill="none" stroke="#36556c" stroke-width="3"/>
+<text x="84" y="164" font-weight="700" font-size="21" fill="#7298ad" font-family="monospace" letter-spacing="3" text-anchor="start">AIR TEMPERATURE</text>
+<text x="815" y="165" font-weight="700" font-size="30" fill="#e2f1ec" font-family="sans-serif" letter-spacing="0" text-anchor="end">°C</text>
+</g>
+<g id="study-1" aria-label="Time and scale">
+<g transform="translate(0 205) rotate(0) scale(1 1)">
+<path d="M142 0H818" fill="none" stroke="#36556c" stroke-width="1.5"/>
+<text x="119" y="8" font-weight="700" font-size="24" fill="#7298ad" font-family="monospace" letter-spacing="0" text-anchor="end">6</text>
+</g>
+<g transform="translate(0 253) rotate(0) scale(1 1)">
+<path d="M142 0H818" fill="none" stroke="#36556c" stroke-width="1.5"/>
+<text x="119" y="8" font-weight="700" font-size="24" fill="#7298ad" font-family="monospace" letter-spacing="0" text-anchor="end">4</text>
+</g>
+<g transform="translate(0 301) rotate(0) scale(1 1)">
+<path d="M142 0H818" fill="none" stroke="#36556c" stroke-width="1.5"/>
+<text x="119" y="8" font-weight="700" font-size="24" fill="#7298ad" font-family="monospace" letter-spacing="0" text-anchor="end">2</text>
+</g>
+<g transform="translate(0 349) rotate(0) scale(1 1)">
+<path d="M142 0H818" fill="none" stroke="#7298ad" stroke-width="3"/>
+<text x="119" y="8" font-weight="700" font-size="24" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="end">0</text>
+</g>
+<g transform="translate(0 397) rotate(0) scale(1 1)">
+<path d="M142 0H818" fill="none" stroke="#36556c" stroke-width="1.5"/>
+<text x="119" y="8" font-weight="700" font-size="24" fill="#7298ad" font-family="monospace" letter-spacing="0" text-anchor="end">−2</text>
+</g>
+<path d="M77 427H821M77 471H821" fill="none" stroke="#36556c" stroke-width="2"/>
+<path d="M188 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="188" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">06</text>
+<path d="M285 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="285" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">07</text>
+<path d="M382 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="382" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">08</text>
+<path d="M479 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="479" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">09</text>
+<path d="M576 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="576" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">10</text>
+<path d="M673 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="673" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">11</text>
+<path d="M770 187V412" fill="none" stroke="#36556c" stroke-width="1.4" opacity="0.88"/>
+<text x="770" y="459" font-weight="700" font-size="26" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="middle">12</text>
+<text x="83" y="457" font-weight="700" font-size="20" fill="#7298ad" font-family="monospace" letter-spacing="1" text-anchor="start">HR</text>
+<text x="83" y="509" font-weight="700" font-size="24" fill="#7298ad" font-family="sans-serif" letter-spacing="1" text-anchor="start">°C</text>
+</g>
+<g id="study-2" aria-label="Observed values">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M188 397L285 349L382 277M576 205L673 253L770 325" fill="none" stroke="#101e30" stroke-width="15"/>
+<path d="M188 397L285 349L382 277M576 205L673 253L770 325" fill="none" stroke="#81ece1" stroke-width="8"/>
+</g>
+<circle cx="188" cy="397" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="188" cy="397" r="4" fill="#101e30"/>
+<text x="188" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">−2</text>
+<circle cx="285" cy="349" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="285" cy="349" r="4" fill="#101e30"/>
+<text x="285" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">0</text>
+<circle cx="382" cy="277" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="382" cy="277" r="4" fill="#101e30"/>
+<text x="382" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">3</text>
+<circle cx="576" cy="205" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="576" cy="205" r="4" fill="#101e30"/>
+<text x="576" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">6</text>
+<circle cx="673" cy="253" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="673" cy="253" r="4" fill="#101e30"/>
+<text x="673" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">4</text>
+<circle cx="770" cy="325" r="12" fill="#81ece1" stroke="#101e30" stroke-width="4"/>
+<circle cx="770" cy="325" r="4" fill="#101e30"/>
+<text x="770" y="510" font-weight="700" font-size="33" fill="#81ece1" font-family="monospace" letter-spacing="0" text-anchor="middle">1</text>
+<circle cx="285" cy="349" r="21" fill="none" stroke="#e2f1ec" stroke-width="2"/>
+<text x="256" y="328" font-weight="700" font-size="28" fill="#e2f1ec" font-family="monospace" letter-spacing="0" text-anchor="end">0°</text>
+</g>
+<g id="study-3" aria-label="Missing reading">
+<rect x="444" y="190" width="70" height="220" rx="0" fill="url(#hatching)"/>
+<path d="M444 191V410M514 191V410" fill="none" stroke="#ffb348" stroke-width="2"/>
+<rect x="423" y="243" width="112" height="85" rx="6" fill="#101e30" stroke="#ffb348" stroke-width="3"/>
+<text x="479" y="276" font-weight="700" font-size="26" fill="#ffb348" font-family="sans-serif" letter-spacing="1" text-anchor="middle">NO</text>
+<text x="479" y="310" font-weight="700" font-size="25" fill="#ffb348" font-family="sans-serif" letter-spacing="1" text-anchor="middle">DATA</text>
+<text x="479" y="506" font-weight="700" font-size="24" fill="#ffb348" font-family="monospace" letter-spacing="0" text-anchor="middle">N/A</text>
+</g>
+</svg>

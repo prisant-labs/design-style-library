@@ -1,0 +1,119 @@
+#stage{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#stage svg{display:block;max-width:100%;height:auto}
+#stage :is(h2,h3){line-height:1.08}
+#stage button{touch-action:manipulation}
+#stage :where(div,figure,article,aside,section,span,ul,dl){min-width:0}
+#stage .vocal{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#stage .micro{font:600 .8rem/1.28 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+#stage :focus-visible{outline:3px solid #1845d8;outline-offset:3px;box-shadow:0 0 0 6px white;z-index:3}
+#stage button[role=radio]{position:relative;text-align:left}
+#stage .selectedMark{display:none}
+#stage button[aria-checked=true] .selectedMark{display:inline}
+#stage button[role=radio] .mark{width:1.35em;height:1.35em;min-width:1.35em;border:1.7px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:1.04rem;font-weight:800}
+@media(forced-colors:active){
+ #stage button{border:1px solid ButtonText}
+ #stage button[aria-checked=true]{border:3px double Highlight}
+ #stage :focus-visible{outline:3px solid Highlight;box-shadow:none}
+ #stage svg{forced-color-adjust:none}
+}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ #stage{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage button{cursor:default}
+ .credit{border-top:1pt solid #666;padding-top:3mm}
+}
+#stage{--charcoal:#212626;--accent:#84341c;--brass:#b1a18f;color:var(--charcoal)}
+.workshop{background:#fcfbf7;padding:clamp(12px,2.6cqi,29px);border:1px solid var(--brass)}
+.bindHead,.proof figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:7px 16px}
+.bindHead{border-top:6px solid var(--charcoal);padding:clamp(14px,2.1cqi,23px) 0}
+#stage .bindHead h2{font-size:clamp(1.9rem,4.7cqi,3.5rem);font-weight:730;letter-spacing:-.06em}
+.bindHead .micro,.direction,.binderNotes .micro{color:var(--accent)}
+.workbench{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:'book list' 'book thread';gap:24px clamp(19px,3cqi,34px)}
+.clothList{grid-area:list}
+#stage .workbench h3{font-size:1.1rem;letter-spacing:-.03em;margin-bottom:13px}
+.bunch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bunch button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #8d887e;border-radius:4px;padding:5px 4px 9px;gap:5px;background:#fffefa}
+.bunch button[aria-checked=true]{background:#f2e8d2;box-shadow:inset 0 0 0 2px currentColor;border-color:currentColor}
+.bunch button:hover{border-color:#222;background:#eee9df}
+.sample{width:100%}
+.sample svg{margin:auto;max-height:100px}
+.swatchNumber{font:700 1rem/1.2 ui-monospace,Consolas,monospace}
+.swatchName{font-size:.9rem;font-weight:600}
+#stage .bunch .mark{height:1.3em;width:1.3em;min-width:1.3em;font-size:.94rem}
+.proof{grid-area:book;align-self:start;position:relative}
+.proof figcaption{color:#222;padding:13px 0;border-bottom:1px solid var(--brass);gap:6px 14px}
+#clothTitle{font:700 1.24rem/1.1 ui-monospace,Consolas,monospace}
+#stage .direction{display:inline-flex;align-items:center;gap:5px;letter-spacing:.05em}
+.direction span{font-size:1.42rem}
+#notebook{overflow:hidden;background:#ddd4c4;border-radius:2px}
+#notebook>svg{margin:auto;max-height:655px}
+.closeup{grid-area:thread;align-self:start;border-top:1px solid var(--brass);padding-top:19px}
+.closeup figure{display:grid;gap:13px}
+#loupe svg{margin:auto;max-height:216px}
+#edgeState{font-size:1rem}
+.closeup p{font-size:1rem;line-height:1.42;max-width:48ch}
+.closeup .caption{margin-top:9px}
+.binderNotes{display:none}
+[data-mode=d] #notebook,[data-mode=p] #notebook{background:#ebe6db;padding:clamp(9px,1.8cqi,20px)}
+[data-mode=p] #stage{max-width:830px}
+[data-mode=p] .binderNotes{display:block;margin-top:21px;border-top:1px solid;padding-top:14px}
+[data-mode=p] .binderNotes div{height:58px;background:repeating-linear-gradient(to top,#b9b7b0 0 1px,transparent 1px 29px)}
+[data-mode=p] .bindHead{border-top:0}
+@container(min-width:868px){
+ [data-mode=d] .workbench{grid-template-columns:19% 44% 31%;grid-template-areas:'list book thread';grid-template-rows:auto;gap:3%}
+ [data-mode=d] .bunch{grid-template-columns:1fr}
+ [data-mode=d] .bunch button{display:grid;grid-template-columns:46px auto 1fr auto;gap:8px;padding:6px}
+ [data-mode=d] .sample svg{max-height:72px}
+ [data-mode=d] .closeup{border-top:none;padding-top:0}
+ [data-mode=d] .closeup .caption{border-top:1px solid var(--brass);padding-top:17px;margin-top:17px}
+}
+@container(max-width:867px){
+ .workbench{grid-template-columns:1.18fr 1fr;gap:17px}
+ .bunch button{gap:4px}
+ .closeup p{font-size:.95rem}
+ .closeup figure{gap:10px}
+ #stage .workbench h3{font-size:1rem}
+}
+@container(max-width:750px){
+ .workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:'list' 'book' 'thread'}
+ .proof{width:min(100%,460px);justify-self:center}
+ .closeup{border-top:0;padding-top:0}
+ .closeup .caption{margin-top:8px}
+ #notebook>svg{max-height:none}
+ .sample svg{max-height:72px}
+ #stage .workbench h3{margin-bottom:10px}
+ [data-mode=m] .bindHead .micro{display:none}
+ [data-mode=m] .clothList h3{display:none}
+ [data-mode=m] .sample svg{max-height:44px}
+}
+@container(max-width:430px){
+ .swatchName{font-size:.8rem}
+ .bunch{gap:5px}
+ .bunch button{padding:5px 3px 7px;gap:4px}
+ .proof figcaption{padding-block:10px;gap:4px 6px}
+ #clothTitle{font-size:1rem}
+ #stage .direction{font-size:.72rem}
+}
+@container(max-width:18rem){.swatchName{display:none}}
+@media print{
+ #stage .workshop{background:#fff;border:0;padding:0}
+ #stage .workbench{grid-template-columns:58% 38%;grid-template-areas:'book thread' 'list list';grid-template-rows:auto auto;gap:4mm 4%}
+ .clothList{display:block}
+ #swatchTitle{display:none}
+ .bunch button{display:grid;grid-template-columns:9mm auto auto;gap:0 4px;border:1px solid #908879;padding:1.4mm 1mm;border-radius:2px}
+ #stage .bunch button:focus-visible{outline:none;box-shadow:none}
+ #stage .bunch button[aria-checked=true]{box-shadow:none;outline:1pt solid currentColor;outline-offset:-1pt}
+ .bunch button .sample{grid-row:1/3}
+ .bunch button .swatchName{grid-column:2/4;display:block;font-size:10pt}
+ .bunch button .swatchNumber{font-size:10.5pt}
+ .bunch button .mark{grid-column:3;grid-row:1}
+ .bunch .sample svg{max-height:14mm}
+ #stage #notebook{padding:0;background:none}
+ #stage .proof{width:100%}
+ .closeup{padding:0;border:0}
+ #stage .closeup p,#edgeState{font-size:11pt}
+ .bindHead{padding:0 0 6mm}
+ #stage .direction,#stage .bindHead .micro,#stage .binderNotes .micro{font-size:9.5pt}
+ #stage .binderNotes{margin-top:4mm;padding-top:3mm}
+ #stage .binderNotes div{height:18mm;background:repeating-linear-gradient(to top,#b9b7b0 0 1px,transparent 1px 9mm)}
+}

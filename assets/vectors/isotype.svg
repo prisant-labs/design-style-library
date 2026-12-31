@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+<title>Night crossings</title>
+<desc>A fictional ferry chart uses identical red ships. Two in April, five in May and eight in June represent round trips after sunset.</desc>
+<metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+<rect width="900" height="600" fill="#f5edd5"/>
+<path d="M0 0H900V104H0Z" fill="#122d40"/>
+<text x="302" y="71" text-anchor="middle" font-family="sans-serif" font-size="62" font-weight="800" letter-spacing="-2" fill="#f5edd5" >Night crossings</text>
+<text x="756" y="63" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" letter-spacing="2" fill="#f5edd5" >FERRY  /  03</text>
+<g id="study-1" aria-label="Grid and labels">
+<path d="M48 213H852M48 315H852M48 417H852M48 519H852M193 213V519M777 213V519" stroke="#122d40" stroke-width="2" fill="none"/>
+<text x="119" y="276" text-anchor="middle" font-family="sans-serif" font-size="31" font-weight="700" letter-spacing="3" fill="#122d40" >APR</text>
+<text x="119" y="378" text-anchor="middle" font-family="sans-serif" font-size="31" font-weight="700" letter-spacing="3" fill="#122d40" >MAY</text>
+<text x="119" y="480" text-anchor="middle" font-family="sans-serif" font-size="31" font-weight="700" letter-spacing="3" fill="#122d40" >JUN</text>
+<text x="119" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#387b8f" >MONTH</text>
+<text x="314" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#387b8f" >AFTER SUNSET</text>
+<text x="815" y="191" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#387b8f" >TRIPS</text>
+</g>
+
+<g id="study-2" aria-label="Unit symbols">
+<g transform="translate(205 238) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(276 238) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(205 340) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(276 340) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(347 340) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(418 340) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(489 340) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(205 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(276 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(347 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(418 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(489 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(560 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(631 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<g transform="translate(702 442) scale(0.86)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+</g>
+
+<g id="study-3" aria-label="Key and totals">
+<g transform="translate(540 130) scale(0.68)">
+<path d="M1 34H74L60 51H13L1 42ZM9 17H59V31H9ZM19 4H30V15H19ZM42 0H47V15H42ZM47 0L66 5L47 9Z" fill="#d53721"/>
+<path d="M15 24H22M26 24H33M37 24H44M48 24H55" stroke="#f5edd5" stroke-width="5"/></g>
+<text x="719" y="158" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="1" fill="#122d40" >=   1 ROUND TRIP</text>
+<text x="815" y="277" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="700" letter-spacing="0" fill="#122d40" >2</text>
+<text x="815" y="379" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="700" letter-spacing="0" fill="#122d40" >5</text>
+<text x="815" y="481" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="700" letter-spacing="0" fill="#122d40" >8</text>
+</g>
+
+<text x="213" y="565" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" letter-spacing="0" fill="#387b8f" >Fictional timetable  /  Bay Line</text>
+</svg>

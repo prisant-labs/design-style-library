@@ -1,0 +1,189 @@
+/* A reversible lens over a real recipe. The proof and exports keep their
+   own palette, project and order. All variants live under .cutDesk. */
+.cutDesk.without-news .proof{--display:DM!important;--reading:DM!important}
+.cutDesk.without-news :is(.proofTitle,.proofDeck){border:0;text-align:left;letter-spacing:-.035em;padding:0}
+.cutDesk.without-news .proofTitle{font-weight:600;font-size:2.1em}
+.cutDesk.without-news .proofDeck{letter-spacing:normal}
+.cutDesk.without-synth .s-walnut{background-image:none;outline:none;border-inline-color:var(--paper);box-shadow:none}
+.cutDesk.without-synth .s-walnut .pHead{border-color:var(--rule)}
+.cutDesk.without-synth .s-walnut .art{border:0;box-shadow:none}
+.cutDesk.without-synth .analog{display:none}
+.cutDesk.without-map :is(.routeStrip,.onward,.num,.entry .paper-ref){display:none!important}
+.cutDesk.without-map .entry:after,.cutDesk.without-map .entry:before,.cutDesk.without-map .visual:after{display:none}
+.cutDesk.without-map .proof .rows .entry{border-top:1px solid var(--rule);padding:.6em}
+.cutDesk.without-map .caption{border:0}
+.cutDesk.without-map .rName{text-decoration:none}
+
+.cutDesk,.cutSheets,.cutInvite{--paper-a:#ffc147;--paper-b:#8fd2c4;--paper-c:#ff906b}
+:is(.cutLayer,.cutNote,.cutCard,.cutPin)[data-key=news]{--tab:var(--paper-a)}
+:is(.cutLayer,.cutNote,.cutCard,.cutPin)[data-key=map]{--tab:var(--paper-b)}
+:is(.cutLayer,.cutNote,.cutCard,.cutPin)[data-key=synth]{--tab:var(--paper-c)}
+.cutDesk>.title h1{font-size:clamp(30px,3.4vw,59px)}
+.cutDesk>p{font-size:14px;color:#55534d;margin-bottom:24px}
+.cutDesk .recipeBench{grid-template-columns:minmax(350px,35%) minmax(0,1fr);gap:clamp(28px,3.4vw,62px)}
+.cutBench{min-width:0;position:sticky;top:10px}
+.cutFrame{position:relative}
+.cutDesk .recipeDemo .stage{background-color:#eae8df;background-image:radial-gradient(#45371429 .8px,transparent .95px);background-size:13px 13px;background-position:center top;min-height:450px;padding:clamp(32px,3.6vw,75px)}
+.cutDesk .recipeDemo .m-m{max-width:355px}
+.cutDesk .recipeDemo .between{gap:8px}
+.cutTools{display:flex;align-items:center;gap:15px;justify-content:space-between;min-height:46px;margin-bottom:15px}
+.cutTools strong{font-size:22px;letter-spacing:-.04em}
+.cutTools strong{margin-right:auto}
+.cutTools .outline{font-size:13px;min-height:37px;padding:0 12px}
+.cutTools .text{font-size:13px;min-height:35px;text-decoration:underline;text-underline-offset:4px}
+.cutControls{display:grid;gap:9px}
+.cutLayer{display:flex;min-width:0;align-items:center;border-radius:12px;border:1px solid var(--line);padding:5px 8px 5px 5px;background:#fff;gap:6px;position:relative}
+.cutLayer.reading{border-color:var(--ink)}
+.cutLayer:has(.cutToggle:focus-visible){outline:3px solid #285fe6;outline-offset:1px}
+.cutLayer .cutToggle{display:flex;flex:1;text-align:left;gap:13px;justify-content:flex-start;min-height:74px;border-radius:8px}
+.cutSwatch{flex:none;width:30%;max-width:154px;height:74px;overflow:hidden;border-radius:8px;background:#eeeae1;display:grid;place-items:center}
+.cutSwatch svg{display:block;height:100%;width:100%;object-fit:cover}
+.cutLayer .cutPlate{transform:scale(1.05)}
+.cutLayer .cutToggle:hover strong{text-decoration:underline;text-underline-offset:3px}
+.cutLabel{display:block;flex:1;min-width:0}
+.cutLabel strong{display:block;letter-spacing:-.035em;font-size:clamp(17px,1.3vw,23px);line-height:1.1}
+.cutLabel small,.cutExplain small,.cutCard small,.cutInvite small{display:flex;align-items:center;gap:7px;letter-spacing:.055em;text-transform:uppercase;font:normal 11px DMMono,monospace;color:#484842;margin-bottom:5px}
+.cutMark{display:inline-grid;place-items:center;width:21px;height:21px;font:600 12px DMMono,monospace;border-radius:50%;background:var(--tab);color:#191916;flex:none}
+.cutSwitch{width:31px;height:19px;border-radius:22px;display:flex;background:var(--ink);align-items:center;justify-content:flex-end;flex:none;padding:3px}
+.cutSwitch span{width:13px;height:13px;background:var(--tab);border-radius:50%}
+.cutToggle[aria-pressed=false] .cutSwitch{background:#dedbd3;justify-content:flex-start}
+.cutToggle[aria-pressed=false] .cutSwitch span{background:#716e68}
+.cutToggle[aria-pressed=false] .cutPlate{filter:grayscale(100%);opacity:.42}
+.cutOnly{align-self:stretch;flex:none;width:46px;font-size:13px;border-left:1px solid var(--line);border-radius:0 5px 5px 0}
+.cutOnly:hover,.cutLayer.solo .cutOnly{background:var(--soft)}
+.cutConstant{font-size:12px;color:#5c5952;margin:9px 0 16px}
+.cutPalette{overflow-wrap:anywhere;font-size:13px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.cutNote{border-top:1px solid var(--ink);padding:15px 0 8px}
+.cutNote h2{font-size:23px;letter-spacing:-.04em;margin-top:10px}
+.cutExplain p,.cutReading p{font-size:14px;line-height:1.42;margin:7px 0}
+.cutReading{border-left:3px solid var(--tab);padding-left:14px;margin:15px 0}
+.cutReading p{color:#57554d}
+.cutReading a,.cutCard a{display:inline;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.cutReading .ic,.cutCard .ic{width:13px;height:13px;vertical-align:middle}
+.cutDo{display:flex;gap:4px 20px;justify-content:space-between;flex-wrap:wrap}
+.cutDo button{min-height:37px;font-weight:600}
+.cutPin{display:flex;align-items:center;gap:4px;font:normal 12px DMMono,monospace;position:absolute;left:5px;transform:translateY(-50%);min-height:36px;z-index:2;color:#363129}
+.cutPin:hover .cutMark,.cutPin:focus-visible .cutMark{outline:2px solid var(--ink);outline-offset:1px}
+.cutPin:hover b{text-decoration:underline}
+.cutPin:active:not(.entry){transform:translateY(-50%)}
+.cutPin[hidden],.cutPin:not(.withLabel) b{display:none}
+.cutPin b{font-weight:400;flex:none}
+.cutPin .cutMark{width:25px;height:25px;border:1px solid var(--ink);font-size:13px}
+.cutPin:after{content:"";flex:1;min-width:0;border-top:1px solid #3f362fa6}
+.cutPin.fromRight{left:auto;right:5px;flex-direction:row-reverse}
+.cutInvite{width:100%;justify-content:flex-start;border-radius:12px;gap:15px;padding:9px 15px 9px 9px;margin:0 0 14px;background:var(--soft);text-align:left;font-size:16px;letter-spacing:-.03em}
+.cutInvite .cutPlate{width:95px;flex:none;border-radius:6px}
+.cutInvite .ic{margin-left:auto;flex:none}
+.cutInvite:hover{box-shadow:inset 0 0 0 1px}
+.cutInvite small{margin-bottom:4px}
+
+.cutSheets{width:min(880px,95vw)}
+.cutPrint>p{margin-bottom:18px}
+.cutCard{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:25px;border-top:1px dashed #928d82;padding:24px 0}
+.cutCard svg.cutPlate{display:block;width:100%;height:auto}
+.cutCard strong{font-size:21px;letter-spacing:-.035em}
+.cutCard small{margin:.85em 0 .4em}
+.cutCard h3{font-size:22px;letter-spacing:-.04em}
+.cutCard p{margin:.6em 0}
+.cutTask{padding:.1em 0 .1em .88em;border-left:3px solid var(--tab)}
+
+@media(max-width:1170px){
+ .cutDesk .recipeBench{grid-template-columns:minmax(324px,36%) minmax(0,1fr);gap:22px}
+ .cutLayer .cutToggle{gap:9px}
+ .cutSwatch{height:65px;width:28%}
+ .cutLayer .cutToggle{min-height:65px}
+ .cutDesk .recipeDemo .seg{flex:1}
+ .cutDesk .recipeDemo .seg button{flex:1;white-space:nowrap;font-size:12px;gap:3px;flex-direction:column;padding:6px}
+ .cutDesk .recipeDemo .between,.cutTools{min-height:61px}
+}
+@media(max-width:900px){
+ .cutDesk .recipeBench{display:flex;flex-direction:column;gap:12px}
+ .cutDesk .recipeDemo .seg{min-width:0;margin:0}
+ .cutBench{display:contents}
+ .cutTools,.cutControls,.cutNote,.cutDesk .recipeDemo{width:100%}
+ .cutTools{min-height:30px;margin:0}
+ .cutTools strong{font-size:18px}
+ .cutDesk .recipeDemo{order:2}
+ .cutControls{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:var(--paper);padding-block:5px}
+ @media(min-height:560px){
+  .cutControls{position:sticky;top:0;z-index:5}
+  .cutDesk :is(button,a){scroll-margin-top:165px}
+ }
+ .cutLayer{display:block;padding:0 5px 4px;min-width:0}
+ .cutLayer .cutToggle{position:relative;display:flex;align-items:center;gap:7px;width:100%;padding:6px 0}
+ .cutSwatch{height:58px;width:30%}
+ .cutLabel strong{font-size:16px}
+ .cutLabel small{font-size:10px;gap:5px;letter-spacing:0}
+ .cutLayer .cutOnly{width:100%;min-height:32px;border:0;border-top:1px solid var(--line);border-radius:5px}
+ .cutNote{display:contents}
+ .cutNote .cutExplain{width:100%;margin-bottom:0}
+ .cutNote .cutExplain h2{font-size:18px;margin:0}
+ .cutNote .cutExplain small{font-size:11px}
+ .cutNote .cutExplain p{margin:4px 0 0}
+ .cutReading,.cutDo,.cutConstant{order:3;width:100%;margin:0}
+ .cutReading{margin:4px 0}
+ .cutDesk .recipeDemo .between{min-height:0;margin:0 0 10px}
+ .cutDesk .recipeDemo .between>.ib{display:none}
+ .cutDesk .recipeDemo .stage{padding:36px}
+ .cutTools .outline{min-height:34px}
+ .cutDesk .recipeDemo .seg.media{margin:0;min-width:0}
+}
+@media(max-width:720px){
+ .cutDesk>p{margin:0;font-size:13px}
+ .cutLabel strong{font-size:15px}
+ .cutDesk .title .line{gap:5px}
+ .cutDesk .title button{padding:0 8px;font-size:13px;min-height:36px}
+ .cutLayer .cutToggle{display:block;min-height:0;padding:30px 0 5px}
+ .cutLabel small{margin:0;position:absolute;top:5px;left:1px;font-size:0}
+ .cutLabel .cutMark{border:1px solid var(--ink)}
+ .cutLabel strong{font-size:13px;letter-spacing:-.025em;padding:4px 2px 0}
+ .cutSwatch{width:100%;max-width:none;height:44px;border-radius:5px;background:none}
+ .cutLayer .cutSwatch .cutPlate{max-height:44px;transform:none}
+ .cutDesk .recipeBench{gap:8px}
+ .cutDesk .cutExplain p{margin:0}
+ .cutDesk .cutExplain h2{display:none}
+ .cutLabel strong{min-height:34px;display:grid;place-items:center;text-align:center}
+ .cutSwitch{position:absolute;right:2px;top:7px;border:1px solid #fff;height:17px;width:28px}
+ .cutSwitch span{height:11px;width:11px}
+ .cutDesk .recipeDemo .stage{padding:20px 28px}
+ .cutPin .cutMark{width:21px;height:21px;font-size:11px}
+ .cutPin{left:3px}
+ .cutPin.fromRight{right:3px}
+ .cutPin{gap:2px}
+ .cutCard{grid-template-columns:1fr;gap:15px}
+ .cutCard svg.cutPlate{max-width:265px}
+ .cutPrint .cutCard h3{font-size:19px}
+ .cutSheets .dialogbar .black{min-height:34px;padding:0 10px;font-size:13px}
+ .cutInvite{font-size:14px;gap:9px}
+ .cutInvite .cutPlate{width:68px}
+}
+@media(max-width:550px){
+ .cutTools{gap:8px}
+ .cutTools strong{font-size:16px}
+ .cutTools .outline{font-size:12px;gap:4px;padding:0 8px}
+ .cutDesk .title .line{flex-wrap:nowrap}
+ .cutDesk .title .line button{white-space:nowrap;padding:0 7px}
+ .cutDesk .recipeDemo .seg button{padding:5px 1px;font-size:12px;flex:auto}
+ .cutDesk .recipeDemo .seg{margin:0;min-width:0}
+ .cutDesk .title .line button .ic{display:none}
+ .cutDesk>.title button{font-size:12px}
+ .cutDesk .title{gap:8px;margin-top:14px}
+ .cutDesk .recipeDemo .stage{min-height:0}
+ .cutNote .cutExplain p{font-size:13px}
+ .cutLayer .cutLabel strong{font-size:clamp(12px,3.5vw,14px)}
+ .cutDesk .recipeDemo .seg{display:flex}
+}
+@page recipeCards{size:A4 portrait;margin:12mm}
+@media print{
+ body:has(.cutSheets[open]){overflow:visible;page:recipeCards;background:white}
+ body:has(.cutSheets[open])>:not(dialog),.cutSheets .dialogbar,.cutPrint>p{display:none}
+ .cutSheets[open]{position:static;max-height:none;width:100%;max-width:none;overflow:visible;background:white;border-radius:0;box-shadow:none}
+ .cutSheets::backdrop{background:white}
+ .cutSheets .inside{padding:0}
+ .cutSheet{print-color-adjust:exact}
+ .cutCard{height:90mm;grid-template-columns:36% 1fr;gap:6mm;break-inside:avoid;padding:5mm 0}
+ .cutCard p{font-size:10.5pt}
+ .cutCard h3{font-size:14pt}
+ .cutCard strong{font-size:13pt}
+ .cutCard a{font-size:9pt}
+}

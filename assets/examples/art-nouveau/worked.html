@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>An evening at IRIS · Art Nouveau study · Forma</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--base:#f6f4ee;--ink:#1e211e;--edge:#cccac1;--link:#19443b}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:44px;line-height:1.28;background:none;border:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #034acc;outline-offset:3px;box-shadow:0 0 0 4px white}
+header.shell,footer.shell,.page{max-width:1180px;margin:auto;padding-inline:clamp(14px,4vw,60px)}
+header.shell{display:flex;align-items:center;gap:14px;min-height:76px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--edge)}
+.brand{letter-spacing:-.065em;font-weight:800;font-size:1.6rem}
+.brand svg{vertical-align:-3px;margin-right:7px}
+.kicker{font-size:14px;letter-spacing:-.01em;line-height:1.24}
+.tools{margin-left:auto}
+.print{border:1px solid var(--ink);border-radius:24px;font-size:.9rem;padding:10px 17px;font-weight:600}
+.print:hover{background:white}
+.page{margin-block:clamp(24px,3.5vw,52px)}
+h1{font-size:clamp(30px,4vw,50px);font-weight:650;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.intro{font-size:clamp(16px,1.8vw,20px);max-width:58ch;line-height:1.4;margin-top:12px}
+.modes{display:flex;margin-top:26px;gap:5px;flex-wrap:wrap}
+.modes button{flex:auto;min-width:0;padding:10px 5px;border:1px solid var(--edge);border-radius:6px;font-size:clamp(.83rem,1.6vw,1rem);font-weight:570}
+.modes button:hover{border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.notes{display:flex;align-items:flex-start;gap:20px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+#cue{max-width:60ch}
+.option{display:flex;align-items:center;font-size:15px;min-height:40px;padding:0 3px;gap:9px;font-weight:600;cursor:pointer}
+.option input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+#stage{margin-inline:auto;position:relative;max-width:100%;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+[data-mode=m] #stage{max-width:380px}
+.credit{margin-block:16px;font-size:13px;line-height:1.42;max-width:75ch}
+footer.shell{border-top:1px solid var(--edge);padding-block:20px 42px;font-size:15px;color:#454844}
+footer.shell b{display:block;font-weight:700}
+footer.shell p{max-width:75ch}
+@media(max-width:600px){header.shell{gap:8px}.brand{font-size:22px}.kicker{max-width:8em;font-size:13px}.print{padding:8px 10px}.notes{gap:4px}.modes{gap:4px}.modes button{padding:8px 2px}.page{margin-block:22px}.intro{font-size:16px}}
+@media(max-width:360px){.kicker{max-width:6.8em}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid ButtonText}}
+[hidden]{display:none!important}
+/* On small screens the cue stays beside the choice and the longer brief follows the example. */
+@media screen and (max-width:600px){
+ .page{display:flex;flex-direction:column;margin-block:14px}
+ .page>h1{font-size:1.58rem;line-height:1.1}
+ header.shell{min-height:60px;padding-block:6px}
+ #stage{width:100%}
+ .intro{order:1;margin-top:16px}
+ .credit{order:2}
+ .modes{margin-top:12px}
+ .notes{margin:10px 0;gap:2px}
+ #cue{font-size:.95rem;line-height:1.4}
+ .kicker span{display:none}
+}
+@media screen and (max-width:360px){
+ header.shell{gap:6px}
+ .print{padding-inline:8px}
+ .brand{font-size:20px}
+ .kicker{max-width:7.2em}
+}
+#stage{font-family:"Helvetica Neue",Arial,sans-serif}
+#stage :is(h2,h3,p){overflow-wrap:anywhere}
+#stage button{text-align:left}
+#stage [role=radio]:focus-visible{outline-offset:2px}
+#stage svg{display:block;max-width:100%;height:auto}
+#stage .masters{position:absolute;pointer-events:none;width:0;height:0}
+#stage .visuallyHidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+@media(forced-colors:active){
+ #stage [role=radio][aria-checked=true]{outline:2px solid Highlight}
+ #stage svg{forced-color-adjust:none}
+}
+@page{size:A4 portrait;margin:15mm}
+@media print{
+ #stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #stage button:focus-visible{outline:none;box-shadow:none}
+}
+#stage{--green:#153f36;--pale:#fff3d4;--clay:#98391e;color:var(--green)}
+.atelier{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;grid-template-areas:"lang" "card" "trace"}
+.atelier>*{min-width:0}
+.languages{grid-area:lang;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.languages button{line-height:1.2;display:flex;justify-content:center;align-items:center;gap:.42em;min-height:44px;padding:8px clamp(8px,1.65cqi,17px);border:1px solid var(--green);border-radius:30px;font-size:clamp(14px,1.7cqi,17px)}
+.languages button:before{content:"";width:.54em;height:.54em;border:1px solid;border-radius:50%;flex:none}
+.languages [aria-checked=true]{background:var(--green);color:var(--pale)}
+.languages [aria-checked=true]:before{background:currentColor}
+.languages button:hover{text-decoration:underline;text-underline-offset:.2em}
+.invite{grid-area:card;container:letter / inline-size}
+.paper{display:grid;grid-template-columns:18% minmax(0,1fr) 18%;position:relative;background:var(--pale);border:2px solid;padding:clamp(6px,1cqi,11px);box-shadow:inset 0 0 0 4px var(--pale),inset 0 0 0 5px var(--green)}
+.rail{position:relative;min-width:0}
+#stage .stem{position:absolute;left:0;top:0;width:100%;height:100%}
+.blossom{position:absolute;top:0;left:0;width:100%;transform:rotate(-18deg)}
+.right{transform:scaleX(-1)}
+.copy{min-width:0;text-align:center;padding:clamp(14px,3cqi,29px) 4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.35cqi,25px)}
+.copy>*{width:100%}
+#stage .ornament{width:58%;max-width:242px}
+.lower{transform:rotate(180deg)}
+.invitation{font:400 1rem/1 Georgia,"Times New Roman",serif;--factor:1}
+[data-test=yes] .invitation{--factor:2}
+.lines{display:grid;gap:.19em;font-size:calc(var(--factor)*clamp(15px,4cqi,30px));line-height:1.09}
+.lines>[lang]{text-wrap:balance}
+.iris{display:block;font-size:calc(var(--factor)*min(11.6cqi,96px));line-height:.9;margin-top:.19em;letter-spacing:.035em}
+.hall{font:600 clamp(22px,5.7cqi,47px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.03em;color:var(--clay)}
+.hours{display:grid;gap:3px;font-size:clamp(15px,3.45cqi,23px);line-height:1.26;letter-spacing:.025em;font-weight:600}
+.trace{grid-area:trace;display:flex;align-items:center;justify-content:center;gap:20px;font-size:1rem;line-height:1.42}
+.trace svg{width:125px;flex:none;border:1px solid}
+.trace figcaption{max-width:39ch}
+.trace b{display:block;font:600 1.15rem/1.25 Georgia,serif;margin-bottom:4px}
+[data-mode=w] .invite{width:min(100%,945px);justify-self:center}
+[data-mode=w] .paper{min-height:52cqi}
+[data-mode=m] .paper{min-height:133cqi}
+[data-mode=m] .copy{gap:20px}
+[data-mode=m] .trace figcaption{max-width:none}
+[data-mode=d] .atelier{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"card lang" "card trace";align-items:center;gap:22px 4cqi}
+[data-mode=d] .invite{align-self:start}
+[data-mode=d] .paper{min-height:88cqi}
+[data-mode=d] .trace{display:grid;align-self:start;gap:12px}
+[data-mode=d] .trace svg{width:100%}
+[data-mode=d] .languages{align-self:end}
+[data-mode=p] .atelier{max-width:680px;margin:auto;grid-template-areas:"card" "trace" "lang"}
+[data-mode=p] .paper{min-height:94cqi}
+[data-mode=p] .trace{justify-content:start;border-top:1px dashed;padding-top:17px}
+@container (max-width:710px){
+ [data-mode=d] .atelier{grid-template-columns:minmax(0,1fr);grid-template-areas:"lang" "card" "trace"}
+ [data-mode=d] .trace svg{max-width:260px;justify-self:center}
+ [data-mode=d] .trace figcaption{max-width:none}
+}
+@container (max-width:470px){
+ .languages{gap:5px}
+ .languages button{font-size:14px;flex:auto;padding:7px}
+ .trace{flex-direction:column;align-items:start;gap:9px}
+ .trace svg{width:110px}
+}
+@media print{
+ [data-mode=p] .atelier{gap:6mm;max-width:none;grid-template-areas:"card" "trace"}
+ #stage .languages{display:none}
+ [data-mode=p] .paper{min-height:152mm}
+ .copy{gap:4mm;padding-block:5mm}
+ #stage .ornament{width:39mm}
+ .lines{font-size:calc(var(--factor)*16pt)}
+ .iris{font-size:calc(var(--factor)*57pt)}
+ .hall{font-size:24pt}
+ .hours{font-size:14pt}
+ [data-mode=p] .trace{padding-top:4mm;flex-direction:row}
+ .trace svg{width:40mm}
+ .trace figcaption{font-size:11pt;max-width:45ch}
+ .trace b{font-size:13pt}
+}
+@media print{
+ .shell,.page>h1,.intro,.modes,.notes,.noPrint{display:none!important}
+ html,body,.page{margin:0;padding:0;width:auto;max-width:none;background:white;color:black}
+ body{font-size:10pt}
+ #stage{max-width:none!important}
+ .credit{font-size:9pt;margin-top:4mm;max-width:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-mode="w">
+<header class="shell"><span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zm12 0h10L13 11zM1 13h10L1 23z" fill="currentColor"/><circle cx="18" cy="18" r="5" fill="#ae431d"/></svg>Forma</span><span class="kicker">Art Nouveau<span><br>Worked example</span></span><div class="tools"><button type="button" class="print" id="print">Print / PDF</button></div></header>
+<main class="page">
+<h1>Can the stems frame a longer title?</h1>
+<p class="intro">Choose which language comes first. Then lengthen both invitations and double the title size. Follow the R from its rounded top to the tip of its leg.</p>
+<nav class="modes" aria-label="See this example in four formats">
+<button type="button" data-view="w" aria-pressed="true">Website</button><button type="button" data-view="m" aria-pressed="false">Phone</button><button type="button" data-view="d" aria-pressed="false">Desktop</button><button type="button" data-view="p" aria-pressed="false">Print</button>
+</nav>
+<div class="notes"><p id="cue" role="status"></p><label class="option"><input id="challenge" type="checkbox">Longer titles at 200%</label></div>
+<section id="stage" aria-label="An evening at IRIS"><svg class="masters" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <g id="leafPanel" stroke="#153f36" stroke-linejoin="round">
+   <path d="M76 0C29 30 8 95 8 154V453C8 566 33 614 98 636" stroke-width="3.6" fill="none"/>
+   <path d="M26,50C54,88 86,143 55,227 26,305 19,397 73,468 42,458 15,437 10,351 6,290 34,203 26,50Z" fill="#315f51" stroke-width="3"/>
+   <path d="M26 81C56 179 29 256 25 320S29 414 55 451" stroke="#f5ce92" stroke-width="2.4" fill="none"/>
+   <path d="M77,320Q102,224 82,160C71,125 40,79 4,55 34,90 42,169 76,209Q85,227 77,320Z" fill="#81a080" stroke-width="3"/>
+   <path d="M69 180Q59 140 40 109" fill="none" stroke="#faf0cf" stroke-width="2"/>
+   <path d="M90 612C78 544 76 510 40 500Q16 496 6 447 3 565 90 612Z" fill="#437763" stroke-width="3"/>
+   <path d="M24 511Q36 541 61 559" fill="none" stroke="#f5ce92" stroke-width="2.4"/>
+   <path d="M54 62Q104 115 74 216C43 318 9 404 74 508Q92 537 93 615" fill="none" stroke-width="12"/>
+   <path d="M54 62Q104 115 74 216C43 318 9 404 74 508Q92 537 93 615" fill="none" stroke="#f4c586" stroke-width="2.5"/>
+   <path d="M52 370Q109 328 93 258C58 285 48 341 52 370Z" fill="#829d73" stroke-width="3"/>
+   <path d="M57 356L81 300" fill="none" stroke="#fbebc9" stroke-width="2.5"/>
+   <path d="M86 617Q23 595 15 550Q10 626 100 639" fill="#153f36"/>
+   <path d="M94 545Q72 508 87 454T91 400" fill="none" stroke-width="2"/>
+   <circle cx="91" cy="399" r="5" fill="#b84225" stroke-width="2"/>
+  </g>
+  <g id="petal" stroke-linejoin="round">
+   <path d="M-5 5C-47-18-33-46-8-56L0-65 9-55Q55-37 5 5Z" fill="#bc4022" stroke="#153f36" stroke-width="3"/>
+   <path d="M-4 1Q-7-22-20-34L-5-30 2-46 8-30 21-34Q12-26 3 1Z" fill="#faad58"/>
+   <path d="M0-3L1-41" fill="none" stroke="#fff4cc" stroke-width="2.4"/>
+  </g>
+  <g id="bloom" transform="translate(84 84)">
+   <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+   <circle r="16" fill="#f5c461" stroke="#153f36" stroke-width="3"/>
+   <circle r="10" fill="none" stroke="#153f36" stroke-width="5" stroke-dasharray="4 3.85"/>
+   <circle r="4" fill="#b53319"/>
+  </g>
+  <g id="seed">
+   <path d="M0,21Q60,27 77,10C93,-4 105,7 120,15 135,7 147,-4 163,10Q180,27 240,21Q187,35 157,20C142,12 134,15 120,23 106,15 98,12 83,20Q53,35 0,21Z" fill="#356a57" stroke="#153f36" stroke-width="2"/>
+   <path d="M120 6L134 17 120 32 106 17Z" fill="#bc4022" stroke="#153f36" stroke-width="2"/>
+  </g>
+ </defs>
+</svg>
+<div class="atelier">
+ <div class="languages" role="radiogroup" aria-label="Language order">
+  <button type="button" role="radio" data-pick="0" aria-checked="true">English first</button>
+  <button type="button" role="radio" data-pick="1" lang="fr">Français d’abord</button>
+ </div>
+ <div class="invite">
+  <div class="paper">
+   <div class="rail left" aria-hidden="true"><svg viewBox="0 0 100 640" class="stem" preserveAspectRatio="none"><use href="#leafPanel"/></svg><svg class="blossom" viewBox="0 0 168 168"><use href="#bloom"/></svg></div>
+   <div class="copy">
+    <svg class="ornament" viewBox="0 0 240 36" aria-hidden="true"><use href="#seed"/></svg>
+    <h2 class="invitation">
+     <span class="lines"><span lang="en"></span><span lang="fr"></span></span>
+     <span class="iris" aria-hidden="true">IRIS</span>
+    </h2>
+    <p class="hall">Garden Hall</p>
+    <p class="hours"><span lang="en">18 May · 7 pm</span><span lang="fr">18 mai · 19 h</span></p>
+    <svg class="ornament lower" viewBox="0 0 240 36" aria-hidden="true"><use href="#seed"/></svg>
+   </div>
+   <div class="rail right" aria-hidden="true"><svg viewBox="0 0 100 640" class="stem" preserveAspectRatio="none"><use href="#leafPanel"/></svg><svg class="blossom" viewBox="0 0 168 168"><use href="#bloom"/></svg></div>
+  </div>
+ </div>
+ <figure class="trace">
+  <svg viewBox="0 0 260 160" role="img" aria-label="Detail study. A green stem bends around the round opening in an R, leaving cream paper between the two shapes.">
+   <rect width="260" height="160" fill="#fff3d4"/>
+   <path fill="#153f36" fill-rule="evenodd" d="M30,22H91C156,22 150,76 102,78 151,84 123,144 157,133L159,137C102,154 120,83 93,81H72V133H91V139H30V133H46V28H30ZM72,28V75H86C121,75 119,28 87,28Z"/>
+   <path fill="none" stroke="#153f36" stroke-width="12" d="M164-8Q206 31 175 80T217 165"/>
+   <path fill="none" stroke="#f4c586" stroke-width="2" d="M164-8Q206 31 175 80T217 165"/>
+   <path d="M146 48H173M146 43V53M173 43V53" fill="none" stroke-width="2" stroke="#a9311b"/>
+   <path d="M184 125Q182 63 246 46Q222 56 221 87T184 125Z" fill="#42785e" stroke="#153f36" stroke-width="3"/>
+   <path d="M189 113Q201 75 227 63" stroke="#fff3d4" fill="none" stroke-width="2"/>
+  </svg>
+  <figcaption><b>Leave a gap</b>Follow the right edge of the R. The little red line marks open paper between two curves.</figcaption>
+ </figure>
+ <p class="visuallyHidden" role="status" id="orderStatus"></p>
+</div></section>
+<p class="credit">Art Nouveau · An evening at IRIS · Forma contributors · Original fictional design · MIT where rights exist. The second language and extended titles are additions to the invitation.</p>
+</main>
+<footer class="shell"><b>Try it on your own</b><p>Frame the longest name on a bilingual menu. Keep both languages at the same size. Extend the frame vertically and check the gap around each new line.</p></footer>
+<script>
+'use strict'
+const stage=document.querySelector('#stage'),challenge=document.querySelector('#challenge')
+const buttons=[...document.querySelectorAll('[data-view]')]
+const guidance={"w":"Look for a strip of pale paper between the letters and each stem. The stem can echo the curve of the R while keeping its own edge.","m":"Read both languages at the same size. Extra lines should make the invitation taller while the stems stay outside the words.","d":"Compare the R in the invitation with the curve study. Follow the clear space between the green lines.","p":"Check the title, Garden Hall and both times on paper. The colored stems should stay out of the reading area."}
+let mode='w'
+const part=selector=>stage.querySelector(selector)
+const picks=[...stage.querySelectorAll('[role="radio"]')]
+let chosen=Number(stage.querySelector('[role="radio"][aria-checked="true"]').dataset.pick)
+function showChoice(){
+ stage.dataset.choice=chosen
+ stage.dataset.test=challenge.checked?'yes':'no'
+ picks.forEach((button,index)=>{
+  button.tabIndex=chosen===index?0:-1
+  button.setAttribute('aria-checked',String(chosen===index))
+ })
+}
+function choose(index){
+ chosen=index
+ refresh()
+ picks[index].focus({preventScroll:true})
+ const box=picks[index].getBoundingClientRect()
+ if(box.top<0||box.bottom>innerHeight)picks[index].scrollIntoView({block:'nearest'})
+}
+picks.forEach((button,i)=>{
+ button.addEventListener('click',()=>choose(i))
+ button.addEventListener('keydown',event=>{
+  if(event.altKey||event.metaKey||event.shiftKey||event.ctrlKey)return
+  const n=picks.length,prev=(i+n-1)%n,next=(i+1)%n
+  const j=({ArrowLeft:prev,ArrowUp:prev,ArrowRight:next,ArrowDown:next,Home:0,End:n-1})[event.key]
+  if(j===undefined)return
+  event.preventDefault()
+  choose(j)
+ })
+})
+function refresh(){
+ showChoice()
+ const extended=challenge.checked
+ const en=extended?'An evening of art at':'An evening at'
+ const fr=extended?'Une soirée artistique à':'Une soirée à'
+ for(const [language,text] of [['en',en],['fr',fr]]){
+  const line=part('.lines [lang='+language+']')
+  line.textContent=text
+  const name=document.createElement('span')
+  name.className='visuallyHidden'
+  name.textContent=' IRIS'
+  line.append(name)
+ }
+ const lang=chosen?'fr':'en'
+ for(const key of ['.lines','.hours']){
+  const group=part(key)
+  group.prepend(group.querySelector('[lang='+lang+']'))
+ }
+ part('#orderStatus').textContent=(chosen?'French':'English')+' first. '+(extended?'Long titles at double size.':'Original size.')
+}
+function render(){
+ document.body.dataset.mode=mode
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ document.getElementById('cue').textContent=guidance[mode]
+ refresh()
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{mode=b.dataset.view;render()})
+ b.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[event.key]
+  if(n===undefined)return
+  event.preventDefault()
+  buttons[n].focus()
+  buttons[n].click()
+ })
+})
+challenge.addEventListener('change',render)
+document.getElementById('print').addEventListener('click',()=>window.print())
+let fromPrint
+window.addEventListener('beforeprint',()=>{if(fromPrint)return;fromPrint=mode;mode='p';render()})
+window.addEventListener('afterprint',()=>{if(!fromPrint)return;mode=fromPrint;fromPrint=null;render()})
+render()
+</script>
+</body></html>

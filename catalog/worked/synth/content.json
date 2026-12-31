@@ -1,0 +1,15 @@
+{
+  "TITLE": "Lake studies · Frame selector",
+  "GUIDE": "Analog Synthesizer",
+  "HEAD": "Choose one of six lake views",
+  "INTRO": "Press 5 to select the fifth frame. Cover the lamp and check the number, pointer and pressed key. The selector is silent.",
+  "CHALLENGE": "Cover the amber lamp",
+  "CREDIT": "Six original landscape drawings stand in for photographs. This silent control panel has no audio output.",
+  "TRANSFER": "Design a selector for six choices in your own project. Give the value a fixed place above the control. Switch off the light and find a second way to tell what is selected.",
+  "GUIDANCE": {
+    "w": "Press a key below the picture or choose a position on the dial. The readout stays above the pointer.",
+    "m": "Step through the views with the thumb controls. The frame number and dial stay together beneath the picture.",
+    "d": "Compare all six pictures on the contact sheet. Choose a thumbnail and check the larger preview on the control panel.",
+    "p": "The large proof and its number identify your choice. Use the smaller strip to find the same view among all six."
+  }
+}

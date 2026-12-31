@@ -1,0 +1,3688 @@
+[
+  {
+    "key": "luggage-label",
+    "materialNote": "Keep ink areas flat. Repeat a few pale bands against the darkest shape to suggest speed.",
+    "name": "Airline Luggage Label",
+    "family": "Everyday graphics",
+    "layout": "frame",
+    "font": "caps",
+    "era": "1930s",
+    "density": 2,
+    "moods": [
+      "bold",
+      "optimistic",
+      "retro"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "baggage sticker",
+      "luggage sticker",
+      "airline ephemera"
+    ],
+    "palette": [
+      "#da4622",
+      "#fff1d1",
+      "#10324a",
+      "#377c94"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Fit a whole journey inside a cut edge. Curve the route over one silhouette and let a single name fill the lower half.",
+    "type": "Curve only the short service name. Set the headline in wide, blunt capitals on a straight baseline and open up the tracking of the tiny caption.",
+    "exercise": "Fit a destination, a service and a single landscape into a circle. Cover the outer letters and check whether the picture still promises the right journey.",
+    "caution": "A circle steals space at both ends of each line. Shorten the name before tightening the last two letters.",
+    "variants": "Mountain crossing at noon / overnight coastal route",
+    "refs": [
+      {
+        "name": "SFO Museum · Passenger documents",
+        "url": "https://www.sfomuseum.org/exhibitions/passenger-documented-airline-luggage-labels-bag-tags-and-tickets",
+        "note": "Compare the illustrated labels that advertised airline services with the tags used to track bags. This imaginary airline uses one aircraft and a ridge to sell a route."
+      }
+    ]
+  },
+  {
+    "key": "filete",
+    "materialNote": "Pull a warm highlight along one side of the painted stroke. Keep the deepest green around the letters.",
+    "name": "Filete porteño",
+    "family": "Margins & lettering",
+    "layout": "frame",
+    "font": "serif",
+    "era": "Historic",
+    "density": 3,
+    "moods": [
+      "warm",
+      "ornate",
+      "bold"
+    ],
+    "materials": [
+      "paint",
+      "wood"
+    ],
+    "aliases": [
+      "fileteado porteño",
+      "fileteado",
+      "Buenos Aires sign painting"
+    ],
+    "palette": [
+      "#032726",
+      "#fff19d",
+      "#bd4225",
+      "#48b591"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Let one painted word set the slope of the sign. Pull a shadow down from each stroke and turn the surrounding leaves back toward the letters.",
+    "type": "Use a sturdy serif with open counters for one large word. A narrow upright line above it can carry the rest of the name. Keep the accent in CAFÉ clear of the frame.",
+    "exercise": "Trace the outside of the first and last letters. Extend those curves into two painted flourishes, then cover the flowers and read the name from across the room.",
+    "caution": "Shadow can close the gap between two letters. Check the dark shape between them before adding highlights.",
+    "variants": "Corner shop fascia / painted cart panel",
+    "refs": [
+      {
+        "name": "UNESCO · Filete porteño in Buenos Aires",
+        "url": "https://ich.unesco.org/en/RL/filete-porteo-in-buenos-aires-a-traditional-painting-technique-01069",
+        "note": "Follow the lettering from vehicles to shop signs in Buenos Aires. The café here is fictional. Its digitally mirrored scrolls study one part of a living hand-painted practice."
+      },
+      {
+        "name": "Buenos Aires · El fileteado, un genuino arte porteño",
+        "url": "https://turismo.buenosaires.gob.ar/es/article/el-fileteado-un-genuino-arte-porte%C3%B1o",
+        "note": "Read how contemporary practitioners adapt the craft to new surfaces and palettes."
+      }
+    ]
+  },
+  {
+    "key": "googie",
+    "materialNote": "Repeat a narrow stripe in a solid field. Reserve the warmest light for one visible landmark.",
+    "name": "Googie",
+    "family": "Architecture",
+    "layout": "stage",
+    "font": "block",
+    "era": "1950s",
+    "density": 2,
+    "moods": [
+      "optimistic",
+      "playful",
+      "bold"
+    ],
+    "materials": [
+      "glass",
+      "neon",
+      "steel"
+    ],
+    "aliases": [
+      "Googie architecture",
+      "roadside modernism",
+      "coffee shop architecture"
+    ],
+    "palette": [
+      "#174877",
+      "#fff4cf",
+      "#f85530",
+      "#48b0b9"
+    ],
+    "best": [
+      "w",
+      "p",
+      "m"
+    ],
+    "rule": "Point a long rising canopy at the sign. Hold the window grid level below that diagonal so the eye can measure the lift.",
+    "type": "Give a short, heavy sans name its own tilted signboard. Keep menu rows level and use tabular figures for prices.",
+    "exercise": "Draw the building in three strokes. Aim the roof at the sign, keep the counter level and angle a support back to the ground. Shrink it to a roadside glance.",
+    "caution": "A starburst on every corner cancels the main landmark. Keep one beacon and make the repeating windows quiet.",
+    "variants": "Twilight diner / sunlit drive-in canopy",
+    "refs": [
+      {
+        "name": "Los Angeles Conservancy · Johnie’s Coffee Shop",
+        "url": "https://www.laconservancy.org/learn/historic-places/johnies-coffee-shop/",
+        "note": "Look at the steep roof stripe, glass wall and oversize sign of this Los Angeles coffee shop. In the imagined Comet diner the roof and sign form one pointing gesture."
+      }
+    ]
+  },
+  {
+    "key": "oscilloscope",
+    "materialNote": "Use a low-contrast grid and a thin luminous line. Keep text opaque and the active cursors dashed.",
+    "name": "Oscilloscope Display",
+    "family": "Instruments & maps",
+    "layout": "console",
+    "font": "mono",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "precise",
+      "dark"
+    ],
+    "materials": [
+      "screen",
+      "light"
+    ],
+    "aliases": [
+      "scope trace",
+      "waveform monitor",
+      "graticule"
+    ],
+    "palette": [
+      "#041a20",
+      "#b8d9c6",
+      "#d8ff42",
+      "#69edff"
+    ],
+    "best": [
+      "d",
+      "w",
+      "m"
+    ],
+    "rule": "Make distance measurable. Dim the grid behind the signal and draw two cursors through the same point in successive cycles.",
+    "type": "Use tabular numerals with distinct zeroes. Pair every scale with its unit and put the measured interval directly between the cursors.",
+    "exercise": "Count four horizontal divisions at two milliseconds each. On a tracing, shift both cursors one division right. The interval should still read eight milliseconds.",
+    "caution": "Glow can turn a thin peak into a plateau. Keep a sharp centerline and reserve a separate color and dashed stroke for the cursors.",
+    "variants": "Single pulse inspection / paired trace comparison",
+    "refs": [
+      {
+        "name": "Tektronix · Oscilloscope operator training, page 18",
+        "url": "https://download.tek.com/manual/071219901web.pdf#page=18",
+        "note": "Read time horizontally and voltage vertically across the instrument grid. The invented trace repeats every eight milliseconds, giving 125 cycles per second."
+      }
+    ]
+  },
+  {
+    "key": "geological-section",
+    "materialNote": "Pair dots, short dashes and stacked blocks with three flat colors. Keep the marks at a consistent scale.",
+    "name": "Geological Cross Section",
+    "family": "Instruments & maps",
+    "layout": "plate",
+    "font": "book",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "precise",
+      "organic"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "geologic section",
+      "geological profile",
+      "stratigraphy"
+    ],
+    "palette": [
+      "#f1e6cb",
+      "#322843",
+      "#e18a49",
+      "#6da79a"
+    ],
+    "best": [
+      "p",
+      "w",
+      "d"
+    ],
+    "rule": "Cut a surface profile across a folded stack. Keep each layer’s hatch and color consistent wherever it reappears, even on the other side of a valley.",
+    "type": "Use a book serif for material names and a compact monospaced face for endpoints and figure labels. Keep the legend outside the hatching.",
+    "exercise": "Trace a dotted layer across the ridge. Cover the color key and follow the second occurrence using texture alone. Check the narrowest seam at print size.",
+    "caution": "An illustrated cut can look like a measured survey. Identify imagined terrain and declare scale or exaggeration when plotting real data.",
+    "variants": "Folded ridge section / urban excavation profile",
+    "refs": [
+      {
+        "name": "USGS · Hypothetical ridge and valley, figure 13",
+        "url": "https://pubs.usgs.gov/of/1984/0600/report.pdf#page=85",
+        "note": "Compare the marks for sandstone and shale in the example section. Fold Pass is an invented profile. Its three texture keys belong to this drawing."
+      }
+    ]
+  },
+  {
+    "key": "katagami",
+    "materialNote": "Reserve pale marks on indigo. Leave a narrow strip of unbroken ground between repeated openings.",
+    "name": "Katagami",
+    "family": "Ornament & print",
+    "layout": "frame",
+    "font": "book",
+    "era": "Historic",
+    "density": 3,
+    "moods": [
+      "tactile",
+      "precise",
+      "organic"
+    ],
+    "materials": [
+      "paper",
+      "textile",
+      "dye"
+    ],
+    "aliases": [
+      "Japanese paper stencils",
+      "型紙",
+      "textile stencil"
+    ],
+    "palette": [
+      "#532b1f",
+      "#faf1d6",
+      "#10385c",
+      "#eecb8e"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Draw the openings first and follow the narrow bridges of paper between them. Repeat the cut unit until the gaps form a second rhythm.",
+    "type": "Give a specimen label a solid ground of its own. Set a short serif name above a smaller spaced caption, with a clear margin equal to one leaf.",
+    "exercise": "Trace the paper around one reed. Repeat the unit four times and check the joins. Match the stencil openings to the undyed marks on the cloth.",
+    "caution": "Fine parts can become detached when cut. Mark the connecting bridges and identify any part that would need reinforcement.",
+    "variants": "Reed and ripple repeat / narrow stencil border",
+    "refs": [
+      {
+        "name": "Cooper Hewitt · Martial Iris",
+        "url": "https://www.cooperhewitt.org/2019/04/01/martial-iris/",
+        "note": "In Japanese katagami practice, a cut paper stencil guides resist paste onto fabric. Compare the paper tool with the uncolored marks after dyeing. The reeds here are an invented repeat."
+      }
+    ]
+  },
+  {
+    "key": "seed-packet",
+    "name": "Illustrated Seed Packet",
+    "family": "Everyday graphics",
+    "layout": "frame",
+    "font": "caps",
+    "era": "1910s",
+    "density": 2,
+    "moods": [
+      "warm",
+      "nostalgic",
+      "optimistic"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "seed envelope",
+      "flower seed packet",
+      "garden ephemera"
+    ],
+    "palette": [
+      "#fff0c9",
+      "#123e37",
+      "#c93724",
+      "#486c48"
+    ],
+    "best": [
+      "p",
+      "m",
+      "w"
+    ],
+    "rule": "Sell the bloom at a glance. Crop a cluster of flowers into a single window, then give the variety name a ledge of its own.",
+    "type": "Set the variety in sturdy serif capitals. Use smaller, widely spaced sans capitals for the seed count or code. Check the longest name at shelf size.",
+    "materialNote": "Reserve the pale stock around the picture for instructions. Pull a second use of the flower red into the variety name.",
+    "exercise": "Make three packets for the same shelf. Leave the window and seed house fixed. Swap in one bloom, one leaf and one long variety name.",
+    "caution": "A border can crowd the information it protects. Check the gap between the longest word and the corner ornaments at half size.",
+    "variants": "Single specimen in an oval / dense blooms in a square window",
+    "refs": [
+      {
+        "name": "US Postal Service · Vintage Seed Packets",
+        "url": "https://about.usps.com/news/national-releases/2013/pr13_039.htm",
+        "note": "Compare the different ways one flower variety fills the fronts of these early twentieth-century packets. The postal issue reproduces chromolithographs. This fictional packet uses flat digital shapes."
+      },
+      {
+        "name": "Smithsonian Gardens · Rhodanthe packet",
+        "url": "https://www.si.edu/object/seed-packet-comstock-ferre-co-rhodanthe%3Ahac_1999.010.005",
+        "note": "Look for the border, printed flower and company name on the same small packet. Each needs a clear place before the extra ornament goes in."
+      }
+    ],
+    "layers": [
+      [
+        "Blossoms",
+        "Let the crop cut through one flower. The two complete centers keep the variety recognizable."
+      ],
+      [
+        "Border",
+        "The red frame holds the unruly leaves in a precise opening. The corner marks reserve space for the name."
+      ],
+      [
+        "Lettering",
+        "Read the packet from across a shelf. The plant name needs to survive long after the small code disappears."
+      ]
+    ]
+  },
+  {
+    "key": "chicha",
+    "name": "Peruvian Chicha Poster",
+    "family": "Margins & lettering",
+    "layout": "poster",
+    "font": "block",
+    "era": "1980s",
+    "density": 3,
+    "moods": [
+      "bold",
+      "neon",
+      "playful"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "afiche chicha",
+      "cartel chicha",
+      "Lima concert lettering"
+    ],
+    "palette": [
+      "#190d23",
+      "#fff12d",
+      "#ff207d",
+      "#beff12"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Draw the name as a single fitted shape. Let the angle of one letter determine the next and leave a clear band for the place and time.",
+    "type": "Sketch the headline by hand before choosing a small companion face. Reserve the acute accent its own space. Keep the event details on a simple line.",
+    "materialNote": "Use dark gaps between two vivid passes. A screen can suggest the shift of color in fluorescent ink. Proof the real inks separately.",
+    "exercise": "Draw an imaginary concert name twice, first as a silhouette, then with an offset shadow. Check the accent marks, the holes in the letters and the venue from three steps away.",
+    "caution": "Fluorescent color alone says little about chicha. Credit the Peruvian poster tradition and its connection to live music. Draw new lettering for the actual act.",
+    "variants": "Single dark silhouette / split-color name with a deep shadow",
+    "refs": [
+      {
+        "name": "Smithsonian magazine · Lima’s urban chicha music culture",
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/limas-urban-chicha-music-culture-draws-its-energy-streets-180955695/",
+        "note": "Read the account of highland migration to Lima and the ties between poster lettering, local makers and the bands they advertised. Río Luna is an invented bill."
+      },
+      {
+        "name": "People’s Graphic Design Archive · Chicha Street",
+        "url": "https://peoplesgdarchive.org/item/18228/chicha-street",
+        "note": "Look at how hand-cut shapes and bright screen inks hold up against black. The color transition here is a digital interpretation."
+      }
+    ],
+    "layers": [
+      [
+        "Shadow",
+        "See how a narrow dark cut separates the face from the pink depth. Look inside the O before adding more weight."
+      ],
+      [
+        "Letter faces",
+        "The two lines lean together. The acute on Í climbs into the gap between two short words."
+      ],
+      [
+        "Event details",
+        "The venue and hour get a single quieter line. The starbursts fill the spaces left by the sloping name."
+      ]
+    ]
+  },
+  {
+    "key": "metabolism",
+    "name": "Metabolist Capsules",
+    "family": "Architecture",
+    "layout": "blocks",
+    "font": "geo",
+    "era": "1970s",
+    "density": 2,
+    "moods": [
+      "modular",
+      "optimistic",
+      "retro"
+    ],
+    "materials": [
+      "concrete",
+      "steel",
+      "glass"
+    ],
+    "aliases": [
+      "Japanese Metabolism",
+      "Nakagin Capsule Tower",
+      "capsule architecture"
+    ],
+    "palette": [
+      "#fff4dc",
+      "#163246",
+      "#ffb126",
+      "#5b9cba"
+    ],
+    "best": [
+      "d",
+      "w",
+      "p"
+    ],
+    "rule": "Make a permanent spine visible behind interchangeable rooms. Change the spacing and orientation of a repeated part while its attachment stays legible.",
+    "type": "Give every module the same short identifier in a geometric sans. Set the shared building or collection title one scale larger on the fixed spine.",
+    "materialNote": "Keep the face light, its return ochre and the underside dark. Use the same three tones even when a module faces the opposite way.",
+    "exercise": "Draw a fixed rail and attach six equal cards. Swap two, remove one and flip the reading direction. Can a visitor tell where the missing card belongs?",
+    "caution": "Floating rectangles can lose their connection to the supporting core. Keep a sliver of the continuous rail visible at each gap.",
+    "variants": "Compact single-core stack / staggered cluster with open bays",
+    "refs": [
+      {
+        "name": "MoMA · Kisho Kurokawa",
+        "url": "https://www.moma.org/artists/6967-kisho-kurokawa",
+        "note": "The Tokyo tower proposed replaceable rooms. The intended replacements never happened. This drawing explores a design idea from Japanese Metabolism in an invented cluster."
+      },
+      {
+        "name": "Window Research Institute · Nakagin Capsule Tower",
+        "url": "https://madoken.jp/en/series/20219/",
+        "note": "See how one round window marks a single room in the façade. Follow the account of the different layers inside that opening."
+      }
+    ],
+    "layers": [
+      [
+        "Cores",
+        "The dark shafts stay still while the rooms shift sides. Follow one continuous strip down the building."
+      ],
+      [
+        "Rooms",
+        "An ochre return and a narrow blue underside turn each light panel into a box."
+      ],
+      [
+        "Portholes",
+        "Follow the round windows alone. They give every room the same visual weight, even when its position changes."
+      ]
+    ]
+  },
+  {
+    "key": "epaper",
+    "name": "E-paper Reader",
+    "family": "Interface systems",
+    "layout": "folio",
+    "font": "book",
+    "era": "Contemporary",
+    "density": 1,
+    "moods": [
+      "quiet",
+      "minimal",
+      "tactile"
+    ],
+    "materials": [
+      "pigment",
+      "screen"
+    ],
+    "aliases": [
+      "e-ink reader",
+      "electronic paper",
+      "ebook reader"
+    ],
+    "palette": [
+      "#f4f3e9",
+      "#20211f",
+      "#b5b9af",
+      "#777a72"
+    ],
+    "best": [
+      "m",
+      "p",
+      "d"
+    ],
+    "rule": "Let the page sit still. Give prose the fullest contrast and turn a change of state into a shape you can recognize between refreshes.",
+    "type": "Set sustained reading in a generous serif. Use a compact mono face for chapter position and page counts. Recheck the page after increasing the reader’s text size.",
+    "materialNote": "Use hatching or dots to separate planes in a landscape. Test the marks at device resolution and keep them away from the type.",
+    "exercise": "Render a chapter in four gray values. Draw its bookmarked state with a silhouette, enlarge the type by a third and check where the reader resumes.",
+    "caution": "A faint selected state can vanish in a reduced gray range. Use both a dark shape and an explicit page count. Refresh artifacts need a device test.",
+    "variants": "Text-only chapter / halftone opening plate",
+    "refs": [
+      {
+        "name": "E Ink · Reflective and bistable displays",
+        "url": "https://www.eink.com/tech/detail/Benefits",
+        "note": "The manufacturer explains reflected light and the way a static image persists. This fictional, four-tone reader models visual hierarchy. It cannot simulate a particular panel’s refresh behavior."
+      }
+    ],
+    "layers": [
+      [
+        "Navigation",
+        "A solid bookmark and the filled part of the line communicate state even when color disappears."
+      ],
+      [
+        "Landscape",
+        "Dots, broken lines and solid shapes give the water and the hills different values with very few tones."
+      ],
+      [
+        "Reading text",
+        "The heading gets the most space. The slightly wider gap below the picture marks the return to prose."
+      ]
+    ]
+  },
+  {
+    "key": "isotype",
+    "name": "Isotype Picture Chart",
+    "family": "Information design",
+    "layout": "columns",
+    "font": "grotesk",
+    "era": "1930s",
+    "density": 2,
+    "moods": [
+      "ordered",
+      "clear",
+      "bold"
+    ],
+    "materials": [
+      "ink",
+      "paper"
+    ],
+    "aliases": [
+      "International System of Typographic Picture Education",
+      "Vienna method",
+      "unit pictogram"
+    ],
+    "palette": [
+      "#f5edd5",
+      "#122d40",
+      "#d53721",
+      "#387b8f"
+    ],
+    "best": [
+      "w",
+      "d",
+      "p"
+    ],
+    "rule": "Choose a unit, draw it once and repeat it at one size. Align the starts of the rows so a reader can compare the ends before counting.",
+    "type": "Use short, plain row labels and aligned numerals. Give the unit key enough room for an explicit quantity and a noun.",
+    "materialNote": "Reserve one ink for the counted shapes. Print the labels in a contrasting dark ink and make sure the silhouettes remain distinct in grayscale.",
+    "exercise": "Represent two, five and eight trips with one symbol per trip. Cover the totals. Check which row a reader can compare at a glance, then add back a numeric equivalent.",
+    "caution": "A larger boat would suggest a change of vessel as well as a change of count. Choose a different unit or chart if the longest row no longer fits.",
+    "variants": "Aligned pictogram rows / groups of five units with subtotals",
+    "refs": [
+      {
+        "name": "University of Reading · Isotype Revisited",
+        "url": "https://isotyperevisited.org/2012/08/introduction.php",
+        "note": "Compare the first two charts on the page. The second repeats the same pictogram to express quantity. The account also explains Marie Neurath’s role in translating data into pictures. Our ferry timetable is fictional."
+      }
+    ],
+    "layers": [
+      [
+        "Grid and labels",
+        "The common left edge lets you compare lengths. The month labels keep the three rows in sequence."
+      ],
+      [
+        "Unit symbols",
+        "Each red ferry has the same footprint. Count the extra three boats from row to row."
+      ],
+      [
+        "Key and totals",
+        "What does one boat mean? The key distinguishes a round trip from a vessel, and the totals spare the reader a count."
+      ]
+    ]
+  },
+  {
+    "key": "rinpa",
+    "name": "Rinpa Folding Screen",
+    "family": "Ornament & print",
+    "layout": "panorama",
+    "font": "serif",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "quiet",
+      "ornate",
+      "organic"
+    ],
+    "materials": [
+      "gold",
+      "pigment",
+      "paper"
+    ],
+    "aliases": [
+      "Rimpa",
+      "琳派",
+      "byōbu"
+    ],
+    "palette": [
+      "#dfb34d",
+      "#262620",
+      "#393f91",
+      "#193e35"
+    ],
+    "best": [
+      "w",
+      "p",
+      "d"
+    ],
+    "rule": "Make an open interval as deliberate as the painted motif. Run a branch across several folds and change the length of each cluster as it falls.",
+    "type": "In a contemporary layout, place a short serif title in the open interval. Keep credits in the margin. The original pictorial field can stand on its own.",
+    "materialNote": "Use small shifts of warm value to indicate folds. Set a cool, dark silhouette against the gold before adding fine detail.",
+    "exercise": "Fold a sheet in six and draw a branch across the seams. Leave one bay quiet. Open, angle and crop the sheet to see which intervals still read as a pause.",
+    "caution": "An even repeat can turn a seasonal composition into wallpaper. Vary the weight at the two ends and check the gap on a narrow crop.",
+    "variants": "Long descending sprays / low bank of flowers and a high empty field",
+    "refs": [
+      {
+        "name": "The Met · The Rinpa Experience of Nature",
+        "url": "https://www.metmuseum.org/perspectives/japan-rinpa-school-screens",
+        "note": "Compare the flower groups and stretches of gold in Kōrin’s irises and Kiitsu’s morning glories. The wisteria and moon here are a new composition inspired by Japanese folding screens."
+      }
+    ],
+    "layers": [
+      [
+        "Branch and leaves",
+        "The bough crosses the joints at changing heights. Each spray needs a point to hang from."
+      ],
+      [
+        "Wisteria",
+        "Long clusters weigh down the left. The shorter ones stop before the moon and give the open space an edge."
+      ],
+      [
+        "Gold seams",
+        "The six folds divide the field at equal intervals. The flowers follow a different rhythm. See where a seam passes through the moon."
+      ]
+    ]
+  },
+  {
+    "key": "sachplakat",
+    "name": "Sachplakat",
+    "family": "Ornament & print",
+    "layout": "stage",
+    "font": "block",
+    "era": "1910s",
+    "density": 1,
+    "moods": [
+      "bold",
+      "direct",
+      "playful"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "Plakatstil",
+      "object poster",
+      "Sachplakate",
+      "German poster style"
+    ],
+    "palette": [
+      "#105346",
+      "#fff0bb",
+      "#ff532b",
+      "#102421"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Let a single useful thing occupy the advertising space. Give it one identifying word and one shape that tells us how the object works.",
+    "type": "Use a solid, heavy face at the width of the object or wider. Put any indispensable qualifier far below in small, widely spaced type.",
+    "materialNote": "Make paper show between two large fields of ink. Reserve the brightest sliver for a blade, a bend or a catch of light.",
+    "exercise": "Cover the name. Can a viewer identify the tool from the opening and the shaving alone? Remove one more detail before adding the name back.",
+    "caution": "A busy scene can drown the product. Remove the table, hand and room before enlarging the object.",
+    "variants": "Single hard shadow / bold cutout with one moving part",
+    "refs": [
+      {
+        "name": "Cooper Hewitt · Seduced by an Object Poster",
+        "url": "https://www.cooperhewitt.org/2013/05/16/seduced-by-an-object-poster/",
+        "note": "The exhibition essay compares a minimal match advertisement with a typewriter poster. Here a fictional sharpener stands in for the product."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#102421",
+        "#fff0bb",
+        "#ff532b",
+        "#105346"
+      ],
+      "description": "A pencil sharpener sits beneath an oversized title. One curled shaving travels off the left edge.",
+      "tip": "The shaving enters from the left and stops at the sharpener. Try a three-letter name. Does it still balance that curve?"
+    }
+  },
+  {
+    "key": "rotulo",
+    "name": "Rótulo mexicano",
+    "family": "Margins & lettering",
+    "layout": "frame",
+    "font": "block",
+    "era": "Contemporary",
+    "density": 2,
+    "moods": [
+      "playful",
+      "bold",
+      "warm"
+    ],
+    "materials": [
+      "paint",
+      "plaster"
+    ],
+    "aliases": [
+      "rotulismo",
+      "rótulos mexicanos",
+      "pintura de rótulos",
+      "Mexican sign painting",
+      "letrero pintado"
+    ],
+    "palette": [
+      "#ffbc31",
+      "#143a59",
+      "#cf3025",
+      "#fff3d8"
+    ],
+    "best": [
+      "w",
+      "m"
+    ],
+    "rule": "Fit the name to a real patch of wall. Let a painted image tell someone what the shop sells before they reach the entrance.",
+    "type": "Give a short name the broadest brush. Tilt its baseline with a rising stroke, then place the trade on a quieter band above it. Keep accents clear of the band.",
+    "materialNote": "Build the relief in three passes. Lay down a displaced shadow, leave a light keyline and paint the letter face last.",
+    "exercise": "Sketch the window first. Fit a name beside it. Stand across the street and see whether the word and the loaf still make one sign.",
+    "caution": "A shadow running into the letter counters can turn an O into a spot. Open the counters before adding more outline.",
+    "variants": "Bakery wall with an awning / compact market cart panel",
+    "refs": [
+      {
+        "name": "Emilio Ocampo · Rótulos Chidos",
+        "url": "https://www.emilioocampo.work/curatorial/rotulos-chidos",
+        "note": "Ocampo documents hand-painted signs in Mexico in their everyday settings. This invented bakery uses an awning, a service window and a tiled base to set the bounds of the lettering."
+      },
+      {
+        "name": "Letterform Archive · Mexican Rótulos",
+        "url": "https://letterformarchive.org/shop/mexican-rotulos-an-endangered-species/",
+        "note": "A discussion of the people and places behind the painted signs on Mexico City stalls and carts. One imagined shop cannot describe the range of local sign painters."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#143a59",
+        "#fff3d8",
+        "#cf3025",
+        "#ffbc31"
+      ],
+      "description": "Painted letters cast a deep shadow across a bakery wall. A striped awning spans the sign and a framed picture of a concha.",
+      "tip": "The word gets the wall. The concha gets the window. Try a longer name and watch how the shadow stays inside its bay."
+    }
+  },
+  {
+    "key": "prairie",
+    "name": "Prairie School",
+    "family": "Architecture",
+    "layout": "panorama",
+    "font": "book",
+    "era": "1900s",
+    "density": 1,
+    "moods": [
+      "quiet",
+      "warm",
+      "geometric"
+    ],
+    "materials": [
+      "brick",
+      "glass",
+      "wood"
+    ],
+    "aliases": [
+      "Prairie style",
+      "Prairie architecture",
+      "Robie House",
+      "horizontal eaves"
+    ],
+    "palette": [
+      "#152637",
+      "#ffdfa2",
+      "#d26234",
+      "#6da69a"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "rule": "Project one long roof past the walls. Repeat the same low horizon in a sill, a ledge and the joints between bricks.",
+    "type": "Use a restrained serif with open spacing on a long baseline. Let a small second line sit between two straight rules.",
+    "materialNote": "Alternate broad dark eaves with slivers of lit glass. Keep the brick courses finer and closer together than the window bars.",
+    "exercise": "Replace a building with five horizontal strokes and one upright. Shorten the two longest strokes until the shelter disappears, then bring them back.",
+    "caution": "Too many full-width rules flatten the depth. Stop each ledge at a different distance from the chimney.",
+    "variants": "Brick at sunset / winter eaves above a pale field",
+    "refs": [
+      {
+        "name": "Frank Lloyd Wright Trust · Frederick C. Robie House",
+        "url": "https://www.flwright.org/explore/frederick-c-robie-house",
+        "note": "The Trust describes an emphasis on the horizontal from the overhanging roof to the masonry joints. The house here is a new composition, including its window pattern."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#152637",
+        "#ffdfa2",
+        "#d26234",
+        "#6da69a"
+      ],
+      "description": "Low roofs cut through a setting sun. Brick courses, long ledges and windows echo a horizontal line around one tall chimney.",
+      "tip": "The chimney holds three long runs in place. Try a wide name so the lower line echoes the roof."
+    }
+  },
+  {
+    "key": "planisphere",
+    "name": "Celestial Planisphere",
+    "family": "Instruments & maps",
+    "layout": "seal",
+    "font": "serif",
+    "era": "Early modern",
+    "density": 3,
+    "moods": [
+      "poetic",
+      "dark",
+      "technical"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "brass"
+    ],
+    "aliases": [
+      "star atlas",
+      "celestial chart",
+      "sky map",
+      "planisphère",
+      "hemisphere chart"
+    ],
+    "palette": [
+      "#101e3a",
+      "#ffedc8",
+      "#d29b54",
+      "#407885"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "rule": "Hold a complex sky inside one rim. Tie the outer divisions to the spokes and use a second, smaller disc to explain a different cycle.",
+    "type": "Place the name outside the rim in generously spaced serif capitals. Keep angular labels short and let a fixed horizontal caption explain the chart.",
+    "materialNote": "Use the palest ink for the few brightest points. Set the fine grid one step above the ground so it disappears first at a distance.",
+    "exercise": "Give twelve stars three levels of brightness. Hide the grid and check which pattern survives. Add only enough of the grid to locate it again.",
+    "caution": "When the spokes outshine the stars the reader sees a wheel. Reduce the grid contrast before making every point larger.",
+    "variants": "Twin hemispheres / one sky with three small instruments",
+    "refs": [
+      {
+        "name": "Royal Museums Greenwich · Northern celestial hemisphere",
+        "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-543543",
+        "note": "The record pairs the main chart with tables and smaller diagrams. Here two invented skies share the page with a small sun and moon. The points do not give real star positions."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#101e3a",
+        "#ffedc8",
+        "#d29b54",
+        "#407885"
+      ],
+      "description": "Two discs with radial grids, imaginary stars, fine orbital guides and a small sun and moon between them. A fictional sky.",
+      "tip": "Both discs share the same scale. The large stars belong to imaginary constellations. Try a title as wide as the distance between the two centers."
+    }
+  },
+  {
+    "key": "apothecary",
+    "name": "Apothecary Label",
+    "family": "Everyday graphics",
+    "layout": "frame",
+    "font": "serif",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "ornate",
+      "archival",
+      "warm"
+    ],
+    "materials": [
+      "paper",
+      "glass",
+      "ink"
+    ],
+    "aliases": [
+      "pharmacy label",
+      "druggist label",
+      "prescription label",
+      "étiquette de pharmacie"
+    ],
+    "palette": [
+      "#fff1cd",
+      "#163a33",
+      "#9d302d",
+      "#d6a257"
+    ],
+    "best": [
+      "p",
+      "m"
+    ],
+    "rule": "Build a nameplate around an identifying emblem. Let the ornament fill the shoulders of the label while the center stays open for the name.",
+    "type": "Choose a strong serif for the name. Separate it from the smaller descriptor with one heavy rule and one fine one.",
+    "materialNote": "Set the warm paper against a darker container. Use an ink border well inside the cut edge so small shifts in trimming leave the name intact.",
+    "exercise": "Make three labels that share one frame. Cover their names. Can a reader still pick out the moon from two different emblems?",
+    "caution": "Decoration can make an invented label look authoritative. Keep this exercise on fictional stationery and away from medicine instructions.",
+    "variants": "Hanging herbarium ticket / framed paper seal",
+    "refs": [
+      {
+        "name": "Wellcome Collection · Labels for pharmaceutical packaging",
+        "url": "https://wellcomecollection.org/works/aqm22vuj",
+        "note": "This collection gathers color lithographs for many products. Compare repeated label formats with the emblem and name on this imaginary herbarium ticket."
+      },
+      {
+        "name": "Culture.RF · Write-on label",
+        "url": "https://ar.culture.ru/en/subject/signatura",
+        "note": "The museum text describes custom pharmacy labels with identifying images and floral ornament. The moon, stag and leafy sprays are original."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#163a33",
+        "#fff1cd",
+        "#9d302d",
+        "#d6a257"
+      ],
+      "description": "A ticket hangs at an angle on a glass bottle. A moon and stag sit between two leafy sprays above the title and a smaller line.",
+      "tip": "The hole and string make a second axis above the stag. Compare a short name with the same word doubled. The rules stay fixed."
+    }
+  },
+  {
+    "key": "gis-layout",
+    "name": "GIS Map Layout",
+    "family": "Instruments & maps",
+    "layout": "plate",
+    "font": "grotesk",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "clear",
+      "systematic"
+    ],
+    "materials": [
+      "screen",
+      "paper"
+    ],
+    "aliases": [
+      "geographic information system",
+      "GIS cartography",
+      "map legend",
+      "land use map",
+      "thematic mapping"
+    ],
+    "palette": [
+      "#f7f0d9",
+      "#15393c",
+      "#fa663a",
+      "#76b596"
+    ],
+    "best": [
+      "d",
+      "w",
+      "p"
+    ],
+    "rule": "Give each class a fill and a second identifying mark. Carry both into the legend at the same scale. Put the overview in a separate corner.",
+    "type": "Use a compact sans serif for the place and monospaced labels for equal-length codes. Align the legend entries at one left edge.",
+    "materialNote": "Keep the river continuous under the map marks. Use hatching for one land use, a small inset for another and fine divisions for a third.",
+    "exercise": "Print the district in grayscale. Can you find one workshop and one garden from the legend? Check the locator at arm’s length.",
+    "caution": "A decorative hatch can look like a fourth class. Match spacing and angle between the key and every mapped parcel.",
+    "variants": "Land use panel / field survey with an inset locator",
+    "refs": [
+      {
+        "name": "QGIS · Overview of the print layout",
+        "url": "https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html",
+        "note": "The layout tools combine map views, legends, labels and scale bars. This fictional district separates the locator from the main legend and repeats the same symbols in the map."
+      }
+    ],
+    "printRoom": {
+      "inks": [
+        "#15393c",
+        "#f7f0d9",
+        "#fa663a",
+        "#76b596"
+      ],
+      "description": "A winding river crosses a block grid. Patterned parcels repeat inside a boxed legend. A locator marks the fictional district.",
+      "tip": "The title has a fixed column. The three patterns must still identify the parcels when you try Carbon ink."
+    }
+  },
+  {
+    "key": "teletext",
+    "name": "Teletext Mosaic",
+    "family": "Signal systems",
+    "layout": "blocks",
+    "font": "mono",
+    "era": "1980s",
+    "density": 3,
+    "moods": [
+      "bright",
+      "graphic",
+      "nostalgic"
+    ],
+    "materials": [
+      "screen",
+      "light"
+    ],
+    "aliases": [
+      "videotext",
+      "teletext graphics",
+      "sixel mosaic",
+      "broadcast graphics",
+      "télétexte"
+    ],
+    "palette": [
+      "#060721",
+      "#fffbdb",
+      "#ffea32",
+      "#29e9eb"
+    ],
+    "best": [
+      "w",
+      "m",
+      "d"
+    ],
+    "rule": "Let text and picture share a square-edged rhythm. In this beacon, the color can change only after a group of two marks across and three down.",
+    "type": "Keep service number, section and page links on a fixed pitch. Use twice the height for a headline and leave a cell between fields.",
+    "materialNote": "Build a night signal from three bright horizontal bands. Leave a dark slot through the tower and repeat its width in the sea.",
+    "exercise": "Draw one diagonal ray. Move it down by one mark, then three. Which move changes the colors along its edge?",
+    "caution": "A change of hue in the middle of a character breaks the rule of this exercise. Move the boundary or redesign the ray.",
+    "variants": "Harbor bulletin / mountain forecast",
+    "refs": [
+      {
+        "name": "Teletext Art · The Teletext Canvas",
+        "url": "https://teletextart.co.uk/kb/the-teletext-canvas",
+        "note": "The introduction describes a page of 40 columns and 24 rows with mosaic characters divided into two by three blocks. This fictional coastal bulletin borrows that subdivision for its picture. The drawing omits the broadcast control codes."
+      }
+    ]
+  },
+  {
+    "key": "one-bit",
+    "name": "One-bit Icon",
+    "family": "Signal systems",
+    "layout": "plate",
+    "font": "grotesk",
+    "era": "1980s",
+    "density": 1,
+    "moods": [
+      "graphic",
+      "playful",
+      "precise"
+    ],
+    "materials": [
+      "paper",
+      "pixels"
+    ],
+    "aliases": [
+      "bitmap icon",
+      "one bit icon",
+      "1-bit graphics",
+      "graph paper icon",
+      "monochrome pictogram"
+    ],
+    "palette": [
+      "#fff2d1",
+      "#171f29",
+      "#f26d32",
+      "#9ab5a2"
+    ],
+    "best": [
+      "m",
+      "d",
+      "w"
+    ],
+    "rule": "Give every square one of two values. Open a channel of empty pixels through a heavy silhouette so the subject survives a reversal.",
+    "type": "Put the word label outside the pixel grid. Use a plain sans serif with wide openings and leave a full line between the symbol and its instructions.",
+    "materialNote": "Draw in solid ink on a pale grid, then swap foreground and ground. Keep the mark square at every enlargement.",
+    "exercise": "Close the slit under the lantern roof. Compare the tiny proof with the large one. Restore just enough light to separate roof and tower.",
+    "caution": "One isolated square can become a speck at actual size. Check the icon on both a light and a dark field before adding detail.",
+    "variants": "Toolbar mark / reversed wayfinding tile",
+    "refs": [
+      {
+        "name": "MoMA · Susan Kare, Graphic icon sketch, 1982–83",
+        "url": "https://www.moma.org/collection/works/188393",
+        "note": "MoMA describes Kare mapping each pixel to a square on graph paper. This new beacon uses an independent 16 by 15 grid so the very same drawing also fits a field of mosaic cells."
+      }
+    ]
+  },
+  {
+    "key": "split-flap",
+    "name": "Split-flap Board",
+    "family": "Signal systems",
+    "layout": "strips",
+    "font": "block",
+    "era": "1990s",
+    "density": 3,
+    "moods": [
+      "industrial",
+      "orderly",
+      "mechanical"
+    ],
+    "materials": [
+      "metal",
+      "plastic"
+    ],
+    "aliases": [
+      "departure board",
+      "split flap display",
+      "Solari board",
+      "flip board",
+      "flap indicator"
+    ],
+    "palette": [
+      "#191e22",
+      "#f4eedc",
+      "#f5ba3c",
+      "#9ab4ae"
+    ],
+    "best": [
+      "w",
+      "d",
+      "p"
+    ],
+    "rule": "Break every character across the same hinge. Group those joints into a single reading line that runs from departure time to destination.",
+    "type": "Set each capital on one tile. Keep the advance fixed when a narrow I follows a broad W. Use a quieter, smaller alphabet above the board.",
+    "materialNote": "Use a short highlight on each upper edge and a dark pin at either end of the seam. Reserve the warm tile for an exception with a word.",
+    "exercise": "Write an eight-letter destination, then replace it with a three-letter one. The departure time and the heading above the last column must stay still.",
+    "caution": "If the seam cuts away too much of a crossbar, a letter can change identity. Try H, E and F on adjacent tiles.",
+    "variants": "Ferry departures / hotel key rack",
+    "refs": [
+      {
+        "name": "MoMA · Solari di Udine, Split Flap Board Flight Information Display System, 1996",
+        "url": "https://www.moma.org/collection/works/91954",
+        "note": "The museum record identifies a flight information display. In this fictional ferry timetable, follow the hinge from a single character into a whole row. The orange status is a separate reading cue."
+      }
+    ]
+  },
+  {
+    "key": "seven-segment",
+    "name": "Seven-segment Display",
+    "family": "Signal systems",
+    "layout": "console",
+    "font": "mono",
+    "era": "1980s",
+    "density": 2,
+    "moods": [
+      "luminous",
+      "precise",
+      "technical"
+    ],
+    "materials": [
+      "light",
+      "plastic"
+    ],
+    "aliases": [
+      "seven segment LED",
+      "7-segment display",
+      "digital clock",
+      "segment numerals",
+      "LED timer"
+    ],
+    "palette": [
+      "#f04d25",
+      "#171420",
+      "#ffe4aa",
+      "#782715"
+    ],
+    "best": [
+      "m",
+      "d",
+      "w"
+    ],
+    "rule": "Keep seven angled bars in fixed positions. Vary which ones are lit. Leave a faint outline of the others to show the space a different digit could occupy.",
+    "type": "Use segments for the four numerals. Set the same time in ordinary figures underneath, with a small label to distinguish hours from minutes.",
+    "materialNote": "Separate the lit cores from the dim red wells. A narrow gap should remain between adjacent bars even at the brightest corner.",
+    "exercise": "Change 08:08 to 11:11. Does the second time hold the same position? Cover the large digits and find the time again.",
+    "caution": "Strong bloom can join a pair of bars and hide the difference between 3 and 9. Widen the joints before increasing brightness.",
+    "variants": "Desk clock / lap timer",
+    "refs": [
+      {
+        "name": "Analog Devices · Quick-Start, Driving 7-Segment Displays with the MAX6954",
+        "url": "https://www.analog.com/en/resources/design-notes/quickstart-driving-7segment-displays-with-the-max6954.html",
+        "note": "Figure 2 labels individual segments and the test mode turns every segment on. Compare the lit 8 with a 1. This clock is an illustration of the digit shapes."
+      }
+    ]
+  },
+  {
+    "key": "punch-card",
+    "name": "Punched-card Typography",
+    "family": "Signal systems",
+    "layout": "columns",
+    "font": "mono",
+    "era": "1960s",
+    "density": 3,
+    "moods": [
+      "archival",
+      "systematic",
+      "tactile"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "punched card",
+      "Hollerith card",
+      "punch card lettering",
+      "matrix type",
+      "keypunch"
+    ],
+    "palette": [
+      "#f7d5a0",
+      "#202c36",
+      "#bd392b",
+      "#30887b"
+    ],
+    "best": [
+      "d",
+      "p",
+      "w"
+    ],
+    "rule": "Give each observation a column. Put a readable digit above a single rectangular opening and line the hole up with a printed row number.",
+    "type": "Draw the top numerals on five dots across and seven down. Keep the narrow row labels solid so the two kinds of number cannot be mistaken for each other.",
+    "materialNote": "Let dark backing show through the slots. Save the printed red for the rules, the index and the cut corner.",
+    "exercise": "Mark a twelve-stop ridge on the card. Cover the top line and recover each digit by following the opening back to its row. Check against the drawing.",
+    "caution": "An empty column looks like missing data. A zero needs a real opening on the zero row.",
+    "variants": "Observation card / numbered stock ticket",
+    "refs": [
+      {
+        "name": "Computer History Museum · IBM 1401 project, Punched Card Typography Explained",
+        "url": "https://ibm1401.computerhistory.org/PunchedCardTypography.html",
+        "note": "Some punches printed a readable line at the top of the card using a five-by-seven dot matrix. This teaching card uses a simplified twelve-column decimal system with invented readings."
+      }
+    ]
+  },
+  {
+    "key": "light-pen",
+    "name": "Light-pen Drawing",
+    "family": "Signal systems",
+    "layout": "stage",
+    "font": "geo",
+    "era": "1960s",
+    "density": 2,
+    "moods": [
+      "technical",
+      "luminous",
+      "spatial"
+    ],
+    "materials": [
+      "screen",
+      "light"
+    ],
+    "aliases": [
+      "light pen",
+      "Sketchpad",
+      "interactive computer graphics",
+      "vector display",
+      "wireframe landscape"
+    ],
+    "palette": [
+      "#12132c",
+      "#b7ffed",
+      "#62d9ff",
+      "#d17eff"
+    ],
+    "best": [
+      "d",
+      "w",
+      "m"
+    ],
+    "rule": "Place a bright handle where a line can change direction. Dim the construction lines behind it and point the stylus at a single joint.",
+    "type": "Put the selected coordinate in a steady corner in aligned digits. Keep labels off the bright line so a steep change cannot run through the type.",
+    "materialNote": "Use a thin luminous edge over a cooler wire mesh. Draw each editable vertex as an open ring so its exact position stays visible.",
+    "exercise": "Move the third point without moving its neighbors. Trace just the two segments that meet it. Use the numbered readout to return it to its starting height.",
+    "caution": "If helpers and handles are equally bright, the adjustable point disappears. Fade the mesh and keep the foreground contour unbroken.",
+    "variants": "Terrain profile / curve editing surface",
+    "refs": [
+      {
+        "name": "Computer History Museum · Ivan Sutherland introduces Sketchpad",
+        "url": "https://www.computerhistory.org/tdih/january/7/",
+        "note": "The museum describes using a light pen to manipulate figures on a screen in 1963. This invented ridge borrows direct control of a point. Its colored mesh and readout are contemporary design choices."
+      }
+    ]
+  },
+  {
+    "key": "spot-marbling",
+    "name": "Spot Marbling",
+    "family": "Decorated papers",
+    "layout": "plate",
+    "font": "book",
+    "era": "1800s",
+    "density": 1,
+    "moods": [
+      "fluid",
+      "warm",
+      "playful"
+    ],
+    "materials": [
+      "paper",
+      "pigment"
+    ],
+    "aliases": [
+      "stone marbling",
+      "marble paper",
+      "spot pattern",
+      "uncombed marbling",
+      "marbled endpaper"
+    ],
+    "palette": [
+      "#ffe9c2",
+      "#261d30",
+      "#d42e1b",
+      "#e88857"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "rule": "Let a few outsize islands touch the edge. Drop smaller spots into the channels until one dark passage leads across the sheet.",
+    "type": "Give a short, heavy serif title the same weight as the largest drop. Place it on an opaque label so that a passing vein cannot split a letter.",
+    "materialNote": "Crowd the early colors into fine seams between later drops. Reserve the lightest ink for the smallest flecks.",
+    "exercise": "Fill a page with three sizes of spot. Crop it to a phone, then to a landscape strip. Can you still point to one large pool and one narrow channel in each?",
+    "caution": "A grid of equal dots reads as a repeat. Let the biggest shapes push the outlines of their neighbors out of round.",
+    "variants": "Wide stone pools / dense fine spotting",
+    "bindery": {
+      "tip": "Look for a vein crossing the spine. Shift the sheet until one large pool remains beside the label."
+    },
+    "refs": [
+      {
+        "name": "Lady Margaret Hall Library · Book edges and marbled paper",
+        "url": "https://libguides.bodleian.ox.ac.uk/lmh/bookbindings",
+        "note": "In the first marbling sample, small cream spots sit both inside the pink pools and along the seams between them. The sizes vary even within one pool."
+      },
+      {
+        "name": "Watson Library at The Met · Decorated paper techniques",
+        "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+        "note": "In Woolnough’s 1881 plate, the last pale drops squeeze the early colors into narrow threads. Forma uses a geometric drawing to suggest that displacement."
+      }
+    ]
+  },
+  {
+    "key": "nonpareil",
+    "name": "Nonpareil Marbling",
+    "family": "Decorated papers",
+    "layout": "strips",
+    "font": "caps",
+    "era": "1800s",
+    "density": 3,
+    "moods": [
+      "rhythmic",
+      "intricate",
+      "fluid"
+    ],
+    "materials": [
+      "paper",
+      "pigment"
+    ],
+    "aliases": [
+      "nonpareil pattern",
+      "combed marbling",
+      "fine comb marbling",
+      "marbled book paper",
+      "non pareil"
+    ],
+    "palette": [
+      "#092e3b",
+      "#f9dab1",
+      "#54b2a8",
+      "#c53d53"
+    ],
+    "best": [
+      "w",
+      "p",
+      "d"
+    ],
+    "rule": "Carry a narrow band through several color changes. Pull each part to a point at the same interval so the sheet has a direction even when the colors reverse.",
+    "type": "Keep the title horizontal against the slant. Use a short line of spaced capitals on solid paper and keep the finer strokes well clear of the teeth.",
+    "materialNote": "Nest thin peach stripes between broad dark bands. Set the direction with one comb pass and the pace with the spacing of the teeth.",
+    "exercise": "Cover every second tooth. Compare the apparent direction of the sheet at arm’s length and as a small thumbnail.",
+    "caution": "Tiny stripes blend into gray on a small card. Crop closer and leave at least one broad run of dark color.",
+    "variants": "Fine vertical pull / diagonal feather",
+    "bindery": {
+      "tip": "Follow one pale stripe to its point. Try a larger scale to leave fewer teeth on the front."
+    },
+    "refs": [
+      {
+        "name": "Lady Margaret Hall Library · Book edges and marbled paper",
+        "url": "https://libguides.bodleian.ox.ac.uk/lmh/bookbindings",
+        "note": "Compare the second and third samples with the first Spot pattern. The comb draws the colors into rows of close points. In the third sample those rows also change direction."
+      }
+    ]
+  },
+  {
+    "key": "pulled-paste",
+    "name": "Pulled Paste Paper",
+    "family": "Decorated papers",
+    "layout": "folio",
+    "font": "serif",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "expressive",
+      "organic",
+      "tactile"
+    ],
+    "materials": [
+      "paper",
+      "paste",
+      "pigment"
+    ],
+    "aliases": [
+      "pull apart paste",
+      "mirror blot",
+      "Kleisterpapier",
+      "pulled paper",
+      "paste print"
+    ],
+    "palette": [
+      "#f7be81",
+      "#471826",
+      "#983326",
+      "#fa9864"
+    ],
+    "best": [
+      "p",
+      "w",
+      "d"
+    ],
+    "rule": "Open the two halves around a clear crease. Let a thick mark split into smaller branches as it leaves the fold.",
+    "type": "Keep a wide inner margin. Align small figures and page numbers away from the seam so the spread still works when a binding hides its center.",
+    "materialNote": "Reflect a few broad stains across the hinge. Split their ends into hairlines and let pale streaks show through the dark paste.",
+    "exercise": "Fold a tracing in half. Find a branch that meets its reflection and another that runs past it. Decide how much symmetry the layout needs.",
+    "caution": "A mirror placed through a word cuts the name in half. Reflect just the marks and let each side carry its own reading order.",
+    "variants": "Matched endpapers / broken reflection",
+    "bindery": {
+      "tip": "Keep the crease in the center. Compare the cut sheet with the closed book to see what one half loses."
+    },
+    "refs": [
+      {
+        "name": "Folger Shakespeare Library · A closer look at paste papers",
+        "url": "https://www.folger.edu/blogs/collation/a-closer-look-at-paste-papers/",
+        "note": "The conservators describe separating two pasted surfaces. On the open binding with diagonal waves, dark wisps sit between broad patches and tool marks. Forma isolates the idea of a fold with a deliberately exact reflection."
+      }
+    ]
+  },
+  {
+    "key": "combed-paste",
+    "name": "Combed Paste Paper",
+    "family": "Decorated papers",
+    "layout": "panorama",
+    "font": "geo",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "flowing",
+      "quiet",
+      "rhythmic"
+    ],
+    "materials": [
+      "paper",
+      "paste",
+      "pigment"
+    ],
+    "aliases": [
+      "raked paste",
+      "drawn paste paper",
+      "tool drawn paste paper",
+      "blue endleaf",
+      "comb decorated paper"
+    ],
+    "palette": [
+      "#092c52",
+      "#dee8dd",
+      "#76abc3",
+      "#2f669a"
+    ],
+    "best": [
+      "w",
+      "m",
+      "p"
+    ],
+    "rule": "Make an arch with a bundle of parallel tracks. Pull the tracks close at the low point and fan them apart over the rise.",
+    "type": "Use rounded lowercase letters on a plain label set across two crests. Keep the baseline level to give the eye a rest from the rolling ground.",
+    "materialNote": "Use a single family of blues. Let the deepest cuts reveal pale paper and the shallow tracks hold more color.",
+    "exercise": "Place a short line of type between two arches. Move it half a repeat. Which position makes the space on both sides appear equal?",
+    "caution": "Even gaps throughout look like drawn wire. Pinch the lines at each turn and open up the middle of the arch.",
+    "variants": "Long rolling wave / high scallop",
+    "bindery": {
+      "tip": "Try moving a crest just above the label. Check that the next trough clears the lettering."
+    },
+    "refs": [
+      {
+        "name": "Folger Shakespeare Library · A closer look at paste papers",
+        "url": "https://www.folger.edu/blogs/collation/a-closer-look-at-paste-papers/",
+        "note": "The blue pastedown and endleaf show several bands of high arches. Narrow blue streaks bunch near the dips. The Folger conservators suggest that the maker likely used a comb."
+      }
+    ]
+  },
+  {
+    "key": "italian-block",
+    "name": "Italian Block Paper",
+    "family": "Decorated papers",
+    "layout": "blocks",
+    "font": "book",
+    "era": "1800s",
+    "density": 3,
+    "moods": [
+      "botanical",
+      "playful",
+      "delicate"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "Remondini",
+      "block printed paper",
+      "carta decorata",
+      "Italian printed paper",
+      "patterned book cover"
+    ],
+    "palette": [
+      "#f3e3bf",
+      "#183f36",
+      "#bf3721",
+      "#d8ab6f"
+    ],
+    "best": [
+      "m",
+      "p",
+      "w"
+    ],
+    "rule": "Alternate a full dark stamp with a small open one. Let the paper between the two carry a third, diagonal pattern.",
+    "type": "Pair a small serif name with a single line of italic detail. Make the label just wide enough to hide a whole number of repeats.",
+    "materialNote": "Print a heavy leaf shape in green and a small star in red. Leave a little bare paper around each orange before adding the second color.",
+    "exercise": "Lay a rectangle over four motifs, then move it until only half a flower survives at each corner. Compare the two frames at pocket size.",
+    "caution": "A second large stamp clogs the field. Open up the petals or drop the center from every other flower.",
+    "variants": "Closely set sprigs / scattered rosettes",
+    "bindery": {
+      "tip": "Try to finish a row of fruit just inside the flap. Compare the small red flowers in the spaces between rows."
+    },
+    "refs": [
+      {
+        "name": "Watson Library at The Met · Decorated paper techniques",
+        "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+        "note": "On an Italian wedding book with a Remondini pattern, compact dark stamps alternate with airy red ones. The red marks leave more of the paper visible. Our leaf and citrus stamps are new."
+      }
+    ]
+  },
+  {
+    "key": "dutch-gilt",
+    "name": "Dutch Gilt Paper",
+    "family": "Decorated papers",
+    "layout": "frame",
+    "font": "caps",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "ornamental",
+      "luminous",
+      "dramatic"
+    ],
+    "materials": [
+      "paper",
+      "foil"
+    ],
+    "aliases": [
+      "Dutch gilt",
+      "brocade paper",
+      "Brokatpapier",
+      "gilded endpaper",
+      "embossed paper"
+    ],
+    "palette": [
+      "#3d142f",
+      "#ffda76",
+      "#e5ac4d",
+      "#b56561"
+    ],
+    "best": [
+      "p",
+      "w",
+      "d"
+    ],
+    "rule": "Lead a curling stem across the fold. Cut fine dark channels into each large bloom so a single light color can describe more than a silhouette.",
+    "type": "Center a narrow line of upright capitals on a dark plaque. Let a single light rule echo the thin marks cut into the petals.",
+    "materialNote": "Run a pale edge beside a darker one. Leave the ground visible between petals. The drawn glints suggest foil on a flat screen.",
+    "exercise": "Reduce the ornament to one ink. Shrink it to the width of a bookmark. Open the gaps that disappear between petals.",
+    "caution": "A flat yellow mass loses the impression of a worked surface. Break it with dark grooves before adding highlights.",
+    "variants": "Climbing floral vine / dense brocade field",
+    "bindery": {
+      "tip": "Choose a crop with at least one whole flower clear of the label. Printed color simulates the shine."
+    },
+    "refs": [
+      {
+        "name": "Watson Library at The Met · Decorated paper techniques",
+        "url": "https://www.metmuseum.org/perspectives/decorated-paper",
+        "note": "On the inside of the silver binding, fine lines articulate gold petals on pink paper. The library describes production in Germany despite the name Dutch gilt. Forma uses flat colors and a wash of light."
+      }
+    ]
+  },
+  {
+    "key": "gothic-chair",
+    "name": "Gothic Revival Side Chair",
+    "family": "Furniture",
+    "layout": "frame",
+    "font": "serif",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "ornate",
+      "warm",
+      "formal"
+    ],
+    "materials": [
+      "wood",
+      "velvet"
+    ],
+    "aliases": [
+      "Gothic Revival",
+      "side chair",
+      "pointed arch",
+      "chair back"
+    ],
+    "palette": [
+      "#fae6b9",
+      "#371d1b",
+      "#8d3821",
+      "#445e47"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "swan",
+    "rule": "Draw three openings in the chair back. Make the middle one wider, line up their bases and bring each top to a point. Leave enough light between the rails to see all three.",
+    "materialNote": "Give the upright edges one warm strip of light. Let the fabric absorb it. In a divider or page frame, use the same contrast between narrow bright lines and a quiet field.",
+    "type": "Center a short serif title under the high point. Keep the caption on a single straight line with enough space to clear the side posts.",
+    "exercise": "Cover the green seat. Trace only the three bright openings in the back, then replace their pointed tops with a flat rail. Try both versions as a folding screen. Which one still leads your eye upward?",
+    "caution": "A dark carving inside a narrow opening can close the gap at small sizes. Check the pale shapes at thumbnail scale before adding leaves.",
+    "variants": "Three lancets above a woven seat / a single wide opening above a plain seat",
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · Gothic Revival side chair",
+        "url": "https://www.clevelandart.org/art/1986.11",
+        "note": "Alexander Jackson Davis designed this American chair and William Burns made it around 1858. Curved pieces in the open back meet in points. Forma invents a three-bay back and a sunlit room to show the spaces between the rails."
+      }
+    ]
+  },
+  {
+    "key": "architectural-cutaway",
+    "name": "Architectural Cutaway",
+    "family": "Architecture",
+    "layout": "blocks",
+    "font": "grotesk",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "precise",
+      "playful"
+    ],
+    "materials": [
+      "ink",
+      "paper"
+    ],
+    "aliases": [
+      "building section",
+      "interior design",
+      "interiors",
+      "cutaway house"
+    ],
+    "palette": [
+      "#143744",
+      "#f8f1d5",
+      "#ff9a72",
+      "#84cec2"
+    ],
+    "best": [
+      "d",
+      "w",
+      "p"
+    ],
+    "turn": "iso",
+    "rule": "Use the strongest continuous line for the surfaces the cut passes through. Keep the furniture beyond it thinner and leave one outside wall intact.",
+    "materialNote": "Lay in the depth with broad washes of cool blue and warm amber. Carry the coral edge down the walls and across the floor. Try that continuous edge around the active pane of a split view.",
+    "type": "Set level names in a sturdy sans serif and align each baseline with its floor. Use smaller, lighter type for objects inside each room.",
+    "exercise": "Find the floor between the easel and the sofa. In the editable SVG, hide the cut-plane group, then restore it. Draw the house from outside and in section. Can you tell the two rooms apart without adding labels?",
+    "caution": "If shelves and tabletops are as heavy as the floor slab, the room breaks into false levels. Keep the darkest interior strokes thin.",
+    "variants": "Daylight studio over a reading room / night workshop beneath a greenhouse",
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · Hôtel de Ville in section",
+        "url": "https://www.clevelandart.org/art/2008.408",
+        "note": "In a drawing dated 1739–40, Jacques-François Blondel shows a celebration in the courtyard of the Paris town hall and the structure above it. Forma uses the same viewing idea for an invented hillside house."
+      }
+    ]
+  },
+  {
+    "key": "imari-porcelain",
+    "name": "Imari Porcelain",
+    "family": "Vessel forms",
+    "layout": "seal",
+    "font": "book",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "ornate",
+      "bright",
+      "precise"
+    ],
+    "materials": [
+      "porcelain",
+      "glaze"
+    ],
+    "aliases": [
+      "Imari ware",
+      "Japanese porcelain",
+      "underglaze blue",
+      "overglaze red"
+    ],
+    "palette": [
+      "#fbf3db",
+      "#0f2b56",
+      "#ad321d",
+      "#235889"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "turn": "coral",
+    "rule": "Let the blue pattern turn with the body. Compress the repeat at the sides, and keep an open patch on the front for a single red flowering branch.",
+    "materialNote": "Leave pale porcelain visible between the cobalt lines. In the editable drawing, hide the vermilion group to see what the blue carries alone. Borrow the curved repeat for a wraparound label.",
+    "type": "Use a book serif for a short name in a clear panel. Keep the fine lettering off the tight repeats near the rim.",
+    "exercise": "Draw the same six-petal flower across a straight strip and around a jar. Narrow the flowers near the sides without shortening them. Compare the outline with Monochrome Porcelain before adding the red.",
+    "caution": "Even spacing on the page flattens a curved jar. This blue and red study takes its cue from one vessel. Other Imari wares can use different palettes and patterns.",
+    "variants": "A red blossom in a broad white panel / a blue branch between narrow red bands",
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · Vase (Imari ware)",
+        "url": "https://www.clevelandart.org/art/1986.1119",
+        "note": "The museum identifies underglaze blue and overglaze red on this Japanese Edo-period vase. Follow the thin band between dense foliage and open porcelain. The rounded jar and its central panel are Forma’s invention."
+      }
+    ]
+  },
+  {
+    "key": "grisaille-gold",
+    "name": "Grisaille with Gold",
+    "family": "Painting & drawing",
+    "layout": "folio",
+    "font": "book",
+    "era": "Historic",
+    "density": 2,
+    "moods": [
+      "quiet",
+      "precise",
+      "dramatic"
+    ],
+    "materials": [
+      "paint",
+      "gold"
+    ],
+    "aliases": [
+      "grisaille",
+      "gold leaf",
+      "monochrome painting",
+      "gray modeling"
+    ],
+    "palette": [
+      "#eeede6",
+      "#26272a",
+      "#866113",
+      "#696b70"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "chalk-profile",
+    "rule": "Model the whole subject in gray. Give one small detail a metallic accent only after the light and dark shapes have established the form.",
+    "materialNote": "Group the lights on one side of the fruit. Let a narrow reflection show on the far edge. The gold is a screen simulation. Reserve that hue for a single mark in a page or diagram.",
+    "type": "Use a dark book serif for the main text. Let a small opening mark carry the gold and leave the body readable in grayscale.",
+    "exercise": "Hide the gold-leaf group in the editable SVG to reveal the gray leaf underneath. Squint at the pear and locate its brightest plane. Bring back the gold. Where do your eyes land first now?",
+    "caution": "A gold edge can conceal weak modeling. Remove the accent and check that the pear still turns away from the light and rests firmly on the cloth.",
+    "variants": "Gray fruit with a gilded leaf / a folded letter with a single gold seal",
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · Annunciation to the Shepherds",
+        "url": "https://www.clevelandart.org/art/1954.140.1",
+        "note": "The museum lists grisaille and liquid gold on this devotional manuscript leaf by Guillaume Vrelant, made in Bruges around 1470–80. The scene sits in an arch. Forma places an original still life inside a stone niche and limits the gold to one leaf."
+      },
+      {
+        "name": "Cleveland Museum of Art · Presentation in the Temple",
+        "url": "https://www.clevelandart.org/art/1954.140.4",
+        "note": "Compare another Book of Hours leaf by Guillaume Vrelant, made in Bruges around 1470–80. Gray folds shape the figures beneath an arch. Liquid gold and colored foliage surround the scene. In the pear study, one small accent carries the gold."
+      }
+    ]
+  },
+  {
+    "key": "tubular-seating",
+    "name": "Tubular Steel Seating",
+    "family": "Furniture",
+    "layout": "stage",
+    "font": "grotesk",
+    "era": "1920s",
+    "density": 1,
+    "moods": [
+      "industrial",
+      "precise",
+      "bold"
+    ],
+    "materials": [
+      "steel",
+      "canvas"
+    ],
+    "aliases": [
+      "tubular steel chair",
+      "cantilever chair",
+      "steel furniture",
+      "bent tube"
+    ],
+    "palette": [
+      "#e5eddf",
+      "#122f4b",
+      "#b83117",
+      "#225493"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "turn": "gothic-chair",
+    "rule": "Follow the runner along the floor, around the front bend, under the seat and up behind the backrest. Keep that entire path visible from one side.",
+    "materialNote": "A thin bright streak follows the bend of the tube. The canvas has a broad, matte face. Borrow the contrast for a display stand with a continuous outline and a single fabric panel.",
+    "type": "Set a short, sturdy sans serif title near the seat line. Align the smaller dimensions or captions with the straight stretches of the frame.",
+    "exercise": "Hide the canvas group in the SVG and trace the nearest tube in one stroke. Compare the open side with the posts of the Gothic Revival Side Chair. Add the cloth back. Which bend is easiest to lose?",
+    "caution": "A highlight that stops abruptly at a bend can suggest a joint. Follow the tube around the corner. This drawing explores visual continuity and supplies no engineering dimensions.",
+    "variants": "A low reading chair with a fabric sling / a high stool with a narrow seat pad",
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · B35 armchair",
+        "url": "https://www.metmuseum.org/art/collection/search/483905",
+        "note": "The Met describes how Marcel Breuer used curved steel runners in his 1928–29 armchair. Its seat and armrests project into open space. Forma draws a different, armless chair with an orange sling so you can follow a single tube."
+      }
+    ]
+  },
+  {
+    "key": "exploded-axonometric",
+    "name": "Exploded Axonometric Diagram",
+    "family": "Information design",
+    "layout": "columns",
+    "font": "mono",
+    "era": "Contemporary",
+    "density": 2,
+    "moods": [
+      "technical",
+      "precise",
+      "orderly"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "exploded view",
+      "assembly diagram",
+      "axonometric projection",
+      "exploded drawing"
+    ],
+    "palette": [
+      "#f9f1d8",
+      "#152c35",
+      "#aa341f",
+      "#166363"
+    ],
+    "best": [
+      "d",
+      "p",
+      "w"
+    ],
+    "turn": "architectural-cutaway",
+    "rule": "Separate the parts along a single axis. Keep their angles and scale fixed so that a reader can slide each one back into place.",
+    "materialNote": "Leave the glass partly transparent and give the metal a dark rim. In a layered map, use the same dashed alignment line to keep matching landmarks together.",
+    "type": "Use monospaced numerals for the part labels. Offset the names into the margins and end each leader on a visible surface.",
+    "exercise": "Hide the alignment group in the SVG. Move the compass needle slightly sideways. Can you spot the shift before you bring the guides back? Then compare the intact parts with the wall sliced open in Architectural Cutaway.",
+    "caution": "Rotating the dial for a better view breaks its relationship to the case. Increase the space above it first. The compass is a simplified teaching model.",
+    "variants": "A compass separated vertically / a camera lens separated along its barrel",
+    "refs": [
+      {
+        "name": "Canadian Centre for Architecture · Parc de la Villette",
+        "url": "https://www.cca.qc.ca/en/search/details/collection/object/317726",
+        "note": "The archive identifies a 1986 presentation drawing by Eisenman/Robertson Architects as an exploded axonometric. It applies the method to a Paris park project. Forma changes the subject and scale with five parts of an imaginary compass."
+      }
+    ]
+  },
+  {
+    "key": "wood-type-broadside",
+    "name": "Wood Type Broadside",
+    "family": "Everyday graphics",
+    "layout": "poster",
+    "font": "block",
+    "era": "1800s",
+    "density": 3,
+    "moods": [
+      "bold",
+      "tactile",
+      "retro"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "wood"
+    ],
+    "aliases": [
+      "wood type poster",
+      "broadsides",
+      "wooden display type",
+      "bill poster"
+    ],
+    "palette": [
+      "#f3dea9",
+      "#302421",
+      "#a4311f",
+      "#8c5d37"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "press",
+    "rule": "Choose a fixed line width. Give the shortest word the broadest letters and narrow the longer words until both edges of the block line up.",
+    "materialNote": "Keep the headline shapes solid. Leave a few flecks of paper visible in the ink. The lettering here uses original vector outlines. Try the same width changes on a three-line shop sign.",
+    "type": "Use broad slabs for BOOK, narrower capitals for MARKET and a compact line for SATURDAY. Give the small details their own line with more space between letters.",
+    "exercise": "Draw two lines down a sheet of paper. Fit a four-letter place, a six-letter event and an eight-letter day between them. Cover the ornaments. Can you read all three lines from across a room?",
+    "caution": "An extra squeeze can close the space inside a B or R. Redraw the narrow form or shorten the wording before the counters fill in.",
+    "variants": "A riverside book market / a winter fair at the town hall",
+    "refs": [
+      {
+        "name": "Hamilton Wood Type and Printing Museum · What Is Wood Type?",
+        "url": "https://woodtype.org/pages/what-is-wood-type",
+        "note": "The museum connects the growth of American commercial printing in the early 1800s with a demand for large letters on broadsides. Forma invents the wharf market, its announcement and its letterforms."
+      },
+      {
+        "name": "University of Texas at Austin · Rob Roy Kelly American Wood Type Collection",
+        "url": "https://rrk.finearts.utexas.edu/info/what-is-wood-type/",
+        "note": "The collection explains why the weight and cost of wood made it useful for large display letters. Compare the width of the O in BOOK with the narrow bowl of the R in SATURDAY."
+      }
+    ]
+  },
+  {
+    "key": "desktop-patterns",
+    "name": "Monochrome Desktop Pattern Fills",
+    "family": "Interface systems",
+    "layout": "drawer",
+    "font": "mono",
+    "era": "1980s",
+    "density": 2,
+    "moods": [
+      "technical",
+      "retro",
+      "playful"
+    ],
+    "materials": [
+      "screen",
+      "pixels"
+    ],
+    "aliases": [
+      "desktop patterns",
+      "one-bit fills",
+      "stipple",
+      "dithered interface"
+    ],
+    "palette": [
+      "#f4f2d9",
+      "#101a1b",
+      "#243431",
+      "#57605b"
+    ],
+    "best": [
+      "d",
+      "w"
+    ],
+    "turn": "one-bit",
+    "rule": "Repeat a tiny two-color tile to suggest a third tone. Use a solid checked row for the current choice and striped edges plus a lock for an unavailable one.",
+    "materialNote": "The sky alternates dark and light squares. The water uses short horizontal marks. Carry the same pair of patterns into a black-and-white map with land and water.",
+    "type": "Keep labels on clear ground. Use the same pixel height for each option and reverse the selected label against a solid block.",
+    "exercise": "Hide the screen-tone group in the SVG. Which scene is active? Which one is locked? Restore the texture and compare the dark checkmark field with the silhouette in One-bit Icon.",
+    "caution": "A fine tile can blur or shimmer when scaled. Preserve the check, lock and text at every size. A pattern alone leaves the state open to interpretation.",
+    "variants": "A two-tone harbor editor / a small map with selectable terrain layers",
+    "refs": [
+      {
+        "name": "X Window System Protocol · Graphics context fill styles",
+        "url": "https://www.x.org/releases/current/doc/xproto/x11protocol.html",
+        "note": "The protocol describes a one-bit stipple that selects between the foreground and background colors. Forma uses that idea for an invented harbor editor. Its check, lock and scene controls are original interface choices."
+      }
+    ]
+  },
+  {
+    "key": "library-checkout",
+    "name": "Library Checkout Card",
+    "family": "Everyday graphics",
+    "layout": "columns",
+    "font": "mono",
+    "era": "1970s",
+    "density": 2,
+    "moods": [
+      "archival",
+      "tactile",
+      "ordered"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "cloth"
+    ],
+    "aliases": [
+      "date due slip",
+      "library book card",
+      "circulation card",
+      "book pocket"
+    ],
+    "palette": [
+      "#fff0cf",
+      "#133f4a",
+      "#a23729",
+      "#32747c"
+    ],
+    "best": [
+      "p",
+      "d",
+      "m"
+    ],
+    "turn": "apothecary",
+    "rule": "Print the book details once. Divide the remaining space into equal boxes that will fit the widest date, even if the stamp lands at a slight angle.",
+    "materialNote": "Blue rules keep the grid steady. The dates vary in ink coverage. On a loan history screen, reserve a ring and the word Current for the active entry so it remains clear in grayscale.",
+    "type": "Set the title in a wide serif and the dates in evenly spaced figures. Give each month three letters. Test the row height with the tallest capitals before ruling the whole slip.",
+    "exercise": "In Open layers, hide Ink stamps. How many loans can this slip hold? Turn the dates back on, cover the last two spaces and find the current loan. Redraw the grid as one column on a phone. Keep the title in view.",
+    "caution": "A date that straddles two rows creates two possible readings. Leave a margin inside the box. Use invented loan records in a shared example and keep names off the slip.",
+    "variants": "A stamped due slip inside a book / a repair log with one outlined current inspection",
+    "layers": [
+      [
+        "Book details",
+        "The seal, title and copy number identify the book. Hide the rest and the slip still belongs to one copy."
+      ],
+      [
+        "Date boxes",
+        "Five rows in each column leave room for ten separate impressions. A dot marks the start of each space."
+      ],
+      [
+        "Ink stamps",
+        "Read down the left column first. One red ring distinguishes the newest date, even when the earlier ink is dark."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Smithsonian Libraries and Archives · Library Bureau supplies, 1918",
+        "url": "https://www.smithsonianmag.com/blogs/smithsonian-libraries-and-archives/2022/04/06/the-intricacies-of-a-paper-based-library-system/",
+        "note": "Alexia MacClain describes the Library Bureau catalog in the National Museum of American History Library. Page 22 shows a date slip with book details above spaces for stamps. Forma combines the slip and a book card in an invented 1972 example. The circled date is a new cue."
+      }
+    ]
+  },
+  {
+    "key": "victorian-conservatory",
+    "name": "Victorian Conservatory",
+    "family": "Architecture",
+    "layout": "panorama",
+    "font": "book",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "luminous",
+      "botanical",
+      "rhythmic"
+    ],
+    "materials": [
+      "glass",
+      "iron",
+      "foliage"
+    ],
+    "aliases": [
+      "Victorian glasshouse",
+      "palm house",
+      "iron and glass",
+      "greenhouse architecture"
+    ],
+    "palette": [
+      "#fff1c8",
+      "#103840",
+      "#a0392c",
+      "#357964"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "turn": "prairie",
+    "rule": "Start with equal bays across the front. Carry each upright into the roof as a curve. Let the spaces narrow near the crown until the ribs meet.",
+    "materialNote": "Strong dark ribs hold the outline together. Put soft green leaves behind them and run bright reflections across several panes. Keep one pane quiet beside the door.",
+    "type": "Place a garden name in a single line below the sill. A sturdy serif can keep pace with the ironwork. Save small labels for a solid strip where leaves and reflections cannot cut through them.",
+    "exercise": "Solo Iron ribs in Open layers. Count the spaces on either side of the door. Restore the planting and look for the frame inside the palm fronds. Make a garden invitation with five wide bays and move the title below them.",
+    "caution": "Equally dark leaves, bars and reflections can merge into one tangle. At thumbnail size, preserve the main curve first and lighten the planting or omit alternate bars.",
+    "variants": "A glasshouse invitation with a central door / a botanical exhibition header with a lighter roof behind it",
+    "layers": [
+      [
+        "Glass",
+        "One diagonal streak continues through several panes. It gives the eye a second direction to follow across the curve."
+      ],
+      [
+        "Planting",
+        "The palms vary in height behind the glazing. The tallest crown reaches into the roof and helps show the height of the middle room."
+      ],
+      [
+        "Iron ribs",
+        "The straight lower posts turn into curves. Compare the broad spaces at the sill with the narrow gaps near the crown."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Historic England · The Palm House, Royal Botanic Gardens, Kew",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1262670",
+        "note": "Historic England credits engineer Richard Turner and architect Decimus Burton for the iron and glass Palm House of 1844–48. It describes a tall central chamber, curved roof and lower wings. Forma’s imaginary glasshouse uses a different dome, doors and planting to study repeated curves."
+      }
+    ]
+  },
+  {
+    "key": "nautical-chart",
+    "name": "Nautical Chart",
+    "family": "Instruments & maps",
+    "layout": "route",
+    "font": "mono",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "precise",
+      "clear"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "depth chart",
+      "sea chart",
+      "soundings",
+      "bathymetric chart"
+    ],
+    "palette": [
+      "#fff9e7",
+      "#133c56",
+      "#9a3754",
+      "#63babd"
+    ],
+    "best": [
+      "d",
+      "p"
+    ],
+    "turn": "gis-layout",
+    "rule": "Give a point reading and a line label different jobs. Tilt the individual depths slightly. Keep the contour values upright on clear patches along the lines.",
+    "materialNote": "Two tints separate the bands. The same progression wraps around the offshore bank. Use a break in the line behind each contour label so a stroke cannot change a numeral.",
+    "type": "Set the tilted point values in a serif and the upright line labels in a plain sans serif. Keep place names farther apart. Reserve a small panel for the units and the status of the drawing.",
+    "exercise": "Hide Depth tints in Open layers. Find the 3 on Shell Bank. Which labeled loop encloses it first? Restore the tints, then hide Soundings. Name a question you can answer only with the point readings.",
+    "caution": "A number placed on a line can look like its label. Separate them before shrinking the drawing. The coastline, depths and names here are invented for a design exercise. Never use this image for navigation.",
+    "variants": "A fictional depth study for a classroom / a rainfall diagram with station values and labeled bands",
+    "layers": [
+      [
+        "Depth tints",
+        "The darker blue follows the coast and fills the middle of the offshore bank. A wider pale band separates each dark area from the open paper."
+      ],
+      [
+        "Contour labels",
+        "A light patch interrupts the line behind each 5 or 10. Trace the closed loops around Shell Bank, then find their open counterparts near land."
+      ],
+      [
+        "Soundings",
+        "Each tilted number gives one invented depth in metres. Compare the 3 inside the small loop with the 7 between the two lines."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "NOAA and NGA · U.S. Chart No. 1, symbols for depth",
+        "url": "https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf#page=47",
+        "note": "The National Oceanic and Atmospheric Administration and National Geospatial-Intelligence Agency explain depth areas, point soundings and labels on electronic charts in the 2019 edition. See page 47. Forma uses invented data, tilted figures and a simplified pair of bands for a graphic exercise."
+      }
+    ]
+  },
+  {
+    "key": "suprematism",
+    "name": "Suprematism",
+    "family": "Modern movements",
+    "layout": "stage",
+    "font": "geo",
+    "era": "1910s",
+    "density": 1,
+    "moods": [
+      "geometric",
+      "minimal",
+      "experimental"
+    ],
+    "materials": [
+      "paint",
+      "canvas"
+    ],
+    "aliases": [
+      "Suprematizm",
+      "супрематизм",
+      "nonobjective painting",
+      "floating geometry"
+    ],
+    "palette": [
+      "#f8f4e8",
+      "#242222",
+      "#c03520",
+      "#193996"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "sachplakat",
+    "rule": "Float a broad plane and a smaller, darker shape on an open field. Tilt them independently of the page. Keep a visible interval around each edge so neither shape rests on a baseline.",
+    "materialNote": "Vermilion spreads across the upper left. Dense blue in a smaller area balances it from below. Leave the pale ground visible around the ochre bar, including its tips.",
+    "type": "Keep type off the painted field. For a program cover, set the title and date in a separate band using a plain geometric face. Align their baseline with the page edge and leave the forms tilted.",
+    "exercise": "Hide Small intervals in Open layers. Look at the space between the two largest shapes. Return the ochre bar, then move it in the SVG until one end touches its neighbor. Does the pair now read as one connected object?",
+    "caution": "A bar touching a second shape can create an unintended letter or arrow. Open the gap until it survives reduction. For a sign that needs a recognizable object, try the sharpener in Sachplakat.",
+    "variants": "An abstract field above a recital program / an exhibition cover with a separate title strip",
+    "layers": [
+      [
+        "Vermilion plane",
+        "The broad plane tilts up to the right. A short dark stroke above it takes a shallower angle. Neither rests on an edge."
+      ],
+      [
+        "Blue half circle",
+        "The straight edge of the half circle runs almost parallel to the red plane. Its curve pulls the weight toward the lower right."
+      ],
+      [
+        "Small intervals",
+        "Look at the narrow space between the ochre tip and the dark upright. A small shift would join them into a single sign."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Museum of Modern Art · Suprematism",
+        "url": "https://www.moma.org/collection/terms/suprematism",
+        "note": "MoMA dates Kazimir Malevich’s term to 1915 and describes colored geometries floating against white. Forma’s arrangement of angled planes and intervals is an original interpretation of this approach."
+      },
+      {
+        "name": "The Museum of Modern Art · Kazimir Malevich, Painterly Realism of a Boy with a Knapsack, 1915",
+        "url": "https://www.moma.org/collection/works/80383",
+        "note": "The museum invites viewers to compare two colored squares against white. Its account places the public debut of Suprematism in Petrograd in 1915. Forma changes the shapes, spacing and color relationships. The separate type band is a contemporary design exercise."
+      }
+    ]
+  },
+  {
+    "key": "shaker-peg-rail",
+    "name": "Shaker Peg Rail",
+    "family": "Interiors",
+    "layout": "strips",
+    "font": "book",
+    "era": "1800s",
+    "density": 1,
+    "moods": [
+      "ordered",
+      "warm",
+      "restrained"
+    ],
+    "materials": [
+      "wood",
+      "cloth",
+      "straw"
+    ],
+    "aliases": [
+      "Shaker interior",
+      "wooden pegboard",
+      "hanging rail",
+      "wall storage"
+    ],
+    "palette": [
+      "#f8e9cb",
+      "#3f281c",
+      "#9b3e25",
+      "#284958"
+    ],
+    "best": [
+      "w",
+      "m",
+      "p"
+    ],
+    "turn": "gothic-chair",
+    "rule": "Draw one long rail. Space its pegs evenly and hang objects from alternate pegs. Align the loops at the top, leaving each object free to end at a different height.",
+    "materialNote": "Brown wood ties the pegs to the rail. A blue apron separates the tan basket from the brush. On a storage diagram, reserve the strongest color for the object a reader needs to find.",
+    "type": "Give each object a short name on a common line under the drawing. Keep the labels level even when the basket ends much higher than the apron. A small book serif leaves the hooks easy to see.",
+    "exercise": "In Open layers, hide Hanging objects. Count the empty spaces between pegs. Restore the objects and cover the rail. Can you still trace its path from the three loops? Try aligning a row of tools by their handles.",
+    "caution": "A wide object can conceal the peg next to it. Leave an unused position beside the widest item. The illustrated arrangement is a spacing study and gives no mounting or load guidance.",
+    "variants": "An entryway storage drawing / a tool index with all handles aligned to one edge",
+    "layers": [
+      [
+        "Wood rail",
+        "The dark strip crosses the wall from edge to edge. Its straight lower edge gives the eye a continuous line above the objects."
+      ],
+      [
+        "Hanging objects",
+        "The basket, apron and brush have three lengths. Their loops meet one height and their lower edges form a second, uneven line."
+      ],
+      [
+        "Seven pegs",
+        "Look for four unused pegs. They reveal an even interval that would be harder to see with an object on every hook."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Shaker Retiring Room, New Lebanon",
+        "url": "https://www.metmuseum.org/art/collection/search/134",
+        "note": "The Met dates these New York room elements to about 1830–40. It describes a pegboard running around the room so objects could hang clear of the floor during cleaning. Forma invents a wall and three household objects to show that relationship."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Shaker Furniture",
+        "url": "https://www.metmuseum.org/essays/shaker-furniture",
+        "note": "The essay describes low-backed chairs that could hang on wall pegs between uses. The Gothic Revival Side Chair linked here is a separate comparison of intervals and openings."
+      }
+    ]
+  },
+  {
+    "key": "conversation-pit",
+    "name": "Postwar Conversation Pit",
+    "family": "Interiors",
+    "layout": "panorama",
+    "font": "geo",
+    "era": "1950s",
+    "density": 2,
+    "moods": [
+      "warm",
+      "spatial",
+      "open"
+    ],
+    "materials": [
+      "upholstery",
+      "glass",
+      "tile"
+    ],
+    "aliases": [
+      "sunken living room",
+      "conversation pit",
+      "built-in seating",
+      "sunken lounge"
+    ],
+    "palette": [
+      "#fff1ce",
+      "#251f37",
+      "#b43926",
+      "#32746e"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "turn": "architectural-cutaway",
+    "rule": "Show both floor levels at once. Wrap low seats around a shared center, leave one distinct opening and keep a continuous view above the backs.",
+    "materialNote": "Pale stone marks the surrounding floor. Orange upholstery and a patterned rug draw the eye down into the group. Keep the step edges visible when the colors disappear.",
+    "type": "Set two short level labels beside the section. Align one with the rim and the other with the rug. Use a geometric sans serif with open counters and keep the garden free of lettering.",
+    "exercise": "Hide Seats and steps in Open layers. Find the rim and the rug. Restore the seats and trace the opening toward the table. Sketch a second version on one level using a change in rug texture to mark the gathering area.",
+    "caution": "If the back cushions hide the rim, the drop can disappear. Show a cut edge and a separate view of the approach. This illustrative section leaves dimensions and accessible circulation to a site-specific design.",
+    "variants": "A sectional illustration for a house guide / a flat lounge plan with a contrasting meeting area",
+    "layers": [
+      [
+        "Upper floor",
+        "The pale strip behind the seating runs out toward both sides. It establishes the level of the rest of the room."
+      ],
+      [
+        "Lower floor",
+        "A dark return separates the rim from the rug. Look at the exposed front edge to see the change in level."
+      ],
+      [
+        "Seats and steps",
+        "The step treads break the orange band on the right. Low backs leave the glass wall and garden in view."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Newfields · Miller House and Garden Collection",
+        "url": "https://discovernewfields.org/application/files/3715/0829/3385/archives-M003.pdf#page=3",
+        "note": "The Newfields archive credits Eero Saarinen for the house in Columbus, Indiana, and Alexander Girard for the interiors. It notes Girard’s bold colors in the conversation pit. Forma’s room, garden and textiles are original."
+      },
+      {
+        "name": "Columbus Area Visitors Center · Miller House and Garden tour outline",
+        "url": "https://columbus.in.us/mhg-tour-outline-2022/#page=4",
+        "note": "The tour describes the pit’s enclosure without walls, its upholstered seating and the view toward the terrace. Look for the steps and the uninterrupted window in Forma’s section."
+      }
+    ]
+  },
+  {
+    "key": "marquetry",
+    "name": "Marquetry",
+    "family": "Decorative objects",
+    "layout": "frame",
+    "font": "serif",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "tactile",
+      "geometric",
+      "precise"
+    ],
+    "materials": [
+      "wood",
+      "veneer",
+      "brass"
+    ],
+    "aliases": [
+      "wood veneer",
+      "wood marquetry",
+      "marqueterie",
+      "directional grain"
+    ],
+    "palette": [
+      "#f7dbac",
+      "#3e1a16",
+      "#923e21",
+      "#20515d"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "lacquer",
+    "rule": "Use the direction of a fine line to describe each piece. Rotate the grain at every joint, keeping neighboring faces close in tone so that the turn carries the pattern.",
+    "materialNote": "A dark wooden ground separates the pale fan from its frame. Keep the border’s lines straight and let the grain turn inside the fan. Look at how the dark seams return to one point.",
+    "type": "Use a serif nameplate aligned to the box edge. Keep letters off the narrow turning faces. A line of widely spaced capitals can echo the regular diamonds without following the grain.",
+    "exercise": "Hide Grain direction in Open layers. Which parts still look separate? Restore it and trace three rays. Draw four pale squares that meet at one corner. Rotate parallel hatching in each square to make the eye turn.",
+    "caution": "An unrelated texture across the entire object erases the joints. At small sizes, reduce the number of grain lines while preserving their direction and the outer silhouette.",
+    "variants": "A box front with a fan of veneers / four adjoining panels defined by the angle of their hatching",
+    "layers": [
+      [
+        "Pale veneers",
+        "The fan has twelve sections. Compare the notch in the center with the smaller dips between the other pieces."
+      ],
+      [
+        "Grain direction",
+        "The lines inside each blade point outward. Inspect two neighboring blades on the left and follow their grain toward the common base."
+      ],
+      [
+        "Border strips",
+        "The thin rectangles and diamonds hold a straight line across the box. They give the turning grain a fixed edge to turn against."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "J. Paul Getty Museum · Writing table by Bernard II van Risenburgh",
+        "url": "https://www.getty.edu/publications/rococo/catalogue/9/",
+        "note": "The Getty’s technical study of this Paris table, made around 1755, describes obliquely cut veneer for flowers and leaves and separate pieces laid end to end for branches. Forma’s invented fan on a box explores how changing grain can articulate a joint."
+      }
+    ]
+  },
+  {
+    "key": "cloisonne",
+    "name": "Cloisonné Enamel",
+    "family": "Decorative objects",
+    "layout": "seal",
+    "font": "caps",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "luminous",
+      "intricate",
+      "ornamental"
+    ],
+    "materials": [
+      "enamel",
+      "metal",
+      "glass"
+    ],
+    "aliases": [
+      "cloisonne",
+      "wire enamel",
+      "enamel cells",
+      "cloisons"
+    ],
+    "palette": [
+      "#131936",
+      "#fff1af",
+      "#ff9953",
+      "#40c4bb"
+    ],
+    "best": [
+      "m",
+      "p"
+    ],
+    "turn": "imari-porcelain",
+    "rule": "Draw the boundaries before filling the cells. A shared line should close one shape and open the next. Keep the largest wing divisions readable at the scale of a small badge.",
+    "materialNote": "Cool blue and turquoise surround warm red cells. A narrow light line against a darker rim suggests metal. Add reflections sparingly so that they read as surface light.",
+    "type": "Place a short caption below the rim. Use compact capitals with enough tracking for each letter to stand apart. Keep words outside the fine network of wing cells.",
+    "exercise": "Solo Partitions in Open layers. Can you follow one closed wing cell all the way around? Bring back the colors and shrink the drawing to button size. Choose one small spot to omit while keeping the silhouette clear.",
+    "caution": "Decorative glints can look like extra boundaries. Shorten them or align them with the surface. The drawing is a graphic interpretation of a technique and supplies no workshop instructions.",
+    "variants": "A pendant with paired wing cells / a two-color badge sharing one outline between adjacent forms",
+    "layers": [
+      [
+        "Enamel colors",
+        "The upper wings carry pale spots over orange. Compare each warm band with the blue wedge beneath it."
+      ],
+      [
+        "Partitions",
+        "Trace a single wire around the wedge below the upper wing. That edge belongs to two adjacent cells."
+      ],
+      [
+        "Reflections",
+        "Short arcs make a curved surface visible. Unlike the lines around the cells, these glints stop in open color."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Fragment from a sample set of Chinese cloisonné",
+        "url": "https://www.metmuseum.org/art/collection/search/40608",
+        "note": "The Met identifies this late nineteenth-century Chinese sample as Qing dynasty cloisonné enamel, copper alloy and glass. It describes wire enclosures for colored glass paste. Forma applies the idea to an imaginary moth pendant."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Chinese Cloisonné",
+        "url": "https://www.metmuseum.org/essays/chinese-cloisonne",
+        "note": "The Met explains how bent copper or bronze wires form compartments called cloisons. The wing pattern, setting and reflections are Forma’s own choices. The linked Imari example uses painted borders."
+      }
+    ]
+  },
+  {
+    "key": "pointillism",
+    "name": "Pointillism",
+    "family": "Painting & drawing",
+    "layout": "gallery",
+    "font": "book",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "sunlit",
+      "luminous",
+      "rhythmic"
+    ],
+    "materials": [
+      "paint",
+      "canvas"
+    ],
+    "aliases": [
+      "pointilliste",
+      "color dots",
+      "optical mixing",
+      "pointillist painting"
+    ],
+    "palette": [
+      "#fff6ce",
+      "#112a4a",
+      "#a53a29",
+      "#46559a"
+    ],
+    "best": [
+      "w",
+      "p"
+    ],
+    "turn": "stipple",
+    "rule": "Put small marks of several colors beside each other. Vary the mix inside each area while keeping the path consistently lighter than the rows on either side.",
+    "materialNote": "Orange and yellow marks gather in the roof and path. Indigo gives the rows their dark sides. A few blue and green marks also appear in the shadows between the flowers.",
+    "type": "Keep the caption on unbroken paper. Use a book serif with a broad lowercase and generous spaces. Treat the nearest dense row of dots as the edge of the image.",
+    "exercise": "Compare the thumbnail with the enlarged study. Which colors can you separate inside the path? In Open layers, hide Warm dots and watch what happens to the path and roof. Repeat the test from farther away.",
+    "caution": "Mingling hues of equal brightness can make a boundary hard to see. Check a small grayscale version and strengthen the difference in lightness between two neighboring areas before adding more marks.",
+    "variants": "An orchard scene built from three groups of dots / an invitation with a dotted color field and a clear caption strip",
+    "layers": [
+      [
+        "Violet and indigo",
+        "The deepest dots carry the cypresses, house openings and spaces between rows. These marks keep the broad pattern visible at a distance."
+      ],
+      [
+        "Warm dots",
+        "Follow the light path to the roof, then find the sun at upper right. Warm marks link three areas separated by much cooler colors."
+      ],
+      [
+        "Blue and green",
+        "Cyan marks gather in the sky. Deep green gathers around the trees. A few cooler marks run through the foreground too."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Side Notes on the Sideshow",
+        "url": "https://www.metmuseum.org/perspectives/seurat",
+        "note": "The Met connects Georges Seurat’s practice with Ogden Rood’s 1879 account of small neighboring color marks blending in the eye at a distance. Forma builds an original orchard from three editable groups of marks to test that change in perception."
+      },
+      {
+        "name": "The Museum of Modern Art · Pointillism",
+        "url": "https://www.moma.org/collection/terms/pointillism",
+        "note": "MoMA groups works by Seurat and Paul Signac under Pointillism, including Seurat’s 1886 Evening, Honfleur. The orchard, house, planting and palette in this study are invented."
+      }
+    ]
+  },
+  {
+    "key": "weather-station",
+    "name": "Weather Station Dashboard",
+    "family": "Information design",
+    "layout": "console",
+    "font": "mono",
+    "era": "Contemporary",
+    "density": 3,
+    "moods": [
+      "technical",
+      "clear",
+      "precise"
+    ],
+    "materials": [
+      "screen",
+      "metal"
+    ],
+    "aliases": [
+      "weather dashboard",
+      "temperature chart",
+      "missing data",
+      "hourly readings"
+    ],
+    "palette": [
+      "#101e30",
+      "#e2f1ec",
+      "#ffb348",
+      "#81ece1"
+    ],
+    "best": [
+      "d",
+      "m",
+      "w"
+    ],
+    "turn": "desktop-patterns",
+    "rule": "Keep each scheduled hour on the same grid. Draw points for measured values, including zero. Leave a gap for a missing value and name it both on the chart and in a text version.",
+    "materialNote": "Pale blue traces the recorded temperatures. An amber hatch and the words No data mark the absent reading. The gap and label both survive without color.",
+    "type": "Use tabular figures and line each hour up with its value. Set the unit once beside the scale and repeat it beside the row. Write out missing readings in the text alternative.",
+    "exercise": "Hide Missing reading in Open layers. Can you distinguish a gap in reporting from an intentional pause? Restore it and read out the values at 07, 08, 09 and 10. Sketch a narrow text table that preserves all seven hours.",
+    "caution": "Joining the two ends invents an observation. A point on the baseline implies a measured value. Keep the slot, label the absence and provide the recorded values in text. This example uses simulated data throughout.",
+    "variants": "A simulated temperature display / a weekly attendance series with one missing report",
+    "layers": [
+      [
+        "Time and scale",
+        "Each hour keeps one column. The zero line crosses the chart above the bottom of the scale because one value falls below zero."
+      ],
+      [
+        "Observed values",
+        "Six plotted points correspond to six values below. A ring highlights the measured zero at 07. The two line segments stop either side of 09."
+      ],
+      [
+        "Missing reading",
+        "The shaded gap at 09 carries an explicit label. The same column shows N/A in the value row so the next reading stays under 10."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "US National Weather Service · Preliminary Monthly Climate report",
+        "url": "https://www.weather.gov/box/product_descriptions",
+        "note": "The National Weather Service describes a daily row in its preliminary monthly report and uses M for missing data. Forma changes the interval to hours and labels the absence in a simulated temperature series."
+      },
+      {
+        "name": "UK Government Analysis Function · Line charts",
+        "url": "https://analysisfunction.civilservice.gov.uk/support/communicating-analysis/introduction-to-data-visualisation-e-learning/module-8-line-charts/",
+        "note": "The guidance explains that connecting observed points across a missing value suggests information the chart maker lacks. Forma leaves the line open and adds a striped column, words and a value row."
+      }
+    ]
+  },
+  {
+    "key": "ghana-cinema",
+    "name": "Ghanaian Hand-Painted Cinema Poster",
+    "family": "Margins & lettering",
+    "layout": "poster",
+    "font": "block",
+    "era": "1980s",
+    "density": 3,
+    "moods": [
+      "dramatic",
+      "bold",
+      "vivid"
+    ],
+    "materials": [
+      "paint",
+      "cloth"
+    ],
+    "aliases": [
+      "Ghanaian movie poster",
+      "Ghana mobile cinema",
+      "hand-painted film poster",
+      "Ghanaian video club poster"
+    ],
+    "palette": [
+      "#fff8d8",
+      "#170f27",
+      "#d73b20",
+      "#117478"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "turn": "rotulo",
+    "rule": "Pick one detail that changes the story. Enlarge it until it belongs to a different scale from the action below. Give the action a clear direction and keep the title on its own line.",
+    "materialNote": "A bright, slanting beam links the train to the right edge. Warm rays surround a cool iris. The weave crosses both scales, suggesting paint on cloth. Try covering the beam to see which way the train faces.",
+    "type": "Draw a short title in heavy capitals. Keep the lower edges close to one rising line. Offset the red shadow toward the same corner on every letter, leaving the hole in the A and the gap in the G clear.",
+    "exercise": "In Open layers, hide Oversized eye. Give the journey a one-word mood. Restore the eye and try again. For an invented screening, draw a key above a tiny door. Test which object you notice from across the room.",
+    "caution": "The borrowed idea is a jump in scale. Give your event its own story, lettering and subjects. Credit a known painter or club only when a record connects them to that particular poster.",
+    "variants": "An outdoor screening announcement / a book cover with one detail larger than the setting",
+    "layers": [
+      [
+        "Oversized eye",
+        "The pupil sits above the engine. The eye fills most of the sky, so the world of the train seems small enough to fit under one gaze."
+      ],
+      [
+        "Train and beam",
+        "Three rows of lighted windows lead into the engine. Follow its chimney up or follow the beam out to the right."
+      ],
+      [
+        "Painted title",
+        "The yellow words share a dark ledge. Their lower edges climb at roughly the same angle, even where the letters tilt apart. A bolt fills the space after the last letter."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Queensland Art Gallery | Gallery of Modern Art · Movie posters, Ghana",
+        "url": "https://collection.qagoma.qld.gov.au/node/47439",
+        "note": "The gallery links Ghana’s mobile cinemas and film clubs in the 1980s to local sign painters working on reused flour sacks. It describes montage in six later banners. The fictional Night Signal, its train and its eye are Forma’s own composition."
+      },
+      {
+        "name": "Beyond the Streets · VHS Dreams, Heavy J",
+        "url": "https://beyondthestreets.com/blogs/articles/vhs-dreams-the-art-of-ghana-s-mobile-cinema",
+        "note": "The exhibition profile describes artist Heavy J’s early training with sign painter Ras Portey and his work for Bombay Video Club. This is one career within that trade. The six Queensland examples have their own records."
+      }
+    ]
+  },
+  {
+    "key": "matchbox-label",
+    "name": "Indian Matchbox Label",
+    "family": "Everyday graphics",
+    "layout": "seal",
+    "font": "caps",
+    "era": "Historic",
+    "density": 2,
+    "moods": [
+      "bold",
+      "compact",
+      "playful"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "wood"
+    ],
+    "aliases": [
+      "Indian matchbox graphics",
+      "matchbox art",
+      "match label",
+      "phillumeny"
+    ],
+    "palette": [
+      "#fff4ce",
+      "#133468",
+      "#dc401c",
+      "#ffb930"
+    ],
+    "best": [
+      "p",
+      "m",
+      "w"
+    ],
+    "turn": "bookplate",
+    "rule": "Fit one familiar object inside the sleeve of a small box. Leave a pale gap around the object. Keep its most recognizable outline clear of the name strip, border and moving tray.",
+    "materialNote": "The broad blue border belongs to the sleeve. The wooden matches and textured striking surface lie outside it. A red body joins the two ends of the receiver, giving the telephone a single strong shape.",
+    "type": "Reserve a short band under the emblem for the name. Use wide capitals that remain distinct when reduced. Keep small production details on a different face so they can have enough space.",
+    "exercise": "In Open layers, isolate Telephone silhouette and reduce the view until it fits beneath your thumb. Restore the dial and the frame separately. Try a new label with the outline of a kettle, testing the handle before adding any letters.",
+    "caution": "Tiny details can merge into the name or border. Test at the final size with the tray closed. When adapting the idea to a folding matchbook, move the name clear of the fold and check it again.",
+    "variants": "A small package sleeve / a row of labeled drawers with one tool on each face",
+    "layers": [
+      [
+        "Double frame",
+        "Blue separates the paper from the edge of the box. Red corners and two rosettes narrow the space left for the emblem."
+      ],
+      [
+        "Telephone silhouette",
+        "Look for the two earpieces, the dip under the receiver and the level base. These three features survive even when the dial disappears."
+      ],
+      [
+        "Dial and name",
+        "The circle supplies ten small holes. The rectangle holds four large letters. Check how much smaller the holes become than the word when the whole label shrinks."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Tasveer Ghar · New India in a Matchbox",
+        "url": "https://artsandculture.google.com/story/new-india-in-a-matchbox-tasveer-ghar/nAVxk6SORHLICg?hl=en",
+        "note": "Gautam Hemmady’s collection includes twentieth-century labels showing telephones and other machines. The archive lists the artists as unknown and identifies WIMCO among the printed company names. Forma invented the Dial label and artwork for this exercise."
+      },
+      {
+        "name": "ITC · Financial results for the year ended 31 March 2015",
+        "url": "https://itcportal.com/media-centre/press-releases/financial-results-for-the-year-ended-31st-march--2015-.html",
+        "note": "ITC documents the 2014 integration of Wimco Limited’s safety matches business. That record identifies a producer. The archive gives no basis for assigning its telephone illustrations to an individual artist or to that company."
+      }
+    ]
+  },
+  {
+    "key": "bogolanfini",
+    "name": "Bògòlanfini Cloth",
+    "family": "Rhythm & sequence",
+    "layout": "strips",
+    "font": "book",
+    "era": "1980s",
+    "density": 2,
+    "moods": [
+      "tactile",
+      "warm",
+      "graphic"
+    ],
+    "materials": [
+      "cotton",
+      "dye"
+    ],
+    "aliases": [
+      "Bògòlanfini",
+      "bogolan",
+      "mud cloth",
+      "Malian mudcloth"
+    ],
+    "palette": [
+      "#f7e5bc",
+      "#35251d",
+      "#b66135",
+      "#d99c5d"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "lace",
+    "rule": "Reserve a pale silhouette by darkening the ground around it. Carry the same outline across several strips of cloth. Bring the ground inside a loop so a viewer can read the opening.",
+    "materialNote": "A reserve is an area left clear of a surrounding color. Here the pale tools are gaps in the dark drawing. Eleven rows of stitches pass over both tones, helping the eye follow the joined surface.",
+    "type": "Set the maker, place and date of a documented cloth in a quiet serif beside the image. Give an invented exercise its own caption. Clear space around the lettering keeps seams from running through the words.",
+    "exercise": "In Open layers, isolate Dark field. Follow the upper blade into the dark gap between the blades. Add Eleven seams and count the strips it crosses. Try reserving your own familiar object across four narrow strips of paper.",
+    "caution": "Nakunte Diarra’s 1988 wrapper carries a named pattern with a particular history. The sewing tools here are invented. Leave the meaning of her design with the documented piece and describe your own subject plainly.",
+    "variants": "A workshop sign with pale tools on joined panels / a two-tone cover made from narrow paper strips",
+    "layers": [
+      [
+        "Dark field",
+        "The dark area surrounds each blade and returns inside both handles. A continuous pale surface shows through all the openings."
+      ],
+      [
+        "Tool details",
+        "Two button rims, a pivot and lines of thread help name the pale shapes. Hide the ground to see how little of each object these marks describe."
+      ],
+      [
+        "Eleven seams",
+        "Each stitched line crosses the cloth from top to bottom. Find a seam that passes through a handle and compare its contrast on the two tones."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · Nakunte Diarra, Surakamuso Kunkoro Talan",
+        "url": "https://www.clevelandart.org/art/2016.49",
+        "note": "Malian artist Nakunte Diarra made this 1988 wrapper for display. The museum describes twelve joined cotton strips and explains the association of its named design with head pillows. Forma borrows the strip count for an original drawing of sewing tools, with no claim to reproduce the dye process."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Bògòlanfini, mud-dyed cloth",
+        "url": "https://www.metmuseum.org/art/collection/search/312395",
+        "note": "The Met records a separate cotton textile from Mali by a Bamana artist in the first half of the twentieth century. Compare its date and credit with those of Diarra’s later work. Keep each attribution with its own object."
+      }
+    ]
+  },
+  {
+    "key": "concertina-panorama",
+    "name": "Concertina Panorama",
+    "family": "Rhythm & sequence",
+    "layout": "panorama",
+    "font": "book",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "spatial",
+      "narrative",
+      "open"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "accordion panorama",
+      "concertina book",
+      "leporello",
+      "accordion fold"
+    ],
+    "palette": [
+      "#fff0cf",
+      "#243943",
+      "#b9492e",
+      "#266c61"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "procession",
+    "rule": "Make the first panel work as a cover. Continue one edge across every fold, then put each landmark far enough inside its panel to be recognized on its own.",
+    "materialNote": "The dark bank meets itself on either side of each crease. Alternating light and shade make the paper zigzag. Check the join where a long line changes angle, especially when the two panels have different colors.",
+    "type": "Number the panels inside a pale band along the lower edge. Center each numeral on its own leaf. Keep a name or caption to one side of a fold, even if the drawing crosses it.",
+    "exercise": "In Open layers, isolate First leaf for the closed view. Add Continuous banks and trace the water to the far end. Add Five landmarks. Fold a paper strip into six panels and sketch a walk with one stop per panel.",
+    "caution": "A recognizable landmark can split in two at a crease. Shift the mill inward until every blade fits on one panel. On a folded program, try running a rule across the spread while keeping each event title on one leaf.",
+    "variants": "An accordion river walk / a folded program with one continuous route between venues",
+    "layers": [
+      [
+        "First leaf",
+        "The striped tower and the first bend of the river give the closed booklet a subject. Notice which side of the leaf lets the water continue."
+      ],
+      [
+        "Continuous banks",
+        "Five more panels carry the two riverbanks. Follow the dark seam between land and water, including the sections where the sky changes brightness."
+      ],
+      [
+        "Five landmarks",
+        "Houses, a mill, a steamer, a clock tower and a landing occupy separate leaves. The blank gaps between them give each fold room."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Richmond upon Thames Local Studies · Leigh’s Panorama of the Thames",
+        "url": "https://libraryblog.lbrut.org.uk/2017/03/leighs-panorama/",
+        "note": "Samuel Leigh published the panorama in 1829. The library describes forty-six folded sections showing buildings along the Thames from Westminster to Richmond, useful to passengers on the river. Forma’s shorter, fictional river has six leaves."
+      },
+      {
+        "name": "The Huntington · Grand architectural panorama of London",
+        "url": "https://www.huntington.org/collections/lib-387600",
+        "note": "The Huntington lists R. Sandeman’s 1849 panorama at 659 cm long and just 17 cm across when folded. Use those dimensions to consider how different the open and closed readings can be."
+      }
+    ]
+  },
+  {
+    "key": "leaded-lampshade",
+    "name": "Leaded Glass Lampshade",
+    "family": "Decorative objects",
+    "layout": "gallery",
+    "font": "book",
+    "era": "1900s",
+    "density": 3,
+    "moods": [
+      "luminous",
+      "geometric",
+      "intricate"
+    ],
+    "materials": [
+      "glass",
+      "metal"
+    ],
+    "aliases": [
+      "stained glass lamp",
+      "Tiffany lamp",
+      "leaded glass shade",
+      "stained glass lampshade"
+    ],
+    "palette": [
+      "#fff3cf",
+      "#10191f",
+      "#f5bc4d",
+      "#326b73"
+    ],
+    "best": [
+      "w",
+      "p",
+      "m"
+    ],
+    "turn": "grisaille-gold",
+    "rule": "Draw a continuous network of dark joints. Use one row of joints to make a recognizable skyline. Change the brightness behind the glass without shifting a single peak.",
+    "materialNote": "Warm upper panes take most of the light. The lower rows stay cooler, with a few gold panes near the rim. Compare the broad light on the shade with the thin highlights on the curved metal foot.",
+    "type": "Give the object a steady caption outside the pool of light. Use a book serif in one dark color on pale paper so the title remains readable in both views. Label the views “Lit” and “Unlit.”",
+    "exercise": "In Open layers, switch Bulb light off and on. Watch the peak immediately above the center of the stem. Now hide Metal network. Which peak is hardest to follow? Draw one set of divisions for two versions of a window.",
+    "caution": "A lighting study can promise more than the unlit design delivers. Check both views at thumbnail size. These simulated colors illustrate a visual decision and cannot predict how a piece of real glass transmits light.",
+    "variants": "Two states of a lamp in an object catalog / a day and evening study of a glazed doorway",
+    "layers": [
+      [
+        "Cool ridges",
+        "Green and blue panes overlap like hills seen from a distance. Look for the cooler row just below the sky and the greener panes along the lower edge."
+      ],
+      [
+        "Bulb light",
+        "Warm glass brightens most above the ridges. Light also reaches the wall and the tabletop. Follow the same pane through both states."
+      ],
+      [
+        "Metal network",
+        "Dark joints carry the peaks and valleys across the shade. Follow a line from the narrow cap to the broad lower rim."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Cleveland Museum of Art · “Pony” Wisteria Lamp",
+        "url": "https://www.clevelandart.org/art/2018.261",
+        "note": "The museum credits Clara Wolcott Driscoll as designer and Tiffany Studios as maker of this leaded glass and bronze lamp, about 1902–10. Its base branches into the vine. Forma’s geometric mountains, stem and changing light are an independent design."
+      },
+      {
+        "name": "Cleveland Museum of Art · In a New Light",
+        "url": "https://www.clevelandart.org/articles/new-light-exploring-design-louis-comfort-tiffanys-stained-glass-lamps",
+        "note": "The museum explains how different glass colors on opposite sides of a separate Peony Lamp on a Bamboo Base let a user adjust the light by turning the shade. Here the glass stays still while a simulated light changes."
+      }
+    ]
+  },
+  {
+    "key": "pochoir",
+    "name": "Pochoir",
+    "family": "Ornament & print",
+    "layout": "plate",
+    "font": "serif",
+    "era": "1910s",
+    "density": 2,
+    "moods": [
+      "precise",
+      "elegant",
+      "graphic"
+    ],
+    "materials": [
+      "paper",
+      "stencil",
+      "gouache"
+    ],
+    "aliases": [
+      "pochoir fashion plate",
+      "stencil coloring",
+      "colour stencil",
+      "hand-stencilled print"
+    ],
+    "palette": [
+      "#f8ecd4",
+      "#126174",
+      "#da4b35",
+      "#d49d37"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "swan",
+    "rule": "Separate an illustration into one stencil pass per color. Give the first pass the largest shapes. Place the smaller passes against stable edges so a slight shift is easy to spot.",
+    "materialNote": "Keep the blue, red and gold areas opaque. The red hem meets the outside of the blue coat at both ends. The gold diamonds land inside the red band. Those two joins give you different ways to check alignment.",
+    "type": "Put the sequence beside the plate. Use small serif numerals with a swatch beside each one. Leave any long garment name below the picture so it never depends on several color passes lining up.",
+    "exercise": "In Open layers, start with Blue shapes. Add Red bands and follow the hem from end to end. Add Gold fastenings and inspect the clasp. On tracing paper, slide a copy of the gold marks sideways. Which detail leaves its intended area first?",
+    "caution": "The three color groups simplify the process. A physical stencil may need bridges or several separate cuts for one color. Keep fine type on one pass and check the edges before adding the next color.",
+    "variants": "A fashion plate with a matching accessory / a theater wardrobe card with separate color passes",
+    "layers": [
+      [
+        "Blue shapes",
+        "The coat and handbag have separate outlines. Both shapes arrive with the first pass, and neither needs a dark outline to be legible."
+      ],
+      [
+        "Red bands",
+        "The red cuffs finish the two sleeves. Check the outer corners of each cuff and both ends of the hem for unintended gaps."
+      ],
+      [
+        "Gold fastenings",
+        "Follow the line of buttons, the buckle and the clasp. Each small mark has a specific place inside a larger patch of color."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · George Barbier, Blouse Japonais",
+        "url": "https://www.metmuseum.org/art/collection/search/399588",
+        "note": "The Met records this 1913 plate from Costumes Parisiens as a commercial illustration hand-colored by pochoir. The coat, handbag, stand and swatches in Forma’s study are invented."
+      },
+      {
+        "name": "Fleet Library at Rhode Island School of Design · Pochoir, history and techniques",
+        "url": "https://library.risd.edu/pochoir",
+        "note": "The library describes separate stencils for different colors, brush application and the use of watercolor or gouache. Compare the careful joins here with the visible offset in Risograph and the paper bridges in Katagami."
+      }
+    ]
+  },
+  {
+    "key": "aquatint",
+    "name": "Aquatint",
+    "family": "Ornament & print",
+    "layout": "panorama",
+    "font": "book",
+    "era": "Early modern",
+    "density": 2,
+    "moods": [
+      "atmospheric",
+      "grainy",
+      "quiet"
+    ],
+    "materials": [
+      "paper",
+      "ink",
+      "copper"
+    ],
+    "aliases": [
+      "aquatinta",
+      "tonal etching",
+      "aquatint print",
+      "grainy intaglio"
+    ],
+    "palette": [
+      "#f8eed9",
+      "#12303b",
+      "#356271",
+      "#a5bec2"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "wash-distance",
+    "rule": "Divide one sky into three tones of the same ink. Let a single light shape cross their boundaries. Use the grain to connect the tones while preserving a crisp step between them.",
+    "materialNote": "Look beyond the speckles to the dark upper bank, the blue middle clouds and the pale air below. Aquatint can print a field of tone beside an etched line. The grain in this drawing is a simulation.",
+    "type": "Use a modest book serif for the title. Center a short caption below the plate, leaving a band of clean paper between the letters and the grain. Keep fine letters off the busiest part of the sea.",
+    "exercise": "In Open layers, isolate Pale sky. Add Middle clouds and then Dark ceiling. Check the edge of the moon after each addition. On a postcard, make a pale disc touch three shades of one color. Which edge seems sharpest?",
+    "caution": "Dense grain can obscure a small change in tone. Shrink the image until the speckles disappear. If the sky becomes a single band, widen the lightness gap between the two closest shades.",
+    "variants": "A one-ink coastal print / a title card with a light disc crossing three bands",
+    "layers": [
+      [
+        "Pale sky",
+        "The lightest blue covers most of the sky. Narrow gaps above the horizon let the paper show through like low streaks of cloud."
+      ],
+      [
+        "Middle clouds",
+        "The uneven edge of the middle blue cuts across the moon. Follow the lower edge until it meets the tower."
+      ],
+      [
+        "Dark ceiling",
+        "The top band curves around the upper part of the moon. A second narrow patch travels behind the lantern on the right."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Paul Sandby, XII Views in Aquatinta",
+        "url": "https://www.metmuseum.org/art/collection/search/333845",
+        "note": "The Met dates Sandby’s Welsh views to 1775. It describes protecting selected parts of the plate between stages to build the tonal range. Forma’s invented seascape separates three sky tones for comparison."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · The Printed Image in the West, Aquatint",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint",
+        "note": "The Met explains how the grain of the plate holds ink to produce different tones alongside etched or engraved lines. Compare the distinct sky bands here with the closely spaced darks in Mezzotint Dusk."
+      }
+    ]
+  },
+  {
+    "key": "tinted-daguerreotype",
+    "name": "Tinted Daguerreotype",
+    "family": "Margins & lettering",
+    "layout": "folio",
+    "font": "serif",
+    "era": "1800s",
+    "density": 2,
+    "moods": [
+      "intimate",
+      "reflective",
+      "restrained"
+    ],
+    "materials": [
+      "silver",
+      "pigment",
+      "velvet"
+    ],
+    "aliases": [
+      "hand-colored daguerreotype",
+      "tinted portrait",
+      "hand-tinted photograph",
+      "daguerreotype"
+    ],
+    "palette": [
+      "#eee8d9",
+      "#272532",
+      "#bc343b",
+      "#797d80"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "turn": "street",
+    "rule": "Make the face and clothing readable in gray. Choose one small feature to tint. Keep the shadows in that feature visible so the color follows the shape underneath.",
+    "materialNote": "The faint diagonal reflection stops at the edge of the oval plate. Compare that cool sheen with the warm velvet beside it. A translucent red layer lets the folds of the rosette remain visible.",
+    "type": "Keep the sitter’s name outside the reflective oval. Put the photographer and date on a separate serif line. If a sitter is unidentified, say so. Label a fictional portrait as an illustration.",
+    "exercise": "In Open layers, hide Rosette tint. Note where your eye first lands. Restore it and cover the colored lining on the left. Try tinting one small detail in your own grayscale drawing. Check the same area without color.",
+    "caution": "Added color can suggest that a detail looked exactly that way in life. Describe the tint as an intervention and keep the uncolored version available for comparison. This drawing depicts an invented sitter.",
+    "variants": "A portrait study with one tinted accessory / an album page pairing a case and a close view",
+    "layers": [
+      [
+        "Neutral portrait",
+        "The sitter and the rosette are both drawn in gray. Find the folds in the ribbon below the flower and the curved edge of each petal."
+      ],
+      [
+        "Rosette tint",
+        "One patch of red follows the petal outlines. Hide it to see that the flower keeps its shape and its place on the collar."
+      ],
+      [
+        "Plate reflection",
+        "A diagonal band passes over the hair and stops at the edge of the oval. The band sits apart from the modeled shadows on the face."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Library of Congress · Pops of Color, Hand-Colored Photographs",
+        "url": "https://blogs.loc.gov/picturethis/2026/02/pops-of-color-hand-colored-photographs/",
+        "note": "The library describes small touches of color on the faces and a medal in James Presley Ball’s portrait of an unidentified man and boy, dated between 1847 and 1860. Forma invents a different sitter and tests one accent on a rosette."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Daguerre and the Invention of Photography",
+        "url": "https://www.metmuseum.org/essays/daguerre-1787-1851-and-the-invention-of-photography",
+        "note": "The Met describes a unique image on a polished, silver-plated copper sheet. The reflection here is drawn to help locate the plate inside the case. It does not simulate every viewing angle."
+      }
+    ]
+  },
+  {
+    "key": "vienna-secession",
+    "name": "Vienna Secession",
+    "family": "Modern movements",
+    "layout": "frame",
+    "font": "caps",
+    "era": "1900s",
+    "density": 2,
+    "moods": [
+      "ordered",
+      "ornamental",
+      "geometric"
+    ],
+    "materials": [
+      "paper",
+      "ink"
+    ],
+    "aliases": [
+      "Wiener Secession",
+      "Viennese Secession",
+      "Vienna exhibition poster",
+      "Secession poster"
+    ],
+    "palette": [
+      "#f6ebd2",
+      "#132f32",
+      "#bd4e3f",
+      "#c6973e"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "turn": "wood-type-broadside",
+    "rule": "Divide the title into equal bays. Give every letter a center and repeat that center in a band of ornament. Let a narrow letter keep its spare space.",
+    "materialNote": "A deep green band separates the two words. The cream paper seen around each letter returns in the flower centers. Red and ochre alternate across the flowers, setting up three pairs inside six columns.",
+    "type": "Give a capital I narrow strokes and generous side space. Let a wide G fill more of its square. Check the line with the vertical dividers hidden. The word should still read easily.",
+    "exercise": "In Open layers, hide Six bays. Trace a line from the I in SPRING through the fourth flower to the D in GARDEN. Try two four-letter words with four ornaments between them. Which letter needs the most side space?",
+    "caution": "A rigid grid can break a title into unrelated initials. Read the words in order at a small size. Reduce the contrast of the dividers if they compete with the letters.",
+    "variants": "An exhibition card with two aligned words / a catalog cover with one motif below each initial",
+    "layers": [
+      [
+        "Six bays",
+        "Seven vertical lines divide each row into six places. Small squares mark the ends of each divider. Beneath the words, two small diamonds fit the width of each place."
+      ],
+      [
+        "Drawn title",
+        "SPRING and GARDEN occupy the same span. The I takes much less of its allotted space than the R beside it."
+      ],
+      [
+        "Flower panel",
+        "Each blossom sits on the same axis as two letters. The alternating colors create a second rhythm across the grid."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "Leopold Museum · Adolf Böhm, poster for the 15th Vienna Secession exhibition",
+        "url": "https://onlinecollection.leopoldmuseum.org/en/object/3129-poster-for-the-15th-exhibition-of-the-vienna-secession/",
+        "note": "The museum dates Böhm’s color lithograph to 1902 and identifies lettering alongside both geometric and curved ornament. Forma’s horizontal Spring Garden notice uses its own alphabet and a six-column grid."
+      },
+      {
+        "name": "Leopold Museum · Koloman Moser, poster for the 5th Vienna Secession exhibition",
+        "url": "https://onlinecollection.leopoldmuseum.org/en/object/34739-poster-for-the-5th-exhibition-of-the-vienna-secession/",
+        "note": "The museum describes the long curves of Moser’s 1899 work and his increasing use of geometry around 1900. Compare this particular grid exercise with the curving stems around the title in Art Nouveau."
+      }
+    ]
+  },
+  {
+    "key": "precisionism",
+    "name": "Precisionism",
+    "family": "Modern movements",
+    "layout": "blocks",
+    "font": "geo",
+    "era": "1920s",
+    "density": 2,
+    "moods": [
+      "geometric",
+      "industrial",
+      "precise"
+    ],
+    "materials": [
+      "paint",
+      "paper"
+    ],
+    "aliases": [
+      "American Precisionism",
+      "Precisionist painting",
+      "industrial geometry",
+      "Precisionist factory"
+    ],
+    "palette": [
+      "#f9e7ba",
+      "#1f3445",
+      "#b64c2a",
+      "#327688"
+    ],
+    "best": [
+      "p",
+      "w",
+      "d"
+    ],
+    "turn": "gantry",
+    "rule": "Reduce a building to its largest visible faces. Give each face one color. Test the silhouette before adding windows, rails or wires. Keep a few long diagonals to tie the separate faces together.",
+    "materialNote": "Cream and brick red meet at the tower corner. A darker blue separates the low wall from the orange roof. Shrink the picture until the window bars disappear. The two volumes should still be clear.",
+    "type": "Use a plain geometric sans for a building name. Align the start of the caption with one upright corner and leave the baseline level. The walkway and tracks already supply enough diagonals.",
+    "exercise": "In Open layers, isolate Five planes and count the two faces of the tower and three of the lower hall. Add Window rows. Hide them again before restoring Crossing lines. Draw another building using just five flat shapes.",
+    "caution": "A row of windows can turn into a second roof if the spaces between them close up. Keep a visible band of wall on all four sides of a row. Let small details disappear first as the image shrinks.",
+    "variants": "A mill reduced to five faces / a series of transit buildings with one diagonal route",
+    "layers": [
+      [
+        "Five planes",
+        "Find the pale and dark sides of the tower. Below them, the orange roof meets a warm end wall and a long shadowed side."
+      ],
+      [
+        "Window rows",
+        "The first line of windows rises toward the tower corner. The windows on the other side fall away from it. Their top edges reveal the turn."
+      ],
+      [
+        "Crossing lines",
+        "The pale walkway rises toward the sun. The cables dip in front of the tower. Cover one set of lines and see which connects the two buildings to the right edge."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Charles Sheeler, Industrial Series, #1, 1928",
+        "url": "https://www.metmuseum.org/art/collection/search/389969",
+        "note": "Sheeler’s 1928 lithograph depicts the Ford plant at River Rouge, Michigan. The Met connects the print with photographs he made there. Forma’s mill, colors and five-plane reduction are invented for the exercise."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Precisionism",
+        "url": "https://www.metmuseum.org/essays/precisionism",
+        "note": "The Met describes US artists around 1920 who used clear geometric shapes, smooth surfaces and few details. It notes that they shared interests without forming a formal group. The five-face limit is a teaching device here."
+      }
+    ]
+  },
+  {
+    "key": "bentwood-seating",
+    "name": "Bentwood Seating",
+    "family": "Furniture",
+    "layout": "stage",
+    "font": "book",
+    "era": "1800s",
+    "density": 1,
+    "moods": [
+      "warm",
+      "open",
+      "curved"
+    ],
+    "materials": [
+      "wood",
+      "cane"
+    ],
+    "aliases": [
+      "bentwood chair",
+      "Thonet chair",
+      "café chair",
+      "bent beechwood"
+    ],
+    "palette": [
+      "#f8e8c8",
+      "#351d1c",
+      "#b7682f",
+      "#406254"
+    ],
+    "best": [
+      "w",
+      "p",
+      "m"
+    ],
+    "turn": "tubular-seating",
+    "rule": "Draw the two rear legs and the outer back as one sweep. Nest a second curve inside it. Leave enough space between them to read both paths at the smallest size.",
+    "materialNote": "A narrow highlight follows each length of rounded wood. On the seat, thin canes cross to make a field of small openings. Compare that fine mesh with the much larger area of wall visible through the back.",
+    "type": "Set the chair name in an upright book serif. Keep a short caption under the feet, centered on the seat. Leave the large opening in the back empty so both curves remain easy to trace.",
+    "exercise": "In Open layers, isolate Outer sweep and follow it from foot to foot. Add Inner arch. Sketch both lines with two strokes, then draw the oval seat across them. Where does the seat hide the rear legs?",
+    "caution": "If the inner arch hugs the outer curve too closely, the gap disappears at small sizes. Lower its crest and check again. The drawing studies a silhouette and supplies no construction dimensions.",
+    "variants": "A café furniture index / a two-stroke symbol for a seating area",
+    "layers": [
+      [
+        "Outer sweep",
+        "Follow the light edge up the left rear leg. It turns above the back and descends through the seat area on the right."
+      ],
+      [
+        "Inner arch",
+        "A shorter curve rises from the back of the seat. Its crest sits well below the outer rail, leaving a broad opening between them."
+      ],
+      [
+        "Cane seat and legs",
+        "An oval of woven cane and two front legs cover parts of the two longer curves. A smaller ring repeats the oval beneath the seat."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Museum of Modern Art · Michael Thonet, Chair No. 14",
+        "url": "https://www.moma.org/collection/works/112468",
+        "note": "MoMA dates this example to 1855–58 and records beechwood and cane. Forma’s café chair is a new silhouette with a deliberately wide interval between its two curves. It is independent of the collection photograph."
+      },
+      {
+        "name": "Thonet · The Thonet Principle",
+        "url": "https://www.thonet.de/en/magazine/history-brand/detail/the-thonet-principle",
+        "note": "The manufacturer describes Michael Thonet’s work bending solid wood in the 1850s and its role in mass production. Compare the two curves in this chair back with the continuous runner beneath Tubular Steel Seating."
+      }
+    ]
+  },
+  {
+    "key": "repousse-granulation",
+    "name": "Repoussé and Granulation",
+    "family": "Decorative objects",
+    "layout": "seal",
+    "font": "serif",
+    "era": "Ancient",
+    "density": 3,
+    "moods": [
+      "ornamental",
+      "intricate",
+      "luminous"
+    ],
+    "materials": [
+      "gold",
+      "metal"
+    ],
+    "aliases": [
+      "repoussé",
+      "granulation",
+      "gold relief",
+      "metal granulation"
+    ],
+    "palette": [
+      "#fff1ae",
+      "#482017",
+      "#d38a2d",
+      "#143b41"
+    ],
+    "best": [
+      "p",
+      "w"
+    ],
+    "turn": "brocade",
+    "rule": "Give the main relief broad changes from light to shadow. Keep highlights on the small grains short and separate. Let the difference in scale distinguish the two kinds of surface work.",
+    "materialNote": "Repoussé raises a shape by working a metal sheet from behind. Granulation adds small metal grains to a surface. The illustration describes these two effects with long highlights across the lobes and points of light around the edge.",
+    "type": "Use a serif label with open counters. Put the object name, technique and date outside the oval. Leave the small metal circles uninterrupted, with no letters threaded between them.",
+    "exercise": "In Open layers, isolate Raised lobes. Add Beaded rim and step back until it reads as a narrow band. Restore Center cluster. Compare the size of its largest bead with the highlights on a petal.",
+    "caution": "If each small bead carries a highlight as broad as a petal’s, both surfaces look equally inflated. Reduce the dots first. A drawn highlight alone cannot establish how a historical object was made.",
+    "variants": "An oval medallion with two scales of relief / a product detail pairing a broad highlight and a beaded edge",
+    "layers": [
+      [
+        "Raised lobes",
+        "Each broad lobe turns from a narrow dark edge to a wide strip of reflected light. Ten pointed ends make the flower readable around an oval."
+      ],
+      [
+        "Beaded rim",
+        "Two rows of beads follow the outside edge. Look closely at one pair. Each bead has its own small light and a dark edge underneath."
+      ],
+      [
+        "Center cluster",
+        "Tighter rings of grains mark the meeting point of the petals. One larger bead stops the repeated circles at the center."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "The Metropolitan Museum of Art · Etruscan gold earrings",
+        "url": "https://www.metmuseum.org/art/collection/search/245881",
+        "note": "The museum identifies both repoussé and granulation on a pair of earrings from the fourth to early third century BCE. Their form recalls grapes. Forma’s original oval flower isolates the two surface effects on a different shape."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Moche gold bead",
+        "url": "https://www.metmuseum.org/art/collection/search/309958",
+        "note": "For a separate Moche bead from Peru, the Met explains how the goldsmith raised a face by working the sheet from behind. Its subject and cultural context remain with that object."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Earring with filigree and granulation",
+        "url": "https://www.metmuseum.org/art/collection/search/453014",
+        "note": "The museum describes small spheres on top of gold domes in this eleventh- or twelfth-century earring, which it tentatively attributes to Iran. The tiny lights in the drawing illustrate the scale of individual grains."
+      }
+    ]
+  },
+  {
+    "key": "future-noir",
+    "name": "Future Noir",
+    "family": "Past & future",
+    "layout": "stage",
+    "font": "block",
+    "era": "Speculative",
+    "density": 2,
+    "moods": [
+      "dark",
+      "cinematic",
+      "atmospheric"
+    ],
+    "materials": [
+      "film",
+      "light",
+      "water"
+    ],
+    "aliases": [
+      "Blade Runner",
+      "Blade Runner 2049",
+      "tech noir",
+      "neo-noir science fiction",
+      "rainy city night"
+    ],
+    "palette": [
+      "#0a1218",
+      "#dfe8de",
+      "#f0923a",
+      "#2f8f95"
+    ],
+    "best": [
+      "w",
+      "d"
+    ],
+    "turn": "cyber",
+    "rule": "Fill the air before you add the lights. Put rain, steam and haze between the viewer and every sign, so the signs bloom, the far towers fade and the wet ground carries the color down to the crowd.",
+    "materialNote": "Night is blue-black here, never pure black. Teal gathers high up and amber gathers near the street, with one red and one coral light between them. Each sign has a soft halo, a duller face and a broken reflection. Grain and rain cover all of it.",
+    "type": "Set signs and headings in a condensed face, upright and slightly dimmed, as if the tubes are old. Use a plain sans for details in sentence case. Give one row the amber light. Skip the glitch effects and code labels that suit Cyberpunk.",
+    "exercise": "In Open layers, isolate Stacked city and find where the towers disappear. Add Signs in haze and count the colors. There are only four. Add the rain last, then blur one sign in your own design until it looks wet and still reads.",
+    "caution": "Haze eats contrast, so keep small type on a dark panel in front of the weather. Too many pure colors at full strength turn this into Cyberpunk. Borrow the films’ light, rain and scale, never their stills, titles, characters, buildings or vehicles.",
+    "variants": "A drowned neon street, after the 1982 film / one orange dust haze over huge plain forms, after the 2017 sequel",
+    "layers": [
+      [
+        "Stacked city",
+        "Walls close in on both sides, hung with pipes, boxes and balconies. The street face is dark. Look down the gap to find a tower so large that its top never appears."
+      ],
+      [
+        "Signs in haze",
+        "A flower as tall as a building glows through scan lines. The signs beside it are red, teal and amber, and every one has a halo. Follow each color down to its broken stripe on the ground."
+      ],
+      [
+        "Street in the rain",
+        "Umbrellas and coats turn black against the light. Only a thin warm or cool edge separates each person from the dark. The largest shapes are cut off by the frame."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "American Cinematographer · Blade Runner: Cronenweth’s Photography, 1982",
+        "url": "https://theasc.com/article/blade-runner-cronenweths-photography/",
+        "note": "Jordan Cronenweth lists contrast, backlight, smoke and rain as the tools behind the film’s mood. He lit the street largely with dozens of neon signs and explains that a shaft of light needs smoke to show. Forma’s street, signs and flower are invented."
+      },
+      {
+        "name": "American Cinematographer · Discussing the Set Design of Blade Runner, 1982",
+        "url": "https://theasc.com/article/blade-runner-set-design/",
+        "note": "Syd Mead describes laying pipes, ductwork and signs over photographs of an existing street set, and the crowded density Ridley Scott wanted at ground level. The walls in the drawing are cluttered in the same order, on different buildings."
+      },
+      {
+        "name": "M+ Magazine · How Blade Runner Cyberpunk-ed Hong Kong, 2019",
+        "url": "https://www.mplus.org.hk/en/magazine/how-blade-runner-cyberpunk-ed-hong-kong/",
+        "note": "Hugh Davies connects the film’s look with vertical buildings, cluttered neon and wet streets that reflect it. The article also shows how closely this film and later cyberpunk are related. The signs here use plain English words and copy no real sign."
+      },
+      {
+        "name": "BFI · Blade Runner, anatomy of a classic",
+        "url": "https://www.bfi.org.uk/features/blade-runner-anatomy-classic",
+        "note": "Stephen Dalton describes constant rain and endless night, crowded street markets, billboard-sized screens and the strong contrast of older film noir. The room in the five examples picks up that last thread."
+      },
+      {
+        "name": "American Cinematographer · Uncanny Valley: Blade Runner 2049",
+        "url": "https://theasc.com/article/uncanny-valley-blade-runner-2049/",
+        "note": "For the 2017 sequel, Roger Deakins describes smog, rain and snow in Los Angeles, and a custom filter that turned the Las Vegas scenes a single overall red. Use it as the source for the second variation."
+      }
+    ]
+  },
+  {
+    "key": "desert-ocean-worlds",
+    "name": "Desert and Ocean Worlds",
+    "family": "Imagined worlds",
+    "layout": "panorama",
+    "font": "serif",
+    "era": "Speculative",
+    "density": 1,
+    "moods": [
+      "spatial",
+      "dramatic",
+      "atmospheric"
+    ],
+    "materials": [
+      "stone",
+      "sand",
+      "water"
+    ],
+    "aliases": [
+      "Dune",
+      "Arrakis",
+      "Caladan",
+      "Denis Villeneuve’s Dune",
+      "desert planet",
+      "monumental science fiction"
+    ],
+    "palette": [
+      "#ede0c8",
+      "#22282b",
+      "#b5652f",
+      "#5d7c80"
+    ],
+    "best": [
+      "w",
+      "m"
+    ],
+    "turn": "concrete",
+    "rule": "Draw one enormous plain shape and keep it, with its horizon, in every scene. Change only the climate. Desert gets hard sun, bleached sky and sharp shadow. Ocean gets mist, wet stone and soft edges. Put a tiny person in both.",
+    "materialNote": "The same blocks stand on both sides of the line. In the desert each block splits into cream and rust with no tone between them. By the sea the two faces nearly match, and the lower courses fade into mist. Leave blue out of the desert sky.",
+    "type": "Set a short title or a single number in a large, light serif with a lot of empty space around it. Use a small plain sans for facts. Keep both in the same position when the world changes.",
+    "exercise": "In Open layers, isolate Shared mass and trace its outline across the center line. Add Desert light, then swap it for Ocean weather. Write down three things that changed and one that did not. Repeat with a card or a screen of your own.",
+    "caution": "Large windows, railings and furniture shrink the building at once. Leave the walls almost blank and check the size against a person. Take the films’ sense of scale and climate, and leave their ships, creatures, costumes, crests and lettering alone.",
+    "variants": "Arrakis: cream and rust under a white sky / Caladan: slate, mist and dark conifers with one warm lamp",
+    "layers": [
+      [
+        "Shared mass",
+        "Six leaning blocks rise toward the center line and step down past it. The outline and the horizon carry straight across. Only two narrow doors give the size away."
+      ],
+      [
+        "Desert light",
+        "Each block breaks into a cream face and a rust one. Follow the shadow along the sand to the dune, then find four people on the ridge."
+      ],
+      [
+        "Ocean weather",
+        "Mist hides the foot of the wall and rain streaks the stone. One lit doorway stretches into a broken line on the water."
+      ]
+    ],
+    "refs": [
+      {
+        "name": "British Cinematographer · Greig Fraser ASC ACS, Dune",
+        "url": "https://britishcinematographer.co.uk/greig-fraser-asc-acs-dune/",
+        "note": "Greig Fraser calls Caladan a rainy, lush planet. Colorist David Cole describes it as cool, with oceans, clouds, rain and fog. On Arrakis he held back the blue in the sky to stress the lack of water. Forma’s two climates follow that contrast."
+      },
+      {
+        "name": "Pushing Pixels · Production design of Dune, interview with Patrice Vermette",
+        "url": "https://www.pushing-pixels.org/2024/04/10/production-design-of-dune-interview-with-patrice-vermette.html",
+        "note": "Production designer Patrice Vermette explains thick stone blocks, angled walls that let the wind pass over, and light wells that bring in light without direct sun. For Caladan he names gray skies, yellow leaves and green pines. The building here is Forma’s own."
+      },
+      {
+        "name": "Dezeen · Patrice Vermette on designing Dune, 2024",
+        "url": "https://www.dezeen.com/2024/03/19/dune-part-two-production-design-patrice-vermette-interview/",
+        "note": "Vermette describes working from the position of an architect who has to answer wind and heat. The article connects the city’s heavy look with Brutalism and with Carlo Scarpa’s Brion Tomb. Compare the Brutalism guide."
+      },
+      {
+        "name": "American Cinematographer · Dune: Part One, Fear Is the Mind Killer",
+        "url": "https://theasc.com/articles/dune-fear-is-the-mind-killer",
+        "note": "The article describes skies meant to look hot and hazy without blue in them, and fortress-like interiors lit by sunlight bounced through wells. The hall in the five examples uses an invented opening to test the same idea."
+      }
+    ]
+  }
+]

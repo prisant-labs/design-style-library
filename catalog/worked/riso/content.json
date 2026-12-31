@@ -1,0 +1,15 @@
+{
+  "TITLE": "Field log · 17 July",
+  "GUIDE": "Risograph",
+  "HEAD": "Which sighting did you mark?",
+  "INTRO": "Choose an insect, then hide the pink ink. The moon should vanish. The name, time and check should still tell you which sighting you picked.",
+  "CHALLENGE": "Hide the pink plate",
+  "GUIDANCE": {
+    "w": "Use ↑ and ↓ to move the check. Follow the indigo lines through the pink moon to find the darker overlap.",
+    "m": "Scan the times down the right side. Can you pick the marked row without looking at the pictures?",
+    "d": "Compare the two plates below the proof. Look for the name, time and check on the indigo plate.",
+    "p": "Read across the plates and proof. Find the marked sighting again in the field notes below."
+  },
+  "CREDIT": "Digital ink simulation for comparison only. The plates are not press-ready.",
+  "TRANSFER": "Draw a three-stop route with a dark line and one bright shape. Hide the bright ink. Can someone still find the selected stop and read its departure time?"
+}

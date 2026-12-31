@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<title>Punto · an invented object poster</title>
+<desc>A scarlet pencil sharpener sits on dark green beneath an enormous cream word. One curled shaving travels off the left edge.</desc>
+<metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+<rect x="0" y="0" width="900" height="600" fill="#105346" rx="0" />
+<circle cx="787" cy="322" r="48" fill="#ff532b" stroke="none" stroke-width="1" />
+<text x="787" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="49" fill="#fff0bb" letter-spacing="0" >✦</text>
+<g transform="translate(0 65)"><path d="M-54 125C56 138 124 106 155 181C177 238 93 249 100 181C113 92 258 127 242 222C235 263 183 347 324 366L313 402C111 382 194 270 198 217C204 153 118 160 129 191C140 208 145 187 124 174C84 148 41 179 -60 156Z" fill="#fff0bb" stroke="none" stroke-width="1" /><path d="M-16 123C124 135 173 121 163 218L142 246L146 210C181 111 19 159 -16 135Z" fill="#ff532b" stroke="none" stroke-width="1" /><path d="M91 203C67 83 275 91 250 219C244 251 218 287 228 308L213 296C207 271 245 204 229 169C207 120 95 123 100 210Z" fill="#ff532b" stroke="none" stroke-width="1" /><path d="M191 235Q129 368 320 405L317 390Q166 359 191 235Z" fill="#ff532b" stroke="none" stroke-width="1" />
+</g><path d="M95 541L647 488L763 516L288 562Z" fill="#102421" stroke="none" stroke-width="1" />
+<g transform="rotate(-12 450 360)" ><path d="M251 274L542 213L706 274L658 489L371 536L232 443Z" fill="#102421" stroke="none" stroke-width="1" /><path d="M245 254L546 194L677 265L355 329Z" fill="#ff532b" stroke="none" stroke-width="1" /><path d="M245 254L355 329L344 506L224 424Z" fill="#ff532b" stroke="#102421" stroke-width="7" /><path d="M355 329L677 265L643 450L344 506Z" fill="#ff532b" stroke="#102421" stroke-width="7" /><path d="M478 316L667 278L642 423L463 458Z" fill="#102421" stroke="none" stroke-width="1" /><path d="M480 318l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M492 315.6l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M504 313.2l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M516 310.8l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M528 308.4l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M540 306l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M552 303.6l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M564 301.2l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M576 298.8l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M588 296.4l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M600 294l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M612 291.6l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M624 289.2l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M636 286.8l-11 135" fill="none" stroke="#ff532b" stroke-width="5" />
+<path d="M648 284.4l-11 135" fill="none" stroke="#ff532b" stroke-width="5" /><path d="M246 278Q274 244 325 329L316 472Q284 471 233 412Z" fill="#105346" stroke="none" stroke-width="1" /><g transform="translate(283 376) rotate(-15) scale(.65 1)" ><circle cx="0" cy="0" r="82" fill="#102421" stroke="none" stroke-width="1" /><circle cx="0" cy="0" r="61" fill="#ff532b" stroke="none" stroke-width="1" /><circle cx="-8" cy="5" r="61" fill="#102421" stroke="none" stroke-width="1" /><path d="M-42 -20L49 -50L0 4Z" fill="#fff0bb" stroke="none" stroke-width="1" /></g><path d="M285 264L568 207L628 241L333 305Z" fill="#102421" stroke="none" stroke-width="1" /><path d="M296 260L567 204L611 230L337 289Z" fill="#fff0bb" stroke="none" stroke-width="1" /><path d="M337 289L611 230L610 236L339 296Z" fill="#105346" stroke="none" stroke-width="1" /><g transform="translate(462 246) scale(1 .56)" ><circle cx="0" cy="0" r="28" fill="#102421" stroke="none" stroke-width="1" /><circle cx="0" cy="-1" r="20" fill="#fff0bb" stroke="none" stroke-width="1" /><path d="M-14 12L14 -14" fill="none" stroke="#102421" stroke-width="9" /></g><path d="M370 344L428 332L414 472L359 482Z" fill="#102421" stroke="none" stroke-width="1" /><text x="397" y="393" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#fff0bb" letter-spacing="0" transform="rotate(-10 397 393)">2</text><path d="M373 403L415 395M370 413L411 405" fill="none" stroke="#ff532b" stroke-width="3" /></g>
+<g transform="translate(738 471) rotate(22)" ><path d="M-34 -60L23 -29L47 55L-3 82L-29 25Z" fill="#fff0bb" stroke="none" stroke-width="1" /><path d="M-34 -60L23 -29L47 55L36 60L18 -24L-31 -50Z" fill="#ff532b" stroke="none" stroke-width="1" /><path d="M-18 -37L13 -8M-13 -27L24 12M0 -2L30 35" fill="none" stroke="#102421" stroke-width="2" /></g>
+<path d="M128 440l34 31 -39 4Z M836 223l23 -25 -4 39Z" fill="#ff532b" stroke="none" stroke-width="1" />
+<text x="450" y="160" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="1000" font-size="188" fill="#fff0bb" letter-spacing="-8" data-print="title" data-width="810" stroke="#fff0bb" stroke-width="4">PUNTO</text>
+<text x="450" y="578" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#fff0bb" letter-spacing="7" data-print="caption" data-width="490">DIE SPITZE</text>
+</svg>

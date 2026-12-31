@@ -1,0 +1,56 @@
+{
+  "bottle-form": {
+    "label": "Long neck",
+    "glaze": "ink",
+    "flutes": 0,
+    "height": 180,
+    "stations": [0,275,425,770,1000],
+    "profile": [[0,143],[12,165],[53,226],[133,290],[235,337],[335,353],[434,343],[510,307],[571,242],[618,151],[672,121],[750,111],[975,110],[993,113],[1000,110]],
+    "prompt": "Widen the upper curve without touching the lip. At what point does the bottle start to look like a jar?"
+  },
+  "low-jar": {
+    "label": "Low jar",
+    "glaze": "celadon",
+    "flutes": 0,
+    "height": 120,
+    "stations": [0,229,423,817,1000],
+    "profile": [[0,292],[48,292],[107,274],[174,361],[252,463],[340,513],[430,527],[535,505],[641,431],[724,286],[781,177],[826,136],[976,111],[1000,99]],
+    "prompt": "Pull the widest part out. Keep the rim narrow enough to feel like a stopper."
+  },
+  "trumpet-mouth": {
+    "label": "Trumpet rim",
+    "glaze": "reed",
+    "flutes": 16,
+    "height": 240,
+    "stations": [0,341,618,820,1000],
+    "profile": [[0,152],[47,167],[206,212],[355,247],[485,261],[551,254],[624,225],[682,166],[707,95],[737,78],[829,72],[875,87],[909,141],[965,144],[993,159],[1000,158]],
+    "prompt": "Pinch the neck, then widen the mouth. See when the lip becomes a second vessel."
+  },
+  "pedestal-form": {
+    "label": "Raised foot",
+    "glaze": "ash",
+    "flutes": 8,
+    "height": 210,
+    "stations": [0,98,542,803,1000],
+    "profile": [[0,251],[22,246],[55,167],[103,128],[143,133],[197,196],[346,317],[457,374],[544,395],[635,382],[706,317],[764,205],[792,151],[847,167],[937,214],[977,275],[1000,305]],
+    "prompt": "Narrow the foot until the whole body seems to hover. Compare it with the museum photograph."
+  },
+  "fluted-body": {
+    "label": "Fluted body",
+    "glaze": "chalk",
+    "flutes": 24,
+    "height": 200,
+    "stations": [0,211,465,799,1000],
+    "profile": [[0,184],[29,263],[94,324],[182,348],[290,345],[388,322],[515,267],[686,208],[789,193],[881,219],[965,260],[995,270],[1000,264]],
+    "prompt": "Try six broad ribs and then twenty-four fine ones. Which makes the shoulder look taller?"
+  },
+  "stem-cup": {
+    "label": "Stem cup",
+    "glaze": "iron",
+    "flutes": 0,
+    "height": 140,
+    "stations": [0,239,530,751,1000],
+    "profile": [[0,352],[23,346],[48,193],[99,142],[221,108],[355,97],[415,125],[467,293],[574,508],[675,635],[784,697],[965,752],[995,768],[1000,768]],
+    "prompt": "Compare the sweep of the bowl with the stem below it. The turned study leaves off both handles and the painted scene."
+  }
+}
