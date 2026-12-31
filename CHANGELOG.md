@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- When you tab through the landing lab’s [museum credits](labs/landing-pages/credits.html), the focus outline stays clear of nearby text and the edge of the screen.
+
 - Explore three ways into Design Style Library in the [landing page lab](labs/landing-pages/index.html). Browse a visual atlas, follow a project through export, or filter the workbench by task and file type. The lab also collects eight earlier studies. Explore remains the home page.
 
 - The artist lines for 46 more museum works now distinguish possible creators, designers, makers and publishers. The same wording travels into the design brief and the fern motif download.
