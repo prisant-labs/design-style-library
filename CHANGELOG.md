@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The [landing page lab](labs/landing-pages/index.html) now has seven light homepage studies. Open studio connects examples to projects and exports. Color index, Close look and Field trips start with a swatch, a comparison and a walk. Workbench now uses a light background.
+
 - The 1800s filter now finds Rings and Bracelet, Pair of Earrings and Dagger (Katar). The date groups and chronological sorts follow the same century shown beside these works.
 
 - The offline ZIP linked from the library overview, Browse, the GitHub gallery and the README now follows the same main branch as the published site.

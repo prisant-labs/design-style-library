@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'labs/landing-pages'
 HOME = ('folio', 'bench', 'brief')
-PAGES = (*HOME, 'index', 'credits', 'earlier')
+LIGHT = ('studio', 'color', 'look', 'trips')
+PAGES = (*HOME, *LIGHT, 'index', 'credits', 'earlier')
 
 
 def catalog(name):
@@ -79,6 +80,56 @@ def controls(page, enabled, actual, outputs):
     page.locator('.finder button').press('Enter')
     assert keys() == sorted(actual) and page.locator('.finder input').evaluate('i=>i===document.activeElement')
     return len(outputs)
+
+
+def study(page, name, enabled, actual, outputs, totals):
+    sized = page.locator('.shelves summary').all_text_contents()
+    expected = [*totals[:2], len(catalog('objects')), len(actual)]
+    assert [int(s.split()[0].replace(',', '')) for s in sized] == expected
+    choices = page.locator('[data-switch] input')
+    visible = page.locator('[data-panel]:visible')
+    keys = choices.evaluate_all('els=>els.map(e=>e.value)')
+    assert len(keys) == {'studio': 4, 'color': 8, 'look': 3, 'trips': 3}[name]
+    assert page.locator('[data-switch]').is_visible() == enabled
+    assert visible.count() == (1 if enabled else len(keys))
+    if enabled:
+        for i, key in enumerate(keys):
+            if i:
+                choices.nth(i - 1).press('ArrowRight')
+            assert visible.get_attribute('data-panel') == key
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    if name == 'studio':
+        page.locator('.files summary').press('Enter')
+        links = page.locator('[data-entry]').evaluate_all(
+            'els=>Object.fromEntries(els.map(a=>[a.dataset.entry,a.href]))')
+        assert links == actual
+        if enabled:
+            for choice, result in outputs.items():
+                page.select_option('.files select', value=choice)
+                matches = page.locator('[data-entry]:visible').evaluate_all(
+                    'els=>els.map(a=>a.dataset.entry).sort()')
+                assert matches == result, (choice, matches, result)
+            return len(outputs)
+        assert page.locator('[data-entry]:visible').count() == len(actual)
+    if name == 'color':
+        for key in keys:
+            panel = page.locator(f'[data-panel="{key}"]')
+            assert panel.locator('.swatch-set a').count() == 3
+            assert panel.locator('.link').get_attribute('href').endswith('&Hue=' + key)
+    if name == 'look':
+        slider = page.locator('input[type=range]')
+        if enabled:
+            for key, split in [('End', '100%'), ('Home', '0%')]:
+                slider.last.press(key)
+                assert slider.last.get_attribute('aria-valuetext').startswith(split)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        else:
+            assert page.locator('.comparison img:visible').count() == 2 * len(keys)
+    if name == 'trips':
+        assert page.locator('.stop').count() == 5 * len(keys)
+        visible.first.locator('.stop summary').nth(1).press('Enter')
+        assert visible.first.locator('.stop .link').nth(1).is_visible()
+    return 0
 
 
 def check_credit_focus(page):
@@ -166,6 +217,10 @@ def check():
                                     assert page.evaluate('f=>!!document.getElementById(f)',unquote(link.fragment)), href
                             if name in HOME:
                                 filters += controls(page, enabled, actual, outputs)
+                            if name == 'index':
+                                assert page.locator('a.edition').count() == len(HOME) + len(LIGHT)
+                            if name in LIGHT:
+                                filters += study(page, name, enabled, actual, outputs, totals)
                             if name == 'brief':
                                 page.locator('input[value=graphic]').press('ArrowRight')
                                 assert page.locator('.job:visible').get_attribute('data-job') == 'interiors'
