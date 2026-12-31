@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explore three ways into Design Style Library in the [landing page lab](labs/landing-pages/index.html). Browse a visual atlas, follow a project through export, or filter the workbench by task and file type. The lab also collects eight earlier studies. Explore remains the home page.
+
 - Thirteen museum works now keep qualifications such as “Workshop of” and “Attributed to” with the artist’s name when you open a work or download a design brief.
 
 - When an older tab detects changes to Saved, it keeps your edits in that tab and offers an export before you reload. You can still browse in two tabs and keep recent views.
