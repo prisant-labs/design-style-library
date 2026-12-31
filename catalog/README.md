@@ -22,6 +22,8 @@ The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a t
 
 ## Design index
 
+For museum objects, keep the wording that qualifies an artist’s name on the linked collection page. For example, “Workshop of” describes a different relationship than a direct artist credit. Check the byline beside the object title, even when the structured record lists a single artist. Preserve the name, the museum’s collection credit and the accession. Check the work in Explore and in the Mixer’s downloaded Markdown brief. The regression cases in [the catalog test](../tests/catalog.py) use accessions so each source can be checked again.
+
 For an individually reviewed museum work, add an `alt` description of visible features to its record in [objects.json](objects.json). Use `wholeCard: true` for an Explore card when cropping hides an essential edge. Keep the original title, credit, license and source. Inspect the phone and desktop cards both at rest and on hover, then open the full work. Other records use their titles and the default crop.
 
 Keep [the vocabulary](lexicon.json), [the connections](connections.json) and [object records](objects.json) separate. A connection cites one work and one field. Use `technique` for the medium, `title` for the work’s `name` or `culture` for `place`. Check the wording against the museum record. Each work currently has at most one connection. Shared language alone cannot establish the attribution of an object.
