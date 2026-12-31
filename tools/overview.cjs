@@ -165,7 +165,7 @@ module.exports=function overview({guides,works,exampleTextFirst,disciplines,pair
   </section>
   <section id="sources" aria-label="Using the library">
     <h2>Keep a copy</h2><p>Download the repository, extract the ZIP and open <code>overview.html</code> in your browser. This page works without scripts. The interactive guides and tools use JavaScript.</p>
-    <div class="views">${jump('https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/codex/forma','Download the library')}${jump('https://github.com/prisant-labs/design-style-library','Source on GitHub')}${jump('https://github.com/prisant-labs/design-style-library/blob/HEAD/catalog/gallery.md','Illustrated directory')}</div>
+    <div class="views">${jump('https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/main','Download the library')}${jump('https://github.com/prisant-labs/design-style-library','Source on GitHub')}${jump('https://github.com/prisant-labs/design-style-library/blob/HEAD/catalog/gallery.md','Illustrated directory')}</div>
     <details><summary>Artwork and credits</summary>
       <p>Guide covers link below to the original records and references. AI illustrations are fictional studies. The project previews show work made with the library. The design index uses information from the <a href="https://data.getty.edu/vocabularies/docs/">Getty Art &amp; Architecture Thesaurus</a> (CC0).</p>
       ${media}

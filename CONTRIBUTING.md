@@ -6,6 +6,8 @@ Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL t
 
 ## Local checks
 
+Start from the latest `main`. GitHub Pages serves its root directly. The offline ZIP links on the overview, Browse, README and GitHub gallery must all use `refs/heads/main`. After updating those links, run `node build.js` and `node tools/gallery.cjs` before verification. Check the downloaded archive in an empty folder with the network disabled.
+
 Run `python tests/search.py` after changes to guide search. Check every title and compare the result counts and first page for the paired queries in Explore and Directory. Verify corrections, exclusion filters, project suggestions, index lookup and keyboard access offline.
 
 Run `python tests/result_paths.py` to check both titles for every picture shared by a study and a museum work. Check totals and filters, then use **↓** and **Skip to results** for a picture-index term, a spelling suggestion and a direct guide match.
