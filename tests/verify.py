@@ -44,7 +44,7 @@ def main():
     galleries = ("examples", "guided_examples", "worked_examples", "illustrations", "example_previews", "detail_pairs")
     journeys = (
         "check", "storage", "saved_compare", "portable_saves", "portable_credits",
-        "output_privacy", "public_links", "result_returns", "picture_history", "search",
+        "output_privacy", "public_links", "result_returns", "museum_century", "picture_history", "search",
         "result_paths", "disciplines", "layouts", "directories", "five",
         "five_brief", "clues", "ingredients", "museum_palette", "shelf",
         "drift", "resemblance", "lessons", "editions", "programs",

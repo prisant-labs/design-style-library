@@ -33,6 +33,13 @@ def destination(doc, href):
 
 
 def check(page):
+    # All four entry points must download the branch served by Pages.
+    prefix = 'https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/'
+    for doc in ('README.md', 'browse.html', 'overview.html', 'catalog/gallery.md'):
+        source = (ROOT / doc).read_text('utf8')
+        assert source.count(prefix) == 1, doc
+        assert source.split(prefix)[1].startswith(('main)', 'main"')), doc
+
     readme = (ROOT / 'README.md').read_text('utf8')
     links = [('README.md', href) for href in re.findall(r'\]\(([^\s()]+)\)', readme)]
     page.goto((ROOT / 'tour.html').as_uri())

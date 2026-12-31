@@ -6,6 +6,8 @@ Use the [architecture map](ARCHITECTURE.md) to trace an interaction from a URL t
 
 ## Local checks
 
+Start from the latest `main`. GitHub Pages serves its root directly. The offline ZIP links on the overview, Browse, README and GitHub gallery must all use `refs/heads/main`. After updating those links, run `node build.js` and `node tools/gallery.cjs` before verification. Check the downloaded archive in an empty folder with the network disabled.
+
 Run `python tests/search.py` after changes to guide search. Check every title and compare the result counts and first page for the paired queries in Explore and Directory. Verify corrections, exclusion filters, project suggestions, index lookup and keyboard access offline.
 
 Run `python tests/result_paths.py` to check both titles for every picture shared by a study and a museum work. Check totals and filters, then use **↓** and **Skip to results** for a picture-index term, a spelling suggestion and a direct guide match.
@@ -47,6 +49,8 @@ For gallery changes, [review the contact sheet](catalog/README.md#review-a-galle
 Run `python tests/museum_palette.py` for the [silk velvet study](index.html#style/cma-164667). Check both color choices against the project and the downloaded file. The museum record supplies the dark palette and the Warp Ikat guide supplies the light palette. Keep the credit with both and leave all other ingredients alone.
 
 Run `python tests/drift.py` and `python tests/resemblance.py` for visual matching. Keep the six guide pairs attached to existing covers. Review the actual shapes, check list positions against the active filter and keep claims about documented influence separate. Verify that **Ignore color** can score without a palette, that **View pictures in gray** only changes the preview and that a featureless frame offers recovery.
+
+Run `python tests/museum_century.py` after changing museum dates or library sorting. Open the Catalog, choose Museum works and compare Oldest first with Newest first. Check that Object date includes works under the century printed beside their names.
 
 Use `python tests/public_links.py`, `python tests/result_returns.py` and `python tests/picture_history.py` for old links, reload and Back. Run `python tests/output_privacy.py` to check field notices against actual downloads and copied links.
 

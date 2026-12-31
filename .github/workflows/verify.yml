@@ -1,8 +1,8 @@
-name: Verify Forma
+name: Verify Design Style Library
 on:
   pull_request:
   push:
-    branches: [codex/forma]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
