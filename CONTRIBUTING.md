@@ -129,6 +129,8 @@ Run `python tools/style_starter.py` to rebuild the standalone ZIP from its expli
 
 The [library overview](overview.html) is generated from the public catalog. Edit [the overview builder](tools/overview.cjs) for cover choices, project links or the tool directory, and [overview.css](overview.css) for the layout. Keep its tool entries aligned with [Tools](toolbox.js). Choose one visible cover for each new family and preserve credits. Run `node build.js` and `python tests/overview.py`. The test compares the directory with the live tool cards and checks the page at phone and desktop sizes with scripts off.
 
+The [landing page lab](labs/landing-pages/index.html) contains three standalone homepage studies. When changing the catalog or Tools, check the static counts, entry links, file filters and credits in the lab. Refresh the three preview images from the corresponding pages at 1280 × 830 when their first screens change. Run `python tests/landing_pages.py` to compare the pages with the catalog and the working Tools view offline.
+
 Open a focused pull request against the current default branch. Describe what someone can now do, the steps to try it, the checks run and any caveats. For a visual change, review both a phone and a desktop layout. Use fictional text for examples. Include a changelog entry under Unreleased.
 
 The verification workflow uses a read-only token and runs on pull requests and updates to the site branch. The separate Pages deployment publishes that branch. Check the proposed revision before merging. After publication, open the affected URLs signed out and test the behavior on the live site. A failed check after publication does not roll back Pages. Revert the specific change with a reviewed correction if recovery is needed.

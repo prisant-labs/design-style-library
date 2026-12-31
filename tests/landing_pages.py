@@ -1,0 +1,148 @@
+"""Check each homepage against this checkout's catalog and actual Tools view."""
+import re
+import json
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = ROOT / 'labs/landing-pages'
+HOME = ('folio', 'bench', 'brief')
+PAGES = (*HOME, 'index', 'credits', 'earlier')
+
+
+def catalog(name):
+    return json.loads((ROOT / 'catalog' / (name + '.json')).read_bytes())
+
+
+def check_counts():
+    guides = catalog('guides')
+    examples = catalog('examples')
+    assert set(examples) == {g['key'] for g in guides}
+    sizes = [len(group['examples']) for group in examples.values()]
+    assert set(sizes) == {5}
+    expected = [len(guides), sum(sizes), len(catalog('pairs'))]
+    stale = {}
+    for home in HOME:
+        text = (LAB / (home + '.html')).read_text('utf8')
+        visible = [int(n.replace(',', '')) for n in re.findall(r'<(?:b|span) data-old="[^"]+">([\d,]+)<', text)]
+        if visible != expected:
+            stale[home] = visible
+    assert not stale, ('Static lab edition mismatch', expected, stale)
+    return expected
+
+
+def tools_from_app(context):
+    page = context.new_page()
+    try:
+        page.goto((ROOT / 'index.html').as_uri() + '#tools')
+        page.locator('#toolSearch').wait_for()
+        def keys():
+            names = page.locator('.tkGo').evaluate_all('rows=>rows.map(a=>a.dataset.tool).sort()')
+            assert len(names) == len(set(names))
+            return names
+        actual = page.locator('.tkGo').evaluate_all(
+            'rows => Object.fromEntries(rows.map(a => [a.dataset.tool, a.href || location.href]))')
+        assert sorted(actual) == keys()
+        outputs = {}
+        choices = page.locator('#toolOutput option').evaluate_all('opts=>opts.map(x=>x.value)')
+        for choice in choices:
+            if choice in ('', 'All'):
+                continue
+            page.select_option('#toolOutput', value=choice)
+            outputs[choice] = keys()
+        assert outputs and actual
+        page.wait_for_load_state('networkidle')
+        return actual, outputs
+    finally:
+        page.close()
+
+
+def controls(page, enabled, actual, outputs):
+    def keys():
+        return page.locator('[data-tool]:visible').evaluate_all('rows=>rows.map(a=>a.dataset.tool).sort()')
+    assert page.locator('.finder').is_visible() == enabled
+    links = page.locator('[data-tool]').evaluate_all(
+        'rows => Object.fromEntries(rows.map(a => [a.dataset.tool, a.href]))')
+    assert links == actual and keys() == sorted(actual)
+    counts = page.locator('.counts b').all_text_contents()
+    assert counts[2:] == [f"{len(catalog('objects')):,}", f"{len(catalog('lexicon')):,}", str(len(actual))]
+    if not enabled:
+        return 0
+    opts = page.locator('#format option').evaluate_all('opts=>opts.map(x=>x.value).filter(Boolean).sort()')
+    assert opts == sorted(outputs), (opts, sorted(outputs))
+    for label, wanted in outputs.items():
+        page.select_option('#format', value=label)
+        assert keys() == wanted, ('Lab output mismatch', page.url, label, wanted, keys())
+    page.fill('.finder input', 'invalid %#/><')
+    assert not keys()
+    page.locator('.finder button').press('Enter')
+    assert keys() == sorted(actual) and page.locator('.finder input').evaluate('i=>i===document.activeElement')
+    return len(outputs)
+
+
+def check():
+    totals = check_counts()
+    visits = filters = 0
+    problems = []
+    def watch(page):
+        page.on('pageerror', lambda e: problems.append(str(e)))
+        page.on('requestfailed', lambda r: problems.append((r.failure, r.url)))
+        page.on('request', lambda r: problems.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            c = browser.new_context(offline=True, reduced_motion='reduce')
+            try:
+                c.on('page', watch)
+                actual, outputs = tools_from_app(c)
+            finally:
+                c.close()
+            for width in [320, 1440]:
+                for enabled in [False, True]:
+                    context = browser.new_context(offline=True, viewport={'width': width, 'height': 850},
+                                                  java_script_enabled=enabled, reduced_motion='reduce')
+                    try:
+                        page = context.new_page()
+                        watch(page)
+                        for name in PAGES:
+                            page.goto((LAB / (name + '.html')).as_uri())
+                            page.evaluate("async()=>{await document.fonts.ready; await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))}")
+                            assert page.locator('h1').is_visible()
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            for href in page.locator('a').evaluate_all("a=>a.map(i=>i.getAttribute('href'))"):
+                                link = urlsplit(href)
+                                if link.scheme:
+                                    assert link.scheme == 'https'
+                                elif link.path:
+                                    dest = (LAB / unquote(link.path)).resolve()
+                                    assert dest.is_relative_to(ROOT) and dest.is_file(), href
+                                elif link.fragment:
+                                    assert page.evaluate('f=>!!document.getElementById(f)',unquote(link.fragment)), href
+                            if name in HOME:
+                                filters += controls(page, enabled, actual, outputs)
+                            if name == 'brief':
+                                page.locator('input[value=graphic]').press('ArrowRight')
+                                assert page.locator('.job:visible').get_attribute('data-job') == 'interiors'
+                            if name == 'credits':
+                                works = {w['url']: w for w in catalog('objects')}
+                                records = page.locator('a[href^="https://clevelandart.org/art/"]')
+                                assert records.count()
+                                for link in records.all():
+                                    work = works[link.get_attribute('href')]
+                                    credit = link.locator('..').text_content()
+                                    assert (work['artist'] or 'Maker unlisted') in credit
+                                    assert work['accession'] in credit and work['credit'] in credit
+                            if name == 'earlier':
+                                assert page.locator('h2').count() >= 8
+                            visits += 1
+                    finally:
+                        context.close()
+        finally:
+            browser.close()
+    assert not problems, problems[:4]
+    print('Static edition, app inventory and lab filters verified', totals, len(actual), visits, filters)
+
+
+if __name__ == '__main__':
+    check()
