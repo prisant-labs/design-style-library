@@ -1,4 +1,4 @@
-/* Original two-state drawings for optional Forma profile comparisons.
+/* Original two-state drawings for optional profile comparisons.
    No images, storage, imports or shared navigation state. */
 ;(()=>{
  'use strict'

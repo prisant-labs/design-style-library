@@ -265,7 +265,7 @@ const posterBench=(()=>{
   page='compose'
   queue=order.map(item)
   if(navigate&&location.hash!=='#'+dest)history.pushState({},'','#'+dest)
-  document.title='Poster Bench · Forma'
+  document.title='Poster Bench · '+siteName
   document.body.dataset.view=''
   header()
   content.innerHTML=frame()
@@ -346,7 +346,7 @@ const posterBench=(()=>{
   const page=`<!doctype html><html lang="en"><head><meta charset="utf-8">
    <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
-   <title>Poster Bench · Forma</title>
+   <title>Poster Bench · Design Style Library</title>
    <style>*{box-sizing:border-box}body{font:16px/1.4 Arial,sans-serif;color:#1a1a18;background:#f8f7f2;margin:auto;width:94%;max-width:1280px}
    h1,h2{font-size:1.55em;line-height:1.1;letter-spacing:-.04em;overflow-wrap:anywhere;margin:0 0 .65em}
    section{padding:2em 0;border-bottom:1px solid #aaa}div{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
@@ -359,10 +359,10 @@ const posterBench=(()=>{
    </style></head>
    <body><section><h1>1 / 4　${e(clean(draft.title)||fallback)} · ${mono?'One ink':'Color'}</h1>
    <div>${html(order,k=>plate(k,amount(k),item(k).name))}</div>
-   <p>Forma / Poster Bench · Original interpretations by Forma contributors. Print on A4 landscape. The next three sheets change a single setting at a time.</p>
+   <p>Design Style Library / Poster Bench · Original interpretations by Forma contributors. Print on A4 landscape. The next three sheets change a single setting at a time.</p>
    <small><a href="${publicLink(state())}">Reopen settings without the lettering</a> · Illustrations under the MIT License</small>
    <details><summary>Illustration license</summary><pre>${e(LIBRARY.diagramLicense)}</pre></details></section>${sheets}</body></html>`
-  download('forma-poster-folio.html',page,'text/html')
+  download('design-style-library-poster-folio.html',page,'text/html')
  }
  // A drawn environment for comparing the same scale and lighting across all three.
  // Every nested drawing appears once, so the landscape's paint servers stay unique.
@@ -440,7 +440,7 @@ const posterBench=(()=>{
   const k=enlarged,image=new Image()
   try{
    const wide=position<0
-   const name=scene?'forma-platform.png':'forma-'+k+'-poster.png'
+   const name=scene?'design-style-library-platform.png':'design-style-library-'+k+'-poster.png'
    image.src=scene?uri(platform()):proof(k).src
    await image.decode()
    const canvas=document.createElement('canvas')
@@ -472,7 +472,7 @@ const posterBench=(()=>{
   },
   cpLook:look,cpPrev:()=>step(-1),cpNext:()=>step(1),
   cpError:()=>{mistake=!mistake;paint(enlarged)},
-  cpSVG:()=>{if(!mistake)download('forma-'+enlarged+'-poster.svg',proof(enlarged).svg,'image/svg+xml')},
+  cpSVG:()=>{if(!mistake)download('design-style-library-'+enlarged+'-poster.svg',proof(enlarged).svg,'image/svg+xml')},
   cpStationLink:()=>{
    const scene=state().replace(/\/trace$/,'')+(dim?'/night':'/platform')
    copy(publicLink(scene+(position>=0?'/'+order[position]:'')))

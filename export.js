@@ -67,7 +67,7 @@ function prototypeRuntime(revealRecord,navigateRecord,drawerEvent){
    row.querySelector('.rName').textContent,row.querySelector('.rMeta').textContent
   ])
   const svg=await routeTicket({title:data.title,records},selected,data.ticket,true,document.querySelector('style').textContent)
-  download('forma-ticket.svg',svg,'image/svg+xml')
+  download('design-style-library-ticket.svg',svg,'image/svg+xml')
  }
  preview.onchange=()=>paint(selected)
  document.querySelector('#print').onclick=()=>{preview.value='p';paint(selected);window.print()}
@@ -98,7 +98,7 @@ function printDirection(mix,scenario){
  })
  if(single&&parts.textile(mix[3]))names.push('Palette · '+parts.textile(mix[3]).name)
  if(scenario==='Museum register')names.push('Works from Cleveland Museum of Art · CC0')
- return 'Forma · '+names.join(' / ')
+ return siteName+' · '+names.join(' / ')
 }
 async function exportPrototype(mix,m,sample=null){
  const kit=await fetchKit(),p=sample?.p||project(),scenario=sample?.scenario||S.case
@@ -216,7 +216,7 @@ async function exportPrototype(mix,m,sample=null){
  .printRegister td:last-child{padding-right:0}
  }
  </style><body>${printed}<div class="controls"><strong>${title}</strong><select id="edition" aria-label="Medium">${options(Object.entries(mediumNames),m)}</select>${ticket?'<button class="outline" id="saveTicket">Save route ticket SVG</button>':''}<button class="outline" id="print">${register?'Print register':'Print full guide'}</button></div>
- <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · Forma study · ${scenario==='Museum register'?'Cleveland Museum of Art · CC0':scenario==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
+ <div id="view"></div>${parts.credits(mix)}<div class="controls">${e(mixName(mix))} · ${siteName} study · ${scenario==='Museum register'?'Cleveland Museum of Art · CC0':scenario==='Your content'?'Sample artwork replaced by a palette study':'Illustrative artwork'}</div>
  <script id="project" type="application/json">${payload}</script><script>${ticket?routeTicket.toString()+'\n'+download.toString()+'\n':''}${recordTarget.toString()}\n${syncDrawer.toString()}\n(${prototypeRuntime.toString()})(${revealRecord.toString()},${navigateRecord.toString()},${drawerEvent.toString()});</script></body></html>`
- download('forma-prototype.html',file,'text/html')
+ download('design-style-library-prototype.html',file,'text/html')
 }

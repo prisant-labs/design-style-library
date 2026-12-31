@@ -44,8 +44,13 @@ kbd{padding:4px 8px;min-height:0;border:1px solid var(--line);background:var(--p
 .title,.between,.meta,.toolbar,.resultline,.dialogbar,.match{justify-content:space-between}
 .grow{flex:1}
 header{border-bottom:1px solid var(--line)}
-#bar{height:80px;justify-content:space-between}
-.logo{font-size:29px;letter-spacing:-.07em;font-weight:760;gap:8px}
+#bar{min-height:80px;justify-content:space-between;flex-wrap:wrap}
+#bar nav{flex-wrap:wrap;row-gap:0;align-self:stretch;height:auto}
+#bar nav :is(a,button){min-width:max-content;align-self:stretch;height:auto}
+#bar .actions{flex-wrap:wrap}
+@media(max-width:800px){#bar nav{min-height:48px}}
+.logo{display:inline-flex;flex:none;align-items:center;min-height:44px;font:760 18px/1 DM,Arial,sans-serif;letter-spacing:-.045em;gap:9px;text-align:left}
+.logo span span{display:block}
 .logo img{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
 .logo:hover img{transform:rotate(90deg)}
 .logo:hover{color:var(--ink)}
@@ -317,8 +322,8 @@ header .actions{gap:17px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
 .quick{display:none}
-#bar{flex-wrap:wrap;height:auto;padding-top:14px;gap:3px}
-nav{order:3;height:48px;flex:1 0 100%;margin:0;gap:30px}
+#bar{flex-wrap:wrap;min-height:0;padding-top:10px;gap:3px}
+nav{order:3;flex:1 0 100%;margin:0;gap:30px}
 .title{margin:26px 0 20px}
 .title h1{font-size:38px}
 .toolbar{gap:10px}
@@ -343,7 +348,7 @@ nav{order:3;height:48px;flex:1 0 100%;margin:0;gap:30px}
 html{scrollbar-gutter:auto}
 body{font-size:14px}
 .wrap{width:calc(100% - 32px)}
-.logo{font-size:24px;gap:6px}
+.logo{font-size:16px;gap:6px}
 .logo img{width:28px;height:28px}
 header .actions a,nav a{font-size:14px}
 header .actions{gap:11px}
@@ -411,7 +416,7 @@ dialog,dialog.wide{width:96vw;max-width:96vw;max-height:96dvh;border-radius:13px
 footer{gap:14px}
 footer span{width:100%}
 }
-@media(max-width:365px){.title h1{font-size:25px}.title .black{padding:0 8px}.switch{gap:8px}.switch span{display:none}.logo{font-size:21px}header .actions .ic{display:none}}
+@media(max-width:365px){.title h1{font-size:25px}.title .black{padding:0 8px}.switch{gap:8px}.switch span{display:none}.logo{font-size:15px;gap:5px}.logo img{width:24px;height:24px}header .actions .ic{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .match:is(.spelling,.projectSuggestion){justify-content:flex-start;gap:8px 16px}

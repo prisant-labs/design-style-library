@@ -3,6 +3,7 @@
 const library=(()=>{
  const view=document.documentElement.dataset.library,wall=view==='wall',book=view==='catalog'
  const pages={directory:'Style directory',wall:'Moodboard',catalog:'Style catalog'}
+ const titles={directory:'Directory',wall:'Moodboard',catalog:'Catalog'}
  const eraOrder=['Ancient','Historic','Medieval','Early modern','1800s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s','Contemporary','Speculative']
  const sourceNames={guides:'Styles',works:'Museum works',all:'All images'}
  const groups={alpha:'A–Z',era:'Era',family:'Family'}
@@ -713,7 +714,7 @@ const library=(()=>{
    }
    return enterClues(request,false)
   }
-  document.title=pages[view]+' · Forma'
+  document.title=titles[view]+' · '+siteName
   const search=view==='directory'?'<div class="fiveSearch">'+searchBar()+command('five','Find five','findFive')+'</div>':searchBar()
   content.innerHTML=`<div class="libTitle"><div class="between"><h1>${pages[view]}</h1><small id="lAmount" role="status"></small></div>${search}</div>
    <div id="libButtons"></div>

@@ -73,7 +73,7 @@ with sync_playwright() as pw:
             with p.expect_download() as download:
                 p.locator('.pfSwitch a').click()
             d=download.value
-            assert d.suggested_filename=='forma-'+file+'.svg'
+            assert d.suggested_filename=='design-style-library-'+file+'.svg'
             data=d.path().read_bytes().replace(b'\r\n',b'\n')
             assert data==(root/'assets'/'transfers'/(file+'.svg')).read_bytes().replace(b'\r\n',b'\n')
             tree=ET.fromstring(data)

@@ -231,7 +231,7 @@ const nightRegister=(()=>{
      <details><summary>Credits &amp; colors</summary>${e(caption)}<p>${w.colors.join(' ')}</p></details></article>`
    })
    return `<section><header><h2>Night Archive</h2><b>${code(first)} — ${code(last)}</b></header>
-    <main>${cards}</main><footer>Cleveland Museum of Art · CC0 &nbsp; / &nbsp; Colors sampled from digital images · Forma &nbsp; / &nbsp; Sheet ${pad(page)}</footer></section>`
+    <main>${cards}</main><footer>Cleveland Museum of Art · CC0 &nbsp; / &nbsp; Colors sampled from digital images · Design Style Library &nbsp; / &nbsp; Sheet ${pad(page)}</footer></section>`
   }).join('')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
    <title>Night Archive · Color index</title>
@@ -254,7 +254,7 @@ const nightRegister=(()=>{
    main{gap:1.8mm 3mm;padding:2mm 0;grid-auto-rows:39mm}article{padding:1mm 0;overflow:hidden}
    span{height:13mm;margin:1mm 0}strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.12}
    .src{margin-top:1mm}}
-   </style><body><h1>${works.length} works in color</h1><aside>Find a work by name with your browser’s search. Select a palette to reopen the drawer in Forma or an accession number for the museum record. Open credits for the full title and hex values. Colors include backgrounds. Addresses reflect this edition’s order. Print A4 landscape with backgrounds for a compact index.</aside>${sheets}</body></html>`
+   </style><body><h1>${works.length} works in color</h1><aside>Find a work by name with your browser’s search. Select a palette to reopen the drawer in the library, or an accession number for the museum record. Open credits for the full title and hex values. Colors include backgrounds. Addresses reflect this edition’s order. Print A4 landscape with backgrounds for a compact index.</aside>${sheets}</body></html>`
  }
  // Each stripe holds one high-chroma swatch from each of the six works in a drawer.
  function colorRail(){
@@ -371,7 +371,7 @@ const nightRegister=(()=>{
   }
   if(key==='visit')choose(works.indexOf(item(button.dataset.work)),true)
   if(key==='save'){
-   if(source==='Museum register')return download('forma-night-index.html',colorIndex(),'text/html')
+   if(source==='Museum register')return download('design-style-library-night-index.html',colorIndex(),'text/html')
    try{
     button.disabled=true
     await exportPrototype(demoMix(),'w',{scenario:source,p:cases[source],selected:current()})

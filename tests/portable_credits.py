@@ -110,8 +110,8 @@ with sync_playwright() as pw:
                  'Palette from Cleveland Museum of Art 1962.279.97.a · CC0']
         exercise(app, proof, mix, 4, mixed)
         exercise(app, proof, mix, 18, mixed)
-        exercise(app, proof, ['ikat']*3, 3, ['Forma · Warp Ikat', '2006.153 · CC0'], invalid=True)
-        exercise(app, proof, ['art-deco']*3, 0, ['Forma · Art Deco'])
+        exercise(app, proof, ['ikat']*3, 3, ['Design Style Library · Warp Ikat', '2006.153 · CC0'], invalid=True)
+        exercise(app, proof, ['art-deco']*3, 0, ['Design Style Library · Art Deco'])
         assert not errors, errors[:3]
         print('PASS • Portable selection, role credits, short and long A5 editions, empty and invalid selection')
     finally:

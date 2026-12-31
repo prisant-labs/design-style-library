@@ -70,7 +70,7 @@ const valueStudio=(()=>{
  function drawing(label,w,h,body,paint,portable){
   const reference=work.name+' · '+byline()+' · Cleveland Museum of Art · CC0 · '+work.url
   const credit='Original three-tone interpretation by Forma contributors. Source image and metadata from the Cleveland Museum of Art. The museum did not produce this study.'
-  const meta=portable?'<metadata>'+e(credit+'\n'+(paint?'Any added brush marks belong to the sketch.\n':'')+'Forma study drawings\n'+LIBRARY.diagramLicense)+'</metadata>':''
+  const meta=portable?'<metadata>'+e(credit+'\n'+(paint?'Any added brush marks belong to the sketch.\n':'')+'Design Style Library study drawings\n'+LIBRARY.diagramLicense)+'</metadata>':''
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+e(label)+'">'+
    '<title>'+e(label)+'</title><desc>'+e(reference)+'</desc>'+meta+body+'</svg>'
  }
@@ -175,7 +175,7 @@ const valueStudio=(()=>{
  }
  function detail(){
   return '<div class="vaCredit"><div>'+external(work.url,work.name)+'<small>'+e(byline())+' · Cleveland Museum of Art · CC0</small></div>'+
-   '<div><small>Forma study · Approximate areas of each tone</small>'+btn('detail','Open guide '+icon('arrow'),'text',guide.key)+'</div></div>'
+   '<div><small>Our study · Approximate areas of each tone</small>'+btn('detail','Open guide '+icon('arrow'),'text',guide.key)+'</div></div>'
  }
  function refresh(){
   const section=$('.vaStudio')
@@ -211,7 +211,7 @@ const valueStudio=(()=>{
   page='values';queue=list
   if(navigate&&location.hash!==address())history.pushState({},'',address())
   document.body.dataset.view=''
-  document.title=guide.name+' · Value studio · Forma'
+  document.title=guide.name+' · Value studio · '+siteName
   header();render()
   if(again){$('[data-va=pick][aria-pressed=true]').focus({preventScroll:true});if(mode==='paint')frameDesk()}
   else window.scrollTo(0,0)
@@ -316,7 +316,7 @@ const valueStudio=(()=>{
  function worksheet(){
   current=null
   const [w,h]=art.size
-  const prompt='<div class="vaExercise"><small>Value studio &nbsp; / &nbsp; Forma</small><h2>'+e(guide.name)+'</h2>'+
+  const prompt='<div class="vaExercise"><small>Value studio &nbsp; / &nbsp; Design Style Library</small><h2>'+e(guide.name)+'</h2>'+
    '<p>'+e(guide.exercise)+'</p></div>'
   const note='<ol>'+html(art.layers,l=>'<li><strong>'+e(l.title)+'.</strong> '+e(l.note)+'</li>')+'</ol>'
   const reference='<div class="vaPrintSource">'+source()+'<div>'+external(work.url,work.name)+
@@ -326,7 +326,7 @@ const valueStudio=(()=>{
   const answer='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Completed study">'+shapes+'</svg>'
   show('Practice sheet','<section class="vaSheet" style="--vaRatio:'+w/h+'">'+prompt+reference+
    '<div class="vaPrintFrames">'+frames+'</div><div class="vaFold">Fold this study under while you draw</div>'+
-   '<div class="vaKey"><div>'+answer+'<small>One interpretation · Forma</small></div>'+note+'</div></section>',
+   '<div class="vaKey"><div>'+answer+'<small>One interpretation</small></div>'+note+'</div></section>',
    'vaPrint',btn('print','Print sheet','black'))
  }
  // Both studies use the same coordinate system. Nested viewports clip brush
@@ -346,18 +346,18 @@ const valueStudio=(()=>{
     return block+text(j*225,high+70,22,labels[j]+' '+value+'%')
    })
    return '<g id="'+(paint?'sketch':'study')+'" transform="translate('+(i?764:56)+' 192)">'+
-    text(0,-18,27,paint?'Your sketch':'Forma study · Pass '+step+' of 3','font-weight="bold"')+
+    text(0,-18,27,paint?'Your sketch':'Our study · Pass '+step+' of 3','font-weight="bold"')+
     '<svg width="'+paper+'" height="'+high+'" viewBox="0 0 '+w+' '+h+'" overflow="hidden">'+
     (paint?sketch(ink):study(step,ink))+'</svg>'+bars+'</g>'
   })
   const body='<g font-family="Arial, sans-serif" fill="#211f1a">'+rect('#f6f3eb')+
-   text(56,52,21,'FORMA    /    VALUE STUDIO','fill="#a23a19" letter-spacing="3"')+
+   text(56,52,21,'DESIGN STYLE LIBRARY    /    VALUE STUDIO','fill="#a23a19" letter-spacing="3"')+
    text(56,114,52,guide.name,'font-family="Georgia,serif"')+
    text(1444,108,22,'Estimated tone areas','text-anchor="end"')+panels+
    '<path d="M56 '+(foot+76)+'h1388" stroke="#aba598"/>'+
    text(56,foot+118,25,'After '+work.name)+text(56,foot+154,22,byline()+' · Cleveland Museum of Art · CC0')+
    text(56,foot+190,22,work.url)+'</g>'
-  return drawing(guide.name+' · Your sketch and the Forma study',1500,foot+232,body,true,true)
+  return drawing(guide.name+' · Your sketch and our study',1500,foot+232,body,true,true)
  }
  async function save(kind,svg,name){
   if(kind==='svg'){download(name+'.svg',svg,'image/svg+xml');return}
@@ -393,7 +393,7 @@ const valueStudio=(()=>{
    for(const b of $$('[data-va=target]',panel))pressed(b,b.dataset.val===id)
    const pair=id==='pair',paint=id==='sketch'
    const svg=pair?comparison():picture(paint,true)
-   const name='forma-'+guide.key+(pair?'-comparison-'+step:paint?'-sketch':'-pass-'+step)
+   const name='design-style-library-'+guide.key+(pair?'-comparison-'+step:paint?'-sketch':'-pass-'+step)
    $('.vaProof',panel).innerHTML=svg
    $('p',panel).textContent=pair?'Your sketch beside pass '+step+' of the study, with estimated areas for each tone and the museum source.':
     paint?'Your sketch and any starting shapes. The grid and tracing image stay out of the file.':

@@ -270,7 +270,7 @@ const signals=(()=>{
   const source=`<!doctype html><html lang="en"><head><meta charset="utf-8">
    <meta name="viewport" content="width=device-width,initial-scale=1">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; base-uri 'none'">
-   <title>Forma · Harbor clock</title>
+   <title>Harbor clock · Design Style Library</title>
    <style>
     *{box-sizing:border-box}body{background:#131718;color:#fff9e9;max-width:1800px;width:92%;margin:auto;font:16px/1.35 Arial,sans-serif}
     article{display:flex;flex-direction:column;justify-content:center;min-height:100dvh;gap:clamp(20px,4vw,60px);padding:32px 0}
@@ -291,19 +291,19 @@ const signals=(()=>{
     <nav aria-label="Clock face"><button data-mode="both" aria-pressed="true">Both</button><button data-mode="board" aria-pressed="false">Board</button><button data-mode="clock" aria-pressed="false">Digits</button></nav>
    </header><main class="both">${html([pair.key,pair.other],k=>`<img width="900" height="600" data-face="${k}" data-name="${e(item(k).name)}" alt="">`)}</main>
    <footer><time></time>Fictional ferry service · First departure shows local time.
-    <details><summary>Forma · MIT</summary><pre>${e(LIBRARY.diagramLicense)}</pre></details></footer>
+    <details><summary>Forma contributors · MIT</summary><pre>${e(LIBRARY.diagramLicense)}</pre></details></footer>
    </article><script nonce="${nonce}">${script}</script></body></html>`
-  download('forma-harbor-clock.html',source,'text/html')
+  download('design-style-library-harbor-clock.html',source,'text/html')
  }
  function saveCSV(){
   const rows=value().points.map((height,i)=>[i+1,height].join(','))
-  download('forma-ridge.csv',['point,height',...rows].join('\r\n')+'\r\n','text/csv')
+  download('design-style-library-ridge.csv',['point,height',...rows].join('\r\n')+'\r\n','text/csv')
  }
  const actions={
   signalClock:saveClock,signalCSV:saveCSV,
   openSignal:open,signalExample:example,
-  signalSave:k=>download('forma-'+k+'-study.svg',currentFile(k),'image/svg+xml'),
-  signalIcon:()=>download('forma-one-bit-mark.svg',signalArt.icon(value().bits,LIBRARY.diagramLicense),'image/svg+xml'),
+  signalSave:k=>download('design-style-library-'+k+'-study.svg',currentFile(k),'image/svg+xml'),
+  signalIcon:()=>download('design-style-library-one-bit-mark.svg',signalArt.icon(value().bits,LIBRARY.diagramLicense),'image/svg+xml'),
   signalClear:()=>change(key==='teletext'?{bits:'0'.repeat(240)}:{points:Array(12).fill(0)}),
   signalInvert:()=>change({bits:times(240,i=>value().bits[i]==='1'?'0':'1')}),
   signalUndo:()=>{

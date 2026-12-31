@@ -1,4 +1,4 @@
-# Working on Forma
+# Working on Design Style Library
 
 Keep the app usable by opening the checked-in HTML directly, offline, in a modern browser. All artwork, guide state, local image matching and prototype export must work without an account or paid service. Preserve existing links and saved collections.
 

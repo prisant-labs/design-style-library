@@ -136,7 +136,7 @@ function openTicket(){
  }
  stop.onchange=stock.onchange=update
  $('[data-act=ticketSave]',modal).onclick=async()=>{
-  try{download('forma-ticket.svg',await render((await fetchKit()).css),'image/svg+xml')}
+  try{download('design-style-library-ticket.svg',await render((await fetchKit()).css),'image/svg+xml')}
   catch(err){toast(err.message)}
  }
  update()

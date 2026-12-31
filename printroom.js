@@ -174,7 +174,7 @@ const printRoom=(()=>{
   hide()
   queue=sequence
   page='print-room'
-  document.title='Print Room · Forma'
+  document.title='Print Room · '+siteName
   document.body.dataset.view=''
   const fragment='#print-room'+(first?'/'+first.key:'')
   if(navigate&&location.hash!==fragment)history.pushState({},'',fragment)
@@ -225,16 +225,16 @@ const printRoom=(()=>{
   const documentText=`<!doctype html><html lang="en"><head><meta charset="utf-8">
    <meta name="viewport" content="width=device-width,initial-scale=1">
    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
-   <title>Print Room · Forma</title>
+   <title>Print Room · Design Style Library</title>
    <style>*{box-sizing:border-box}body{margin:3vw auto;width:94%;max-width:1300px;background:#faf9f6;color:#151515;font:15px Arial,sans-serif}
    h1{font-size:28px;letter-spacing:-1px}main{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5em}
    figure{margin:0;break-inside:avoid}img{display:block;width:100%}figcaption{margin-top:.45em;font-weight:bold}
    footer{margin-top:2em;font-size:12px}pre{white-space:pre-wrap} @media screen and (max-width:620px){main{grid-template-columns:1fr}}
    @page{size:A4 portrait;margin:12mm}@media print{body{margin:0;width:100%;background:white;font-size:10pt}main{gap:6mm}h1{font-size:16pt}details{display:none}footer{font-size:8pt}}</style></head>
-   <body><h1>Forma / Print Room · ${inks[draft.ink][0]} inks</h1><main>${cards}</main>
+   <body><h1>Design Style Library / Print Room · ${inks[draft.ink][0]} inks</h1><main>${cards}</main>
    <footer>Original illustrations by Forma contributors · MIT. Lettering and colors may have been changed. The maps are fictional.
    <details><summary>Illustration license</summary><pre>${e(LIBRARY.diagramLicense)}</pre></details></footer></body></html>`
-  download('forma-print-room.html',documentText,'text/html')
+  download('design-style-library-print-room.html',documentText,'text/html')
  }
  async function savePNG(key){
   paint()
@@ -247,7 +247,7 @@ const printRoom=(()=>{
    canvas.height=1800
    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height)
    const link=document.createElement('a')
-   link.download='forma-'+key+'.png'
+   link.download='design-style-library-'+key+'.png'
    link.href=canvas.toDataURL('image/png')
    link.click()
   }catch{toast('PNG unavailable. Try the editable SVG.')}
@@ -263,7 +263,7 @@ const printRoom=(()=>{
   printInk:i=>{draft.ink=Number(i);paint()},
   printSVG:key=>{
    paint()
-   if(papers.get(key)?.proof)download('forma-'+key+'-print.svg',papers.get(key).proof.svg,'image/svg+xml')
+   if(papers.get(key)?.proof)download('design-style-library-'+key+'-print.svg',papers.get(key).proof.svg,'image/svg+xml')
   },
   printSheet:saveSheet,printPNG:savePNG,printFocus:focus,printPrev:()=>step(-1),printNext:()=>step(1)
  }

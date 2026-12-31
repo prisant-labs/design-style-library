@@ -1,4 +1,6 @@
-# Contributing to Forma
+# Contributing to Design Style Library
+
+For changes to the library name, keep the application header, guide sample and starter in step. Run the focused tests in `tests/naming.py`, `tests/guide_name.py` and `tests/guide_sample.py`. Preserve the original license and creator credit. Check existing collection imports before changing a download name.
 
 Use the [catalog guide](catalog/README.md) for illustrations, interpretation, source records, reuse terms and measurements. Include an observable decision and a practical exercise with each new guide. Link to specific sources wherever possible.
 

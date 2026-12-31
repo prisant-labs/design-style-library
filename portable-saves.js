@@ -15,16 +15,16 @@ const portableSaves=(()=>{
  const prefsOK=x=>shape(x,['small','medium','infinite'])&&typeof x.infinite==='boolean'&&typeof x.small==='boolean'&&text(x.medium,1)&&Object.hasOwn(mediumNames,x.medium)
  const describe=x=>(x.small?'Small':'Large')+' thumbnails · '+mediumNames[x.medium]+' · '+(x.infinite?'Infinite scroll':'Show more')
  class Problem extends Error{}
- function check(ok,message='This file has invalid data. Choose a complete Forma backup or collection.'){
+ function check(ok,message='This file has invalid data. Choose a complete backup or collection file.'){
   if(!ok)throw new Problem(message)
  }
  function decode(data){
   check(object(data))
   const legacy=!Object.hasOwn(data,'format')&&!Object.hasOwn(data,'version')
-  if(legacy)check(shape(data,['saved','mixes','sourceKeys','locks']),'Choose a Forma backup or collection. A project file cannot restore Saved.')
+  if(legacy)check(shape(data,['saved','mixes','sourceKeys','locks']),'Choose a backup or collection file. A project file cannot restore Saved.')
   else{
    const withPins=data.version===2&&Object.hasOwn(data,'shelf')
-   check(data.format===format&&(data.version===version||withPins),'This backup format or version is unsupported. Open it in the version of Forma that created it.')
+   check(data.format===format&&(data.version===version||withPins),'This backup format or version is unsupported. Open it in the edition that created it.')
    check(shape(data,['format','version','saved','mixes','locks','preferences','searches','project',...(withPins?['shelf']:[])]))
    if(withPins)check(shelf.validPins(data.shelf)&&Object.keys(data.shelf).length>0)
    if('preferences' in data)check(prefsOK(data.preferences))
@@ -64,7 +64,7 @@ const portableSaves=(()=>{
    })
    await filters
   }
-  check(typeof library!=='undefined'&&library.searchOptions,'Cannot check saved filters. Keep directory.js with this copy of Forma and try again.')
+  check(typeof library!=='undefined'&&library.searchOptions,'Cannot check saved filters. Keep directory.js with this copy of the library and try again.')
   return library.searchOptions
  }
  // Invalid filter values could silently broaden a search. Skip the entire search instead.
@@ -99,7 +99,7 @@ const portableSaves=(()=>{
   try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))}
   catch{throw new Problem('Could not read this JSON file. Choose a complete UTF-8 download.')}
   const entry=decode(data)
-  if(entry.saved.some(research.isTerm))check(await research.load(),'Cannot check index entries. Keep terms.js with this copy of Forma and try again.')
+  if(entry.saved.some(research.isTerm))check(await research.load(),'Cannot check index entries. Keep terms.js with this copy of the library and try again.')
   if(entry.searches.length)entry.catalog=await options()
   return entry
  }
@@ -242,7 +242,7 @@ const portableSaves=(()=>{
   if(data.shelf)options.push(`<label><input type="checkbox" name="shelf"><span>Ingredient shelf
    <small>${e(Object.entries(data.shelf).map(([role,id])=>shelf.names[role]+' · '+shelf.guide(id).name).join(' / '))}</small>
    <small>${importing?'Fill empty slots only.':'Creates a version 2 backup. Restore in an edition with a shelf.'}
-   Only guide keys travel. Forma looks up the credits locally.</small></span></label>`)
+   Only guide keys travel. The library looks up the credits locally.</small></span></label>`)
   if(project)options.push(`<label><input type="checkbox" name="project"><span>Project text
    <small>Includes your title, subtitle, records and brief. These can be private.</small></span></label>
    <details class="portablePrivate"><summary>Inspect project text</summary>${html(fields,(k,i)=>'<h4>'+['Title','Subtitle','Records','Brief'][i]+'</h4><pre>'+e(project[k]||'Empty')+'</pre>')}</details>`)
@@ -270,7 +270,7 @@ const portableSaves=(()=>{
  function preview(file,entry){
   const before=snapshot(),data=plan(entry)
   const empty=!data.saved.length&&!data.mixes.length&&!data.searches.length&&!data.preferences&&!data.project&&!data.shelf
-  const el=panel('Review restore',`<small><bdi>${e(file.name)}</bdi> · ${entry.legacy?'Collection JSON · only keys and locks':'Forma backup · version '+entry.version}</small>
+  const el=panel('Review restore',`<small><bdi>${e(file.name)}</bdi> · ${entry.legacy?'Collection JSON · only keys and locks':'Backup · version '+entry.version}</small>
    <h3>${empty?'Nothing new to restore':'Add to this browser'}</h3>
    <p>Keep local order and locks. Skip duplicates and unavailable sources.${entry.project&&!data.project?' Your existing project text stays in place.':''}</p>
    ${included(data)}
@@ -294,7 +294,7 @@ const portableSaves=(()=>{
    decode(file)
    const encoded=JSON.stringify(file,null,2)
    check(new Blob([encoded]).size<=limit,'The backup exceeds 8 MiB. Leave out optional text or searches and try again.')
-   download('forma-backup.json',encoded,'application/json')
+   download('design-style-library-backup.json',encoded,'application/json')
    $('[role="alert"]',el).textContent=''
    $('[role="status"]',el).textContent='Download requested. Check your downloads before leaving.'
   }catch(err){report(el,err,'No file downloaded.')}
@@ -306,7 +306,7 @@ const portableSaves=(()=>{
   if(available.length)data.shelf=Object.fromEntries(available)
   if(hasText(S.custom))data.project=Object.fromEntries(fields.map(k=>[k,S.custom[k]??'']))
   const el=panel('Back up or restore',`<section class="portableRead">
-   <div><h3>Restore from file</h3><p>Review a Forma backup or collection here before making changes. JSON up to 8 MiB.</p></div>
+   <div><h3>Restore from file</h3><p>Review a backup or collection file here before making changes. JSON up to 8 MiB.</p></div>
    <input id="backupFile" type="file" accept=".json,application/json" hidden>
    <button id="chooseBackup" class="outline">Choose file</button></section>
    ${visitOnly?'<p class="portableBlocked">'+blocked+'</p>':''}
@@ -315,7 +315,7 @@ const portableSaves=(()=>{
    ${included(data)}
    ${extras(data,false)}
    ${!shelf.readable()||available.length!==Object.keys(shelf.pins()).length?'<p class="portableBlocked">Unavailable or unreadable shelf pins stay out of this file.</p>':''}
-   <p>Leaves out history, photos, Compare, the current Mixer setup, studio drafts and unsaved edits. Artwork stays in Forma.</p>
+   <p>Leaves out history, photos, Compare, the current Mixer setup, studio drafts and unsaved edits. Artwork stays in the library.</p>
    <div class="portableActions"><button data-confirm class="black">${icon('download')}Download backup</button>
    <small role="status"></small></div>`)
   el.onchange=event=>{if(event.target.type==='checkbox')update(el,data)}

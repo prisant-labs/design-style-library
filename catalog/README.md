@@ -1,6 +1,6 @@
-# Forma catalog
+# Design Style Library catalog
 
-Open [Forma](../index.html) directly. The app and its browser storage work locally. Keep the directory together. The [tour](../tour.html) includes working examples.
+Open [the library](../index.html) directly. The app and its browser storage work locally. Keep the directory together. The [tour](../tour.html) includes working examples.
 
 ## What a record means
 
@@ -109,7 +109,7 @@ For a reviewed teaching set, add one record under its guide key in [example-deta
 - Give `details` three regions. Each has a role, short label, observation in `note` and `box` with left, top, width and height in percentages of the entire picture. Keep markers off the words they identify. Multiple regions can belong to the same image.
 - Match `reading.role` and `reading.title` to one picture. Supply a text equivalent for that question. The `task` contains an exercise, a specific answer in `check` and a separate transfer to a different format.
 - Use `context` for the kind of study, setting, limits of interpretation, ingredient and practical advice. Keep the source date separate from the date or imagined setting of a fictional design.
-- In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to a Forma example. Do not import the source image into a teaching record.
+- In `evidence`, identify the work, creator, institution and date. Use a direct HTTPS source. Include the rights note and a terms URL when known, otherwise use null for that URL. Keep `linkOnly` true. Distinguish the documented observation from the relationship to an example in the library. Do not import the source image into a teaching record.
 - A comparison changes one variable. Give both states independent descriptions, keyboard access, a visible text alternative and a simulated or fictional label where appropriate. A crop, highlighted area or alternate setting does not add a new picture to the gallery.
 
 One guide may have multiple drawings in [controlled-studies.js](../controlled-studies.js). Register the first with the guide key. For an independent subject append `-2`, `-3` and so on. Isolate the one thing that changes, write an accessible description for each state and check the narrow layout. Update the expected counts in [the guided checks](../tests/guided_examples.py). A new state does not add a new work.
@@ -128,7 +128,7 @@ Run `node build.js`. [The compiler](../tools/worked.cjs) produces a standalone `
 
 ### Three-dimensional examples
 
-The Radio, Sconce and Fabric views are original Forma renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.
+The Radio, Sconce and Fabric views are original renders in [assets/transfers](../assets/transfers). They illustrate existing guides and do not change the catalog counts. The wall light has separate brass and graphite renders. The radio uses a grayscale view of the same image. Its dial and the fan drawing are stylized motifs. The cloth uses the downloadable repeating pattern.
 
 The [fern source](https://clevelandart.org/art/1993.45) is Henry Bradbury, Bradbury and Evans, *Ferns of Great Britain and Ireland: Polypodium Phegopteris*, 1855–1856, nature printing. Cleveland Museum of Art, Gift of Robert Hershkowitz in honor of Evan H. Turner, CC0. The textile reinterprets the three stems. The drawing, repeated sprigs, fabric and studio scene are original. Preserve the source credit in both the profile and the tile description.
 
@@ -136,7 +136,7 @@ Use [profiles.js](../profiles.js) for view labels, trace coordinates, public exa
 
 ### Inside the mix
 
-[Recipe studies](recipe-studies.json) connect three guide records to the [illustrated recipe](../cutaway.js). Keep the name of the visible part, ingredient role, observation with the part on, question with it off, transferable rule and exercise together. Confirm the linked source by opening the relevant page. Describe one visible choice and separate it from Forma’s interpretation. The build puts this source first in each guide and keeps its note with exported briefs.
+[Recipe studies](recipe-studies.json) connect three guide records to the [illustrated recipe](../cutaway.js). Keep the name of the visible part, ingredient role, observation with the part on, question with it off, transferable rule and exercise together. Confirm the linked source by opening the relevant page. Describe one visible choice and separate it from our interpretation. The build puts this source first in each guide and keeps its note with exported briefs.
 
 Draw the plates with fictional content. The letters follow reading order on the mobile screen. Recipe keys still follow Mixer order. Check the fixed illustrations on paper and the interactive proof with one layer at a time before changing either.
 
@@ -271,7 +271,7 @@ To add a historical example, include its documented reuse status, source URL, cr
 
 ## Provenance and reuse
 
-- Future Noir and Desert and Ocean Worlds take their direction from published interviews about the Blade Runner and Dune films. Their drawings and examples are original and code-drawn. They contain no stills, posters, logos, title lettering, characters, vehicles or buildings from the films, and Forma has no connection to the studios. Keep it that way when editing them. Film titles appear only in the credits, the notes and the search aliases.
+- Future Noir and Desert and Ocean Worlds take their direction from published interviews about the Blade Runner and Dune films. Their drawings and examples are original and code-drawn. They contain no stills, posters, logos, title lettering, characters, vehicles or buildings from the films, and the library has no connection to the studios. Keep it that way when editing them. Film titles appear only in the credits, the notes and the search aliases.
 - The seed includes the 77 local Style Atlas records. [base.json](base.json) contains only design fields, public reference paths and the four medium recipes. Builds use the portable copy.
 - The image sheets contain 84 AI-generated studies in 21 four-part sheets. Forma contributors provide the original, code-drawn vector illustrations under MIT. Another 60 use details from attributed museum works. The embedded poster lettering, data, insignia and dates may be fictional. The botanical graphics are original procedural illustrations for a fictional trail. The invented examples illustrate design choices. Historical claims rely on the linked sources. The worked projects are demonstrations. Clear any third-party rights needed for a real release.
 - Contains information from the [Getty Art & Architecture Thesaurus](https://data.getty.edu/vocabularies/docs/) made available under CC0, consulted December 2026. [Source table](https://www.getty.edu/research/vocabularies/static/aat_full.csv). Selected English terms, paths and notes retain the vocabulary's descriptions. Group assignments and exclusions are editorial. Current research may supersede historical terminology.

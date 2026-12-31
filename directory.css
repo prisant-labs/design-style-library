@@ -2,8 +2,8 @@
 body:where([data-view]:not([data-view=""])) {--shell:94%;--focal:#f14c23;--lmuted:#666663;--lborder:#e1e0db;--lsurface:white;--lface:#1b1b1b}
 body[data-view="directory"]{background:#fff}
 body[data-view]:not([data-view=""]) .wrap{width:var(--shell);max-width:1880px}
-body[data-view]:not([data-view=""]) #bar{height:70px}
-body[data-view]:not([data-view=""]) .logo{font-size:27px}
+body[data-view]:not([data-view=""]) #bar{min-height:70px}
+
 body[data-view]:not([data-view=""]) nav{gap:30px;margin-left:4vw}
 body[data-view]:not([data-view=""]) header .actions{gap:20px}
 body[data-view]:not([data-view=""]) .actions .outline{min-height:37px;border-radius:8px}
@@ -200,7 +200,7 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .pinGrid{gap:10px}.pin{margin-bottom:10px}
 }
 @media(max-width:800px){
- body[data-view]:not([data-view=""]) #bar{height:auto}
+ body[data-view]:not([data-view=""]) #bar{height:auto;min-height:0}
  body[data-view]:not([data-view=""]) #bar nav{margin:0;gap:30px;justify-content:flex-start}
  body[data-view]:not([data-view=""]) #bar nav a{font-size:14px}
  .lShelf{display:block}.lSpecimen{display:none}
@@ -270,7 +270,6 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .libDrawer .inside{padding-inline:16px}
  .libDrawer .dialogbar .line .ib{display:flex}
  body[data-view]:not([data-view=""]) header .actions{gap:12px}
- body[data-view]:not([data-view=""]) .logo{font-size:23px}
  .lColors{gap:3px}
  [data-view=wall] #libButtons .lColors{justify-content:space-between;gap:0}
  [data-view=wall] #libButtons .lColors button{width:clamp(21px,6.6vw,27px);height:clamp(21px,6.6vw,27px)}
@@ -286,7 +285,6 @@ body[data-view=catalog]{--lsurface:#fefdf8;--lborder:#d8d5cc;--focal:#af3a27;--l
  .lToolsRight .ib,#libTools .ib{width:29px}
 }
 @media(max-width:365px){
- body[data-view]:not([data-view=""]) .logo{font-size:20px}
  body[data-view]:not([data-view=""]) header .actions{gap:8px}
  body[data-view]:not([data-view=""]) #bar nav{gap:0;justify-content:space-between}
  .lSummary .showFacets{padding-inline:8px;gap:4px}

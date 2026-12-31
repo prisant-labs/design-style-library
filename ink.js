@@ -113,13 +113,13 @@ const inkPress=(()=>{
    const first=group?4*batch:i,count=group?Math.min(4,p.records.length-first):1
    const cards=repeat(count,j=>card(p,first+j,ed,m,'set'+batch+'p'+n+'c'+j))
    return `<section data-mode="${m}">
-    <header><b>Forma / Ink editions</b><span>${labels[n]}</span><span>${pad(batch*3+n)} / ${pad(batches*3-1)}</span></header>
+    <header><b>Design Style Library / Ink editions</b><span>${labels[n]}</span><span>${pad(batch*3+n)} / ${pad(batches*3-1)}</span></header>
     <div class="${group?'four':'single'}">${cards}</div>
     <footer>Offset ${signed(ed.amount)} units · Same scale on all sheets · Study only · Confirm specifications with your print shop</footer>
    </section>`
   }))
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-   <title>Forma · Ink edition</title><style>
+   <title>Ink edition · Design Style Library</title><style>
    *{box-sizing:border-box}body{margin:0;background:#e5e3de;color:#161616;font:13px/1.4 monospace}
    section{background:white;max-width:1060px;margin:24px auto;padding:3%;break-after:page}section:last-child{break-after:auto}
    header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -292,8 +292,8 @@ const inkPress=(()=>{
   if(key==='link')copy(publicLink('#'+address(state)))
   if(key==='jump')jump()
   if(key==='lens')toggleLens()
-  if(key==='sheet')download('forma-ink-edition.html',sheet(p,i,state),'text/html')
-  if(key==='svg')download('forma-'+names[state.preset]+'-'+mode+'.svg',card(p,i,state,mode,'field'),'image/svg+xml')
+  if(key==='sheet')download('design-style-library-ink-edition.html',sheet(p,i,state),'text/html')
+  if(key==='svg')download('design-style-library-'+names[state.preset]+'-'+mode+'.svg',card(p,i,state,mode,'field'),'image/svg+xml')
  }
  return {address,tag,sunAt,material,fromPath,imprint,setup,practice,apply,mix,action,refresh,choose,jump,medium:()=>medium}
 })()

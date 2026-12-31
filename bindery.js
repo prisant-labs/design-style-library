@@ -70,17 +70,17 @@ const bindery=(()=>{
    html([left,d.w-left],x=>mark('M'+n(x)+' '+(top-4)+'v3M'+n(x)+' '+(base+1)+'v3'))
   const gauge=move(d.w-38,n(d.h-11),mark('M0 -1V1M0 0H20M20 -1V1',.22)+type('20 mm',10,3.8,2.6,18))
   return makeSheet(d,g.name+' · Notebook jacket',move(left,top,artwork(s,g,d))+guides+gauge+
-   type('FORMA    /    '+g.name+'    •    '+d.width+' × '+d.height+' mm    /    '+s.spine+' mm spine',d.w/2,top-6.2,2.9,d.w-32)+
+   type('DESIGN STYLE LIBRARY    /    '+g.name+'    •    '+d.width+' × '+d.height+' mm    /    '+s.spine+' mm spine',d.w/2,top-6.2,2.9,d.w-32)+
    type('Score at the inner ticks before trimming to the four corners. Fold both flaps inward.',d.w/2,base+7.5,2.7,d.w-100))
  }
  function swatches(d){
   const width=(d.w-36)/3,height=(d.h-34)/2
-  return makeSheet(d,'Forma · Six decorated papers',html(papers,(g,i)=>{
+  return makeSheet(d,'Design Style Library · Six decorated papers',html(papers,(g,i)=>{
    const chips=html(g.palette,(color,j)=>rect(width-28+6*j,height-9.8,6,5.8,color))
    return move(12+(i%3)*(width+6),14+Math.floor(i/3)*(height+6),
     image(g,0,0,width,height-14)+rect(0,0,width,height,'none','stroke="#968978" stroke-width=".15"')+
     type(pad(i)+'   '+g.name,(width-28)/2,height-5.8,3.6,width-35,'Georgia, serif')+chips)
-  })+type('FORMA     /     DECORATED PAPERS     •     Six original studies',d.w/2,9.5,3,130))
+  })+type('DESIGN STYLE LIBRARY     /     DECORATED PAPERS     •     Six original studies',d.w/2,9.5,3,180))
  }
 
  function draw(){
@@ -160,7 +160,7 @@ const bindery=(()=>{
     art.setAttribute('overflow','hidden')
     picture.replaceWith(art)
    }
-   download('forma-'+name+'.svg',new XMLSerializer().serializeToString(sheet),'image/svg+xml')
+   download('design-style-library-'+name+'.svg',new XMLSerializer().serializeToString(sheet),'image/svg+xml')
   }catch{toast('Could not prepare the sheet. Keep the export kit with the app and try again.')}
  }
  function showSide(id){
@@ -184,7 +184,7 @@ const bindery=(()=>{
   page='bindery';side='front';queue=papers
   if(navigate&&location.hash!=='#bindery/'+key)history.pushState({},'','#bindery/'+(key||g.key))
   document.body.dataset.view=''
-  document.title='Bindery · Forma'
+  document.title='Bindery · '+siteName
   header()
   const pick=(field,label,choices)=>'<label>'+label+'<select id="bd'+cap(field)+'" data-bd="'+field+'">'+options(choices,settings[field])+'</select></label>'
   const range=(field,label,min,max,step=1)=>{

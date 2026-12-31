@@ -148,9 +148,9 @@ const profiles=(()=>{
   const choices=html(s.views,([id,label])=>control('Test',label,id,'',selected(id===scene)))
   const credit=w?'<details class="pfCredit"><summary>Henry Bradbury · Cleveland Museum of Art · CC0</summary>'+
    external(w.url,w.name)+' · '+e([w.artist,w.date,w.credit].join(' · '))+'</details>':''
-  const title=v[0]==='plate'?'Museum print · '+w.technique:v[2].endsWith('.svg')?'Editable motif · Forma':s.subject+' · Forma concept'
+  const title=v[0]==='plate'?'Museum print · '+w.technique:v[2].endsWith('.svg')?'Editable motif · Original concept':s.subject+' · Original concept'
   return '<div class="pfTests"><div class="pfSwitch"><div role="group" aria-label="Change the example">'+choices+'</div>'+
-   '<a data-vector="transfer-'+s.file+'" href="assets/transfers/'+s.file+'.svg" download="forma-'+s.file+'.svg" aria-label="Download '+s.asset.toLowerCase()+' SVG">'+icon('download')+'<span>Download </span>'+s.asset+' SVG</a></div>'+
+   '<a data-vector="transfer-'+s.file+'" href="assets/transfers/'+s.file+'.svg" download="design-style-library-'+s.file+'.svg" aria-label="Download '+s.asset.toLowerCase()+' SVG">'+icon('download')+'<span>Download </span>'+s.asset+' SVG</a></div>'+
    '<div aria-live="polite"><small>'+e(title)+'</small><p>'+e(v[4])+'</p></div>'+credit+'</div>'
  }
  function pictures(g){
@@ -164,7 +164,7 @@ const profiles=(()=>{
   const v=plate(g,scene),active=v?study(g).views[0][0]:scene
   const shot=reference.find(a=>a[0]===active)
   const tested=applicationFor(g)
-  const caption=scene==='original'?source+(tested&&!tested.example&&!tested.scene?' · '+e(tested.note):''):shot?(scene==='book'?'Book cover':'Record sleeve')+' · Forma concept':mediumNames[format]+' preview · '+e(startCase())
+  const caption=scene==='original'?source+(tested&&!tested.example&&!tested.scene?' · '+e(tested.note):''):shot?(scene==='book'?'Book cover':'Record sleeve')+' · Original concept':mediumNames[format]+' preview · '+e(startCase())
   const zoom=scene==='original'?'inspect':'pfZoom'
   const frame=v?studyImage(g,v):shot?(scene==='original'?artView(g):printScene(g,scene)):device(g)
   const options=html(reference,([id,label,thumb])=>control('View','<span aria-hidden="true">'+thumb+'</span>'+label,id,'pfThumb',selected(id===active)))
@@ -297,7 +297,7 @@ const profiles=(()=>{
    if(!comparisonLoading){
     comparisonLoading=new Promise(resolve=>{
      const script=document.createElement('script')
-     script.src='controlled-studies.js?v=3'
+     script.src='controlled-studies.js?v=4'
      script.onload=script.onerror=()=>{
       script.remove()
       resolve(window.FormaControlledStudies)
@@ -336,7 +336,7 @@ const profiles=(()=>{
   const url='assets/examples/'+key+'/worked.html?v='+version
   return '<div role="status"><h3>'+e(title)+'</h3><p>'+e(intro)+'</p></div>'+
    '<div class="pfWorkedLinks"><a href="'+url+'" target="_blank" rel="noopener noreferrer">Open example <span aria-hidden="true">↗</span></a>'+
-    '<a href="'+url+'" download="forma-'+key+'.html">Download HTML</a></div>'+
+    '<a href="'+url+'" download="design-style-library-'+key+'.html">Download HTML</a></div>'+
    '<small class="pfWorkedNote">Opens in a new tab. Try the same content on the web, phone, desktop and paper. The download works offline and starts with the original settings.</small>'
  }
  // A file URL has an opaque origin. Chromium can navigate away instead of honoring download.
@@ -356,7 +356,7 @@ const profiles=(()=>{
     a.removeAttribute('aria-busy')
     if(!a.isConnected)return
     if(typeof script.formaWorked==='string')download(a.download,script.formaWorked,'text/html')
-    else toast('File unavailable. Keep the assets folder beside Forma and try the download again.')
+    else toast('File unavailable. Keep the assets folder with this copy of the library and try the download again.')
    }
    document.head.append(script)
   })
@@ -378,10 +378,10 @@ const profiles=(()=>{
    '<details class="pfEvidence"><summary>Context and sources</summary>'+
    '<p class="pfStudyOrigin"><b>'+e(kind)+'</b> · '+e(setting)+'</p><p>'+e(scope)+'</p>'+
    '<p><b>'+e(ingredient)+'</b><br>'+e(reuse)+'</p>'+
-   '<p>Forma interpretations · Reviewed December 2026. The linked records open separately and keep their own reuse terms.</p><div>'+
+   '<p>Our interpretations · Reviewed December 2026. The linked records open separately and keep their own reuse terms.</p><div>'+
    html(study.evidence,s=>'<article><h3>'+external(s.url,s.title)+'</h3>'+
     '<small>'+[s.creator,s.institution,s.date].map(e).join(' · ')+'</small>'+
-    '<p>'+e(s.observation)+'</p><p><b class="pfHere">In Forma</b> '+e(s.relation)+'</p>'+
+    '<p>'+e(s.observation)+'</p><p><b class="pfHere">In our study</b> '+e(s.relation)+'</p>'+
     '<small>'+e(s.rights)+(s.termsUrl?' '+external(s.termsUrl,'Reuse terms'):'')+'</small></article>')+
    '</div></details>')
   bindComparison(box)
@@ -590,8 +590,8 @@ const profiles=(()=>{
  }
  function assets(g){
   const k=g.key
-  return ` ${diagrams.notes[k]?'<div class="guideBand"><div style="background:'+g.palette[0]+'">'+diagrams.band(getMix(k))+'</div><div class="line">'+btn('saveDiagram',icon('download')+'Diagram SVG','text',k)+btn('saveBand',icon('download')+'Border SVG','text',k)+'<small>Forma · MIT</small></div></div>':''}
- ${g.art.vector?'<a class="vectorDownload" data-vector="'+g.key+'" href="'+g.art.vector+'" download="forma-'+g.key+'.svg">'+icon('download')+' Download editable SVG <small>Forma · MIT</small></a>':''}`
+  return ` ${diagrams.notes[k]?'<div class="guideBand"><div style="background:'+g.palette[0]+'">'+diagrams.band(getMix(k))+'</div><div class="line">'+btn('saveDiagram',icon('download')+'Diagram SVG','text',k)+btn('saveBand',icon('download')+'Border SVG','text',k)+'<small>Forma contributors · MIT</small></div></div>':''}
+ ${g.art.vector?'<a class="vectorDownload" data-vector="'+g.key+'" href="'+g.art.vector+'" download="design-style-library-'+g.key+'.svg">'+icon('download')+' Download editable SVG <small>Forma contributors · MIT</small></a>':''}`
  }
  function sources(g){
   return `${html(g.refs,r=>'<div class="reference">'+external(r.url,r.name)+(g.art.vector||g.recipeStudy&&r===g.refs[0]||g.poster?.sources.some(s=>s[1]===r.url)||g.lesson?.sources.some(s=>s[1]===r.url)?'<small class="sourceLook">'+e(r.note)+'</small>':'')+'</div>')}`
@@ -691,7 +691,7 @@ const profiles=(()=>{
     <h3>Explore by attribute</h3><div class="line">${html(uniq(tags(g)),t=>btn('tag',e(t)+' '+icon('arrow'),'tag',t,'Search Explore for '+t))}</div>
    </section>
    <section class="pfRefs"><div class="between"><h2>References</h2><small>Open in a new tab ${icon('out')}</small></div>
-    ${sources(g)}<small>Era and attributes describe this interpretation. Book and sleeve designs are original Forma examples.</small>
+    ${sources(g)}<small>Era and attributes describe this interpretation. Book and sleeve designs are original examples.</small>
    </section>
   </div>`
  }
@@ -1099,7 +1099,7 @@ const profiles=(()=>{
   const g=item(key)
   const shot=reference.find(a=>a[0]===scene)
   const v=plate(g,scene)
-  const title=scene==='plate'?'Henry Bradbury · Cleveland Museum of Art · CC0':v?study(g).subject+' · '+v[1]:shot?shot[1]+' · Forma concept':mediumNames[format]+' · '+startCase()
+  const title=scene==='plate'?'Henry Bradbury · Cleveland Museum of Art · CC0':v?study(g).subject+' · '+v[1]:shot?shot[1]+' · Original concept':mediumNames[format]+' · '+startCase()
   current=null
   show(title,'<div class="pfZoomed">'+(v?stage(studyImage(g,v)):shot?shot[2]:preview(g))+'</div>','wide pfLightbox')
  }

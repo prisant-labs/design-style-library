@@ -1,6 +1,6 @@
-# How Forma fits together
+# How Design Style Library fits together
 
-Forma is a static browser application. The checked-in HTML, classic scripts, styles, fonts and artwork work from a local folder or a web server. Node builds the catalog and shared entry pages. Python and Chromium verify them. Visitors need neither runtime.
+Design Style Library is a static browser application. The checked-in HTML, classic scripts, styles, fonts and artwork work from a local folder or a web server. Node builds the catalog and shared entry pages. Python and Chromium verify them. Visitors need neither runtime.
 
 ## Follow one interaction
 

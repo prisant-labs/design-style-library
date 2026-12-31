@@ -76,7 +76,7 @@ const lessons=(()=>{
   if(navigate&&location.hash!==target)history.pushState({},'',target)
   page='lesson'
   document.body.dataset.view=''
-  document.title=g.name+' · Interactive studies · Forma'
+  document.title=g.name+' · Interactive studies · '+siteName
   header()
   const [range,lo,hi,initial]=l.range
   const names=g.key==='riso'?'Ink pair':g.key==='cabinet'?'Lining':'Palette'
@@ -139,7 +139,7 @@ const lessons=(()=>{
    return
   }
   if(key==='export'){
-   download('forma-'+g.key+'-study.svg',lessonPlates.render(g,state,status()),'image/svg+xml')
+   download('design-style-library-'+g.key+'-study.svg',lessonPlates.render(g,state,status()),'image/svg+xml')
    return
   }
   if(key==='ingredient'){

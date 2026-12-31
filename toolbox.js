@@ -322,7 +322,7 @@ const toolbox=(()=>{
   const exit=view.back?'<button class="text" data-tool-return>'+icon('back')+e(view.back)+'</button>':
    shelf||project?route('tools',icon('back')+'Design tools','text'):''
   const title=shelf?.name||project?.name||'Design tools'
-  document.title=title+' · Forma'
+  document.title=title+' · '+siteName
   content.innerHTML='<section class="tkPage">'+
    '<div class="tkHead"><div><h1>'+e(title)+'</h1>'+exit+'</div>'+
     '<div class="search">'+icon('search')+'<input id="toolSearch" type="search" autocomplete="off" spellcheck="false" maxlength="100" aria-label="Search design tools" placeholder="'+

@@ -31,12 +31,14 @@ def main():
     run("node", "tools/details.cjs", "--check")
     for script in sorted(ROOT.glob("*.js")):
         run("node", "--check", script.name)
+    run(sys.executable, "-X", "utf8", "tests/product_copy.py")
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
     run(sys.executable, "-X", "utf8", "tests/guidance.py")
     run(sys.executable, "-X", "utf8", "tests/overview.py")
     run(sys.executable, "-X", "utf8", "tests/landing_pages.py")
     run(sys.executable, "-X", "utf8", "tools/style_starter.py", "--check")
-    run(sys.executable, "-X", "utf8", "tests/style_guide.py")
+    for test in ("naming", "guide_name", "guide_sample", "style_guide"):
+        run(sys.executable, "-X", "utf8", f"tests/{test}.py")
     run(sys.executable, "-X", "utf8", "tools/gallery_intake.py")
     run(sys.executable, "-X", "utf8", "tests/gallery_intake_check.py")
     # These six suites share no browser state or output files with the
@@ -59,7 +61,7 @@ def main():
         pictures = pool.submit(browser_checks, galleries)
         browser_checks(journeys)
         pictures.result()
-    print(f"Forma checks passed in {time.monotonic() - start:.1f}s.")
+    print(f"Design Style Library checks passed in {time.monotonic() - start:.1f}s.")
 
 
 if __name__ == "__main__":

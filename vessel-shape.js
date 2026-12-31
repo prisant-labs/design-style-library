@@ -88,7 +88,7 @@ const vesselShape=(()=>{
  }
  function object(form,g){
   const {verts,triangles}=mesh(form)
-  const lines=['# Forma / Vessel studio / '+g.name,'# Original interpretation, MIT. Geometry only. One unit = 1 mm, Y up.',
+  const lines=['# Design Style Library / Vessel studio / '+g.name,'# Original interpretation, MIT. Geometry only. One unit = 1 mm, Y up.',
    '# Design reference: '+item(g.art.work).url,'# Concept model. Check dimensions and construction before fabrication.','o '+g.key]
   for(let i=0;i<verts.length;i+=3)lines.push('v '+[0,1,2].map(k=>round(verts[i+k]*form.height/1000)).join(' '))
   lines.push('s 1')
@@ -105,11 +105,11 @@ const vesselShape=(()=>{
    '<title>'+e(g.name)+' · Crest section</title><metadata>Forma contributors · MIT · '+e(item(g.art.work).url)+'</metadata>'+
    '<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" stroke="#cec9bb" fill="none" stroke-width=".3"/></pattern></defs>'+
    '<rect x="8" y="20" width="'+(w-16)+'" height="'+(form.height+18)+'" fill="url(#grid)"/>'+
-   texts('FORMA    /    '+g.name,9,4)+texts('H '+form.height+' mm    ×    Ø '+round(form.max*2*mm)+' mm     /     '+form.flutes+' ribs',15,3)+
+   texts(g.name,9,4)+texts('H '+form.height+' mm    ×    Ø '+round(form.max*2*mm)+' mm     /     '+form.flutes+' ribs',15,3)+
    '<g stroke="#282624" stroke-width=".33" stroke-linejoin="round"><path id="wall" fill="#e3b38c" d="M'+profile(1)+'L'+profile(-1).split('L').reverse().join('L')+'Z"/>'+
    '<path id="axis" d="M'+x+' 20V'+(base+5)+'" stroke-dasharray="3 2"/>'+
    '<path id="scale" d="M'+(x-10)+' '+(base+9)+'v4m0 -2h20m0 -2v4"/></g>'+
-   texts('20 mm    /    Print at actual size',base+18,3)+texts('Crest section · Design study',base+24,3)+
+   texts('20 mm    /    Print at actual size',base+18,3)+texts('Crest section · Design Style Library',base+24,3)+
    texts(item(g.art.work).url,base+29,2.5)+'</svg>'
  }
  function framing(form,tilt,onShelf=false){

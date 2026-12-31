@@ -1,4 +1,6 @@
-# Forma visual directory
+<a name="forma-visual-directory"></a>
+
+# Design Style Library visual directory
 Browse all 206 guides right here on GitHub. Select a picture to see a larger view on GitHub. Select the title to open the interactive guide.
 
 [Directory](https://projects.prisantlabs.com/design-style-library/directory.html) · [Atlas](https://projects.prisantlabs.com/design-style-library/#atlas) · [Moodboard](https://projects.prisantlabs.com/design-style-library/wall.html) · [Catalog](https://projects.prisantlabs.com/design-style-library/catalog.html) · [Download the whole library for offline use](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/main)
@@ -19,7 +21,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/prairie.webp" alt="Prairie School" width="260">](../assets/vectors/prairie.svg) | **[Prairie School](https://projects.prisantlabs.com/design-style-library/#style/prairie)**<br>1900s · quiet, warm, geometric<br>Web / Print<br>[Editable SVG](../assets/vectors/prairie.svg) · [Print Room](https://projects.prisantlabs.com/design-style-library/#print-room/prairie) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/victorian-conservatory) | Project one long roof past the walls. Repeat the same low horizon in a sill, a ledge and the joints between bricks. |
 | [<img src="../assets/covers/victorian-conservatory.webp" alt="Victorian Conservatory" width="260">](../assets/vectors/victorian-conservatory.svg) | **[Victorian Conservatory](https://projects.prisantlabs.com/design-style-library/#style/victorian-conservatory)**<br>1800s · luminous, botanical, rhythmic<br>Web / Print<br>[Editable SVG](../assets/vectors/victorian-conservatory.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/victorian-conservatory) | Start with equal bays across the front. Carry each upright into the roof as a curve. Let the spaces narrow near the crown until the ribs meet. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Cut, drawn & loud
 
@@ -39,7 +41,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/web-brutalism.webp" alt="The word CLICK stretches across a creased fluorescent yellow sheet. A small block of type and a pixel arrow sit below." width="260">](../assets/covers/web-brutalism.webp) | **[Web Brutalism](https://projects.prisantlabs.com/design-style-library/#style/web-brutalism)**<br>2010s · raw, direct, rebellious<br>Web<br>AI study | Expose the structure with blunt type, full-width rules and explicit blue links. |
 | [<img src="../assets/covers/sticky.webp" alt="Explore, Define and Make appear in hand-drawn circles. Arrows connect the colored notes and an arrow marked iterate loops back." width="260">](../assets/covers/sticky.webp) | **[Whiteboard](https://projects.prisantlabs.com/design-style-library/#style/sticky)**<br>Contemporary · playful, collaborative, warm<br>Web / Desktop<br>AI study | Group pastel notes on a faint dot grid and hand-draw arrows between related ideas. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Decorated papers
 
@@ -52,7 +54,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/pulled-paste.webp" alt="Pulled Paste Paper" width="260">](../assets/vectors/pulled-paste.svg) | **[Pulled Paste Paper](https://projects.prisantlabs.com/design-style-library/#style/pulled-paste)**<br>Early modern · expressive, organic, tactile<br>Print / Web / Desktop<br>[Editable SVG](../assets/vectors/pulled-paste.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/pulled-paste) | Open the two halves around a clear crease. Let a thick mark split into smaller branches as it leaves the fold. |
 | [<img src="../assets/covers/spot-marbling.webp" alt="Spot Marbling" width="260">](../assets/vectors/spot-marbling.svg) | **[Spot Marbling](https://projects.prisantlabs.com/design-style-library/#style/spot-marbling)**<br>1800s · fluid, warm, playful<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/spot-marbling.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/spot-marbling) | Let a few outsize islands touch the edge. Drop smaller spots into the channels until one dark passage leads across the sheet. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Decorative objects
 
@@ -63,7 +65,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/marquetry.webp" alt="Marquetry" width="260">](../assets/vectors/marquetry.svg) | **[Marquetry](https://projects.prisantlabs.com/design-style-library/#style/marquetry)**<br>Early modern · tactile, geometric, precise<br>Print / Web<br>[Editable SVG](../assets/vectors/marquetry.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/marquetry) | Use the direction of a fine line to describe each piece. Rotate the grain at every joint, keeping neighboring faces close in tone so that the turn carries the pattern. |
 | [<img src="../assets/covers/repousse-granulation.webp" alt="Repoussé and Granulation" width="260">](../assets/vectors/repousse-granulation.svg) | **[Repoussé and Granulation](https://projects.prisantlabs.com/design-style-library/#style/repousse-granulation)**<br>Ancient · ornamental, intricate, luminous<br>Print / Web<br>[Editable SVG](../assets/vectors/repousse-granulation.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/repousse-granulation) | Give the main relief broad changes from light to shadow. Keep highlights on the small grains short and separate. Let the difference in scale distinguish the two kinds of surface work. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Digital surfaces
 
@@ -80,7 +82,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/soft.webp" alt="A pale dial sits inside a circular recess. Soft shadows lift four white buttons from the surface. A blue mark shows the dial position." width="260">](../assets/covers/soft.webp) | **[Neumorphism](https://projects.prisantlabs.com/design-style-library/#style/soft)**<br>2020s · quiet, tactile, minimal<br>Mobile / Desktop / Web<br>AI study | Suggest molded relief with paired opposing shadows on one monochrome surface. |
 | [<img src="../assets/covers/skeuomorphism.webp" alt="A calendar page marked 24 hangs from two metal rings on a stitched leather square. The lower corner curls away from the stack." width="260">](../assets/covers/skeuomorphism.webp) | **[Skeuomorphism](https://projects.prisantlabs.com/design-style-library/#style/skeuomorphism)**<br>2000s · warm, retro, tactile<br>Mobile / Desktop / Web<br>AI study | Borrow the seam, material and mechanical cues of one physical notebook or dial. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Editorial
 
@@ -96,7 +98,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/news.webp" alt="The Daily sets a wide harbor headline and photograph beside a narrow festival story. A blackletter nameplate spans the page." width="260">](../assets/covers/news.webp) | **[Newspaper](https://projects.prisantlabs.com/design-style-library/#style/news)**<br>1900s · archival, serious, dense<br>Web / Print<br>AI study · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/epaper) | Use a heavy masthead, parallel rules, a lead headline and a captioned engraving. Arrange related stories in unequal columns. |
 | [<img src="../assets/covers/raw.webp" alt="A pixelated hand points at the large blue underlined word Index. Five small numbered links sit below." width="260">](../assets/covers/raw.webp) | **[The Source](https://projects.prisantlabs.com/design-style-library/#style/raw)**<br>1990s · direct, civic, minimal<br>Web / Print<br>AI study | Use document order, default serif headings, ordinary lists and underlined links as a control. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Emblems & silhouettes
 
@@ -114,7 +116,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/coral.webp" alt="Monochrome Porcelain" width="260">](../assets/objects/447756.webp) | **[Monochrome Porcelain](https://projects.prisantlabs.com/design-style-library/#style/coral)**<br>1900s · quiet, warm, minimal<br>Mobile / Print / Web<br>[Museum record](https://clevelandart.org/art/2022.215) | Make the silhouette do the work. Give one uninterrupted surface a single contrasting rim. |
 | [<img src="../assets/covers/symbolist.webp" alt="Symbolist Charcoal" width="260">](../assets/objects/109192.webp) | **[Symbolist Charcoal](https://projects.prisantlabs.com/design-style-library/#style/symbolist)**<br>1800s · uncanny, dreamy, dark<br>Mobile / Print / Web<br>[Museum record](https://clevelandart.org/art/1927.344.2) | Anchor one impossible luminous form to the ground with a thin credible line. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Everyday graphics
 
@@ -128,7 +130,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/truck.webp" alt="Two peacocks face a circular painting of a river and mountains. Red flowers repeat along the brightly painted border." width="260">](../assets/covers/truck.webp) | **[Pakistani Truck Art Study](https://projects.prisantlabs.com/design-style-library/#style/truck)**<br>Contemporary · ornate, playful, bold<br>Web / Mobile / Print<br>AI study | Frame one painted landscape in successive bands of floral detail and reflective trim. Place the largest readable word on its own panel. |
 | [<img src="../assets/covers/wood-type-broadside.webp" alt="Wood Type Broadside" width="260">](../assets/vectors/wood-type-broadside.svg) | **[Wood Type Broadside](https://projects.prisantlabs.com/design-style-library/#style/wood-type-broadside)**<br>1800s · bold, tactile, retro<br>Print / Web<br>[Editable SVG](../assets/vectors/wood-type-broadside.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/vienna-secession) | Choose a fixed line width. Give the shortest word the broadest letters and narrow the longer words until both edges of the block line up. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Furniture
 
@@ -138,7 +140,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/gothic-chair.webp" alt="Gothic Revival Side Chair" width="260">](../assets/vectors/gothic-chair.svg) | **[Gothic Revival Side Chair](https://projects.prisantlabs.com/design-style-library/#style/gothic-chair)**<br>1800s · ornate, warm, formal<br>Print / Web<br>[Editable SVG](../assets/vectors/gothic-chair.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/shaker-peg-rail) | Draw three openings in the chair back. Make the middle one wider, line up their bases and bring each top to a point. Leave enough light between the rails to see all three. |
 | [<img src="../assets/covers/tubular-seating.webp" alt="Tubular Steel Seating" width="260">](../assets/vectors/tubular-seating.svg) | **[Tubular Steel Seating](https://projects.prisantlabs.com/design-style-library/#style/tubular-seating)**<br>1920s · industrial, precise, bold<br>Web / Print<br>[Editable SVG](../assets/vectors/tubular-seating.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/bentwood-seating) | Follow the runner along the floor, around the front bend, under the seat and up behind the backrest. Keep that entire path visible from one side. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Imagined worlds
 
@@ -155,7 +157,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/rpg.webp" alt="A decorated inventory grid gives tall spaces to a shield and sword. Smaller compartments hold potions, coins and a key." width="260">](../assets/covers/rpg.webp) | **[RPG folio](https://projects.prisantlabs.com/design-style-library/#style/rpg)**<br>Historic · ornate, playful, archival<br>Web / Mobile / Desktop / Print<br>AI study | Arrange an engraved compass, boxed attributes and a short quest log on parchment. |
 | [<img src="../assets/covers/surrealism.webp" alt="Steps lead out of a blue lake to a pink door in a giant floating pear. Mountains and clouds surround it." width="260">](../assets/covers/surrealism.webp) | **[Surrealism](https://projects.prisantlabs.com/design-style-library/#style/surrealism)**<br>1920s · uncanny, dreamy, poetic<br>Web / Print<br>AI study | Hang a disproportionate moon in an ordinary doorway and leave the rest of the scene matter-of-fact. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Information design
 
@@ -165,7 +167,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/isotype.webp" alt="Isotype Picture Chart" width="260">](../assets/vectors/isotype.svg) | **[Isotype Picture Chart](https://projects.prisantlabs.com/design-style-library/#style/isotype)**<br>1930s · ordered, clear, bold<br>Web / Desktop / Print<br>[Editable SVG](../assets/vectors/isotype.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/isotype) | Choose a unit, draw it once and repeat it at one size. Align the starts of the rows so a reader can compare the ends before counting. |
 | [<img src="../assets/covers/weather-station.webp" alt="Weather Station Dashboard" width="260">](../assets/vectors/weather-station.svg) | **[Weather Station Dashboard](https://projects.prisantlabs.com/design-style-library/#style/weather-station)**<br>Contemporary · technical, clear, precise<br>Desktop / Mobile / Web<br>[Editable SVG](../assets/vectors/weather-station.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/weather-station) | Keep each scheduled hour on the same grid. Draw points for measured values, including zero. Leave a gap for a missing value and name it both on the chart and in a text version. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Instruments & maps
 
@@ -188,7 +190,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/topo.webp" alt="A red dashed path winds between densely spaced brown contour lines, green valleys and a blue lake." width="260">](../assets/covers/topo.webp) | **[Topographic](https://projects.prisantlabs.com/design-style-library/#style/topo)**<br>1900s · quiet, technical, organic<br>Web / Print / Mobile<br>AI study · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/geological-section) | Build an irregular terrain from nesting contour lines and mark one waypoint with a contrasting cross. |
 | [<img src="../assets/covers/map.webp" alt="Orange, red and blue routes turn between white stops. Three larger black rings stand out, including the one at Central." width="260">](../assets/covers/map.webp) | **[Transit Atlas](https://projects.prisantlabs.com/design-style-library/#style/map)**<br>1930s · precise, civic, technical<br>Web / Mobile / Print<br>AI study | Snap two routes to a small set of angles. Emphasize transfers with concentric rings and label endpoints. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Interface systems
 
@@ -197,7 +199,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/epaper.webp" alt="E-paper Reader" width="260">](../assets/vectors/epaper.svg) | **[E-paper Reader](https://projects.prisantlabs.com/design-style-library/#style/epaper)**<br>Contemporary · quiet, minimal, tactile<br>Mobile / Print / Desktop<br>[Editable SVG](../assets/vectors/epaper.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/epaper) | Let the page sit still. Give prose the fullest contrast and turn a change of state into a shape you can recognize between refreshes. |
 | [<img src="../assets/covers/desktop-patterns.webp" alt="Monochrome Desktop Pattern Fills" width="260">](../assets/vectors/desktop-patterns.svg) | **[Monochrome Desktop Pattern Fills](https://projects.prisantlabs.com/design-style-library/#style/desktop-patterns)**<br>1980s · technical, retro, playful<br>Desktop / Web<br>[Editable SVG](../assets/vectors/desktop-patterns.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/weather-station) | Repeat a tiny two-color tile to suggest a third tone. Use a solid checked row for the current choice and striped edges plus a lock for an unavailable one. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Interiors
 
@@ -206,7 +208,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/conversation-pit.webp" alt="Postwar Conversation Pit" width="260">](../assets/vectors/conversation-pit.svg) | **[Postwar Conversation Pit](https://projects.prisantlabs.com/design-style-library/#style/conversation-pit)**<br>1950s · warm, spatial, open<br>Web / Print<br>[Editable SVG](../assets/vectors/conversation-pit.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/conversation-pit) | Show both floor levels at once. Wrap low seats around a shared center, leave one distinct opening and keep a continuous view above the backs. |
 | [<img src="../assets/covers/shaker-peg-rail.webp" alt="Shaker Peg Rail" width="260">](../assets/vectors/shaker-peg-rail.svg) | **[Shaker Peg Rail](https://projects.prisantlabs.com/design-style-library/#style/shaker-peg-rail)**<br>1800s · ordered, warm, restrained<br>Web / Mobile / Print<br>[Editable SVG](../assets/vectors/shaker-peg-rail.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/shaker-peg-rail) | Draw one long rail. Space its pegs evenly and hang objects from alternate pegs. Align the loops at the top, leaving each object free to end at a different height. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Landscape & depth
 
@@ -223,7 +225,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/trestle.webp" alt="Trestle Perspective" width="260">](../assets/objects/97307.webp) | **[Trestle Perspective](https://projects.prisantlabs.com/design-style-library/#style/trestle)**<br>1800s · spatial, precise, civic<br>Web / Mobile<br>[Museum record](https://clevelandart.org/art/1916.939) | Draw a rising diagonal through the main view. Mark each chapter at a crossing. |
 | [<img src="../assets/covers/colorfield.webp" alt="Vermilion Ground" width="260">](../assets/objects/314125.webp) | **[Vermilion Ground](https://projects.prisantlabs.com/design-style-library/#style/colorfield)**<br>Early modern · warm, poetic, bold<br>Web / Mobile<br>[Museum record](https://clevelandart.org/art/2018.87) | Let a single saturated plane carry the pause between a thin horizon and a small group. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Margins & lettering
 
@@ -247,7 +249,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/rotulo.webp" alt="Rótulo mexicano" width="260">](../assets/vectors/rotulo.svg) | **[Rótulo mexicano](https://projects.prisantlabs.com/design-style-library/#style/rotulo)**<br>Contemporary · playful, bold, warm<br>Web / Mobile<br>[Editable SVG](../assets/vectors/rotulo.svg) · [Print Room](https://projects.prisantlabs.com/design-style-library/#print-room/rotulo) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/ghana-cinema) | Fit the name to a real patch of wall. Let a painted image tell someone what the shop sells before they reach the entrance. |
 | [<img src="../assets/covers/tinted-daguerreotype.webp" alt="Tinted Daguerreotype" width="260">](../assets/vectors/tinted-daguerreotype.svg) | **[Tinted Daguerreotype](https://projects.prisantlabs.com/design-style-library/#style/tinted-daguerreotype)**<br>1800s · intimate, reflective, restrained<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/tinted-daguerreotype.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/tinted-daguerreotype) | Make the face and clothing readable in gray. Choose one small feature to tint. Keep the shadows in that feature visible so the color follows the shape underneath. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Modern movements
 
@@ -265,7 +267,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/swiss-style.webp" alt="Musik in heavy black letters fills the upper left of a red poster. A small date sits opposite. Slanting bars narrow from left to right." width="260">](../assets/covers/swiss-style.webp) | **[Swiss Modernism](https://projects.prisantlabs.com/design-style-library/#style/swiss-style)**<br>1950s · precise, bold, rational<br>Web / Mobile / Desktop / Print<br>AI study | Lock the date to a narrow column and let a single oversized form cut across a strict baseline grid. |
 | [<img src="../assets/covers/vienna-secession.webp" alt="Vienna Secession" width="260">](../assets/vectors/vienna-secession.svg) | **[Vienna Secession](https://projects.prisantlabs.com/design-style-library/#style/vienna-secession)**<br>1900s · ordered, ornamental, geometric<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/vienna-secession.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/vienna-secession) | Divide the title into equal bays. Give every letter a center and repeat that center in a band of ornament. Let a narrow letter keep its spare space. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Ornament & print
 
@@ -291,7 +293,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/sachplakat.webp" alt="Sachplakat" width="260">](../assets/vectors/sachplakat.svg) | **[Sachplakat](https://projects.prisantlabs.com/design-style-library/#style/sachplakat)**<br>1910s · bold, direct, playful<br>Print / Web / Mobile<br>[Editable SVG](../assets/vectors/sachplakat.svg) · [Print Room](https://projects.prisantlabs.com/design-style-library/#print-room/sachplakat) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/suprematism) | Let a single useful thing occupy the advertising space. Give it one identifying word and one shape that tells us how the object works. |
 | [<img src="../assets/covers/wood.webp" alt="Two white cranes fly past a round orange moon. Thin clouds cross the dark blue sky and touch the tips of the wings." width="260">](../assets/covers/wood.webp) | **[Ukiyo-e](https://projects.prisantlabs.com/design-style-library/#style/wood)**<br>1800s · quiet, poetic, organic<br>Print / Web<br>AI study | Crop the near plane, use flat distant color and a warm circle of light. Carry one ink contour across the gap between them. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Painting & drawing
 
@@ -306,7 +308,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/sky-shape.webp" alt="Negative Space Landscape" width="260">](../assets/objects/150084.webp) | **[Negative Space Landscape](https://projects.prisantlabs.com/design-style-library/#style/sky-shape)**<br>1800s · sunlit, airy, atmospheric<br>Web / Mobile<br>[Museum record](https://clevelandart.org/art/1980.289) · [Value studio](https://projects.prisantlabs.com/design-style-library/#values/sky-shape) | Paint the opening first. Give the sky a waist, then cut two echoes of its shape through the band below. |
 | [<img src="../assets/covers/pointillism.webp" alt="Pointillism" width="260">](../assets/vectors/pointillism.svg) | **[Pointillism](https://projects.prisantlabs.com/design-style-library/#style/pointillism)**<br>1800s · sunlit, luminous, rhythmic<br>Web / Print<br>[Editable SVG](../assets/vectors/pointillism.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/pointillism) | Put small marks of several colors beside each other. Vary the mix inside each area while keeping the path consistently lighter than the rows on either side. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Past & future
 
@@ -325,7 +327,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/web1.webp" alt="Rainbow letters spell Welcome above a glittering globe. Rows of dolphins, hearts and stars frame a dark background of galaxies." width="260">](../assets/covers/web1.webp) | **[Web 1.0](https://projects.prisantlabs.com/design-style-library/#style/web1)**<br>1990s · retro, playful, experimental<br>Web<br>AI study | Put a star field behind a framed masthead, an explicit link list and pixel badges. |
 | [<img src="../assets/covers/y2k.webp" alt="A reflective silver star stretches into sharp curves. Fine rings, small spheres and points of light float against a blue sky." width="260">](../assets/covers/y2k.webp) | **[Y2K](https://projects.prisantlabs.com/design-style-library/#style/y2k)**<br>2000s · playful, futuristic, glossy<br>Web / Mobile<br>AI study | Orbit a reflective sphere with elliptical tracks and use wide italic lettering. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Rhythm & sequence
 
@@ -345,7 +347,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/ribbed-glass.webp" alt="Ribbed Cobalt Glass" width="260">](../assets/objects/137115.webp) | **[Ribbed Cobalt Glass](https://projects.prisantlabs.com/design-style-library/#style/ribbed-glass)**<br>1800s · cool, luminous, dark<br>Web / Desktop / Print<br>[Museum record](https://clevelandart.org/art/1961.83) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/glass-trail) | Pull a row of light rules toward one neck. Interrupt every rule with a single crossbar to mark a change of state. |
 | [<img src="../assets/covers/ikat.webp" alt="Warp Ikat" width="260">](../assets/objects/164667.webp) | **[Warp Ikat](https://projects.prisantlabs.com/design-style-library/#style/ikat)**<br>1800s · geometric, bold, tactile<br>Web / Desktop / Print<br>[Museum record](https://clevelandart.org/art/2006.153) | For this cover, run the warp parallel to the spine. Vary the color boundary along the threads and keep both side stripes continuous. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Signal systems
 
@@ -358,7 +360,7 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/split-flap.webp" alt="Split-flap Board" width="260">](../assets/vectors/split-flap.svg) | **[Split-flap Board](https://projects.prisantlabs.com/design-style-library/#style/split-flap)**<br>1990s · industrial, orderly, mechanical<br>Web / Desktop / Print<br>[Editable SVG](../assets/vectors/split-flap.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/split-flap) | Break every character across the same hinge. Group those joints into a single reading line that runs from departure time to destination. |
 | [<img src="../assets/covers/teletext.webp" alt="Teletext Mosaic" width="260">](../assets/vectors/teletext.svg) | **[Teletext Mosaic](https://projects.prisantlabs.com/design-style-library/#style/teletext)**<br>1980s · bright, graphic, nostalgic<br>Web / Mobile / Desktop<br>[Editable SVG](../assets/vectors/teletext.svg) · [Look twice](https://projects.prisantlabs.com/design-style-library/#pair/teletext) | Let text and picture share a square-edged rhythm. In this beacon, the color can change only after a group of two marks across and three down. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)
 
 ## Vessel forms
 
@@ -372,4 +374,4 @@ Browse all 206 guides right here on GitHub. Select a picture to see a larger vie
 | [<img src="../assets/covers/pedestal-form.webp" alt="Raised Foot" width="260">](../assets/objects/159723.webp) | **[Raised Foot](https://projects.prisantlabs.com/design-style-library/#style/pedestal-form)**<br>Ancient · earthy, rhythmic, sculptural<br>Mobile / Print / Web<br>[Museum record](https://clevelandart.org/art/1997.10) · [Vessel studio](https://projects.prisantlabs.com/design-style-library/#vessel/pedestal-form) | Lift the main volume off the ground with a pinched transition. Echo the flare at the opposite end with a different width. |
 | [<img src="../assets/covers/trumpet-mouth.webp" alt="Trumpet Rim" width="260">](../assets/objects/109536.webp) | **[Trumpet Rim](https://projects.prisantlabs.com/design-style-library/#style/trumpet-mouth)**<br>Medieval · delicate, cool, formal<br>Web / Print<br>[Museum record](https://clevelandart.org/art/1928.176) · [Vessel studio](https://projects.prisantlabs.com/design-style-library/#vessel/trumpet-mouth) | Use a second, smaller flare above the main mass. Repeat the curve at a different scale, leaving a visible pause between the two. |
 
-[Back to the top](#forma-visual-directory)
+[Back to the top](#design-style-library-visual-directory)

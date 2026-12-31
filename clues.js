@@ -198,7 +198,7 @@ const threeClues=(()=>{
   const done=step===3
   const body=pool.length<2?`<div class="clueEmpty"><h1 tabindex="-1">We need two pictures.</h1>
     <p>One for a clue, another to discover. Return to the directory and widen your filters.</p></div>`:done?reveal():round()
-  document.title='Three clues · Forma'
+  document.title='Three clues · '+siteName
   content.innerHTML=`<section id="clues"><div class="clueTop">${exit()}<strong>${mark}Three clues</strong>
     <span>${source} · ${pool.length}</span></div>${body}</section>`
   if(done)revealRecord($('[data-proof=clues]'))

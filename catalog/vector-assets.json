@@ -1045,7 +1045,7 @@
   },
   "teletext": {
     "alt": "A mosaic of 108 lit blocks on a five-band grid sits beside a fictional coastal forecast on a dark screen.",
-    "svg": "46dba33b653513b8da9285f47a618c5062384342368f34df8c415cc73b72f035",
+    "svg": "eac99f4834d54390aa16cad41a476c731f7a123a43721f3f3f5c854e54fc9d76",
     "cover": "4ddb64f501291960e911dd9f521277be873df3b401dac455ab128887862ef8d0",
     "signal": {
       "tone": [
@@ -1103,7 +1103,7 @@
   },
   "one-bit": {
     "alt": "A graph paper icon uses 108 dark pixels. A light version appears on black ink and three small proofs test the silhouette.",
-    "svg": "1083ce9fdf3caecba10633121faa1471778071cfba771e65467e522b1849ed3d",
+    "svg": "d3f4886e2d95d47b9eaaaa703a0d52ae427de844cadd764127d695e72ab0772f",
     "cover": "efdc139d76ee52270f02080ed1775243733219aab2d6378c7355354bfde4dbea",
     "signal": {
       "tone": [
@@ -1161,7 +1161,7 @@
   },
   "split-flap": {
     "alt": "A ferry departure board with hinged tiles. The top row reads 18:36 to EAST BAY with GO highlighted in amber.",
-    "svg": "eccd730cc79629cae14c50a9912af3a6dbe780d34e474f2fa52db15b4633004b",
+    "svg": "229c938994fe019b34bd127e14832742a624b41e66a9ea414e0f326d37a6d2a0",
     "cover": "c0730ecfc64f403e5a57736bebbeafb55248823f9d74075f982e932fd7b87e85",
     "signal": {
       "tone": [
@@ -1219,7 +1219,7 @@
   },
   "seven-segment": {
     "alt": "A cream desk clock on vermilion. Seven bright bars per numeral can light up to show 18:36. A small printed time repeats the display.",
-    "svg": "23ca95ed69c0bdf011424771e5227e42b03f5ae0b4984fab299864e19397d037",
+    "svg": "f065dbda9534a8d97f1b4d779be53c5bd12372a85c61580b51284295bd353c7e",
     "cover": "11ee8f977de9236e38a656036642975f671da884385be4827ace52bd31b1a4bc",
     "signal": {
       "tone": [
@@ -1277,7 +1277,7 @@
   },
   "punch-card": {
     "alt": "A clipped card with a line of dot-matrix figures and one open slot per column. The heights from left to right are 2, 3, 6, 4, 5, 8, 7, 4, 2, 3, 5, 1.",
-    "svg": "d799436bf521b9c3f50bf665b22f664c7fbd2616e96bcb2922d525de46ce5b1e",
+    "svg": "6a7af1d3fe65cf726a1eaaec72c6ef2de6b05dd4b1993179d7d5a3a54a77c68d",
     "cover": "4b62755e516d22a1143e5c43d3df6214eb701a1eda731cb58557ac82bbecdd48",
     "signal": {
       "tone": [
@@ -1335,7 +1335,7 @@
   },
   "light-pen": {
     "alt": "A stylus points to vertex 6 of a luminous ridge at height 8. The twelve heights are 2, 3, 6, 4, 5, 8, 7, 4, 2, 3, 5, 1.",
-    "svg": "00437acdcaf9e2ae04dfe9267108b3682959c090c14e7d132d02d61e3f88ebc7",
+    "svg": "b8ebc6784b1b3d263e606c865c9722a2c5e9ce43579a66983cf72761c48ddd22",
     "cover": "a9691941a6375215c013b8000415db70d07d5110eb237e8533189d7fcb024d07",
     "signal": {
       "tone": [
