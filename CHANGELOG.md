@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Try the same reports in Stripe and Vercel Geist. Compare dates with preview builds and take the pair offline.
+- Open a Slack thread or inspect a Figma frame. Try the locked appendix and return to your selection.
 
 - Compare Dreamcore and Weirdcore in the same waiting room. Trace the overlapping bands in Frutiger Metro. Each guide includes five examples and an offline card editor.
 

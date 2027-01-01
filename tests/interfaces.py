@@ -111,7 +111,7 @@ def products(page, width):
 
 
 def workflows(page, width):
-    for collection, first, second in [('ledger', 'stripe', 'vercel')]:
+    for collection, first, second in [('ledger', 'stripe', 'vercel'), ('canvas', 'slack', 'figma')]:
         workspace_url = base + 'interfaces/' + collection + '/index.html'
         page.goto(gallery)
         page.fill('#query', first)
@@ -160,6 +160,16 @@ def workflows(page, width):
     expect(page.locator('[data-a=all]')).to_be_disabled()
     page.locator('[data-a=build-Ready]').press('Enter')
     expect(page.locator('[data-a=title-0]')).to_be_visible()
+    for key, reveal in [('slack', 'thread-2'), ('figma', 'inspect-2')]:
+        page.goto(base + 'interfaces/canvas/index.html#work/' + key + '/two/list')
+        expect(page.locator('.scope .skip')).to_contain_text('locked', ignore_case=True)
+        page.locator('[data-a=' + reveal + ']').press('Enter')
+        page.locator('[data-a=history-2]').press('Enter')
+        expect(page.locator('.detail h2')).to_contain_text('River survey appendix')
+        page.locator('[data-a=return]').press('Enter')
+        expect(page.locator('[data-a=history-2]')).to_be_focused()
+        expect(page.locator('[data-a=pick-2]')).to_be_disabled()
+        expect(page.locator('.record.picked')).to_have_count(2)
 
 
 def check(browser, width):
@@ -205,11 +215,11 @@ def check(browser, width):
     page.reload()
     assert page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>true)')
     cards = page.locator('li:visible')
-    expect(cards).to_have_count(15)
+    expect(cards).to_have_count(17)
     page.fill('#query', '<unknown>')
     expect(cards).to_have_count(0)
     page.locator('.lookup button').press('Enter')
-    expect(cards).to_have_count(15)
+    expect(cards).to_have_count(17)
     page.fill('#query', 'fluent')
     expect(cards).to_have_count(1)
     page.locator('#fluent-2').tap()
