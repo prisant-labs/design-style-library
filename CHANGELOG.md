@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Open Interfaces from Explore or Library overview to compare eight independent takes on the same report task. Search the visual index, inspect controls, and download working examples or the whole collection for offline use.
+
 - The active underline in the main navigation now sits just below its label. The full height of each link remains clickable.
 
 - Design Style Library now appears on one line in the header, illustrated tour and interface guide. The main controls stay alongside the name on compact screens.

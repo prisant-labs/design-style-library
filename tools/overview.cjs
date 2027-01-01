@@ -126,7 +126,7 @@ module.exports=function overview({guides,works,exampleTextFirst,disciplines,pair
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to overview</a>
-<header><div class="wrap"><a class="brand" href="index.html">${image('assets/mark.svg','',false)}Design Style Library</a><nav aria-label="Library"><a href="tour.html">Illustrated tour</a><a class="guide-link" href="style-guide/index.html">Interface guide &amp; starter kit</a><a class="button" href="index.html#explore">Explore <span aria-hidden="true">↗</span></a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">${image('assets/mark.svg','',false)}Design Style Library</a><nav aria-label="Library"><a href="tour.html">Illustrated tour</a><a href="interfaces/index.html">Interfaces</a><a class="guide-link" href="style-guide/index.html">Interface guide &amp; starter kit</a><a class="button" href="index.html#explore">Explore <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="content" class="wrap">
   <div class="hero">
     <div><div class="tag">Collection overview</div>

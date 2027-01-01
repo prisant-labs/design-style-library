@@ -27,6 +27,9 @@ def contents(name):
                         '<a class="ds-btn" href="blank.html">Open blank.html</a>')
     html = html.replace('Extract the <a class="ds-link" download href="starter.zip">starter ZIP</a> '
                         'and open <code>index.html</code>. ', '')
+    html = html.replace('<script src="familiar-return.js" defer></script>', '')
+    # The separate collection is available only in the full library.
+    html = html.replace('<br><a class="ds-link" href="../interfaces/familiar/index.html">Compare eight interfaces</a>', '')
     assert 'href="../' not in html and 'href="starter.zip"' not in html
     return html.encode("utf-8")
 
