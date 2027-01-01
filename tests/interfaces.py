@@ -48,6 +48,68 @@ def enterprise(page):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
 
 
+def products(page, width):
+    url = base + 'interfaces/products/index.html'
+    page.goto(gallery)
+    page.fill('#query', 'linear')
+    expect(page.locator('li:visible')).to_have_count(1)
+    page.locator('#linear').press('Enter')
+    page.wait_for_url(url + '#work/linear/two/list')
+    page.keyboard.press('Control+k')
+    command = page.locator('input[name=command]')
+    expect(command).to_be_focused()
+    command.fill('open River')
+    command.press('Enter')
+    expect(page.locator('.matches button:focus')).to_have_text('Open River survey')
+    page.keyboard.press('Enter')
+    expect(page.locator('.detail h2')).to_contain_text('River survey')
+    page.go_back()
+    expect(command).to_be_focused()
+    page.go_back()
+    expect(page.locator('#linear')).to_be_focused()
+    page.fill('#query', 'notion')
+    page.locator('#notion').tap()
+    page.locator('[data-a=history-0]').tap()
+    page.locator('[data-a=day-2]').press('Enter')
+    expect(page.locator('.point')).to_contain_text('No observation')
+    page.locator('[data-a=return]').press('Enter')
+    expect(page.locator('[data-a=history-0]')).to_be_focused()
+    page.fill('input[type=search]', 'Hill')
+    expect(page.locator('.hiddenNames')).to_contain_text('River survey')
+    page.locator('a[href="../index.html"]').click()
+    page.locator('#products-compare').click()
+    page.locator('.pair [data-a=pick-1]').first.press('Space')
+    expect(page.locator('.pair .record.picked')).to_have_count(2)
+    if width <= 801:
+        page.locator('[data-a=flip]').tap()
+        expect(page.locator('.pair .frame').last).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.reload()
+    expect(page.locator('.pair .record.picked')).to_have_count(4)
+    page.goto(url + '#compare/linear/linear/two/list')
+    expect(page.locator('[role=alert]')).to_contain_text('Unknown view')
+    if width == 320:
+        page.goto(gallery)
+        with TemporaryDirectory() as temp:
+            with page.expect_download() as event:
+                page.locator('a[download][href="estuary-products.zip"]').click()
+            path = Path(temp) / 'products.zip'
+            event.value.save_as(path)
+            with ZipFile(path) as archive:
+                assert set(archive.namelist()) == {'index.html', 'LICENSE.txt', 'DM-Sans-OFL.txt', 'README.txt'}
+                assert archive.testzip() is None
+                archive.extractall(temp)
+            page.context.set_offline(True)
+            try:
+                page.goto((Path(temp) / 'index.html').as_uri())
+                expect(page.locator('.record.picked')).to_have_count(2)
+                assert not page.locator('a[href="../index.html"]').count()
+                page.locator('[data-a=compare]').click()
+                expect(page.locator('.pair .frame')).to_have_count(2)
+            finally:
+                page.context.set_offline(base.startswith('file:'))
+
+
 def check(browser, width):
     page = browser.new_page(offline=base.startswith('file:'), reduced_motion='reduce',
                             has_touch=True, viewport=dict(width=width, height=844))
@@ -83,11 +145,11 @@ def check(browser, width):
     page.reload()
     assert page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>true)')
     cards = page.locator('li:visible')
-    expect(cards).to_have_count(11)
+    expect(cards).to_have_count(13)
     page.fill('#query', '<unknown>')
     expect(cards).to_have_count(0)
     page.locator('.lookup button').press('Enter')
-    expect(cards).to_have_count(11)
+    expect(cards).to_have_count(13)
     page.fill('#query', 'fluent')
     expect(cards).to_have_count(1)
     page.locator('#fluent-2').tap()
@@ -124,6 +186,7 @@ def check(browser, width):
     page.keyboard.press('Tab')
     expect(page.locator('a[href="components.html"]:focus')).to_have_count(1)
     enterprise(page)
+    products(page, width)
     if width == 320:
         page.goto(gallery)
         with TemporaryDirectory() as temp:
