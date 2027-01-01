@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Keep keyboard focus on the visible filters when the directory changes between a sidebar and a button.
+
+- Try the same reports in Stripe and Vercel Geist. Compare dates with preview builds and take the pair offline.
+- Open a Slack thread or inspect a Figma frame. Try the locked appendix and return to your selection.
+
+- Compare Dreamcore and Weirdcore in the same waiting room. Trace the overlapping bands in Frutiger Metro. Each guide includes five examples and an offline card editor.
+
 - Compare Linear and Notion in Interfaces. Try commands and linked pages on the same two reports, inspect the controls or download the pair to work offline.
 
 - Adjust the lettering or color in Acid graphics, Chrome typography, Variable typography and Gradient mesh. Each guide includes five examples and an offline editor that saves your text and settings.

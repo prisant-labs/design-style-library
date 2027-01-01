@@ -772,5 +772,21 @@
     ],
     "recipe": "001",
     "task": "Design a cover for a report about a dam. Borrow the modular blocks from Brutalism and keep the pale ground and large serif. Add one person at the true scale, then remove every detail that competes with them."
+  },
+  {
+    "key": "dreamcore",
+    "other": "weirdcore",
+    "theme": "One waiting room",
+    "question": "What happens if you cover the words?",
+    "reads": [
+      "The floor gives way to the same sky seen out of the window. A line of steps crosses the opening and rises through the doorway. The chairs stay put.",
+      "A tag claims that three seats are taken. Cover it and the empty room makes sense again. The floor never changed."
+    ],
+    "traces": [
+      "M187 49H238V135L299 190V199H68L187 135ZM187 135H238",
+      "M28 159H73L95 130L94 159H208V186H28ZM51 100H162V128H51Z"
+    ],
+    "recipe": "100",
+    "task": "Set a short fixed-width title under a peach gallery image. Use the same room twice. Make one version impossible in silence and let one sentence do the work in the other. Describe both changes in words outside the image."
   }
 ]

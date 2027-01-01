@@ -41,7 +41,7 @@ const projects = [
 ]
 const hero = ['wood','swiss-style','y2k','natural','prairie','map','tubular-seating','riso','cloisonne']
 const covers = ('bauhaus art-nouveau tape googie zine blue surrealism news seed-packet bento lighthouse swan '+
-  'filete gantry imari-porcelain pointillism epaper exploded-axonometric seven-segment spot-marbling bentwood-seating conversation-pit leaded-lampshade').split(' ')
+  'filete gantry imari-porcelain pointillism epaper exploded-axonometric seven-segment spot-marbling bentwood-seating conversation-pit leaded-lampshade frutiger-metro').split(' ')
 const marks = [
   '<path d="M3 8l13-5 5 13-13 5zM6 7V4h15v15h-4"/>',
   '<path d="M3 4h18v16H3zM3 15l5-5 5 5 3-3 5 5"/><circle cx="16" cy="8" r="1"/>',

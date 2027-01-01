@@ -669,6 +669,7 @@ const profiles=(()=>{
       <div class="pfPalette"><div class="between"><h3>Palette</h3><small>Click a color to copy</small></div>${palette(g.palette)}</div>
       ${line('Materials · '+e(materials),materialNote(g))}
       ${assets(g)}
+      ${["dreamcore", "weirdcore", "frutiger-metro"].includes(k)?'<p class="culture"><a class="text cultureProof" href="assets/culture/'+k+'.html">Edit a card or download the drawings '+icon('arrow')+'</a><br>The 2020s date marks a period when this style circulated. Its origins may be earlier.</p>':''}
       ${["acid-graphics", "chrome-type", "variable-type", "gradient-mesh"].includes(k)?'<p><a class="text graphicProof" href="assets/graphics/'+k+'.html">Edit the graphic study '+icon('arrow')+'</a></p>':''}
      </div>
      <div>

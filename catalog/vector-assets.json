@@ -3826,5 +3826,179 @@
         95
       ]
     }
+  },
+  "dreamcore": {
+    "alt": "An empty waiting room has three teal seats, a clock and a window. Floating steps lead across a floor of sky and climb through a doorway into clouds.",
+    "svg": "04e8bc00235febe9be635ca418c5d942661e141c64f1744b4571593e9a1de7eb",
+    "cover": "7dab2b92c123a2104292e86f732e51d92ba9a6daea971345232c124a76d71945",
+    "signal": {
+      "tone": [
+        -13,
+        -14,
+        -15,
+        -3,
+        -5,
+        14,
+        6,
+        11,
+        -20,
+        -39,
+        6,
+        4,
+        19,
+        19,
+        21,
+        10
+      ],
+      "edge": [
+        6,
+        7,
+        6,
+        5,
+        4,
+        9,
+        10,
+        3,
+        6,
+        6,
+        13,
+        6,
+        3,
+        5,
+        7,
+        4
+      ],
+      "angle": [
+        22,
+        7,
+        10,
+        54,
+        3,
+        3
+      ],
+      "texture": [
+        170,
+        44,
+        16,
+        20,
+        66
+      ]
+    }
+  },
+  "weirdcore": {
+    "alt": "In a peach waiting room a dark caption points to three empty teal chairs and reads “3 seats taken”. The tile floor and door are intact.",
+    "svg": "5f6f7cbc4ec1a3cd4ca658ca985a20cc5cb1c293a20d11de611e6503e45389bf",
+    "cover": "9cd39f6a9f6a0bd4f5a8e6038ffde2287e45be618a659fa0e81cdab4723a7f81",
+    "signal": {
+      "tone": [
+        -1,
+        -1,
+        -2,
+        8,
+        6,
+        22,
+        5,
+        14,
+        -7,
+        -25,
+        -8,
+        9,
+        -4,
+        -21,
+        -11,
+        16
+      ],
+      "edge": [
+        5,
+        6,
+        6,
+        5,
+        4,
+        9,
+        7,
+        3,
+        5,
+        7,
+        4,
+        5,
+        8,
+        14,
+        10,
+        3
+      ],
+      "angle": [
+        25,
+        7,
+        9,
+        53,
+        4,
+        3
+      ],
+      "texture": [
+        153,
+        51,
+        17,
+        19,
+        65
+      ]
+    }
+  },
+  "frutiger-metro": {
+    "alt": "Pulse, Park / 6 pm. A lime arrow cuts across a dark speaker. Pink and turquoise bands disappear behind it above a tilted skyline.",
+    "svg": "189d066ea99070cb868c6b64c5a464cdb2bb1236680994f3f38dca333c8e59b3",
+    "cover": "6a57c2fc7dab2a3bc2aa510d25b884ffba9c5aca0d805d9a257916771a9ca2f3",
+    "signal": {
+      "tone": [
+        -1,
+        9,
+        16,
+        13,
+        16,
+        8,
+        -23,
+        -6,
+        -18,
+        -18,
+        -10,
+        -25,
+        -0.0,
+        14,
+        10,
+        15
+      ],
+      "edge": [
+        7,
+        7,
+        5,
+        5,
+        5,
+        4,
+        10,
+        8,
+        7,
+        5,
+        9,
+        9,
+        5,
+        4,
+        4,
+        5
+      ],
+      "angle": [
+        25,
+        19,
+        26,
+        21,
+        5,
+        5
+      ],
+      "texture": [
+        184,
+        79,
+        35,
+        32,
+        73
+      ]
+    }
   }
 }

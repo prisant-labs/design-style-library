@@ -4201,6 +4201,66 @@
       "signature": "7fea5dbbb60943cef875c24b02b18dfda063d2d1facfaa27e0f1118e6ad2d708",
       "checked": "2027-01-01"
     },
+    "dreamcore/anchor": {
+      "signature": "39a0fc3519ecbf5cf60ba45f9d639b2b0469b49723b8ace296533b9ffba8bbf9",
+      "checked": "2027-01-01"
+    },
+    "dreamcore/variation": {
+      "signature": "8c2754510f418aee82a6f173e31fbccb1c48735f364c8016b978a1cbd2885d8b",
+      "checked": "2027-01-01"
+    },
+    "dreamcore/transfer": {
+      "signature": "2439a7e313dec845c8155474ddb2d6a6a980c7eb2670b7d955285a3af48907e3",
+      "checked": "2027-01-01"
+    },
+    "dreamcore/miss": {
+      "signature": "986cf15bd170ee306e0f6120607ecd869373b591157f53c342ebfe745da261fb",
+      "checked": "2027-01-01"
+    },
+    "dreamcore/repair": {
+      "signature": "c373f70820445142f7e17fe7b11b28b9671aefcfe7927725396f7c418bbc03bd",
+      "checked": "2027-01-01"
+    },
+    "weirdcore/anchor": {
+      "signature": "41f54b0ba4a75f7e55600d8ba58347c3c77217dd67233de0a7b715407f6062a9",
+      "checked": "2027-01-01"
+    },
+    "weirdcore/variation": {
+      "signature": "02c2bf4f178e99ebe4debec36699cf5f251820af1d9403fd75150826506b80b4",
+      "checked": "2027-01-01"
+    },
+    "weirdcore/transfer": {
+      "signature": "65306fac86e92168c28406b07e920579ab7a99f5e39d90abed6f5cbaee13fbfa",
+      "checked": "2027-01-01"
+    },
+    "weirdcore/miss": {
+      "signature": "ad98b7eff26a1311f44e486ad61b6dfe6df6f9e4893a266af2b89df0828a454f",
+      "checked": "2027-01-01"
+    },
+    "weirdcore/repair": {
+      "signature": "9858a728a2407ccbba19c23aa0c35e05d06358eeb0b4b09542de95cd61fa80e2",
+      "checked": "2027-01-01"
+    },
+    "frutiger-metro/anchor": {
+      "signature": "e27327c3f53163c545c25b7483f68706d23e6dcda37b6c01ec25e12e8efcd62f",
+      "checked": "2027-01-01"
+    },
+    "frutiger-metro/variation": {
+      "signature": "6e887e63eac9254cd12221293fc1ded27fda9d508a73bbc6b12da44226a37f18",
+      "checked": "2027-01-01"
+    },
+    "frutiger-metro/transfer": {
+      "signature": "064d6c2dacf7863b15f301b2d83a908652fc8937d6a8df3db252e794ad9529d5",
+      "checked": "2027-01-01"
+    },
+    "frutiger-metro/miss": {
+      "signature": "ab7aa04d77c91139bd0a4de7178157ed9963323dc5a899c50e73892b75653795",
+      "checked": "2027-01-01"
+    },
+    "frutiger-metro/repair": {
+      "signature": "47453fcd2ece593d770fe950459155f7b97195064cd41703a0b1798aeae19d01",
+      "checked": "2027-01-01"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"

@@ -6,9 +6,9 @@ Open [the library](../index.html) directly. The app and its browser storage work
 
 | File | Unit | Coverage in this edition |
 | --- | --- | --- |
-| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 210 |
-| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 66 |
-| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 48 |
+| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 213 |
+| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 69 |
+| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 49 |
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
@@ -16,7 +16,7 @@ Open [the library](../index.html) directly. The app and its browser storage work
 | [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
-The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 210 guides include 84 interpretations on image sheets, 66 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 690 alias assignments covering 679 distinct case-insensitive strings. The fifteen composition models produce 840 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
+The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 213 guides include 84 interpretations on image sheets, 69 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 696 alias assignments covering 685 distinct case-insensitive strings. The fifteen composition models produce 852 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
 
 The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a term to an object. The guide palette order is ground, text, accent, secondary. The renderer may adjust foreground values for contrast. Museum colors are six clusters from sampled web-image pixels in descending frequency. The edge array estimates row-to-row brightness change in each vertical third of the image. The artwork, its mount and the photographic backdrop all affect those measurements.
 
@@ -46,7 +46,7 @@ For a close study, add a single row to [studies.txt](studies.txt) using the head
 
 ### Style profiles
 
-[profiles.json](profiles.json) supplies 150 short visual explanations. The 60 museum guides lead with their observation from [studies.txt](studies.txt). Describe something a reader can see in this interpretation. Keep the action to take in the rule and reserve the practice task for the exercise. The build requires one introduction per non-museum guide. Do not add example products to the catalog as historical sources.
+[profiles.json](profiles.json) supplies 153 short visual explanations. The 60 museum guides lead with their observation from [studies.txt](studies.txt). Describe something a reader can see in this interpretation. Keep the action to take in the rule and reserve the practice task for the exercise. The build requires one introduction per non-museum guide. Do not add example products to the catalog as historical sources.
 
 [profiles.js](../profiles.js) assembles the gallery and suggested connections. Use a separate motif for the book where one exists. Use the original image for the sleeve. Check the spine, title length and correct source crop at large and small sizes. A studio link should say what the visitor can do there.
 
@@ -58,7 +58,7 @@ Each application opens the guide artwork or museum source by default. For a diff
 
 Check a visible decision in the picture. The Synthwave skate carries an invitation. A solid strip separates the time from the grid, so this example belongs in Graphics. In Neumorphism, the timer case frames a display and two controls, which makes it a physical example. In Graphics, identify a message and how the layout conveys it. In Interiors, find a room, passage or installed arrangement that makes the use of the space clear. In Physical objects, inspect a complete form or a design fitted to that form. In Painting, distinguish museum works cataloged as paintings from original digital studies showing how to apply a painting technique. Keep the source classification and the study credit intact.
 
-Of 210 guides, 160 have illustrated applications and 50 remain unclassified. The example can make the use clear even when the cover does not. In Future Noir, the night street sets the scene. The Adapt example shows how a bus board distinguishes the next arrival. In Pulled Paste Paper, choose Repair to see how the book binding determines where the title fits. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
+Of 213 guides, 160 have illustrated applications and 53 remain unclassified. The example can make the use clear even when the cover does not. In Future Noir, the night street sets the scene. The Adapt example shows how a bus board distinguishes the next arrival. In Pulled Paste Paper, choose Repair to see how the book binding determines where the title fits. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
 
 ### Five examples in a profile
 
@@ -284,3 +284,5 @@ To add a historical example, include its documented reuse status, source URL, cr
 Give a new visitor five minutes with a vague brief. Record when they can name five distinct directions, which visual decision made each distinct and whether they can move one into their real content without help. Then ask them to find a named record in two previews, read its credit on paper and reopen their saved mix on another day. Capture failures and the reasons for rejecting a suggestion. Automated tests verify product behavior and cannot answer those questions.
 
 The four [graphic editors](../assets/graphics/) include five illustrations each, their source links, usage terms and the input and setting in downloaded HTML. Keep each editor with its guide. Run `python tests/graphic_studies.py` after changing them.
+
+The three [Digital culture editors](../assets/culture/) contain original SVG drawings. Keep the waiting room matched in the two guides. Test all three with `python tests/culture.py`.
