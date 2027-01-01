@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Try the same reports in Stripe and Vercel Geist. Compare dates with preview builds and take the pair offline.
+
 - Compare Dreamcore and Weirdcore in the same waiting room. Trace the overlapping bands in Frutiger Metro. Each guide includes five examples and an offline card editor.
 
 - Compare Linear and Notion in Interfaces. Try commands and linked pages on the same two reports, inspect the controls or download the pair to work offline.

@@ -110,6 +110,58 @@ def products(page, width):
                 page.context.set_offline(base.startswith('file:'))
 
 
+def workflows(page, width):
+    for collection, first, second in [('ledger', 'stripe', 'vercel')]:
+        workspace_url = base + 'interfaces/' + collection + '/index.html'
+        page.goto(gallery)
+        page.fill('#query', first)
+        expect(page.locator('li:visible')).to_have_count(1)
+        page.locator('#' + first).press('Enter')
+        page.wait_for_url(workspace_url + '#work/' + first + '/two/list')
+        expect(page.locator('[data-a=pick-2]')).to_be_disabled()
+        page.go_back()
+        expect(page.locator('#' + first)).to_be_focused()
+        page.locator('#' + collection + '-compare').click()
+        page.locator('.pair [data-a=pick-1]').first.press('Space')
+        expect(page.locator('.pair .record.picked')).to_have_count(2)
+        if width <= 801:
+            page.locator('[data-a=flip]').tap()
+            expect(page.locator('.pair .frame').last).to_be_visible()
+        page.reload()
+        expect(page.locator('.pair .record.picked')).to_have_count(4)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        if width == 320:
+            page.goto(gallery)
+            with TemporaryDirectory() as temp:
+                with page.expect_download() as event:
+                    page.locator('a[download][href="estuary-' + collection + '.zip"]').click()
+                path = Path(temp) / 'collection.zip'
+                event.value.save_as(path)
+                with ZipFile(path) as archive:
+                    assert set(archive.namelist()) == {'index.html', 'LICENSE.txt', 'DM-Sans-OFL.txt', 'README.txt'}
+                    assert archive.testzip() is None
+                    archive.extractall(temp)
+                page.context.set_offline(True)
+                try:
+                    page.goto((Path(temp) / 'index.html').as_uri())
+                    expect(page.locator('.record.picked')).to_have_count(2)
+                    assert not page.locator('a[href="../index.html"]').count()
+                    page.select_option('#style', second)
+                    expect(page.locator('#style')).to_have_value(second)
+                finally:
+                    page.context.set_offline(base.startswith('file:'))
+
+    page.goto(base + 'interfaces/ledger/index.html#work/stripe/two/list')
+    page.locator('[data-a=date-18]').press('Enter')
+    expect(page.locator('.hiddenNames')).to_contain_text('Hill survey')
+    page.goto(base + 'interfaces/ledger/index.html#work/vercel/two/list')
+    page.locator('[data-a=env-Preview]').tap()
+    page.locator('[data-a=build-Failed]').tap()
+    expect(page.locator('[data-a=all]')).to_be_disabled()
+    page.locator('[data-a=build-Ready]').press('Enter')
+    expect(page.locator('[data-a=title-0]')).to_be_visible()
+
+
 def check(browser, width):
     page = browser.new_page(offline=base.startswith('file:'), reduced_motion='reduce',
                             has_touch=True, viewport=dict(width=width, height=844))
@@ -153,11 +205,11 @@ def check(browser, width):
     page.reload()
     assert page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>true)')
     cards = page.locator('li:visible')
-    expect(cards).to_have_count(13)
+    expect(cards).to_have_count(15)
     page.fill('#query', '<unknown>')
     expect(cards).to_have_count(0)
     page.locator('.lookup button').press('Enter')
-    expect(cards).to_have_count(13)
+    expect(cards).to_have_count(15)
     page.fill('#query', 'fluent')
     expect(cards).to_have_count(1)
     page.locator('#fluent-2').tap()
@@ -195,6 +247,7 @@ def check(browser, width):
     expect(page.locator('a[href="components.html"]:focus')).to_have_count(1)
     enterprise(page)
     products(page, width)
+    workflows(page, width)
     if width == 320:
         page.goto(gallery)
         with TemporaryDirectory() as temp:
