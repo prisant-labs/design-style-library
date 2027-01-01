@@ -127,9 +127,17 @@ def check(browser, width):
     count = page.locator('.card').count()
     assert count
     page.locator('.card .cover').first.press('Enter')
-    page.locator('dialog[open]').wait_for()
+    dialog = page.locator('dialog[open]')
+    dialog.wait_for()
+    # Escape hides the dialog before its native close handler restores the route.
+    # Let the pending history update finish before following Interfaces.
+    dialog.evaluate('''el => {
+        window.profileClosed = new Promise(done => el.addEventListener('close', () => done(true), {once:true}))
+    }''')
     page.keyboard.press('Escape')
-    page.locator('dialog[open]').wait_for(state='hidden')
+    page.evaluate('window.profileClosed')
+    dialog.wait_for(state='hidden')
+    page.wait_for_url(base + 'index.html#explore')
     launch = page.locator('header .toInterfaces')
     launch.press('Enter')
     page.wait_for_url(gallery)
