@@ -1,5 +1,9 @@
 # Design Style Library
 
+**[Interfaces](interfaces/index.html)** lets you try eight ways to manage the same fictional field reports. Select a system, compare two designs, inspect a control or export an editable example. To work offline, extract [the eight studies](interfaces/estuary-eight.zip) and open `index.html` with JavaScript enabled. Use the design selector within a study to keep your task in progress. Reloading restores the linked preset. Downloads omit live selections, notes and collection names.
+
+The [component guide](style-guide/index.html) documents the library’s own controls and starter kit. The **Interface systems** family filter in Explore still searches illustrated style guides.
+
 [Library overview](https://projects.prisantlabs.com/design-style-library/overview.html) · [Browse the library](https://projects.prisantlabs.com/design-style-library/browse.html) · [Find a tool](https://projects.prisantlabs.com/design-style-library/#tools) · [See all 206 guides here on GitHub](catalog/gallery.md) · [Download the offline ZIP](https://codeload.github.com/prisant-labs/design-style-library/zip/refs/heads/main)
 
 **New here?** Open [Explore](https://projects.prisantlabs.com/design-style-library/#explore) and choose **Which view?** to compare ways in. In [Tools](https://projects.prisantlabs.com/design-style-library/#tools), expand **How it works** before choosing an editor. For a longer introduction, follow the [illustrated tour](https://projects.prisantlabs.com/design-style-library/tour.html).

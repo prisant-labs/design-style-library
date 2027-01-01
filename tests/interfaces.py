@@ -1,0 +1,116 @@
+"""Check public navigation, the independent Reports workspace and its offline package."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+from playwright.sync_api import sync_playwright, expect
+import sys
+
+root = Path(__file__).resolve().parents[1]
+base = sys.argv[1].rstrip('/') + '/' if len(sys.argv) > 1 else root.as_uri() + '/'
+gallery = base + 'interfaces/index.html'
+workspace = base + 'interfaces/familiar/index.html'
+errors = []
+
+
+def check(browser, width):
+    page = browser.new_page(offline=base.startswith('file:'), reduced_motion='reduce',
+                            has_touch=True, viewport=dict(width=width, height=844))
+    page.set_default_timeout(15000)
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url[:120]) if
+            r.url.startswith('http') and not r.url.startswith(base) else None)
+    page.on('response', lambda res: errors.append(res.url) if res.status >= 400 else None)
+    page.goto(base + 'index.html#explore')
+    page.locator('.card .bookmark').first.click()
+    saved = page.evaluate('S.saved.slice()')
+    assert saved
+    page.locator('[data-act=filters]').press('Enter')
+    page.select_option('.filterwell [data-filter=Family]', 'Interface systems')
+    count = page.locator('.card').count()
+    assert count
+    page.locator('.card .cover').first.press('Enter')
+    page.locator('dialog[open]').wait_for()
+    page.keyboard.press('Escape')
+    page.locator('dialog[open]').wait_for(state='hidden')
+    launch = page.locator('header .toInterfaces')
+    launch.press('Enter')
+    page.wait_for_url(gallery)
+    expect(page.locator('header [aria-current=page]')).to_have_text('Interfaces')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.go_back()
+    expect(launch).to_be_focused()
+    assert page.evaluate('filters.Family') == 'Interface systems'
+    assert page.locator('.card').count() == count
+    assert page.evaluate('S.saved') == saved
+    page.go_forward()
+    page.wait_for_url(gallery)
+    page.reload()
+    assert page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>true)')
+    cards = page.locator('li:visible')
+    expect(cards).to_have_count(8)
+    page.fill('#query', '<unknown>')
+    expect(cards).to_have_count(0)
+    page.locator('.lookup button').press('Enter')
+    expect(cards).to_have_count(8)
+    page.fill('#query', 'fluent')
+    expect(cards).to_have_count(1)
+    page.locator('#fluent-2').tap()
+    page.wait_for_url(workspace + '#work/fluent-2/two/list')
+    expect(page.locator('.record.picked')).to_have_count(2)
+    page.go_back()
+    expect(page.locator('#fluent-2')).to_be_focused()
+    page.locator('#compare').press('Enter')
+    expect(page.locator('.pair .frame')).to_have_count(2)
+    page.locator('a[href="../index.html"]').first.press('Enter')
+    page.wait_for_url(gallery)
+    page.locator('header nav a[href="../index.html"]').press('Enter')
+    page.wait_for_url(base + 'index.html')
+    assert page.evaluate('S.saved') == saved
+    url = base + 'directory.html#view?set=guides&Family=Interface+systems'
+    page.goto(url)
+    page.locator('.lOpen').first.wait_for()
+    url = page.url
+    launch.tap()
+    page.wait_for_url(gallery)
+    page.go_back()
+    expect(launch).to_be_focused()
+    assert page.url == url and 'Family=Interface+systems' in url
+    page.reload()
+    assert page.url == url
+    page.goto(workspace + '#work/unknown/two/list')
+    expect(page.locator('[role=alert]')).to_contain_text('Unknown view')
+    page.goto(base + 'style-guide/index.html')
+    link = page.locator('a[href="../interfaces/familiar/index.html"]')
+    link.press('Enter')
+    page.wait_for_url(workspace)
+    page.go_back()
+    expect(link).to_be_focused()
+    page.keyboard.press('Tab')
+    expect(page.locator('a[href="components.html"]:focus')).to_have_count(1)
+    if width == 320:
+        page.goto(gallery)
+        with TemporaryDirectory() as temp:
+            with page.expect_download() as event:
+                page.locator('a[download]').click()
+            path = Path(temp) / 'eight.zip'
+            event.value.save_as(path)
+            with ZipFile(path) as archive:
+                assert set(archive.namelist()) == {'index.html', 'LICENSE.txt', 'DM-Sans-OFL.txt', 'README.txt'}
+                assert archive.testzip() is None
+                archive.extractall(temp)
+            page.context.set_offline(True)
+            page.goto((Path(temp) / 'index.html').as_uri() + '#work/liquid-glass/two/list')
+            expect(page.locator('.record.picked')).to_have_count(2)
+            assert not page.locator('a[href="../index.html"]').count()
+    page.close()
+    assert not errors, errors
+    print(width, 'Interfaces, filtered return, Saved and component guide passed')
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    try:
+        for width in (320, 390, 801, 1440):
+            check(browser, width)
+    finally:
+        browser.close()

@@ -116,6 +116,7 @@ function header(){
  orientation.render(page)
  $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt=""><span>Design Style Library</span>','logo')+
  '<nav aria-label="Main">'+route('explore','Explore',['explore','library'].includes(page)?'active':'')+
+ '<a class="toInterfaces" href="interfaces/index.html">Interfaces</a>'+
  btn('discover','Discover '+icon('down'),['atlas','drift','trails'].includes(page)?'active':'','','','aria-haspopup="dialog"')+
  html([['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+
  `<div class="actions line">${toolbox.launch()}${route('saved',icon('book')+'Saved'+(S.saved.length+S.mixes.length?' <span>'+ (S.saved.length+S.mixes.length)+'</span>':''),page==='saved'?'active':'')}${route('compare',icon('compare')+'Compare'+(S.compare.length?' <span>'+S.compare.length+'</span>':''),'outline '+(page==='compare'?'active':''))}</div>`
@@ -181,7 +182,7 @@ function explore(){
  return `<div class="title"><h1>Explore styles</h1><div class="line">
  ${btn('tryBridge','<span class="bridgeTaste">'+thumb(item('swan'))+thumb(item('y2k'))+'</span> Bridge two images','outline enterBridge')}
  ${btn('surprise',icon('dice')+'Surprise me','black')}</div></div>
- <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…',true):search(matchMedia('(max-width:600px)').matches?'Search styles or moods…':'Search styles, moods, or describe a feeling…',true)}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
+ <div class="tools">${section==='works'?search('Search works, artists, dates or techniques…',true):search(matchMedia('(max-width:600px)').matches?'Search styles':'Search styles, moods, or describe a feeling…',true)}<div class="quick" ${section==='works'?'style="display:none"':''}>${['Mood','Material','Era','Density'].map(pickFilter).join('')}</div>
  ${section==='works'?btn('randomWork',icon('dice')+' Random work','outline'):btn('filters',icon('filters')+'Filters'+(Object.values(filters).filter(Boolean).length?' ('+Object.values(filters).filter(Boolean).length+')':''),'outline '+(filterOpen?'chosen':''))}${sizeButtons()}</div>
  ${filterOpen?`<div class="filterwell"><div class="line">${Object.keys(filterItems).map(pickFilter).join('')}<input id="neg" aria-label="Exclude" value="${e(filters.Exclude||'')}" placeholder="Exclude e.g. neon, glass">${btn('reset','Clear all','text')}</div>
  <small id="disciplineInfo">${e(disciplineScope)}</small>
@@ -931,3 +932,31 @@ document.addEventListener('keydown',ev=>{
  }
 })
 urlChange()
+// Return from Interfaces without storing search text or changing shared URLs.
+document.addEventListener('click', event => {
+ const link=event.target.closest('a')
+ if(!link||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ if(link.matches('.toInterfaces')){
+  const facets=Object.fromEntries(Object.entries(filters).filter(([key,val])=>
+   Object.hasOwn(filterItems,key)&&filterItems[key].some(([value])=>value===val)))
+  history.replaceState({...history.state,interfacesReturn:{facets,section}},'')
+ }else if(history.state?.interfacesReturn){
+  const {interfacesReturn,...rest}=history.state
+  history.replaceState(rest,'')
+ }
+})
+window.addEventListener('pageshow',event=>{
+ const stored=history.state?.interfacesReturn
+ if(!stored)return
+ if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  const {interfacesReturn,...rest}=history.state
+  history.replaceState(rest,'')
+  return
+ }
+ if(page==='explore'&&!event.persisted){
+  filters=stored.facets
+  section=stored.section
+  draw()
+ }
+ $('.toInterfaces')?.focus({preventScroll:true})
+})
