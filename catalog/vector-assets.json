@@ -3594,5 +3594,237 @@
         42
       ]
     }
+  },
+  "acid-graphics": {
+    "alt": "Lime MOLT buckles across orange contour lines on black plum. The lower cream strip reads 21 SEP, DOCK 8 and 22:00.",
+    "svg": "a3bf48396ec9d504c79284d24c9a88cd66af77979069c3d7c57edac37858e231",
+    "cover": "8f63672bf4848b713cfe86dfdf4fdf80349ebd9b458cb024cc93514fcce86688",
+    "signal": {
+      "tone": [
+        -17,
+        -20,
+        -19,
+        -5,
+        6,
+        22,
+        10,
+        -0.0,
+        -8,
+        -0.0,
+        -4,
+        -16,
+        8,
+        16,
+        21,
+        6
+      ],
+      "edge": [
+        4,
+        4,
+        4,
+        10,
+        6,
+        7,
+        8,
+        6,
+        7,
+        6,
+        6,
+        4,
+        8,
+        7,
+        5,
+        8
+      ],
+      "angle": [
+        25,
+        12,
+        14,
+        37,
+        5,
+        6
+      ],
+      "texture": [
+        92,
+        86,
+        35,
+        33,
+        60
+      ]
+    }
+  },
+  "chrome-type": {
+    "alt": "POOL in tall silver capitals on brown-black. A sharp dark reflection runs across four letters. Both O shapes retain narrow open centers.",
+    "svg": "e72efddfda16fcd57cb27cc699ffe5cb05d839df9e40259c9cf09d18e2c8ec10",
+    "cover": "6485403700ca6e2f1eb585010590b6c1b7cd47ed459b0b2266b8d48272ed92aa",
+    "signal": {
+      "tone": [
+        -13,
+        -15,
+        -19,
+        -16,
+        34,
+        29,
+        33,
+        3,
+        -3,
+        5,
+        15,
+        9,
+        -11,
+        -19,
+        -19,
+        -14
+      ],
+      "edge": [
+        5,
+        4,
+        1,
+        3,
+        9,
+        10,
+        11,
+        4,
+        9,
+        10,
+        14,
+        9,
+        5,
+        1,
+        1,
+        3
+      ],
+      "angle": [
+        33,
+        6,
+        8,
+        47,
+        3,
+        3
+      ],
+      "texture": [
+        71,
+        69,
+        21,
+        21,
+        9
+      ]
+    }
+  },
+  "variable-type": {
+    "alt": "PACE appears in three equal-height lanes, narrow at 50, ordinary at 100 and broad at 150. The middle word is orange on deep green.",
+    "svg": "f898c0cbdb886c530ac12fc105935daf19a748c73e7d26863c37e06aff22c432",
+    "cover": "47e51aec46e5b775294aa6853b10da8d93d86b82cb2ccc0ea76394439c1ba9c7",
+    "signal": {
+      "tone": [
+        19,
+        -9,
+        -16,
+        -15,
+        20,
+        0,
+        -14,
+        -15,
+        18,
+        26,
+        19,
+        -7,
+        -5,
+        -10,
+        -5,
+        -6
+      ],
+      "edge": [
+        13,
+        5,
+        1,
+        2,
+        11,
+        6,
+        2,
+        2,
+        10,
+        12,
+        12,
+        5,
+        7,
+        4,
+        4,
+        7
+      ],
+      "angle": [
+        33,
+        8,
+        8,
+        44,
+        3,
+        4
+      ],
+      "texture": [
+        67,
+        70,
+        20,
+        19,
+        30
+      ]
+    }
+  },
+  "gradient-mesh": {
+    "alt": "A dark serif title, Undertow, occupies a pale upper shore. A blue trough rises below it and meets a coral pool off center at right.",
+    "svg": "c7c33cc7771763a92f1d83bc7d387ad02bf26d05fb299b602cc634a76d8e0315",
+    "cover": "c5cdd657726a977d6a4b35581a5adcd52c193dabf3cf5baa5a7f89f1a95cff1a",
+    "signal": {
+      "tone": [
+        28,
+        23,
+        22,
+        27,
+        37,
+        22,
+        -0.0,
+        4,
+        11,
+        -15,
+        -16,
+        -2,
+        -32,
+        -47,
+        -40,
+        -22
+      ],
+      "edge": [
+        26,
+        27,
+        10,
+        1,
+        6,
+        9,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        9,
+        1,
+        1,
+        1
+      ],
+      "angle": [
+        31,
+        9,
+        16,
+        28,
+        6,
+        9
+      ],
+      "texture": [
+        161,
+        53,
+        10,
+        7,
+        95
+      ]
+    }
   }
 }

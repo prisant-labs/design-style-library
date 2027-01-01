@@ -790,6 +790,31 @@
     path('M249 245L276 238L302 238L271 247Z','#ae9b86')+visitor
   },'Invented exhibition · simulated banner')
 
+ register('acid-graphics','Acid graphics','Stop at the date','Can you still tell the 2 from the 1?',
+  'A lime ripple sits above a cream date strip.',
+  [['Pulled','The 2 and 1 split across three positions.','The interruption reaches the facts.'],['Fixed','21 SEP sits on one baseline.','Stop the displacement above the band.']],
+  (id,b)=>field('#171226')+seq(5,n=>line('M24 '+(44+n*19)+'q60 -55 156 0t156 0','#dbff37',8))+rect(24,160,312,82,'#fff2ce')+change(seq(4,n=>{
+    const cut=id+n
+    return back(mask(cut,rect(24,160+n*20,312,20,'white')))+clipped(cut,text(180+(b?0:[12,-18,25,-8][n]),221,'21 SEP',56,'#171226',800,'middle'))
+  })))
+ register('chrome-type','Chrome typography','How thick is the rim?','Does the ground show through the O?',
+  'A silver oval catches a stripe of light across its waist.',
+  [['Broad','The thick pale rim closes the oval.','A continuous white mass could be a disc.'],['Narrow','A dark opening separates two thin returns.','The O is legible again.']],
+  (id,b)=>field('#23191c')+back('<linearGradient id="'+id+'s" x2="0" y2="1"><stop stop-color="#454444"/><stop offset=".5" stop-color="white"/><stop offset=".505"/><stop offset="1" stop-color="#ecece4"/></linearGradient>')+
+    oval(180,135,84,113,paint(id+'s'),'white',3)+change(oval(180,135,26,67,'#23191c','#ffffe8',b?4:54)))
+ register('variable-type','Variable typography','A place for the heat number','Where does the E end?',
+  'Two outlined settings of Anybody share one size, weight and origin. An orange block reserves space for the heat.',
+  [['Wide','The word runs into the block.','The 150 width crosses the boundary.'],['Narrow','The E stops before the orange block.','A width of 75 keeps the same cap height.']],
+  (id,b)=>field('#122424')+change(b?"<g color=\"#fff8dc\" transform=\"translate(17 161) scale(0.036988891515008275 -0.036988891515008275)\"><g transform=\"translate(0 0) rotate(0) scale(1)\"><path d=\"M45.6 0H406.5V349.4H662.9Q902.4 349.4 942.8 506.9Q983.2 664.3 983.2 851.7Q983.2 1037.3 943.5 1193.7Q903.8 1350 662.9 1350H45.6ZM406.5 602.1V1097.3H540.6Q590.1 1097.3 607.0 1045.4Q624.0 993.6 624.0 850.7Q624.0 706.6 607.7 654.4Q591.5 602.1 540.6 602.1Z\" fill=\"currentColor\" /></g><g transform=\"translate(1020 0) rotate(0) scale(1)\"><path d=\"M33.6 0H401.3L444.3 316.3H668.0L710.0 0H1077.8L822.0 1351.6H287.1ZM476.8 564.6 553.8 1119.0H558.5L636.0 564.6Z\" fill=\"currentColor\" /></g><g transform=\"translate(2131 0) rotate(0) scale(1)\"><path d=\"M520.2 -8.1Q880.0 -8.1 942.8 171.6Q1005.6 351.3 1005.6 562.4H641.9Q641.9 328.7 611.4 286.7Q581.0 244.7 519.3 244.7Q456.1 244.7 422.3 290.8Q388.5 336.9 388.5 679.3Q388.5 1019.0 422.9 1064.6Q457.3 1110.2 519.3 1110.2Q581.4 1110.2 611.7 1068.7Q641.9 1027.1 641.9 788.8H1005.6Q1005.6 1009.8 943.5 1186.4Q881.4 1363.0 518.8 1363.0Q164 1363.0 95.1 1182.0Q26.1 1001.1 26.1 679.3Q26.1 358.8 95.1 175.4Q164.2 -8.1 520.2 -8.1Z\" fill=\"currentColor\" /></g><g transform=\"translate(3179 0) rotate(0) scale(1)\"><path d=\"M41.6 0H777.3V252.7H402.6V559.7H751.7V804.0H402.6V1097.3H777.3V1350H41.6Z\" fill=\"currentColor\" /></g></g>":"<g color=\"#fff8dc\" transform=\"translate(17 161) scale(0.036988891515008275 -0.036988891515008275)\"><g transform=\"translate(0 0) rotate(0) scale(1)\"><path d=\"M141.1 0H647.7V329.9H1288.0Q1610.3 329.9 1771.9 455.7Q1933.4 581.5 1933.4 841.8Q1933.4 1100.4 1772.8 1225.2Q1612.1 1350 1288.0 1350H141.1ZM647.7 654.7V1025.1H1162.0Q1298.1 1025.1 1365.9 982.6Q1433.8 940.1 1433.8 839.8Q1433.8 739.8 1366.8 697.3Q1299.9 654.7 1162.0 654.7Z\" fill=\"currentColor\" /></g><g transform=\"translate(2034 0) rotate(0) scale(1)\"><path d=\"M101.4 0H630.0L780.3 282.9H1587.1L1735.4 0H2264.0L1514.5 1352.7H852.9ZM913.0 589.9 1183.6 1101.5H1185.6L1456.2 589.9Z\" fill=\"currentColor\" /></g><g transform=\"translate(4396 0) rotate(0) scale(1)\"><path d=\"M1068.5 -8.2Q1526.6 -8.2 1775.9 157.0Q2025.2 322.2 2025.2 539.0H1506.0Q1506.0 469.6 1384.2 393.1Q1262.5 316.7 1059.6 316.7Q850.6 316.7 713.4 409.9Q576.3 503.1 576.3 677.8Q576.3 854.2 714.3 946.7Q852.4 1039.1 1059.6 1039.1Q1264.3 1039.1 1385.1 964.6Q1506.0 890.2 1506.0 822.8H2025.2Q2025.2 1039.6 1776.8 1201.8Q1528.4 1364 1068.5 1364Q611.0 1364 334.9 1186.4Q58.8 1008.7 58.8 677.8Q58.8 348.4 334.9 170.1Q611.0 -8.2 1068.5 -8.2Z\" fill=\"currentColor\" /></g><g transform=\"translate(6547 0) rotate(0) scale(1)\"><path d=\"M123.9 0H1760.5V324.9H630.5V528.5H1662.0V830.3H630.5V1025.1H1760.5V1350H123.9Z\" fill=\"currentColor\" /></g></g>")+rect(225,94,125,82,'#ff602f')+text(288,144,'HEAT 3',26,'#122424',700,'middle'))
+ register('gradient-mesh','Gradient mesh','A single knot','Which corner of the field changes?',
+  'A simplified four-corner patch has a cream upper left and two blue lower corners.',
+  [['Dark','A navy knot crowds the last letters of SEA.','Trace the top edge to the dark knot.'],['Light','That knot turns pale. Both lower corners stay blue.','A local edit can preserve the base.']],
+  (id,b)=>seq(54,n=>{
+   const mix=(a,z,n)=>a.map((x,i)=>Math.round(x+(z[i]-x)*n))
+   const c=a=>'rgb('+a.join(',')+')',y=n/53
+   return back(tone(id+n,[c(mix([255,245,220],[25,42,160],y)),c(mix(b?[255,239,200]:[15,19,57],[71,35,154],y))]))+rect(0,n*5,360,6,paint(id+n))
+  })+text(330,94,'SEA',83,'#161840',500,'end','serif'),'Schematic color patch. The gallery shows the full field.')
+
  const keys=Object.freeze(Object.keys(defs))
  const has=key=>typeof key==='string'&&Object.hasOwn(defs,key)
  const mounted=new WeakMap()

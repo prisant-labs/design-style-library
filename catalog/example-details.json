@@ -946,5 +946,313 @@
       "ingredient": "Warp direction",
       "reuse": "Keep the side stripes continuous while the colored boundary shifts along individual threads. Give a Space Grotesk title and DM Sans number a plain ground clear of the pattern."
     }
+  },
+  "acid-graphics": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          14,
+          22,
+          67,
+          45
+        ],
+        "label": "A letter under strain",
+        "note": "Watch the inside of the O at its narrowest point. Across a fold, a few horizontal slices almost touch the M."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          66,
+          27,
+          21,
+          52
+        ],
+        "label": "Keep the stub",
+        "note": "The stub repeats the date, door and time to the right of the perforation."
+      },
+      {
+        "role": "repair",
+        "box": [
+          3,
+          77,
+          94,
+          20
+        ],
+        "label": "A complete two",
+        "note": "Trace the first 2 from its curved top to its foot. The cream behind the number now stays level."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "A moving deadline",
+      "text": "The line reading 21 SEP, DOCK 8 and 22:00 splits into offset pieces beneath the name."
+    },
+    "task": {
+      "exercise": "Trace the O with one finger. Double the sideways displacement, then read the date at ticket size. Restore only the line a guest must read.",
+      "transfer": "Tear at the dotted line. Both halves keep the date, door and time.",
+      "check": "The shape of the 2 and the colon now survive a glance. Only the band has changed."
+    },
+    "context": {
+      "kind": "Contemporary graphic idiom",
+      "setting": "CARI places Acidgrafix from the mid-2010s onward and leaves the name’s origin unresolved. The Camden flyer collection supplies earlier club context in London. No direct lineage is asserted.",
+      "scope": "Independent fictional study. Punk Zine cuts through paper and repairs the seam with a word strip. Here the cut runs through the letters. Psychedelia nests whole letters inside curves.",
+      "ingredient": "Displaced headline",
+      "reuse": "Slice the display word into horizontal strips. Shift each by a different amount and leave the date, place and door time on one uninterrupted baseline."
+    },
+    "evidence": [
+      {
+        "title": "Acidgrafix",
+        "creator": "Jude Florian Drag’o, foundational research",
+        "institution": "Consumer Aesthetics Research Institute",
+        "date": "Undated entry, mid-2010s onward",
+        "url": "https://cari.institute/aesthetics/acidgrafix",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "CARI groups mixed textures and media under a recent label whose coinage is uncertain.",
+        "relation": "CARI places Acidgrafix from the mid-2010s onward and leaves the name’s origin unresolved. The Camden flyer collection supplies earlier club context in London. No direct lineage is asserted.",
+        "linkOnly": true
+      },
+      {
+        "title": "Club Culture in Camden Town",
+        "creator": "Museum of Youth Culture and phatmedia",
+        "institution": "Camden People’s Museum",
+        "date": "Flyers from 1988–2000",
+        "url": "https://www.camdenpeoplesmuseum.org/projects/club-culture-in-camden-town-1988-2000",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "The collection connects bold flyer typography to specific venues and their audiences.",
+        "relation": "CARI places Acidgrafix from the mid-2010s onward and leaves the name’s origin unresolved. The Camden flyer collection supplies earlier club context in London. No direct lineage is asserted.",
+        "linkOnly": true
+      }
+    ]
+  },
+  "chrome-type": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          28,
+          27,
+          47,
+          41
+        ],
+        "label": "One reflection across two letters",
+        "note": "Start inside the first O and continue across the second one. The face changes abruptly at the same height on both."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          7,
+          18,
+          56,
+          73
+        ],
+        "label": "Print and polish",
+        "note": "The record sleeve gives the lettering a panel of its own. Side A sits on an unshaded band above it."
+      },
+      {
+        "role": "repair",
+        "box": [
+          27,
+          28,
+          47,
+          41
+        ],
+        "label": "Two windows",
+        "note": "Compare the space inside each letter to the ground outside the L. Both openings let the same dark paper through."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Flooded bowls",
+      "text": "An oversized pale outline plugs the holes of POOL and joins the letters."
+    },
+    "task": {
+      "exercise": "Replace silver with warm brass. Drag the reflection down across POOL while watching both holes in the O shapes. Reduce the rim until the background shows through.",
+      "transfer": "On a smaller sleeve the horizontal break carries the shine. Production information sits on solid ink.",
+      "check": "A finer return exposes the two counters while keeping the reflection at the same height."
+    },
+    "context": {
+      "kind": "Lettering technique",
+      "setting": "Mike Rankin demonstrated chrome made with contrasting gradient stops in 2012. Ari Marasco builds volume before applying a chrome effect. This flat drawing isolates the reflection from period imagery.",
+      "scope": "Independent fictional study. Y2K stages an orbit around a reflective object. POOL drops the orbit and changes the metal’s temperature while keeping the glint inside each stroke.",
+      "ingredient": "Shared reflection",
+      "reuse": "Carry a sharp light-to-dark break across the word. Turn a second reflection along its edge, leaving room inside every enclosed letter."
+    },
+    "evidence": [
+      {
+        "title": "Make Text Look Like Chrome",
+        "creator": "Mike Rankin",
+        "institution": "CreativePro",
+        "date": "23 January 2012",
+        "url": "https://creativepro.com/make-text-look-chrome/",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "Rankin’s own demonstration uses an abrupt value shift within a gradient to suggest reflective type.",
+        "relation": "Mike Rankin demonstrated chrome made with contrasting gradient stops in 2012. Ari Marasco builds volume before applying a chrome effect. This flat drawing isolates the reflection from period imagery.",
+        "linkOnly": true
+      },
+      {
+        "title": "Tipografía con baño de cromo",
+        "creator": "Ari Marasco",
+        "institution": "Adobe",
+        "date": "Undated tutorial",
+        "url": "https://www.adobe.com/la/learn/illustrator/web/chrome-plated-typeface-web?ntd=1",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "The designer introduces light and shadow on letter volume before adding a metal finish.",
+        "relation": "Mike Rankin demonstrated chrome made with contrasting gradient stops in 2012. Ari Marasco builds volume before applying a chrome effect. This flat drawing isolates the reflection from period imagery.",
+        "linkOnly": true
+      }
+    ]
+  },
+  "variable-type": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          3,
+          13,
+          85,
+          26
+        ],
+        "label": "A broad bowl",
+        "note": "The P has room for an almost horizontal counter. Compare the length of its stem with the orange P below."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          14,
+          10,
+          72,
+          78
+        ],
+        "label": "Pinned corners",
+        "note": "The upper two pins sit above a dark rectangle. No part of PACE depends on the paper outside the pins."
+      },
+      {
+        "role": "repair",
+        "box": [
+          37,
+          14,
+          55,
+          69
+        ],
+        "label": "Room to spare",
+        "note": "Between the last letter and the heat column, the same blank interval repeats three times. The numbers can change independently."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Lost final letter",
+      "text": "Three broad rows run underneath orange heat labels on the right."
+    },
+    "task": {
+      "exercise": "Set PACE at widths 50 and 150. Watch the counter of the P. Enter a longer meet name and choose a width that leaves the heat number untouched.",
+      "transfer": "The heat labels stay aligned in one column. Width changes the lettering while the weight stays at 810.",
+      "check": "The E reappears. The labels stay fixed and the selected line keeps its orange emphasis."
+    },
+    "context": {
+      "kind": "Type technology",
+      "setting": "Google Fonts documents the independent axes in Anybody by the Anybody Project Authors. The values in this study come from the local font. Axis ranges differ across families.",
+      "scope": "Independent fictional study. Kinetic type uses repeated positions to suggest time. Here the baseline stays put and the designer’s width axis changes letter proportions at rest.",
+      "ingredient": "Width at fixed weight",
+      "reuse": "Keep the headline size, baseline and weight fixed. Change the font’s width axis to leave room for the next field, then wrap if the narrowest useful setting still falls short."
+    },
+    "evidence": [
+      {
+        "title": "Anybody family metadata",
+        "creator": "The Anybody Project Authors",
+        "institution": "Google Fonts",
+        "date": "Copyright 2020",
+        "url": "https://github.com/google/fonts/blob/main/ofl/anybody/METADATA.pb",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "The family metadata lists the width and weight axes and the OFL license.",
+        "relation": "Google Fonts documents the independent axes in Anybody by the Anybody Project Authors. The values in this study come from the local font. Axis ranges differ across families.",
+        "linkOnly": true
+      },
+      {
+        "title": "Introducing variable fonts",
+        "creator": "Google Fonts Knowledge",
+        "institution": "Google Fonts",
+        "date": "Undated lesson",
+        "url": "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/introducing_type/lessons/introducing_variable_fonts/content.md",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "The lesson uses Anybody to explain adjusting width and weight independently.",
+        "relation": "Google Fonts documents the independent axes in Anybody by the Anybody Project Authors. The values in this study come from the local font. Axis ranges differ across families.",
+        "linkOnly": true
+      }
+    ]
+  },
+  "gradient-mesh": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          23,
+          29,
+          23,
+          56
+        ],
+        "label": "Trace the bend",
+        "note": "Start in the blue at the lower crossing. Climb the same line to the coral crossing and notice which way the boundary curves."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          27,
+          4,
+          47,
+          91
+        ],
+        "label": "The crop line",
+        "note": "Look at the band along the spine. Only a small part of the color net remains to the left of the U."
+      },
+      {
+        "role": "repair",
+        "box": [
+          1,
+          1,
+          65,
+          31
+        ],
+        "label": "Check the whole word",
+        "note": "The first stroke of U and the last stroke of w now sit over light colors. The tiny line above gets the same protection."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Cloud the title",
+      "text": "A dark cloud forms behind the center of Undertow, while the lower blue and pink stay in place."
+    },
+    "task": {
+      "exercise": "Follow one vertical line down the linear example and the net. Now darken the second top knot, then restore it without moving the title or the deep blue base.",
+      "transfer": "The crop sacrifices most of the coral. The title still sits completely inside the light upper row.",
+      "check": "Restore a single knot. The title separates from the field while the deep blue base stays unchanged."
+    },
+    "context": {
+      "kind": "Color technique",
+      "setting": "Adobe describes mesh points as line intersections carrying color and patches as the spaces between points. This independent sampled study demonstrates locality. Its SVG contains no native Illustrator mesh.",
+      "scope": "Independent fictional study. Vermilion Ground works through the placement of large areas. This study asks which neighbors change when a single control point moves toward blue.",
+      "ingredient": "A quiet upper row",
+      "reuse": "Place a light row of color points beneath the title. Bend the next row toward a darker pool, then change one knot and watch only its neighboring patches respond."
+    },
+    "evidence": [
+      {
+        "title": "Mesh objects overview",
+        "creator": "Adobe",
+        "institution": "Adobe Illustrator",
+        "date": "11 February 2026",
+        "url": "https://helpx.adobe.com/in/illustrator/desktop/paint-and-fill/create-and-edit-meshes/mesh-objects-overview.html",
+        "termsUrl": null,
+        "rights": "Link only. No source image reproduced.",
+        "observation": "The mesh diagram separates a point from the patch defined by four points.",
+        "relation": "Adobe describes mesh points as line intersections carrying color and patches as the spaces between points. This independent sampled study demonstrates locality. Its SVG contains no native Illustrator mesh.",
+        "linkOnly": true
+      }
+    ]
   }
 }

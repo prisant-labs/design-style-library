@@ -574,3 +574,6 @@ dialog.pfDock{
 .pfThumb .pfNoThumb img{visibility:hidden}
 .pfThumb .pfNoThumb::after{content:'×';display:grid;place-items:center;position:absolute;inset:0;background:var(--paper);color:var(--ink);border:1px solid}
 @media print{.pfArtStatus,.pfArtMessage{display:none}}
+
+/* Preserve the small print on graphic studies. */
+.pfImage[data-act="inspect"]:is([data-id="acid-graphics"],[data-id="chrome-type"],[data-id="variable-type"],[data-id="gradient-mesh"]) .pfZoom{position:static;margin:6px auto 0}

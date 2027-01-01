@@ -110,7 +110,7 @@ def check(p,k,study,w):
     if w in (390,1440) and k in ('art-deco','riso','cabinet'):
         diagram.scroll_into_view_if_needed()
         p.screenshot(path=out/f'{w}-{k}-drawing.png')
-    count={'ikat':4,'cabinet':4,'term':4,'riso':1,'art-nouveau':1}.get(k,2)
+    count={'acid-graphics':1,'chrome-type':1,'variable-type':1,'gradient-mesh':1,'ikat':4,'cabinet':4,'term':4,'riso':1,'art-nouveau':1}.get(k,2)
     choices=diagram.locator('.fcChoose select')
     assert choices.count()==int(count>1)
     if count>1:

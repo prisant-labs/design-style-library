@@ -10,6 +10,11 @@ base = root.as_uri() + '/'
 out = Path('_local/verification')
 out.mkdir(parents=True, exist_ok=True)
 studies = {
+    'acid-graphics': ('fold', 'zine'),
+    'chrome-type': ('metal', 'y2k'),
+    'variable-type': ('lane1', 'type'),
+    'gradient-mesh': ('surface', 'colorfield'),
+
     'gothic-chair': ('pierced-back', 'swan'),
     'architectural-cutaway': ('cut-plane', 'iso'),
     'imari-porcelain': ('vermilion', 'coral'),

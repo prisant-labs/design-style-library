@@ -297,7 +297,7 @@ const profiles=(()=>{
    if(!comparisonLoading){
     comparisonLoading=new Promise(resolve=>{
      const script=document.createElement('script')
-     script.src='controlled-studies.js?v=4'
+     script.src='controlled-studies.js?v=5'
      script.onload=script.onerror=()=>{
       script.remove()
       resolve(window.FormaControlledStudies)
@@ -669,6 +669,7 @@ const profiles=(()=>{
       <div class="pfPalette"><div class="between"><h3>Palette</h3><small>Click a color to copy</small></div>${palette(g.palette)}</div>
       ${line('Materials · '+e(materials),materialNote(g))}
       ${assets(g)}
+      ${["acid-graphics", "chrome-type", "variable-type", "gradient-mesh"].includes(k)?'<p><a class="text graphicProof" href="assets/graphics/'+k+'.html">Edit the graphic study '+icon('arrow')+'</a></p>':''}
      </div>
      <div>
       <div class="pfType"><span style="font-family:${by};background:${g.palette[0]};color:${safeInk(g.palette[0],g.palette[1])}">Aa</span>${line('Type · '+e(({Space:'Space Grotesk',DM:'DM Sans',DMMono:'DM Mono',Bodoni:'Bodoni Moda',Barlow:'Barlow Condensed',Grenze:'Grenze Gotisch'})[by]||by),g.type)}</div>
