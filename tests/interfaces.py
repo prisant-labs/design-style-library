@@ -12,6 +12,42 @@ workspace = base + 'interfaces/familiar/index.html'
 errors = []
 
 
+def enterprise(page):
+    url = base + 'interfaces/enterprise/index.html'
+    page.goto(gallery)
+    page.locator('#query').fill('redwood')
+    page.locator('#redwood').press('Enter')
+    page.wait_for_url(url + '#work/redwood/two/list')
+    expect(page.locator('.when').first).to_contain_text('Due')
+    page.locator('[data-a=expand-0]').press('Enter')
+    expect(page.locator('.unfold')).to_contain_text('Due 18 June')
+    expect(page.locator('.record.picked')).to_have_count(2)
+    page.go_back()
+    expect(page.locator('#redwood')).to_be_focused()
+    page.goto(url + '#work/fiori/two/list')
+    page.locator('[data-a=panel]').press('Enter')
+    expect(page.locator('.sheetTop')).to_contain_text('survey · Draft')
+    page.locator('.record .arrow').first.tap()
+    page.locator('[data-a=return]').press('Enter')
+    expect(page.locator('[data-a=title-0]')).to_be_focused()
+    expect(page.locator('.sheetTop')).to_contain_text('survey · Draft')
+    page.locator('[data-a=panel]').click()
+    page.locator('input[type=search]').fill('unknown')
+    page.locator('[data-a=panel]').click()
+    page.locator('[data-a=resetFilter]').press('Enter')
+    expect(page.locator('input[type=search]')).to_be_focused()
+    page.goto(url + '#work/spectrum/two/list')
+    page.locator('input[type=search]').fill('Hill')
+    expect(page.locator('.hiddenNames')).to_contain_text('1 hidden · River survey')
+    page.reload()
+    expect(page.locator('.record.picked')).to_have_count(2)
+    page.goto(url + '#work/invalid/two/list')
+    expect(page.locator('[role=alert]')).to_contain_text('Unknown view')
+    page.goto(url + '#compare/fiori/spectrum/two/list')
+    expect(page.locator('.pair .frame')).to_have_count(2)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+
+
 def check(browser, width):
     page = browser.new_page(offline=base.startswith('file:'), reduced_motion='reduce',
                             has_touch=True, viewport=dict(width=width, height=844))
@@ -47,11 +83,11 @@ def check(browser, width):
     page.reload()
     assert page.evaluate('Promise.all([...document.images].map(i=>i.decode())).then(()=>true)')
     cards = page.locator('li:visible')
-    expect(cards).to_have_count(8)
+    expect(cards).to_have_count(11)
     page.fill('#query', '<unknown>')
     expect(cards).to_have_count(0)
     page.locator('.lookup button').press('Enter')
-    expect(cards).to_have_count(8)
+    expect(cards).to_have_count(11)
     page.fill('#query', 'fluent')
     expect(cards).to_have_count(1)
     page.locator('#fluent-2').tap()
@@ -87,11 +123,12 @@ def check(browser, width):
     expect(link).to_be_focused()
     page.keyboard.press('Tab')
     expect(page.locator('a[href="components.html"]:focus')).to_have_count(1)
+    enterprise(page)
     if width == 320:
         page.goto(gallery)
         with TemporaryDirectory() as temp:
             with page.expect_download() as event:
-                page.locator('a[download]').click()
+                page.locator('a[download][href="estuary-eight.zip"]').click()
             path = Path(temp) / 'eight.zip'
             event.value.save_as(path)
             with ZipFile(path) as archive:

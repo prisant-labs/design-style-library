@@ -9,7 +9,7 @@ function filter() {
     card.hidden = !words.every(word => text.includes(word))
   }
   const count = cards.filter(card => !card.hidden).length
-  document.querySelector('[role=status]').textContent = count ? count + ' of 8' : 'No matches. Try another name.'
+  document.querySelector('[role=status]').textContent = count ? count + ' of ' + cards.length : 'No matches. Try another name.'
   clear.hidden = !query.value
 }
 document.querySelector('.lookup').hidden = false

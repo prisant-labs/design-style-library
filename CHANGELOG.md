@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Explore SAP Fiori, Adobe Spectrum and Oracle Redwood in Interfaces. Compare the same task across the three enterprise studies or take them offline together.
+
 - Open Interfaces from Explore or Library overview to compare eight independent takes on the same report task. Search the visual index, inspect controls, and download working examples or the whole collection for offline use.
 
 - The active underline in the main navigation now sits just below its label. The full height of each link remains clickable.
