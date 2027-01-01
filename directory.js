@@ -949,11 +949,20 @@ const library=(()=>{
   const next=rows[rows.indexOf(ev.target)+(ev.key==='ArrowDown'?1:-1)]
   if(next){next.focus();if(innerWidth>=800)chooseRow(next.dataset.value)}
  })
+ // The browser can drop focus as soon as CSS hides the sidebar or button,
+ // before resize sees the control that was active.
+ function recoverFilterFocus(target){
+  if(view!=='directory'||page!=='library'||modal.open)return
+  const panel=target?.closest('.libBody > #libFacets, .showFacets')
+  if(panel?.isConnected&&!panel.getClientRects().length)focusFilters()
+ }
+ document.addEventListener('focusout',ev=>{
+  if(!ev.relatedTarget)recoverFilterFocus(ev.target)
+ })
  let resizeJob
  window.addEventListener('resize',()=>{
   clearTimeout(resizeJob)
-  const focus=document.activeElement
-  if(view==='directory'&&page==='library'&&!modal.open&&focus?.matches('#libFacets, #libFacets *, .showFacets')&&!focus.getClientRects().length)focusFilters()
+  recoverFilterFocus(document.activeElement)
   if(wall&&page==='library')resizeJob=setTimeout(()=>{if(page==='library')showList()},120)
  })
  return {searchOptions,toGrid,read,draw,example,worked,disciplines:()=>state.facets.Discipline||[],updateMarks,focusSearch,position,toolLinks}

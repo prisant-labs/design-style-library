@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep keyboard focus on the visible filters when the directory changes between a sidebar and a button.
+
 - Try the same reports in Stripe and Vercel Geist. Compare dates with preview builds and take the pair offline.
 - Open a Slack thread or inspect a Figma frame. Try the locked appendix and return to your selection.
 

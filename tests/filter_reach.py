@@ -107,12 +107,35 @@ def reflow(browser):
     print('Reflow between filter controls passed')
 
 
+def early_blur(browser):
+    # CSS may hide the sidebar and clear its focus before the resize event.
+    p = visit(browser, 1120, 640)
+    p.locator(quiet).press('Space')
+    expect(p.locator(quiet)).to_be_focused()
+    sheet = p.add_style_tag(content="""
+        .libBody>#libFacets {display:none}
+        [data-view=directory] .showFacets {display:inline-flex}
+    """)
+    expect(p.locator('.showFacets')).to_be_focused()
+    visible_focus(p)
+    sheet.evaluate('el=>el.remove()')
+    expect(p.locator('#libFacets .lGroup summary').first).to_be_focused()
+    visible_focus(p)
+    p.locator('#libSearch').focus()
+    p.set_viewport_size(dict(width=520, height=320))
+    expect(p.locator('.showFacets')).to_be_visible()
+    expect(p.locator('#libSearch')).to_be_focused()
+    p.close()
+    print('Early loss of focus and unrelated search focus passed')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     try:
         for args in [(1024,600),(390,736),(640,360),(320,568,True),(1024,600,True)]:
             check(browser, *args)
         reflow(browser)
+        early_blur(browser)
         assert not errors, errors
     finally:
         browser.close()
