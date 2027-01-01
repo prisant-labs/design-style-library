@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare Linear and Notion in Interfaces. Try commands and linked pages on the same two reports, inspect the controls or download the pair to work offline.
+
 - Adjust the lettering or color in Acid graphics, Chrome typography, Variable typography and Gradient mesh. Each guide includes five examples and an offline editor that saves your text and settings.
 
 - Explore SAP Fiori, Adobe Spectrum and Oracle Redwood in Interfaces. Compare the same task across the three enterprise studies or take them offline together.

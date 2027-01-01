@@ -1,6 +1,6 @@
 # Design Style Library
 
-**[Interfaces](interfaces/index.html)** lets you try eleven ways to manage the same fictional field reports. Select a system, compare two designs, inspect a control or export an editable example. To work offline, extract [the familiar eight](interfaces/estuary-eight.zip) or [the enterprise trio](interfaces/estuary-enterprise.zip) and open `index.html` with JavaScript enabled. Use the design selector within a collection to keep your task in progress. Reloading restores the linked preset. Downloads omit live selections, notes and collection names.
+**[Interfaces](interfaces/index.html)** lets you try thirteen ways to manage the same fictional field reports. Select a system, compare two designs, inspect a control or export an editable example. To work offline, extract [the familiar eight](interfaces/estuary-eight.zip), [the enterprise trio](interfaces/estuary-enterprise.zip) or [Linear and Notion](interfaces/estuary-products.zip) and open `index.html` with JavaScript enabled. Open [Linear and Notion](interfaces/products/index.html) and choose Compare. Try typing **open River** in Commands or choosing **Visit history** on a report. Use the design selector within a collection to keep your task in progress. Reloading restores the linked preset. Downloads omit live selections, notes and collection names.
 
 The [component guide](style-guide/index.html) documents the library’s own controls and starter kit. The **Interface systems** family filter in Explore still searches illustrated style guides.
 
