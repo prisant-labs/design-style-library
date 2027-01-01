@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Design Style Library now appears on one line in the header, illustrated tour and interface guide. The main controls stay alongside the name on compact screens.
+
 - The site and interface guide now use Design Style Library. New downloads use the design-style-library prefix. Saved collections, earlier backups and links still work.
 
 - The [landing page lab](labs/landing-pages/index.html) now has seven light homepage studies. Open studio connects examples to projects and exports. Color index, Close look and Field trips start with a swatch, a comparison and a walk. Workbench now uses a light background.

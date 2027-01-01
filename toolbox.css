@@ -9,7 +9,7 @@
  body[data-view] #bar .actions{gap:12px}
 }
 @media(min-width:801px) and (max-width:1000px){
- body[data-view=""] #bar nav{gap:1.45vw;margin-left:12px}
+ body[data-view] #bar nav{gap:1.45vw;margin-left:12px}
  #bar a:not(.logo){font-size:13px;gap:5px}
  #bar .logo{font-size:16px;gap:6px}
  #bar .logo img{width:28px;height:28px}
@@ -23,20 +23,27 @@
  #bar .actions .tkLaunch{gap:4px}
  #bar .actions .tkLaunch .ic{width:15px}
 }
-@media(max-width:476px){
+@media(max-width:515px){
  #bar .actions a:not(.tkLaunch) .ic{display:none}
  #bar .actions a:not(.tkLaunch) span{display:none}
 }
-@media(max-width:375px){
+@media(max-width:425px){
+ body[data-view] #bar .actions{gap:9px}
  #bar .actions a{font-size:13px}
  #bar .actions .tkLaunch .ic{display:none}
  #bar .actions .outline{padding:0 6px;min-height:34px}
  #bar .logo{gap:5px;font-size:15px}
  #bar .logo img{width:25px;height:25px}
 }
-@media(max-width:345px){
- #bar .actions a{font-size:12px}
+@media(max-width:375px){
  #bar .actions .outline{padding:0;border:0}
+}
+@media(max-width:350px){
+ #bar{width:calc(100% - 24px)}
+ #bar .logo{font-size:14px;gap:4px}
+ #bar .logo img{width:22px;height:22px}
+ body[data-view] #bar .actions{gap:8px}
+ #bar .actions a{font-size:12px}
 }
 .tkHead,.tkHead>div:first-child,.tkBar,.tkBar [role=group],.tkCount,.tkFoot{display:flex;align-items:center}
 .tkHead,.tkBar,.tkFoot{justify-content:space-between}

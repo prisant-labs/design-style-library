@@ -114,7 +114,7 @@ function header(){
  if(visitOnly)storageNotice()
  pictureFinder.followPage()
  orientation.render(page)
- $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt=""><span>Design Style <span>Library</span></span>','logo')+
+ $('#bar').innerHTML=route('explore','<img width="34" height="34" src="assets/mark.svg" alt=""><span>Design Style Library</span>','logo')+
  '<nav aria-label="Main">'+route('explore','Explore',['explore','library'].includes(page)?'active':'')+
  btn('discover','Discover '+icon('down'),['atlas','drift','trails'].includes(page)?'active':'','','','aria-haspopup="dialog"')+
  html([['mixer','Mixer'],['index','Index']],([k,label])=>route(k,label,k===page?'active':''))+'<a href="browse.html">Libraries</a></nav>'+

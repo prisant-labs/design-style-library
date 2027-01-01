@@ -23,16 +23,18 @@ def wordmark(p):
     assert link.count() == 1
     assert link.locator('img[src="assets/mark.svg"][alt=""]').count() == 1
     shape = link.evaluate("""x => {
-      const box = x.getBoundingClientRect(), lines = [x.lastElementChild, x.lastElementChild.lastElementChild].map(s => s.getBoundingClientRect())
+      const box = x.getBoundingClientRect(), range = document.createRange()
+      range.selectNodeContents(x.querySelector('span'))
+      const lines = [...range.getClientRects()].filter(r => r.width)
       const others = [...document.querySelectorAll('header a, header button')].filter(y => y !== x && y.offsetWidth).map(y => y.getBoundingClientRect())
-      return { words: x.innerText.trim().split(/\\s*\\n\\s*/), left: lines.every(b => b.left === lines[0].left), down: lines.every((b, i) => !i || b.top > lines[i - 1].top),
+      return { words: x.innerText.trim(), oneLine: lines.length === 1 && lines[0].right <= box.right + 1,
         apart: others.every(b => b.left >= box.right || b.right <= box.left || b.top >= box.bottom || b.bottom <= box.top),
         inside: box.left >= 0 && box.bottom <= document.querySelector('header').getBoundingClientRect().bottom,
         size: box.width >= 44 && box.height >= 44, fits: document.documentElement.scrollWidth <= innerWidth + 1,
         ink: getComputedStyle(x).color, font: getComputedStyle(x).fontFamily }
     }""")
-    assert shape['words'] == ['Design Style', 'Library'] and shape['font'].startswith('DM'), shape
-    assert all(shape[k] for k in ('left', 'down', 'apart', 'inside', 'size', 'fits')), shape
+    assert shape['words'] == name and shape['font'].startswith('DM'), shape
+    assert all(shape[k] for k in ('oneLine', 'apart', 'inside', 'size', 'fits')), shape
     return shape['ink']
 
 
@@ -72,12 +74,18 @@ with sync_playwright() as pw:
                 p.locator('header .logo').wait_for()
                 p.evaluate('document.fonts.ready')
                 ink = wordmark(p)
+                if file in ('index.html', 'directory.html', 'wall.html', 'catalog.html'):
+                    assert p.locator('#bar').evaluate('''bar => {
+                        const mark = bar.querySelector('.logo').getBoundingClientRect()
+                        const actions = bar.querySelector('.actions').getBoundingClientRect()
+                        return actions.left > mark.right && actions.top < mark.bottom
+                    }'''), (file, width)
                 assert (ink == 'rgb(255, 255, 255)') == (file == 'wall.html'), (file, ink)
                 assert p.title() == title, (file, p.title())
                 clear(p, file)
             p.close()
 
-        # Wider text spacing makes the header taller. Every line of the name stays inside it.
+        # Wider text spacing makes the header taller. The entire name stays inside it.
         for width in (1440, 1024, 390):
             p = page(browser, width)
             for file in shells:
