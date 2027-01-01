@@ -13735,5 +13735,179 @@
    "alt": "A dark serif title, Undertow, occupies a pale upper shore. A blue trough rises below it and meets a coral pool off center at right."
   },
   "description": "The coral peak lives lower on the right than the cream reserve. Follow the blue upwards on the left. The two transitions bend in different directions across a single surface."
+ },
+ {
+  "key": "frutiger-metro",
+  "name": "Frutiger Metro",
+  "family": "Digital culture",
+  "era": "2020s",
+  "font": "geo",
+  "layout": "poster",
+  "density": 3,
+  "best": [
+   "w",
+   "p",
+   "m"
+  ],
+  "palette": [
+   "#fffced",
+   "#1e1637",
+   "#f52472",
+   "#00bccb"
+  ],
+  "moods": [
+   "bright",
+   "energetic",
+   "playful"
+  ],
+  "materials": [
+   "ink",
+   "vinyl"
+  ],
+  "aliases": [
+   "FrutigerMetro",
+   "vector pop skyline"
+  ],
+  "turn": "aero",
+  "rule": "Pass a flat band behind a silhouette and a second one across its face. Keep the title in the open wedge above the bend.",
+  "type": "Pair a tight, heavy geometric sans with upright, widely spaced details. Leave room below the name for letters like y to descend.",
+  "materialNote": "Use plum as the solid cut edge. Pink and cyan share the back track. Give the front arrow a paper outline where it crosses another bright color.",
+  "exercise": "Print the speaker and two strips on paper. Weave the center between them. Trace the unbroken edge at each crossing and redraw the flyer in two inks.",
+  "caution": "If every stripe slips behind the disc, the disc reads as a sticker. Gloss would move the exercise toward Frutiger Aero. Leave this much activity off a route map.",
+  "variants": "Park flyer / star on a record insert",
+  "refs": [
+   {
+    "name": "A Wallpaper I Made · r/FrutigerMetro, June 2025",
+    "url": "https://www.reddit.com/r/FrutigerMetro/comments/1l9pffz/a_wallpaper_i_made/",
+    "note": "The maker talks about flat pop references, arrows and a star in a community wallpaper discussion. That is one contemporary use of the name. The woven speaker here is a new exercise."
+   },
+   {
+    "name": "Consumer Aesthetics Research Institute · Frutiger Aero",
+    "url": "https://cari.institute/aesthetics/frutiger-aero",
+    "note": "The archive associates Aero with gloss and glass in mid-2000s to early-2010s technology imagery. Use those material cues as a comparison. This does not date or establish a genealogy for Metro."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/frutiger-metro.svg",
+   "alt": "Pulse, Park / 6 pm. A lime arrow cuts across a dark speaker. Pink and turquoise bands disappear behind it above a tilted skyline."
+  },
+  "description": "The skyline tips up. A dark speaker hides the middle of two bright stripes, then a lime arrow crosses its face. No highlight is needed to tell which edge is closer."
+ },
+ {
+  "key": "dreamcore",
+  "name": "Dreamcore",
+  "family": "Digital culture",
+  "era": "2020s",
+  "font": "round",
+  "layout": "gallery",
+  "density": 1,
+  "best": [
+   "w",
+   "m"
+  ],
+  "palette": [
+   "#f9bdad",
+   "#402c4d",
+   "#347580",
+   "#558cc9"
+  ],
+  "moods": [
+   "dreamy",
+   "soft",
+   "uncanny"
+  ],
+  "materials": [
+   "tile",
+   "cloud",
+   "light"
+  ],
+  "aliases": [
+   "dream core",
+   "sky staircase"
+  ],
+  "turn": "weirdcore",
+  "rule": "Give the same sky two incompatible positions. Keep a chair or threshold firmly grounded so the change of plane can be read without a caption.",
+  "type": "Leave the scene wordless. Put any real title in a rounded sans below the picture and use a plain dark text face for navigation.",
+  "materialNote": "Match the blue gradient in the window and under the steps. Carry the peach light across both. The dark chair legs and their shadow locate the solid floor.",
+  "exercise": "Draw an ordinary window and tiled floor. Let the view through the window continue under one row of tiles. Hide the room title and trace where the floor gives way.",
+  "caution": "Soft focus alone can leave a perfectly ordinary room. Avoid impossible routes in real directions. Offer the visual description separately and keep exits in a stable location.",
+  "variants": "Flight across sky / inverted room through a doorway",
+  "refs": [
+   {
+    "name": "K Woods · The worlds that internet aesthetics lead us into, Institute of Network Cultures, 2024",
+    "url": "https://networkcultures.org/blog/2024/09/02/the-worlds-that-internet-aesthetics-lead-us-into-book-review-valentina-tannis-exit-reality/",
+    "note": "Woods discusses Dreamcore through familiar streets and tunnels transformed by color or unlikely growth. The floor crossing in this illustration is a new way to alter a familiar place."
+   },
+   {
+    "name": "Jayla Park · Cores, CalArts Graphic Design Yearbook, 2025",
+    "url": "https://design2025.calarts.edu/designer/jayla-park",
+    "note": "Park’s design project gives Dreamcore and Weirdcore separate chapters while describing aesthetic communities as changing and remixing. A wordless spatial break is one exercise for comparison. It is not a membership test."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/dreamcore.svg",
+   "alt": "An empty waiting room has three teal seats, a clock and a window. Floating steps lead across a floor of sky and climb through a doorway into clouds."
+  },
+  "description": "The blue beyond the window reappears under the floor. A flight of steps crosses that patch of sky, turns at the sill and keeps climbing. Three seats stay firmly on the tiles."
+ },
+ {
+  "key": "weirdcore",
+  "name": "Weirdcore",
+  "family": "Digital culture",
+  "era": "2020s",
+  "font": "mono",
+  "layout": "frame",
+  "density": 2,
+  "best": [
+   "w",
+   "m"
+  ],
+  "palette": [
+   "#261044",
+   "#fff4df",
+   "#d6ff55",
+   "#f9bdad"
+  ],
+  "moods": [
+   "uncanny",
+   "playful",
+   "strange"
+  ],
+  "materials": [
+   "tile",
+   "pixels",
+   "text"
+  ],
+  "aliases": [
+   "weird core",
+   "contradictory caption"
+  ],
+  "turn": "dreamcore",
+  "rule": "Point one short claim at evidence against it. Keep the underlying scene plausible and the words sharp enough to be read on first sight.",
+  "type": "Choose a bold fixed-width face for the intruding line. Keep labels and controls outside the illustration in a plain sans. Include the exact claim in the text alternative.",
+  "materialNote": "Use a dark strip against the tile and acid yellow for its letters. The pointer ends just short of the chairs so their empty seats stay visible.",
+  "exercise": "Use three empty seats. Write a literal inventory, then change a single word so it conflicts with the scene. Read the alternative aloud and check that it gives both clues.",
+  "caution": "An unrelated cryptic line can be ignored. Never use false system warnings, real names, a fake button or misleading occupancy in practical information.",
+  "variants": "Occupied bench / wrong time",
+  "refs": [
+   {
+    "name": "Smol question · r/weirdcore, May 2022",
+    "url": "https://www.reddit.com/r/weirdcore/comments/uukcud/smol_question/",
+    "note": "Participants discuss ambiguity and overlays, including wordless icons and arrows. Their responses differ. This study chooses a conflicting sentence as one possible technique."
+   },
+   {
+    "name": "Jayla Park · Cores, CalArts Graphic Design Yearbook, 2025",
+    "url": "https://design2025.calarts.edu/designer/jayla-park",
+    "note": "Park treats Weirdcore and Dreamcore as related but separately designed chapters of Cores. Our common waiting room holds the setting constant. The distinction is a design experiment, not a universal boundary."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/weirdcore.svg",
+   "alt": "In a peach waiting room a dark caption points to three empty teal chairs and reads “3 seats taken”. The tile floor and door are intact."
+  },
+  "description": "The chairs stand empty under a bright window. A single pointed strip declares all three taken. Cover that strip and the room could be an ordinary illustration again."
  }
 ]

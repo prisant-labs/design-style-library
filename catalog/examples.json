@@ -7877,5 +7877,116 @@
         "caption": "Restore a single knot. The title separates from the field while the deep blue base stays unchanged."
       }
     ]
+  },
+  "dreamcore": {
+    "rule": "Give the same sky two incompatible positions. Keep a chair or threshold firmly grounded so the change of plane can be read without a caption.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Follow the treads",
+        "alt": "Five separated steps cross a triangle of blue sky in a waiting room and meet a short stair in the doorway.",
+        "caption": "The window offers a sample of the outside. Seeing that blue below the chair legs turns the floor into an opening."
+      },
+      {
+        "key": "variation",
+        "title": "Look up through the wall",
+        "alt": "The tiles stay flat. The doorway shows a second room with its clock below upside-down seats.",
+        "caption": "The smaller room uses the opposite direction for gravity. Compare its clock with the upright one beside the door."
+      },
+      {
+        "key": "transfer",
+        "title": "Three printed panels",
+        "alt": "A triptych splits the waiting room. Steps cross a gap near the bottom and climb inside the middle panel.",
+        "caption": "Keep the threshold between the cuts. The steps can cross a panel gap if their path still meets the opening."
+      },
+      {
+        "key": "miss",
+        "title": "Only a soft reflection",
+        "alt": "A pale cloud shows in the closed door glass. Tiles cover the entire floor.",
+        "caption": "Every feature can still be explained by the window. The room is quiet but its geometry is ordinary."
+      },
+      {
+        "key": "repair",
+        "title": "Open the floor",
+        "alt": "The same seats and clock stand beside an opening in the tiles. A stair crosses blue sky and climbs inside the door.",
+        "caption": "Keep the grounded chairs as a control. Breaking the floor at the sill gives the eye a specific impossibility to find."
+      }
+    ]
+  },
+  "weirdcore": {
+    "rule": "Point one short claim at evidence against it. Keep the underlying scene plausible and the words sharp enough to be read on first sight.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Address the viewer",
+        "alt": "A strip saying “You are seated” points at a row of empty seats below a window.",
+        "caption": "The second person gives the empty place an implied occupant. Cover the line to test what the room says on its own."
+      },
+      {
+        "key": "variation",
+        "title": "Ask the clock",
+        "alt": "“It is midnight” points at a clock with separated hands in a sunlit room.",
+        "caption": "Check both hands. The time on the clock disputes the claim even if daylight is ignored."
+      },
+      {
+        "key": "transfer",
+        "title": "Read between frames",
+        "alt": "Two frames show three empty chairs. Each says “3 seats taken”.",
+        "caption": "Cover either caption. Each room makes sense until the words claim all three empty seats are occupied."
+      },
+      {
+        "key": "miss",
+        "title": "A true count",
+        "alt": "A pointer reads “3 empty seats” under three empty seats.",
+        "caption": "The strip is conspicuous, yet it only confirms the inventory. Bright lettering alone supplies no contradiction."
+      },
+      {
+        "key": "repair",
+        "title": "Change one word",
+        "alt": "“3 occupied seats” points to the same three empty chairs.",
+        "caption": "Swap empty for occupied. Leave the pointer, count, floor, time and camera exactly where they were."
+      }
+    ]
+  },
+  "frutiger-metro": {
+    "rule": "Pass a flat band behind a silhouette and a second one across its face. Keep the title in the open wedge above the bend.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Two crossings",
+        "alt": "Beat, Park / 6 pm. A small speaker sits over two bands and under a yellow arrow.",
+        "caption": "Trace the cyan edge until it disappears. The arrow can still be followed from one side of the speaker to the other."
+      },
+      {
+        "key": "variation",
+        "title": "A star instead",
+        "alt": "Flash, Park / 6 pm. A mint stripe crosses a star inside a black disc.",
+        "caption": "Ignore the colors. A point of the star vanishes where the stripe passes in front."
+      },
+      {
+        "key": "transfer",
+        "title": "A sleeve and a disc",
+        "alt": "A City sleeve marked Park / 6 pm overlaps a grooved record on turquoise.",
+        "caption": "Trace the bright arrow across the speaker, then follow the sleeve edge where it hides the grooves of the record."
+      },
+      {
+        "key": "miss",
+        "title": "Flat sticker",
+        "alt": "A full circular speaker covers all the bands on the Beat flyer.",
+        "caption": "Both edges of the lime arrow vanish behind the speaker. Nothing comes back over it."
+      },
+      {
+        "key": "repair",
+        "title": "Pull one strip through",
+        "alt": "The same Beat flyer has a lime arrow crossing the pink center of the speaker.",
+        "caption": "The speaker still blocks the rear bands. Moving only the lime arrow forward puts it between two planes."
+      }
+    ]
   }
 }

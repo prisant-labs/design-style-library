@@ -10,6 +10,9 @@ base = root.as_uri() + '/'
 out = Path('_local/verification')
 out.mkdir(parents=True, exist_ok=True)
 studies = {
+    'dreamcore': ('stair', 'weirdcore'),
+    'weirdcore': ('claim', 'dreamcore'),
+    'frutiger-metro': ('front-track', 'aero'),
     'acid-graphics': ('fold', 'zine'),
     'chrome-type': ('metal', 'y2k'),
     'variable-type': ('lane1', 'type'),
