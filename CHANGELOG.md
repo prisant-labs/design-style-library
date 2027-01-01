@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adjust the lettering or color in Acid graphics, Chrome typography, Variable typography and Gradient mesh. Each guide includes five examples and an offline editor that saves your text and settings.
+
 - Explore SAP Fiori, Adobe Spectrum and Oracle Redwood in Interfaces. Compare the same task across the three enterprise studies or take them offline together.
 
 - Open Interfaces from Explore or Library overview to compare eight independent takes on the same report task. Search the visual index, inspect controls, and download working examples or the whole collection for offline use.

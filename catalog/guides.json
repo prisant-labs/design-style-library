@@ -13505,5 +13505,235 @@
    "alt": "One stepped stone mass crosses the center line. Hard sun cuts it into cream and rust above a dune at left. Mist, rain and dark water soften the same shape at right."
   },
   "description": "One row of leaning stone blocks crosses the line down the middle. On the left the sun cuts it into cream and rust. On the right, rain and mist wear the same wall down to gray. Look for the people on both shores."
+ },
+ {
+  "key": "acid-graphics",
+  "name": "Acid graphics",
+  "family": "Cut, drawn & loud",
+  "layout": "poster",
+  "font": "block",
+  "density": 3,
+  "turn": "zine",
+  "aliases": [
+   "acidgrafix",
+   "neu-grunge",
+   "distorted flyer"
+  ],
+  "rule": "Slice the display word into horizontal strips. Shift each by a different amount and leave the date, place and door time on one uninterrupted baseline.",
+  "materialNote": "Orange contours pull the eye across the dark ground. A cream band breaks that movement just before the facts. Keep the lightest lime for the warped signal.",
+  "type": "Draw a thick, short name with generous holes before bending it. Repeat the name in plain DM Sans above the display and use straight, open numerals for the door time.",
+  "exercise": "Trace the O with one finger. Double the sideways displacement, then read the date at ticket size. Restore only the line a guest must read.",
+  "caution": "If a letter dissolves completely, supply the name again in plain type. Keep critical directions and translated text outside the effect. Use a still image.",
+  "variants": "Lime scan on plum / pink title against mint contours",
+  "era": "Contemporary",
+  "best": [
+   "w",
+   "p"
+  ],
+  "moods": [
+   "experimental",
+   "loud",
+   "playful"
+  ],
+  "materials": [
+   "screen",
+   "ink"
+  ],
+  "palette": [
+   "#171226",
+   "#fff2ce",
+   "#dbff37",
+   "#ff5226"
+  ],
+  "refs": [
+   {
+    "name": "Consumer Aesthetics Research Institute · Acidgrafix",
+    "url": "https://cari.institute/aesthetics/acidgrafix",
+    "note": "CARI groups mixed textures and media under a recent label whose coinage is uncertain."
+   },
+   {
+    "name": "Camden People’s Museum · Club Culture in Camden Town",
+    "url": "https://www.camdenpeoplesmuseum.org/projects/club-culture-in-camden-town-1988-2000",
+    "note": "The collection connects bold flyer typography to specific venues and their audiences."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/acid-graphics.svg",
+   "alt": "Lime MOLT buckles across orange contour lines on black plum. The lower cream strip reads 21 SEP, DOCK 8 and 22:00."
+  },
+  "description": "A short word behaves like a sheet pulled sideways through a scanner. Its restless edges stop just above the line you need to get through the door."
+ },
+ {
+  "key": "chrome-type",
+  "name": "Chrome typography",
+  "family": "Margins & lettering",
+  "layout": "poster",
+  "font": "block",
+  "density": 2,
+  "turn": "y2k",
+  "aliases": [
+   "chrome lettering",
+   "mirror type",
+   "reflective letters"
+  ],
+  "rule": "Carry a sharp light-to-dark break across the word. Turn a second reflection along its edge, leaving room inside every enclosed letter.",
+  "materialNote": "Put a narrow white return against graphite and give both a quieter ground. Moving the sharp division suggests a higher or lower horizon. It is an invented reflection.",
+  "type": "Begin with a broad stem and generous inner gaps. Check the O and P as flat silhouettes first. Keep small production notes in DM Sans and free of highlights.",
+  "exercise": "Replace silver with warm brass. Drag the reflection down across POOL while watching both holes in the O shapes. Reduce the rim until the background shows through.",
+  "caution": "A big white stroke consumes the holes from both sides. Use the flat word for fine print, where the thin reflections vanish.",
+  "variants": "Cold cast lettering / amber reflection on oxblood",
+  "era": "Contemporary",
+  "best": [
+   "p",
+   "w"
+  ],
+  "moods": [
+   "bold",
+   "luminous",
+   "sculptural"
+  ],
+  "materials": [
+   "metal",
+   "screen"
+  ],
+  "palette": [
+   "#23191c",
+   "#fff6df",
+   "#b7b6b5",
+   "#a35a3b"
+  ],
+  "refs": [
+   {
+    "name": "CreativePro · Make Text Look Like Chrome",
+    "url": "https://creativepro.com/make-text-look-chrome/",
+    "note": "Rankin’s own demonstration uses an abrupt value shift within a gradient to suggest reflective type."
+   },
+   {
+    "name": "Adobe · Tipografía con baño de cromo",
+    "url": "https://www.adobe.com/la/learn/illustrator/web/chrome-plated-typeface-web?ntd=1",
+    "note": "The designer introduces light and shadow on letter volume before adding a metal finish."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/chrome-type.svg",
+   "alt": "POOL in tall silver capitals on brown-black. A sharp dark reflection runs across four letters. Both O shapes retain narrow open centers."
+  },
+  "description": "A bright shelf cuts to black across the P and both bowls. A second, much narrower light turns along their rims. The brown background is visible through the pair of openings."
+ },
+ {
+  "key": "variable-type",
+  "name": "Variable typography",
+  "family": "Margins & lettering",
+  "layout": "strips",
+  "font": "block",
+  "density": 2,
+  "turn": "type",
+  "aliases": [
+   "variable font",
+   "width axis",
+   "wdth"
+  ],
+  "rule": "Keep the headline size, baseline and weight fixed. Change the font’s width axis to leave room for the next field, then wrap if the narrowest useful setting still falls short.",
+  "materialNote": "The width labels refer to Anybody, a local font with a 50–150 width range. The plate freezes three settings as paths. The editable proof uses the actual font with a static Barlow Condensed fallback.",
+  "type": "Use Anybody at weight 810 for the racing word. Set lane details in a steady sans. If the font fails, use Barlow Condensed and let the line wrap. Mixer shows a static type choice.",
+  "exercise": "Set PACE at widths 50 and 150. Watch the counter of the P. Enter a longer meet name and choose a width that leaves the heat number untouched.",
+  "caution": "A squeezed bitmap scales stems and spaces alike. Check for a real wdth axis before using the control. Avoid using width alone to signal the selected heat.",
+  "variants": "Three width settings on a line-up board / one narrower setting beside heat labels",
+  "era": "Contemporary",
+  "best": [
+   "w",
+   "m",
+   "d",
+   "p"
+  ],
+  "moods": [
+   "precise",
+   "bold",
+   "experimental"
+  ],
+  "materials": [
+   "screen",
+   "ink"
+  ],
+  "palette": [
+   "#122424",
+   "#fff8dc",
+   "#ff602f",
+   "#52b1a2"
+  ],
+  "refs": [
+   {
+    "name": "Google Fonts · Anybody family metadata",
+    "url": "https://github.com/google/fonts/blob/main/ofl/anybody/METADATA.pb",
+    "note": "The family metadata lists the width and weight axes and the OFL license."
+   },
+   {
+    "name": "Google Fonts · Introducing variable fonts",
+    "url": "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/introducing_type/lessons/introducing_variable_fonts/content.md",
+    "note": "The lesson uses Anybody to explain adjusting width and weight independently."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/variable-type.svg",
+   "alt": "PACE appears in three equal-height lanes, narrow at 50, ordinary at 100 and broad at 150. The middle word is orange on deep green."
+  },
+  "description": "The P keeps its height while its bowl and the spaces around it change. The orange lane stays easy to find between two cream lanes regardless of the width assigned to either neighbor."
+ },
+ {
+  "key": "gradient-mesh",
+  "name": "Gradient mesh",
+  "family": "Digital surfaces",
+  "layout": "panorama",
+  "font": "serif",
+  "density": 1,
+  "turn": "colorfield",
+  "aliases": [
+   "mesh gradient",
+   "gradient lattice",
+   "color mesh"
+  ],
+  "rule": "Place a light row of color points beneath the title. Bend the next row toward a darker pool, then change one knot and watch only its neighboring patches respond.",
+  "materialNote": "A four-by-four net assigns color to sixteen knots. Smooth interpolation between neighbors and a soft final pass yield the plate. The SVG uses sampled bands, while the editable proof recomputes the net.",
+  "type": "Set a generous dark serif on the lightest shelf. Keep the series line small and upright with a separate baseline. Move type to a solid field when the artwork must change unpredictably.",
+  "exercise": "Follow one vertical line down the linear example and the net. Now darken the second top knot, then restore it without moving the title or the deep blue base.",
+  "caution": "Softness can hide a local contrast failure. Check the entire word, especially its fine strokes. Offer the title as live text beside a cover.",
+  "variants": "Bent coastal color net / one horizontal ramp as a control",
+  "era": "Contemporary",
+  "best": [
+   "w",
+   "m",
+   "p"
+  ],
+  "moods": [
+   "quiet",
+   "luminous",
+   "soft"
+  ],
+  "materials": [
+   "screen",
+   "light"
+  ],
+  "palette": [
+   "#fff6dc",
+   "#161840",
+   "#fa5284",
+   "#1531c1"
+  ],
+  "refs": [
+   {
+    "name": "Adobe Illustrator · Mesh objects overview",
+    "url": "https://helpx.adobe.com/in/illustrator/desktop/paint-and-fill/create-and-edit-meshes/mesh-objects-overview.html",
+    "note": "The mesh diagram separates a point from the patch defined by four points."
+   }
+  ],
+  "art": {
+   "kind": "Original vector study",
+   "vector": "assets/vectors/gradient-mesh.svg",
+   "alt": "A dark serif title, Undertow, occupies a pale upper shore. A blue trough rises below it and meets a coral pool off center at right."
+  },
+  "description": "The coral peak lives lower on the right than the cream reserve. Follow the blue upwards on the left. The two transitions bend in different directions across a single surface."
  }
 ]

@@ -7729,5 +7729,153 @@
         "alt": "The same stone hall and two people. The doorway is now barely taller than they are, at the foot of a high blank wall under a bright ceiling well."
       }
     ]
+  },
+  "acid-graphics": {
+    "rule": "Slice the display word into horizontal strips. Shift each by a different amount and leave the date, place and door time on one uninterrupted baseline.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional artwork. Research links only.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Pull the middle",
+        "alt": "A lime MOLT drifts left and right over orange loops. A pale strip anchors the bottom.",
+        "caption": "The middle of the word jogs furthest. A plain second reading at top left keeps the name available."
+      },
+      {
+        "key": "variation",
+        "title": "Release the tension",
+        "alt": "Pink MOLT sits straight against green contours on plum.",
+        "caption": "The curves still suggest turbulence when the title is straight. Look at the quiet vertical sides of the L."
+      },
+      {
+        "key": "transfer",
+        "title": "Tear at the right",
+        "alt": "The flyer sits left of a perforation. The right stub repeats 21 Sep, Dock 8 and 22:00.",
+        "caption": "Tear at the dotted line. Both halves keep the date, door and time."
+      },
+      {
+        "key": "miss",
+        "title": "A moving deadline",
+        "alt": "The line reading 21 SEP, DOCK 8 and 22:00 splits into offset pieces beneath the name.",
+        "caption": "The same displacement that animates a broad O breaks the small 2 into several fragments."
+      },
+      {
+        "key": "repair",
+        "title": "Pin the facts",
+        "alt": "The warped title remains above a straight cream bar with three groups of dark text.",
+        "caption": "The shape of the 2 and the colon now survive a glance. Only the band has changed."
+      }
+    ]
+  },
+  "chrome-type": {
+    "rule": "Carry a sharp light-to-dark break across the word. Turn a second reflection along its edge, leaving room inside every enclosed letter.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional artwork. Research links only.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Lift the horizon",
+        "alt": "A light band cuts high across silver POOL on a dark green field.",
+        "caption": "Follow the reflection across the two bowls. The rim catches a second perpendicular light."
+      },
+      {
+        "key": "variation",
+        "title": "Cast it warm",
+        "alt": "Cream and copper POOL stands over a wine ground.",
+        "caption": "A change of hue leaves the abrupt jump in brightness intact. Cover the glints and follow that jump."
+      },
+      {
+        "key": "transfer",
+        "title": "Pressing sleeve",
+        "alt": "A black record with a red label peeks out of a POOL sleeve. One bright band runs across the lettering.",
+        "caption": "On a smaller sleeve the horizontal break carries the shine. Production information sits on solid ink."
+      },
+      {
+        "key": "miss",
+        "title": "Flooded bowls",
+        "alt": "An oversized pale outline plugs the holes of POOL and joins the letters.",
+        "caption": "White spreads inward as well as outward. Look for a continuous strip of charcoal down each O."
+      },
+      {
+        "key": "repair",
+        "title": "Restore the openings",
+        "alt": "Charcoal shows through the silver O shapes. Narrow highlights trace the four letters.",
+        "caption": "A finer return exposes the two counters while keeping the reflection at the same height."
+      }
+    ]
+  },
+  "variable-type": {
+    "rule": "Keep the headline size, baseline and weight fixed. Change the font’s width axis to leave room for the next field, then wrap if the narrowest useful setting still falls short.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional artwork. Anybody outlines from the OFL 1.1 font. Research links only.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Read down the track",
+        "alt": "PACE runs from broad to narrow in three lanes labeled 150, 100 and 50.",
+        "caption": "Compare the top edges of each capital with the line above. Their height holds as the E retreats."
+      },
+      {
+        "key": "variation",
+        "title": "Between the extremes",
+        "alt": "Three PACE rows carry the intermediate values 73, 108 and 130.",
+        "caption": "The width axis offers positions between named cuts. The orange row still identifies the selected lane."
+      },
+      {
+        "key": "transfer",
+        "title": "Race bib",
+        "alt": "Four pins hold a cream bib. Three rows of PACE sit beside numbered heats and type widths.",
+        "caption": "The heat labels stay aligned in one column. Width changes the lettering while the weight stays at 810."
+      },
+      {
+        "key": "miss",
+        "title": "Lost final letter",
+        "alt": "Three broad rows run underneath orange heat labels on the right.",
+        "caption": "The heat column masks part of the C and E. A wide name needs a stopping point."
+      },
+      {
+        "key": "repair",
+        "title": "Leave a lane",
+        "alt": "All three rows at width 75 stop before the heat labels.",
+        "caption": "The E reappears. The labels stay fixed and the selected line keeps its orange emphasis."
+      }
+    ]
+  },
+  "gradient-mesh": {
+    "rule": "Place a light row of color points beneath the title. Bend the next row toward a darker pool, then change one knot and watch only its neighboring patches respond.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional artwork. Research links only.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Follow a knot",
+        "alt": "Curved lines cross straight columns on a cream, pink and blue cover. Circles mark the crossings.",
+        "caption": "Follow the second column. The pale upper knot and the blue low knot can be edited independently."
+      },
+      {
+        "key": "variation",
+        "title": "One direction",
+        "alt": "Undertow rests over a continuous left-to-right transition from pale peach to violet.",
+        "caption": "Compare top and bottom at the same horizontal position. This control cannot put a blue pool beneath cream in that column."
+      },
+      {
+        "key": "transfer",
+        "title": "Cut a jacket",
+        "alt": "A slim book with a dark blue foot and pale title sits on warm gray paper.",
+        "caption": "The crop sacrifices most of the coral. The title still sits completely inside the light upper row."
+      },
+      {
+        "key": "miss",
+        "title": "Cloud the title",
+        "alt": "A dark cloud forms behind the center of Undertow, while the lower blue and pink stay in place.",
+        "caption": "The second top knot now competes with the small letters and the series line."
+      },
+      {
+        "key": "repair",
+        "title": "Clear the shelf",
+        "alt": "A light peach area replaces the cloud. The same dark title stays fixed.",
+        "caption": "Restore a single knot. The title separates from the field while the deep blue base stays unchanged."
+      }
+    ]
   }
 }

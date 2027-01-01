@@ -343,6 +343,30 @@
       "example": "transfer",
       "title": "Skate night invitation",
       "note": "The word Roll crosses the sunset. A solid strip above the wheels keeps the event time clear of the grid."
+    },
+    {
+      "key": "acid-graphics",
+      "example": "transfer",
+      "title": "Tear at the right",
+      "note": "Tear at the dotted line. Both halves keep the date, door and time."
+    },
+    {
+      "key": "chrome-type",
+      "example": "transfer",
+      "title": "Pressing sleeve",
+      "note": "On a smaller sleeve the horizontal break carries the shine. Production information sits on solid ink."
+    },
+    {
+      "key": "variable-type",
+      "example": "transfer",
+      "title": "Race bib",
+      "note": "The heat labels stay aligned in one column. Width changes the lettering while the weight stays at 810."
+    },
+    {
+      "key": "gradient-mesh",
+      "example": "transfer",
+      "title": "Cut a jacket",
+      "note": "The crop sacrifices most of the coral. The title still sits completely inside the light upper row."
     }
   ],
   "Interiors": [

@@ -4121,6 +4121,86 @@
       "signature": "4e10d45950a19c9cafdb4e9d301d1984e530432ee66e11af29ffe346c70db8f2",
       "checked": "2026-12-29"
     },
+    "acid-graphics/anchor": {
+      "signature": "a0177ad4f5b3b0559707a986f3cad1d9e11b0026653b98bf4f74560140c133d4",
+      "checked": "2027-01-01"
+    },
+    "acid-graphics/variation": {
+      "signature": "53b6bf8a83e31c06cfc76a2b88f1e0f3d0fbe9d119b0ce0b9591667e487c49bc",
+      "checked": "2027-01-01"
+    },
+    "acid-graphics/transfer": {
+      "signature": "118cd645746c89de821cb5b47384affeb9a314174159201c1774282b4f82d734",
+      "checked": "2027-01-01"
+    },
+    "acid-graphics/miss": {
+      "signature": "450a3fa6e0ac4fcc382952737b32b2b388716abecd5c8eaded3f6cffdce645f8",
+      "checked": "2027-01-01"
+    },
+    "acid-graphics/repair": {
+      "signature": "fe8170ba5b53b1847212904376c326df466633ac2fe3d8a601f91e15656fe29f",
+      "checked": "2027-01-01"
+    },
+    "chrome-type/anchor": {
+      "signature": "be8565f43fa2e0b864e1ad3441d3dc90963e8c598e770cd793feb7b96ab65e33",
+      "checked": "2027-01-01"
+    },
+    "chrome-type/variation": {
+      "signature": "64efd6900a5d1eccf413da3e020e4146d6b3737c94be436ac8d51a7c4a4d7759",
+      "checked": "2027-01-01"
+    },
+    "chrome-type/transfer": {
+      "signature": "965162ea0c34f37f04b703252a6af21c61c81fbffa616bf700d2dd28f9c265f6",
+      "checked": "2027-01-01"
+    },
+    "chrome-type/miss": {
+      "signature": "4f8862e68b10b1fb2e8b5836f20986b7a400f8958fe884415c398f238125d047",
+      "checked": "2027-01-01"
+    },
+    "chrome-type/repair": {
+      "signature": "eccf7a98f4229f4e5438f0efc87e624a477844f2a81f5d9bb564eb0a8f95d549",
+      "checked": "2027-01-01"
+    },
+    "variable-type/anchor": {
+      "signature": "05bdd5a855601c39fae3eecce888fcbbe1d095f2eb49a0d0bcdf7f7129d29646",
+      "checked": "2027-01-01"
+    },
+    "variable-type/variation": {
+      "signature": "ccc937bd4f8308aa64f3559dcd0051503bed38c3060778db6489b38d0a759173",
+      "checked": "2027-01-01"
+    },
+    "variable-type/transfer": {
+      "signature": "335464c48721c1f630c06859f1d26f1c00230e579109a09c5cd89e30602c975c",
+      "checked": "2027-01-01"
+    },
+    "variable-type/miss": {
+      "signature": "4d229f770c0d578bfa2fac16f6c10106ce278b04054f4187635184960d5b1423",
+      "checked": "2027-01-01"
+    },
+    "variable-type/repair": {
+      "signature": "03790ed9550c5c7de136659aca2e212cef9adda8f69d5d5cb3330e758cb40c6f",
+      "checked": "2027-01-01"
+    },
+    "gradient-mesh/anchor": {
+      "signature": "eb3b04e6803d1b2c6dfe57764c115a3fcee060e3cb3b4904fc8c3c435d0901c2",
+      "checked": "2027-01-01"
+    },
+    "gradient-mesh/variation": {
+      "signature": "f08bc5c7f7bc818a6cdd6e1fd1413c487028bad63e55b9125d2e2bb1439a48e0",
+      "checked": "2027-01-01"
+    },
+    "gradient-mesh/transfer": {
+      "signature": "cb1c76401d585717ff6937cbf6604133cb5b681f49215e9aceecd31980d0e0e1",
+      "checked": "2027-01-01"
+    },
+    "gradient-mesh/miss": {
+      "signature": "747c227945fc35a602c6cfb7f72c2e4c96b46b11ba06a3e60780279ccd72657c",
+      "checked": "2027-01-01"
+    },
+    "gradient-mesh/repair": {
+      "signature": "7fea5dbbb60943cef875c24b02b18dfda063d2d1facfaa27e0f1118e6ad2d708",
+      "checked": "2027-01-01"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"
@@ -4212,6 +4292,34 @@
     "reference/clevelandart.org/art/2006.152": {
       "signature": "1e4f4e0e7e2f7655e42981cbd2fd36d87dfbda90d7c8e67c69373b473d972a2c",
       "checked": "2026-12-24"
+    },
+    "reference/cari.institute/aesthetics/acidgrafix": {
+      "signature": "eb6bc8d9da0f8a1d83fb31cbe7074ae60f9641b3c20b524de600ac79ce724243",
+      "checked": "2027-01-01"
+    },
+    "reference/camdenpeoplesmuseum.org/projects/club-culture-in-camden-town-1988-2000": {
+      "signature": "21db368ec1ba6405ff213b71a1f87c5881629ab809a317adef2c18d1051e5930",
+      "checked": "2027-01-01"
+    },
+    "reference/creativepro.com/make-text-look-chrome": {
+      "signature": "dbca4d21f03faee7c1f1727a3b1b08c903e940741cb43651279396453b1dbe12",
+      "checked": "2027-01-01"
+    },
+    "reference/adobe.com/la/learn/illustrator/web/chrome-plated-typeface-web?ntd=1": {
+      "signature": "876090207bdf60139a686b46afc377c467a61984fd227345e0fc25988cd7e33e",
+      "checked": "2027-01-01"
+    },
+    "reference/github.com/google/fonts/blob/main/ofl/anybody/METADATA.pb": {
+      "signature": "7ea0c40d48d02bba2ffde1c6a89b18c3d534bf51722197a9f7683ee2505a84b7",
+      "checked": "2027-01-01"
+    },
+    "reference/github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/introducing_type/lessons/introducing_variable_fonts/content.md": {
+      "signature": "9e9ea5a3efb91b56d9a77624058ab7a1606216638856492e7d7f860cd53cbdc1",
+      "checked": "2027-01-01"
+    },
+    "reference/helpx.adobe.com/in/illustrator/desktop/paint-and-fill/create-and-edit-meshes/mesh-objects-overview.html": {
+      "signature": "1390a8ee44a6119e8a02519c1731045d4bda9710f78224042a8062d2713b9746",
+      "checked": "2027-01-01"
     }
   }
 }
