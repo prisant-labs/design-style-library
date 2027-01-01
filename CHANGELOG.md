@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The active underline in the main navigation now sits just below its label. The full height of each link remains clickable.
+
 - Design Style Library now appears on one line in the header, illustrated tour and interface guide. The main controls stay alongside the name on compact screens.
 
 - The site and interface guide now use Design Style Library. New downloads use the design-style-library prefix. Saved collections, earlier backups and links still work.

@@ -75,6 +75,16 @@ with sync_playwright() as pw:
                 p.evaluate('document.fonts.ready')
                 ink = wordmark(p)
                 if file in ('index.html', 'directory.html', 'wall.html', 'catalog.html'):
+                    active = p.locator('header nav a.active')
+                    assert active.inner_text() == 'Explore'
+                    assert active.evaluate("""link => {
+                        const line = getComputedStyle(link, '::after')
+                        const height = link.getBoundingClientRect().height
+                        const offset = parseFloat(line.top) - height / 2
+                        const em = parseFloat(getComputedStyle(link).fontSize)
+                        return line.content !== 'none' && parseFloat(line.height) >= 2 &&
+                            offset >= .7 * em && offset <= em && parseFloat(line.top) + parseFloat(line.height) <= height
+                    }"""), (file, width, 'active underline')
                     assert p.locator('#bar').evaluate('''bar => {
                         const mark = bar.querySelector('.logo').getBoundingClientRect()
                         const actions = bar.querySelector('.actions').getBoundingClientRect()
