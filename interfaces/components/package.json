@@ -5,11 +5,15 @@
     "build": "node bundle.cjs"
   },
   "dependencies": {
+    "@carbon/react": "1.123.0",
+    "@carbon/styles": "1.122.0",
+    "@cloudscape-design/components": "3.0.1443",
     "@mantine/core": "9.9.3",
     "@mantine/hooks": "9.9.3",
     "@radix-ui/themes": "3.3.0",
     "esbuild": "0.28.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sass": "1.109.0"
   }
 }

@@ -8062,5 +8062,79 @@
         "caption": "Restore the intermediate shades without changing either endpoint. A row of small pines reappears across the middle."
       }
     ]
+  },
+  "fauvism": {
+    "rule": "Map the darks, middle tones and lights first. Push the hues away from the observed scene while keeping those values close enough to preserve the subject.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Original code-drawn interpretation. Sources linked separately.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Blue water",
+        "caption": "Find the brown trunk, the middle blue of the bay and the pale house. Memorize that order.",
+        "alt": "A brown tree frames a blue bay with a small boat and pale buildings on a green hillside."
+      },
+      {
+        "key": "variation",
+        "title": "The pink bay",
+        "caption": "The water turns pink and the trunk shifts to violet. Follow the pale front of the house back to the dark hull.",
+        "alt": "The same scene in orange, pink, turquoise and violet. Yellow houses sit above a dark boat."
+      },
+      {
+        "key": "transfer",
+        "title": "A gray proof",
+        "caption": "Compare the swatches with the hull, water, sky and pale rim. Those four steps still divide the scene.",
+        "alt": "Bay / Value proof. Gray postcard with a dark tree, pale houses and a boat. Four swatches run from dark to light."
+      },
+      {
+        "key": "miss",
+        "title": "The floating rim",
+        "caption": "Cover the mast. A white rim and a red patch float loose when the hull shares its color with the water.",
+        "alt": "Close view of a boat. Pink water runs through the space between the white upper edge and red patch."
+      },
+      {
+        "key": "repair",
+        "title": "Bring back the hull",
+        "caption": "Restore one deep violet plane under the rim. The boat regains its weight without a line around each ripple.",
+        "alt": "The same close view with a solid dark violet hull under the white rim."
+      }
+    ]
+  },
+  "orphism": {
+    "rule": "Repeat a strong color beside different neighbors. Shift the centers of the shapes so the eye has to change direction to find that color again.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Follow the red",
+        "alt": "Afterlight, Hall / 20.00. A red arc above the title sits beside gold. More red wraps around a split central disc.",
+        "caption": "Follow the red up from the lower left. Its neighbor changes from gold to cream as the eye moves to the larger wheel."
+      },
+      {
+        "key": "variation",
+        "title": "Give the beat corners",
+        "alt": "Interlocking squares and diamonds in red, blue, green, black and gold. A black and cream square sits on its point in the middle.",
+        "caption": "The bends are sharp now. Find the red at the lower left and pick it up again beside cream in the middle."
+      },
+      {
+        "key": "transfer",
+        "title": "A seat in the hall",
+        "alt": "Cream ticket on blue, marked Afterlight, Hall / 20.00, seat B14, Admit one. Colored discs fill the left panel.",
+        "caption": "The crop keeps a small pale center near the bottom and a dark half-disc higher up. The seat number has its own still panel."
+      },
+      {
+        "key": "miss",
+        "title": "Line up the centers",
+        "alt": "Three round centers run along a horizontal line. The two outside discs partly cover the central one.",
+        "caption": "Follow the row from left to right. The middle hub is squeezed between two neighbors and the eye can cross without changing direction."
+      },
+      {
+        "key": "repair",
+        "title": "Open a diagonal",
+        "alt": "The small discs move toward the lower left and upper right. More of the central black and cream hub is visible.",
+        "caption": "Only the heights of the two smaller discs have changed. Find the exposed red above the center and trace its curve down toward the blue."
+      }
+    ]
   }
 }

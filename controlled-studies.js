@@ -858,6 +858,39 @@
     path('M148 73L182 45L216 73ZM149 98H215V106H149Z',dark)+rect(176,149,13,31,dark))
   })
 
+ register('orphism','Orphism','A line of centers','Can you follow all three centers without changing direction?',
+  'A large black and cream wheel sits between two smaller wheels striped in red, gold and blue.',
+  [['Level','The three hubs line up across the middle.','The outer wheels hide part of the central disc.'],
+   ['Rising','The left wheel moves down and the right one up.','The central disc has room to turn between two smaller circles.']],
+  (id,b)=>{
+   const wheel=(x,y)=>dot(x,y,73,'#ed4128')+dot(x,y,56,'#ffbc15')+dot(x,y,40,'#244ac2')+dot(x,y,19,'#fff1cc')
+   return field('#fff1cc')+dot(180,135,125,'#1b1823')+dot(180,135,101,'#fff1cc')+
+    dot(180,135,78,'#1b1823')+dot(180,135,48,'#fff1cc')+dot(180,135,25,'#1b1823')+
+    change(wheel(83,b?194:135)+wheel(277,b?76:135))
+  })
+
+ register('orphism-2','Orphism','A change of neighbor','Does the red on the right seem to change?',
+  'Two identical red diamonds sit in larger diamonds against cream.',
+  [['Gold','Both diamonds have a gold border.','The red shapes share a color and a setting.'],
+   ['Blue','The right diamond has a blue border.','The red is still the same on both sides. Compare the edges where red meets gold and blue.']],
+  (id,b)=>{
+   const tile=c=>path('M0 -86L86 0L0 86L-86 0Z',c)+path('M0 -44L44 0L0 44L-44 0Z','#ed4128')
+   return field('#fff1cc')+shift(90,135,tile('#ffbc15'))+change(shift(270,135,tile(b?'#244ac2':'#ffbc15')))
+  })
+
+ const bay=(sea,hull)=>field(sea)+path('M43 131L316 122L253 185H107Z',hull)+
+  line('M43 131L316 122M177 125V43L252 116','#fff3d6',8)
+ register('fauvism','Fauvism','Repaint the sea','Can you follow the same dark keel?',
+  'A pale mast rises from a violet boat. The two water colors have similar lightness.',
+  [['Blue','A dark boat floats on blue.','Look along the bottom of the hull.'],
+   ['Pink','The same boat floats on pink.','The change in lightness at the keel survives the change in hue.']],
+  (id,b)=>change(bay(b?'#ef4374':'#408db7','#302255')))
+ register('fauvism-2','Fauvism','Find the hull','Can the boat hold together?',
+  'A pale mast rises above a sloping rim. Only the fill under the rim changes.',
+  [['Lost','A light rim floats above uninterrupted pink.','The keel is missing.'],
+   ['Found','A violet hull appears under the rim.','Recover the boat with one dark shape.']],
+  (id,b)=>change(bay('#ef4374',b?'#302255':'#ef4374')))
+
  const keys=Object.freeze(Object.keys(defs))
  const has=key=>typeof key==='string'&&Object.hasOwn(defs,key)
  const mounted=new WeakMap()

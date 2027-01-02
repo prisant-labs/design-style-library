@@ -4116,5 +4116,121 @@
         66
       ]
     }
+  },
+  "fauvism": {
+    "alt": "A violet tree leans over a yellow house with a blue roof. Short broken strokes of pink water surround a dark boat with a pale rim.",
+    "svg": "e11cc5a01cbeab4816e47b2d60c1f06feb8306047d214e68ac880dbf45e3097f",
+    "cover": "63aec24fca478fed0b3025449c5723b39f58380648fd995ed5b13a7acb273ef8",
+    "signal": {
+      "tone": [
+        -32,
+        -19,
+        29,
+        30,
+        -18,
+        -1,
+        9,
+        4,
+        -6,
+        -2,
+        10,
+        -2,
+        -9,
+        8,
+        -5,
+        3
+      ],
+      "edge": [
+        7,
+        10,
+        4,
+        3,
+        7,
+        8,
+        10,
+        9,
+        5,
+        4,
+        10,
+        3,
+        6,
+        4,
+        8,
+        2
+      ],
+      "angle": [
+        24,
+        16,
+        17,
+        30,
+        7,
+        6
+      ],
+      "texture": [
+        116,
+        45,
+        19,
+        24,
+        134
+      ]
+    }
+  },
+  "orphism": {
+    "alt": "Five circles overlap. A split black and cream center sits between a small black and cream hub above right and a cream hub below left. Gold, blue and green arcs repeat between them.",
+    "svg": "230c9ccd8810f6fbbc72becc7d86202ece38591652d0c146d7e237cbd63a7d9e",
+    "cover": "d2658615ff2e5dc8eac3543705f591fa52a2acd6f888eb89bf7eb9bcbeeacb34",
+    "signal": {
+      "tone": [
+        -1,
+        5,
+        2,
+        8,
+        12,
+        11,
+        2,
+        -11,
+        -6,
+        2,
+        -0.0,
+        -6,
+        -0.0,
+        -10,
+        -21,
+        14
+      ],
+      "edge": [
+        5,
+        5,
+        6,
+        7,
+        4,
+        6,
+        8,
+        6,
+        7,
+        8,
+        10,
+        6,
+        9,
+        6,
+        4,
+        5
+      ],
+      "angle": [
+        42,
+        17,
+        11,
+        17,
+        6,
+        8
+      ],
+      "texture": [
+        140,
+        76,
+        18,
+        20,
+        110
+      ]
+    }
   }
 }

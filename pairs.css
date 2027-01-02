@@ -111,7 +111,7 @@
  .pairNav strong small{display:block;margin:4px 0 0;font-size:12px}
  .pairNav .pairRail{padding:0;mask:none;overflow:visible}
  .pairNav .pairRail a:not([aria-current]){display:none}
- .pairNav .pairRail a[aria-current]{gap:6px;padding-inline:6px 9px}
+ .pairNav .pairRail a[aria-current]{gap:6px;padding-inline:6px 9px;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25;text-align:center;justify-content:center}
  .pairScroll{margin:0;gap:7px}
  .pairHead h1{font-size:32px}
  .pairRail{gap:4px}

@@ -30,6 +30,8 @@ h3{font-size:24px}
 .picker a[aria-current]{background:var(--ink);color:white}
 .actions button[aria-pressed=true]{background:#1d7142;border-color:#1d7142;color:white}
 .task{margin:23px 0 18px;gap:12px}
+.more-pairs{margin:5px 0 -10px;color:var(--muted)}
+.more-pairs a{text-decoration:underline}
 #invalid{background:#fff0e3;border-left:3px solid #fa5028;padding:10px 14px}
 .task p{color:var(--muted);margin-top:6px;max-width:68ch}
 .actions{gap:8px}
@@ -57,6 +59,72 @@ summary{font-weight:660;cursor:pointer;padding:8px 0;width:fit-content}
 details p{max-width:80ch;margin:10px 0;color:var(--muted)}
 footer.wrap{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--muted)}
 .visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.bulk{font-size:14px}
+.bulk .workspace,.bulk .edit{margin:0 16px 16px}
+.bulk .workspace{padding-bottom:6px}
+.bulk .find,.bulk .batch,.bulk .scope,.bulk .commit,.bulk .undo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bulk .find{margin-bottom:10px}
+.bulk .find>:first-child{flex:1 1 135px;min-width:0}
+.bulk .find input,.bulk .edit input{width:100%;min-width:0;font-size:16px}
+#carbon .cds--text-input{height:40px;padding-inline:12px}
+#carbon .cds--text-input::placeholder{color:#5f5f5f}
+#cloudscape .find input,#cloudscape .edit input{min-height:36px}
+.bulk button{cursor:pointer}
+.bulk button:disabled{cursor:default}
+.bulk .batch{min-height:48px;padding:4px 10px}
+.bulk .batch strong{margin-right:auto}
+.bulk .scope{gap:0}
+.bulk .scope button,.bulk .clear,.bulk .sort,.bulk .clear-filters{background:none;border:0;font:inherit;font-weight:600;color:inherit;min-height:36px;padding:0 8px}
+.bulk .scope button{border-bottom:2px solid var(--line);font-weight:500}
+.bulk .scope button[aria-pressed=true]{border-color:#0f62fe;color:#0045bc;font-weight:680}
+.bulk .clear,.bulk .clear-filters{text-decoration:underline;text-underline-offset:3px}
+.bulk .clear:disabled{opacity:.5}
+.bulk .hidden-list,.bulk .empty,.bulk .feedback,.bulk .saved{display:block;background:#fff3d6;padding:10px 12px;color:#5c3907;overflow-wrap:anywhere}
+.bulk .feedback,.bulk .saved{margin:12px 0}
+.bulk .feedback[data-error=true]{background:#ffebe6;color:#812315}
+.bulk .saved{background:#e1f4e7;color:#125537}
+.bulk .edit label{display:block;margin:14px 0 6px}
+.bulk .edit h4{font-size:19px;margin:0 0 10px}
+.bulk table{width:100%;border-spacing:0;table-layout:fixed}
+.bulk td,.bulk th{padding:8px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #d1d3d4}
+.bulk th{padding-block:3px}
+.bulk th+th{width:72px}
+.bulk th:last-child{width:75px}
+.bulk .sort{padding:0;white-space:nowrap}
+.bulk td:first-child,.bulk th:first-child{padding-left:11px}
+.bulk td small{font-size:12px;margin-left:26px;color:#5f5f5f}
+.bulk .cds--checkbox-wrapper.cds--form-item{margin-block:0;min-width:0}
+.bulk .cds--checkbox-label-text{overflow-wrap:anywhere}
+.bulk .cds--btn{white-space:normal;padding-inline:14px}
+.bulk :is(button,input):focus-visible,.bulk td:has(input:focus-visible),.bulk th:has(input:focus-visible){outline:3px solid #2556d1;outline-offset:1px}
+#carbon .workspace{font-family:Arial,sans-serif;background:#f4f4f4}
+#carbon .find{margin:0;background:white;padding-bottom:10px}
+#carbon .batch[data-active=true]{background:#0f62fe;color:white}
+#carbon .batch[data-active=true] .cds--btn{border:1px solid #ffffff88}
+#carbon .batch[data-active=true] button:focus-visible{outline-color:white}
+#carbon th{background:#e0e0e0}
+#carbon [data-selected=true]{background:#e1e6ef}
+#cloudscape .workspace{padding:12px;border-radius:14px;border:1px solid #c6ccd1;font-family:Arial,sans-serif}
+#cloudscape .batch{margin-bottom:6px;padding:0}
+#cloudscape .batch strong{font-size:17px}
+#cloudscape .batch .clear,#cloudscape .sort{color:#005eb8}
+#cloudscape td{padding-block:10px}
+#cloudscape tr[data-selected=true]{background:#eaf5ff}
+#cloudscape tr[data-selected=true] td{border-bottom-color:#0073bb}
+#cloudscape tr[data-selected=true] td:first-child{box-shadow:inset 3px 0 #0073bb}
+#cloudscape th{border-bottom:2px solid #b9c6d0}
+@container (max-width:415px){
+  .bulk .workspace,.bulk .edit{margin-inline:10px}
+  #cloudscape .workspace{padding:8px}
+  .bulk .batch{gap:6px}
+  .bulk .batch strong{flex-basis:100%}
+  .bulk .find{gap:4px}
+  .bulk .find>:first-child{flex-basis:100%}
+  .bulk th+th,.bulk th:last-child{width:54px}
+  .bulk th,.bulk td{padding-inline:2px;font-size:13px}
+  .bulk td:first-child,.bulk th:first-child{padding-left:5px}
+  .bulk .unithead h3{font-size:21px}
+}
 @container (max-width:350px){
   .unit .rt-SegmentedControlItemLabel{font-size:13px;padding-inline:1px}
   .unit .mantine-SegmentedControl-label{font-size:13px;padding-inline:2px}
@@ -69,6 +137,7 @@ footer.wrap{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--mut
   .picker{gap:6px;display:grid;grid-template-columns:1fr 1fr}
   .picker a,.actions button{padding:10px;font-size:14px}
   .picker a{text-align:center;background:var(--soft);display:grid;align-items:center;height:100%}
+  .picker a:last-child:nth-child(odd){grid-column:1/-1}
   .task{margin:16px 0;gap:10px}
   .task p{font-size:15px}
   .unithead{padding:12px 15px}

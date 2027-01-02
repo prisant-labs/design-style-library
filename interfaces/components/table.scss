@@ -1,0 +1,14 @@
+/*! IBM Carbon checkbox styles, Copyright IBM Corp. 2016, 2026. Apache-2.0. */
+@use '@carbon/styles/scss/components/checkbox';
+@use '@carbon/styles/scss/components/button';
+@use '@carbon/styles/scss/components/text-input';
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/themes';
+#carbon { @include theme.theme(themes.$white); }
+#carbon .cds--visually-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}

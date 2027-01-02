@@ -84,6 +84,10 @@ with sync_playwright() as pw:
             for width in [320, 390, 768, 900, 1200]:
                 page.set_viewport_size({'width': width, 'height': 915})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (key, width)
+                if width <= 390:
+                    current = page.locator('.pairNav .pairRail a[aria-current]').bounding_box()
+                    following = page.locator('.pairNav .pairStep').last.bounding_box()
+                    assert current['x'] + current['width'] <= following['x'], (key, width, 'next link covered')
                 if width == 390 and key in ('googie', 'geological-section', 'rinpa'):
                     shot(key + '-phone')
                 if width in (320, 900):

@@ -379,6 +379,12 @@
       "example": "anchor",
       "note": "The nearest hill meets a strip of the same plum so the salmon name reads against an unbroken shadow.",
       "title": "Afterlight concert"
+    },
+    {
+      "key": "orphism",
+      "example": "anchor",
+      "note": "Colored arcs stop at a cream margin. The level line below them gives the hall and time a place beside the name.",
+      "title": "Afterlight concert program"
     }
   ],
   "Interiors": [
@@ -914,6 +920,11 @@
       "example": "variation",
       "title": "Digital ink study",
       "note": "Dark strokes lean up to the right. Pale slits repeat that angle in the reeds below the dragonfly."
+    },
+    {
+      "key": "fauvism",
+      "title": "The pink bay",
+      "note": "Short strokes of pink surround a dark hull. A violet tree repeats the same dark value."
     }
   ]
 }

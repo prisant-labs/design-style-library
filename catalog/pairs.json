@@ -804,5 +804,37 @@
     ],
     "recipe": "010",
     "task": "Draw a concert cover with angular peaks in a wide view and a bold geometric title. Borrow the plum-to-salmon scale for the triangles. Keep a bigger jump in brightness across each summit than between ridges."
+  },
+  {
+    "key": "fauvism",
+    "other": "lighthouse",
+    "theme": "Value",
+    "question": "Which parts can change color?",
+    "reads": [
+      "The yellow house remains bright against the hill. The dark boat separates from pink water.",
+      "Architectural Watercolor uses blue roof edges to break up a strip of pale façades."
+    ],
+    "traces": [
+      "M178 81L199 60L222 83 M154 156L184 164L225 158",
+      "M30 104L51 82L74 112 M147 106L167 84L199 116"
+    ],
+    "recipe": "001",
+    "task": "Build a row of light shapes on a common ground. Repaint every hue and check the silhouettes again in gray."
+  },
+  {
+    "key": "orphism",
+    "other": "op-art",
+    "theme": "Two ways to suggest movement",
+    "question": "Where does the eye change direction?",
+    "reads": [
+      "Three hubs rise from the lower left to the upper right. Red returns beside a different color at each.",
+      "The same black and white stripes swell and narrow. At either side they pinch together before spreading out again."
+    ],
+    "traces": [
+      "M69 163L165 98L273 13M54 163C54 143 84 143 84 163C84 183 54 183 54 163ZM146 98C146 73 184 73 184 98C184 123 146 123 146 98ZM254 13C254 37 292 37 292 13",
+      "M0 94Q29 94 34 96Q61 96 95 60C160 15 179 16 205 28Q223 39 233 60L259 89L271 94H300M36 98Q57 117 78 142C111 180 170 163 201 146Q225 135 252 104"
+    ],
+    "recipe": "010",
+    "task": "Design a concert program using only black and cream. Carry the change of center into a series of uneven arcs. Leave the venue and time on one quiet line."
   }
 ]
