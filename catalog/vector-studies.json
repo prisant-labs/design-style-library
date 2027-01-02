@@ -4287,5 +4287,140 @@
         "Smaller wheels at opposite corners make the eye jump from a low center to a high one."
       ]
     ]
+  },
+  {
+    "key": "color-field-painting",
+    "name": "Color Field painting",
+    "family": "Painting & drawing",
+    "era": "1960s",
+    "font": "grotesk",
+    "layout": "panorama",
+    "density": 1,
+    "aliases": [
+      "Color-field",
+      "Colour field painting",
+      "Color field abstraction"
+    ],
+    "rule": "Keep the frame and colors fixed. Narrow one hard band beside a soft transition, then judge how much larger the neighboring field feels.",
+    "type": "Set the label outside the painted area in a plain system sans. Give the date the same baseline and a smaller size. Keep the long color interval clear of type.",
+    "exercise": "Try an orange band 106 units high, then 23, in a 600-unit field. Pin its lower edge. Which version makes the upper area feel deeper at arm’s length?",
+    "caution": "When the band starts to read as a third equal block, slim it down. Keep the fuzzy edge away from small labels and avoid using the seam as a data boundary.",
+    "variants": "Warm horizontal seam / cool upright interval",
+    "materialNote": "Layer translucent strokes into the rose edge and keep a crisp amber strip against indigo. A digital wash approximates the edge of a stain. It does not model absorption.",
+    "palette": [
+      "#28194c",
+      "#fff0d3",
+      "#ff862b",
+      "#dd4c6a"
+    ],
+    "moods": [
+      "luminous",
+      "atmospheric",
+      "open"
+    ],
+    "materials": [
+      "canvas",
+      "pigment",
+      "paint"
+    ],
+    "best": [
+      "p",
+      "w",
+      "d"
+    ],
+    "turn": "colorfield",
+    "refs": [
+      {
+        "name": "National Gallery of Art, Washington · 1-33",
+        "url": "https://www.nga.gov/artworks/56110-1-33",
+        "note": "Vertical stripes of unequal width meet directly. Pale canvas remains at the sides. Here a single warm band gives the eye a much smaller unit beside the expanse."
+      },
+      {
+        "name": "Smithsonian American Art Museum · Color as Field: American Painting, 1950–1975",
+        "url": "https://americanart.si.edu/exhibitions/color-as-field",
+        "note": "The exhibition describes pours, stains and sprays on canvas in US painting from the 1950s. The digital edge lets you compare two transitions without assuming a single period technique."
+      }
+    ],
+    "layers": [
+      [
+        "Lower field",
+        "The lower violet area varies in lightness even without an outline."
+      ],
+      [
+        "Soft seam",
+        "A stack of translucent edges makes the transition harder to locate."
+      ],
+      [
+        "Warm band",
+        "The orange runs across both painted areas at a fixed height. Hide it to lose the small measure."
+      ]
+    ]
+  },
+  {
+    "key": "futurist-typography",
+    "name": "Futurist typography",
+    "family": "Modern movements",
+    "era": "1910s",
+    "font": "block",
+    "layout": "poster",
+    "density": 2,
+    "aliases": [
+      "Parole in libertà",
+      "Words in freedom",
+      "Italian Futurist poetry"
+    ],
+    "rule": "Write a four-beat sound poem. Make the quickest phrase climb and give the loudest word the most space. Number the beats and repeat the text in reading order.",
+    "type": "Set the middle sound in a heavy system sans and the soft words in a local serif such as Georgia. Keep the order marks upright and leave the transcript level.",
+    "exercise": "Read tap, skitter, SPLASH, gone aloud. Mark the pause before gone. Cover the numerals and ask where the voice wants to start, then restore them.",
+    "caution": "The largest word may get read first. Provide a plain transcript and an unambiguous starting mark. Keep directions, dates and essential instructions outside the poem.",
+    "variants": "Rain on paving / a kite taking off",
+    "materialNote": "Use black ink for the quieter sounds and red for the impact. Let the wedge widen with the sound. Reserve a paper gap for silence. Still type carries the timing.",
+    "palette": [
+      "#f7e8c6",
+      "#141925",
+      "#d02b17",
+      "#1d6096"
+    ],
+    "moods": [
+      "energetic",
+      "experimental",
+      "graphic"
+    ],
+    "materials": [
+      "ink",
+      "paper"
+    ],
+    "best": [
+      "p",
+      "m",
+      "w"
+    ],
+    "turn": "new-wave-typo",
+    "refs": [
+      {
+        "name": "MoMA, New York · Words in Freedom: Futurism at 100",
+        "url": "https://www.moma.org/interactives/exhibitions/2009/futurism/index.html",
+        "note": "The exhibition traces Marinetti’s 1913 manifesto on words in freedom and the movement’s use of print in wartime. The type in this independent study describes water striking a surface."
+      },
+      {
+        "name": "Guggenheim, New York · Italian Futurism, 1909–1944: Reconstructing the Universe",
+        "url": "https://www.guggenheim.org/wp-content/uploads/2019/12/guggenheim-teaching-materials-futurism.pdf",
+        "note": "The overview discusses links to Fascism. The poetry section describes the visual arrangement of sounds in Marinetti’s 1914 war poem. Our numbered reading path adds a fixed order to an experiment with type, direction and volume."
+      }
+    ],
+    "layers": [
+      [
+        "Flight lines",
+        "Two rules climb before the arrow falls to the bottom right."
+      ],
+      [
+        "Four sounds",
+        "The middle words follow the slope. The first and last sit level."
+      ],
+      [
+        "Order marks",
+        "Four upright numbers make the starting point and sequence explicit."
+      ]
+    ]
   }
 ]

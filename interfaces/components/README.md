@@ -30,6 +30,17 @@ The [Carbon table pattern](https://carbondesignsystem.com/components/data-table/
 
 [table.jsx](table.jsx) imports the Cloudscape implementation modules directly to leave out the outer component metrics hooks. These internal paths depend on the locked version. Check keyboard, styling and notices after any dependency change. [table.scss](table.scss) loads only the Carbon modules needed by these controls. Neither example needs a font service. Vendor typefaces are not included.
 
+## Searchable choices
+
+[React Aria first](search.html#react-aria) and [Headless UI first](search.html#headless-ui) use the same fictional shuttle stops. The [React Aria ComboBox](https://react-aria.adobe.com/ComboBox) and [Headless UI Combobox](https://headlessui.com/react/combobox) supply the field, popup and keyboard handling. The matching visual design, itinerary, search rule and review controls are original. Typing stays local to each field. A committed choice updates both.
+
+| Starting point | What to look for |
+| --- | --- |
+| [Find a stop](search.html#search) | Type “harbor”. Observe the highlight before pressing Down, then commit with Enter. |
+| [No matches](search.html#empty) | The late service has no stops. Show all departures and choose a pickup. |
+| [Change a stop](search.html#chosen) | Replace the text with “fog”. Press Escape to recover the chosen stop. |
+| [Review and return](search.html#return) | Return to the field, choose another stop or clear the choice in both panels. |
+
 ## Rebuild and verify
 
 Run these commands from the repository root to rebuild the checked-in bundles. Node.js and npm are only needed for authoring. A first installation needs npm registry access or a populated local cache.
@@ -40,6 +51,6 @@ npm run build --prefix interfaces/components
 python tests/component_library.py
 ```
 
-Use the installation flags above to skip package lifecycle scripts, including install-time telemetry. Edit [pass.jsx](pass.jsx), [table.jsx](table.jsx), [table.scss](table.scss) and [screen.css](screen.css). The [bundle builder](bundle.cjs) produces separate JS and CSS files for each task and collects [third-party licenses](notices.html) from package inputs, including Sass dependencies. Identical notices are grouped. Review the output and retain notices together with the bundles. Keep the lock file and sources, and leave installed dependencies out of the repository.
+Use the installation flags above to skip package lifecycle scripts, including install-time telemetry. Edit [pass.jsx](pass.jsx), [table.jsx](table.jsx), [table.scss](table.scss), [search.jsx](search.jsx) and [screen.css](screen.css). The [bundle builder](bundle.cjs) produces separate JS bundles for each task, compiles the festival and survey styles, and collects [third-party licenses](notices.html) from package inputs, including Sass dependencies. Identical notices are grouped. Review the output and retain notices together with the bundles. Keep the lock file and sources, and leave installed dependencies out of the repository.
 
 The Playwright check opens the local page offline at desktop, tablet and phone widths. It checks the supported routes, review and retry, focus, pricing, keyboard behavior and unwanted requests. Rendered tests establish behavior in Chromium. They do not establish preferences or physical-device support.

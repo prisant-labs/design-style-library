@@ -576,4 +576,4 @@ dialog.pfDock{
 @media print{.pfArtStatus,.pfArtMessage{display:none}}
 
 /* Preserve the small print on graphic studies. */
-.pfImage[data-act="inspect"]:is([data-id="dreamcore"],[data-id="weirdcore"],[data-id="frutiger-metro"],[data-id="acid-graphics"],[data-id="chrome-type"],[data-id="variable-type"],[data-id="gradient-mesh"]) .pfZoom{position:static;margin:6px auto 0}
+.pfImage[data-act="inspect"]:is([data-id="dreamcore"],[data-id="weirdcore"],[data-id="frutiger-metro"],[data-id="acid-graphics"],[data-id="chrome-type"],[data-id="variable-type"],[data-id="gradient-mesh"],[data-id="futurist-typography"]) .pfZoom{position:static;margin:6px auto 0}

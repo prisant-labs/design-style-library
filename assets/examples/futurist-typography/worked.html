@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>After rain · Futurist typography study · Design Style Library</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--base:#f6f4ee;--ink:#1e211e;--edge:#cccac1;--link:#19443b}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:44px;line-height:1.28;background:none;border:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #034acc;outline-offset:3px;box-shadow:0 0 0 4px white}
+header.shell,footer.shell,.page{max-width:1180px;margin:auto;padding-inline:clamp(14px,4vw,60px)}
+header.shell{display:flex;align-items:center;gap:14px;min-height:76px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--edge)}
+.brand{flex:none;letter-spacing:-.045em;font-weight:760;font-size:19px;line-height:1.08}
+.brand span{display:block}
+.kicker{font-size:14px;letter-spacing:-.01em;line-height:1.24}
+.tools{margin-left:auto}
+.print{border:1px solid var(--ink);border-radius:24px;font-size:.9rem;padding:10px 17px;font-weight:600}
+.print:hover{background:white}
+.page{margin-block:clamp(24px,3.5vw,52px)}
+h1{font-size:clamp(30px,4vw,50px);font-weight:650;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.intro{font-size:clamp(16px,1.8vw,20px);max-width:58ch;line-height:1.4;margin-top:12px}
+.modes{display:flex;margin-top:26px;gap:5px;flex-wrap:wrap}
+.modes button{flex:auto;min-width:0;padding:10px 5px;border:1px solid var(--edge);border-radius:6px;font-size:clamp(.83rem,1.6vw,1rem);font-weight:570}
+.modes button:hover{border-color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.notes{display:flex;align-items:flex-start;gap:20px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+#cue{max-width:60ch}
+.option{display:flex;align-items:center;font-size:15px;min-height:40px;padding:0 3px;gap:9px;font-weight:600;cursor:pointer}
+.option input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+#stage{margin-inline:auto;position:relative;max-width:100%;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+[data-mode=m] #stage{max-width:380px}
+.credit{margin-block:16px;font-size:13px;line-height:1.42;max-width:75ch}
+footer.shell{border-top:1px solid var(--edge);padding-block:20px 42px;font-size:15px;color:#454844}
+footer.shell b{display:block;font-weight:700}
+footer.shell p{max-width:75ch}
+@media(max-width:600px){header.shell{gap:8px}.brand{font-size:17px}.kicker{max-width:8em;font-size:13px}.print{padding:8px 10px}.notes{gap:4px}.modes{gap:4px}.modes button{padding:8px 2px}.page{margin-block:22px}.intro{font-size:16px}}
+@media(max-width:360px){.kicker{max-width:6.8em}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid ButtonText}}
+[hidden]{display:none!important}
+/* On small screens the cue stays beside the choice and the longer brief follows the example. */
+@media screen and (max-width:600px){
+ .page{display:flex;flex-direction:column;margin-block:14px}
+ .page>h1{font-size:1.58rem;line-height:1.1}
+ header.shell{min-height:60px;padding-block:6px}
+ #stage{width:100%}
+ .intro{order:1;margin-top:16px}
+ .credit{order:2}
+ .modes{margin-top:12px}
+ .notes{margin:10px 0;gap:2px}
+ #cue{font-size:.95rem;line-height:1.4}
+ .kicker span{display:none}
+}
+@media screen and (max-width:360px){
+ header.shell{gap:6px}
+ .print{padding-inline:8px}
+ .kicker{max-width:7.2em}
+}
+#stage{color:var(--ink);max-width:960px;margin:auto;overflow-wrap:anywhere}
+#stage svg{display:block;width:100%;height:auto}
+#stage figure{border:1px solid #97958c;background:white}
+#stage figcaption{padding:1em;font-size:1rem;line-height:1.45}
+#stage figcaption strong{display:block;margin-bottom:.3em}
+#stage p{max-width:64ch}
+#stage .panel{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1em 0 0}
+#stage h2{font-size:1.05rem;width:100%}
+#stage button{padding:.6em 1em;border:1px solid #515956;border-radius:.28rem;font-size:1rem}
+#stage button[aria-pressed=true]{background:#163e37;color:white;box-shadow:inset 0 -4px #e2be72}
+#stage #save{background:white;font-weight:700}
+#stage .read{font-size:1.35rem;font-family:Georgia,serif;padding-block:.65em}
+#stage textarea{font:inherit;display:block;width:100%;max-width:40rem;resize:vertical;background:white;color:#181818;margin:.5rem 0;padding:.7em;border:1px solid #414643}
+#stage textarea:focus{outline:3px solid #1749ac}
+#stage details{margin:1em 0}
+#stage summary{cursor:pointer;font-weight:700;min-height:44px}
+body[data-mode=m] #stage{max-width:358px}
+body[data-mode=d] #stage{max-width:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(15em,1fr);gap:1.25rem;align-items:start}
+body[data-mode=d] #stage .panel{margin-top:0}
+body[data-mode=p] #stage{max-width:650px;background:white;padding:1em}
+body[data-mode=p] #stage figcaption{border-top:2px solid}
+@media(max-width:820px){body[data-mode=d] #stage{display:block}body[data-mode=d] #stage .panel{margin-top:1em}}
+@media print{#stage figure{break-inside:avoid}#stage svg{max-height:135mm}#stage{padding:0!important}}
+@page{margin:14mm}
+@media print{#stage svg{width:100%;max-height:none;overflow:hidden}#stage svg text{stroke:none}#stage figure{max-width:185mm;margin:auto}}
+@media print{
+ .shell,.page>h1,.intro,.modes,.notes,.noPrint{display:none!important}
+ html,body,.page{margin:0;padding:0;width:auto;max-width:none;background:white;color:black}
+ body{font-size:10pt}
+ #stage{max-width:none!important}
+ .credit{font-size:9pt;margin-top:4mm;max-width:none;break-inside:avoid}
+}
+</style>
+</head>
+<body data-mode="w">
+<header class="shell"><span class="brand"><span>Design</span> <span>Style</span> <span>Library</span></span><span class="kicker">Futurist typography<span><br>Worked example</span></span><div class="tools"><button type="button" class="print" id="print">Print / PDF</button></div></header>
+<main class="page">
+<h1>Which word arrives first?</h1>
+<p class="intro">Change the tilt of the loudest sound. Read the plain line, then compare that timing with the numbered poem.</p>
+<nav class="modes" aria-label="See this example in four formats">
+<button type="button" data-view="w" aria-pressed="true">Website</button><button type="button" data-view="m" aria-pressed="false">Phone</button><button type="button" data-view="d" aria-pressed="false">Desktop</button><button type="button" data-view="p" aria-pressed="false">Print</button>
+</nav>
+<div class="notes"><p id="cue" role="status"></p><label class="option"><input id="challenge" type="checkbox">Hide the numbers</label></div>
+<section id="stage" aria-label="After rain"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="head about">
+<title id="head">Futurist typography</title><desc id="about">Read the four sounds in order. One, tap. Two, skitter. Three, SPLASH in large red letters. Four, gone. Black lines fall towards the last word.</desc><metadata>MIT License
+
+Copyright (c) 2026 Forma contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</metadata>
+<rect x="0" y="0" width="900" height="600" fill="#f7e8c6" /><g id="study-1" aria-label="Flight lines"><path d="M-5 153L282 100L-5 181Z M-4 186L228 133L-4 214Z M-4 221L169 172L-4 241Z" fill="#141925" /><path d="M59 310L897 28L920 32Z M44 337L900 62L900 80Z" fill="#d02b17" /><path d="M116 512L849 300L727 463Z" fill="#141925" /><path d="M865 323L906 270V439Z M782 444L840 412L832 470Z" fill="#d02b17" /><path d="M613 462L732 541L740 517M732 541L703 545" stroke="#141925" stroke-width="6" fill="none" /><circle cx="26" cy="60" r="18" fill="#d02b17" /><circle cx="66" cy="63" r="11" fill="#d02b17" /><circle cx="94" cy="66" r="5" fill="#d02b17" /><path d="M375 84l13 -51" stroke="#141925" stroke-width="2" fill="none" /><path d="M397 84l15 -51" stroke="#141925" stroke-width="3" fill="none" /><path d="M419 84l17 -51" stroke="#141925" stroke-width="4" fill="none" /><path d="M441 84l19 -51" stroke="#141925" stroke-width="5" fill="none" /><path d="M463 84l21 -51" stroke="#141925" stroke-width="6" fill="none" /><path d="M485 84l23 -51" stroke="#141925" stroke-width="7" fill="none" /><path d="M64 523V564H455" stroke="#141925" stroke-width="3" fill="none" /><circle cx="65" cy="564" r="11" fill="#141925" /></g><g id="study-2" aria-label="Four sounds"><text x="184" y="84" font-size="65" fill="#141925" font-weight="700" font-family="Georgia, serif" textLength="104" lengthAdjust="spacingAndGlyphs" >tap</text><g transform="translate(263 218) rotate(-17) scale(1)" ><text x="0" y="0" font-size="85" fill="#141925" font-weight="700" font-family="Georgia, serif" textLength="350" lengthAdjust="spacingAndGlyphs" font-style="italic">skitter</text></g><g id="rise" transform="translate(121 483) rotate(-17) scale(1)" ><text x="0" y="0" font-size="165" fill="#d02b17" font-weight="900" font-family="Arial Black, Arial, sans-serif" textLength="716" lengthAdjust="spacingAndGlyphs" stroke="#d02b17" stroke-width="4">SPLASH</text></g><text x="760" y="566" font-size="47" fill="#141925" font-weight="400" font-family="Georgia, serif" textLength="122" lengthAdjust="spacingAndGlyphs" font-style="italic">gone.</text></g><g id="study-3" aria-label="Order marks"><circle cx="142" cy="57" r="25" fill="#141925" /><text x="132" y="69" font-size="34" fill="#f7e8c6" font-weight="700" font-family="Arial, sans-serif" textLength="20" lengthAdjust="spacingAndGlyphs" >1</text><circle cx="222" cy="198" r="25" fill="#141925" /><text x="212" y="210" font-size="34" fill="#f7e8c6" font-weight="700" font-family="Arial, sans-serif" textLength="20" lengthAdjust="spacingAndGlyphs" >2</text><g id="third"><circle cx="66" cy="422" r="25" fill="#141925" /><text x="56" y="434" font-size="34" fill="#f7e8c6" font-weight="700" font-family="Arial, sans-serif" textLength="20" lengthAdjust="spacingAndGlyphs" >3</text></g><circle cx="767" cy="487" r="25" fill="#141925" /><text x="757" y="499" font-size="34" fill="#f7e8c6" font-weight="700" font-family="Arial, sans-serif" textLength="20" lengthAdjust="spacingAndGlyphs" >4</text></g>
+</svg>
+<figcaption><strong>After rain</strong><p class="read">1&nbsp;·&nbsp;tap &nbsp; 2&nbsp;·&nbsp;skitter &nbsp; 3&nbsp;·&nbsp;SPLASH &nbsp; 4&nbsp;·&nbsp;gone.</p><p role="status" id="reading"></p></figcaption></figure>
+<div class="noPrint"><div class="panel" role="group" aria-labelledby="optionLabel"><h2 id="optionLabel">Angle of SPLASH</h2><button type="button" data-option="0" aria-pressed="false">Level</button><button type="button" data-option="1" aria-pressed="false">17° rise</button><button type="button" data-option="2" aria-pressed="false">Steeper</button><button type="button" id="save">Save edited SVG</button></div>
+<details><summary>Creative description</summary><label for="description">Select and copy this starting brief</label><textarea readonly id="description" rows="6">Compose a silent rain poem on cream paper. Set tap small, send skitter up a black diagonal, spread SPLASH in red across the widest line and leave gone alone in the lower corner. Keep four upright number marks and a horizontal transcript. Use no archival slogans or insignia.</textarea></details>
+<p>Only the picture, its reading and the MIT notice travel in the SVG. Use a vector editor to change individual shapes. Reopen this page to start again.</p></div></section>
+<p class="credit">Futurist typography · After rain · Forma contributors · Original fictional design · MIT where rights exist. Original poem. No historical text reproduced.</p>
+</main>
+<footer class="shell"><b>Try it on your own</b><p>Make a static poem from four sounds. Keep the same words in a plain text line.</p></footer>
+<script>
+'use strict'
+const stage=document.querySelector('#stage'),challenge=document.querySelector('#challenge')
+const buttons=[...document.querySelectorAll('[data-view]')]
+const guidance={"w":"Read the sounds in number order.","m":"Use the plain line to recover any tiny word.","d":"Compare the third word with the black wedge.","p":"Read the four words aloud in the order under the sheet."}
+let mode='w'
+const plate=stage.querySelector('svg')
+const picks=[...stage.querySelectorAll('[data-option]')]
+let choice=1
+function toggle(id,on){plate.querySelector(id).setAttribute('visibility',on?'visible':'hidden')}
+function update(check){
+  plate.querySelector('#rise').setAttribute('transform',['translate(163 368) scale(.57 .40)','translate(121 483) rotate(-17)','translate(204 462) rotate(-24) scale(.75 .67)'][choice])
+  plate.querySelector('#third').setAttribute('transform',['translate(40 -76)','translate(0 0)','translate(77 11)'][choice])
+  toggle('#study-3',!check)
+  return 'Tap, skitter, SPLASH, gone. The third word '+['sits level.','rises at 17 degrees.','rises at 24 degrees.'][choice]+(check?' The numbers are hidden.':' Upright numbers show the order.')
+}
+function refresh(){
+  picks.forEach((el,n)=>el.setAttribute('aria-pressed',String(choice===n)))
+  const note=update(challenge.checked)
+  plate.querySelector('desc').textContent=note
+  stage.querySelector('#reading').textContent=note
+}
+picks.forEach((el,n)=>el.addEventListener('click',()=>{choice=n;refresh()}))
+stage.querySelector('#save').addEventListener('click',()=>{
+  const file=new Blob([new XMLSerializer().serializeToString(plate)],{type:'image/svg+xml;charset=utf-8'})
+  const url=URL.createObjectURL(file)
+  const a=document.createElement('a')
+  a.href=url
+  a.download='futurist-typography-edited.svg'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+})
+function render(){
+ document.body.dataset.mode=mode
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ document.getElementById('cue').textContent=guidance[mode]
+ refresh()
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{mode=b.dataset.view;render()})
+ b.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  const n=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[event.key]
+  if(n===undefined)return
+  event.preventDefault()
+  buttons[n].focus()
+  buttons[n].click()
+ })
+})
+challenge.addEventListener('change',render)
+document.getElementById('print').addEventListener('click',()=>window.print())
+let fromPrint
+window.addEventListener('beforeprint',()=>{if(fromPrint)return;fromPrint=mode;mode='p';render()})
+window.addEventListener('afterprint',()=>{if(!fromPrint)return;mode=fromPrint;fromPrint=null;render()})
+render()
+</script>
+</body></html>

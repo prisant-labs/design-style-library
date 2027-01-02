@@ -6,9 +6,9 @@ Open [the library](../index.html) directly. The app and its browser storage work
 
 | File | Unit | Coverage in this edition |
 | --- | --- | --- |
-| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 217 |
-| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 73 |
-| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 52 |
+| [guides.json](guides.json) | An authored design interpretation with a visual study, decision, type guidance, variants, pitfall, exercise, reference links and medium preferences | 219 |
+| [vector-studies.json](vector-studies.json) | Illustrated guide with a standalone editable SVG | 75 |
+| [pairs.json](pairs.json) | Two guides compared through an observation, a trace on each image and a suggested combination | 54 |
 | [lexicon.json](lexicon.json) | A Getty AAT research term with its English scope note, parent path and persistent link | 6,030 |
 | [connections.json](connections.json) | A term linked to one museum work through the indicated metadata field | 234 |
 | [objects.json](objects.json) | A museum record with image path, direct object link, rights, credits and locally calculated color and tonal measurements | 601 |
@@ -16,7 +16,7 @@ Open [the library](../index.html) directly. The app and its browser storage work
 | [lessons.json](lessons.json) | An interactive study attached to an existing guide | 3 |
 | [media.json](media.json) | A medium with guidance and a test question | 4 |
 
-The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 217 guides include 84 interpretations on image sheets, 73 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 708 alias assignments covering 697 distinct case-insensitive strings. The fifteen composition models produce 868 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
+The index comprises 1,024 style and school records, 469 image-making entries, 417 motifs, 130 craft entries, 888 visual arts entries, 450 graphic design entries, 715 materials, 1,442 architectural entries and 495 color terms. It includes period and regional headings. Ten exact names occur both in the index and among the guides. The 219 guides include 84 interpretations on image sheets, 75 original vector drawings and 60 close studies of objects. Twelve of the object studies include a diagram and a border. These illustrated interpretations stay with the parent guides. The 234 illustrated index links are research leads. There are 714 alias assignments covering 703 distinct case-insensitive strings. The fifteen composition models produce 876 single-guide surface previews. The library stores no generated mixes in these totals. A user's mixes live in their own browser.
 
 The core files use UTF-8 JSON. A stable key joins a guide to its artwork and a term to an object. The guide palette order is ground, text, accent, secondary. The renderer may adjust foreground values for contrast. Museum colors are six clusters from sampled web-image pixels in descending frequency. The edge array estimates row-to-row brightness change in each vertical third of the image. The artwork, its mount and the photographic backdrop all affect those measurements.
 
@@ -58,7 +58,7 @@ Each application opens the guide artwork or museum source by default. For a diff
 
 Check a visible decision in the picture. The Synthwave skate carries an invitation. A solid strip separates the time from the grid, so this example belongs in Graphics. In Neumorphism, the timer case frames a display and two controls, which makes it a physical example. In Graphics, identify a message and how the layout conveys it. In Interiors, find a room, passage or installed arrangement that makes the use of the space clear. In Physical objects, inspect a complete form or a design fitted to that form. In Painting, distinguish museum works cataloged as paintings from original digital studies showing how to apply a painting technique. Keep the source classification and the study credit intact.
 
-Of 217 guides, 164 have illustrated applications and 53 remain unclassified. The example can make the use clear even when the cover does not. In Future Noir, the night street sets the scene. The Adapt example shows how a bus board distinguishes the next arrival. In Pulled Paste Paper, choose Repair to see how the book binding determines where the title fits. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
+Of 219 guides, 166 have illustrated applications and 53 remain unclassified. The example can make the use clear even when the cover does not. In Future Noir, the night street sets the scene. The Adapt example shows how a bus board distinguishes the next arrival. In Pulled Paste Paper, choose Repair to see how the book binding determines where the title fits. Recheck coverage, the independent expected sets in [the pilot test](../tests/disciplines.py) and the linked examples whenever those sets change. Run `node build.js`, then `python tests/disciplines.py`. Exercise the picture and Back from Explore, Directory, Moodboard and Catalog. Check a narrow screen, an empty intersection and a handoff to Grid.
 
 ### Five examples in a profile
 
@@ -207,7 +207,7 @@ Use [the Print Room checks](../tests/printroom.py) to exercise filters, custom t
 
 ### Open layers
 
-The layer viewer is available for 32 editable illustrations. To add one, put three pairs of label and observation in the guide’s `layers` array. In the corresponding SVG, assign the groups `study-1`, `study-2` and `study-3` in that order. Give each group an `aria-label` matching its guide label. Keep the groups independent. Leave the permanent ground, title, description, license and shared definitions outside them. The order becomes part of shared links. Include a comparison in [pairs.json](pairs.json) with the layered guide first.
+The layer viewer is available for 34 editable illustrations. To add one, put three pairs of label and observation in the guide’s `layers` array. In the corresponding SVG, assign the groups `study-1`, `study-2` and `study-3` in that order. Give each group an `aria-label` matching its guide label. Keep the groups independent. Leave the permanent ground, title, description, license and shared definitions outside them. The order becomes part of shared links. Include a comparison in [pairs.json](pairs.json) with the layered guide first.
 
 A link like [the screen without its flowers](../index.html#layers/rinpa/101) shows the first and third groups. The new file contains only the visible groups and the permanent ground. Check the drawing with each group removed and isolated. An isolated layer needs to teach a recognizable decision. Run `python tests/layers.py` to check filters, links, the slider, narrow views, offline use and downloads.
 

@@ -8136,5 +8136,79 @@
         "caption": "Only the heights of the two smaller discs have changed. Find the exposed red above the center and trace its curve down toward the blue."
       }
     ]
+  },
+  "color-field-painting": {
+    "rule": "Keep the frame and colors fixed. Narrow one hard band beside a soft transition, then judge how much larger the neighboring field feels.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Original code-drawn interpretation. Sources linked separately.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "An abrupt step",
+        "caption": "Follow the lower edge of the rose across the frame. It ends close to halfway down, well before the orange.",
+        "alt": "A horizontal expanse of rose ends abruptly against violet above a thin orange stripe."
+      },
+      {
+        "key": "variation",
+        "title": "Let the edge breathe",
+        "caption": "Keep the orange still and soften only the rose boundary. Where would you put a pencil line now?",
+        "alt": "A hazy transition deepens from rose into violet. The same orange stripe runs straight across below it."
+      },
+      {
+        "key": "transfer",
+        "title": "Long Light",
+        "caption": "A poster keeps the painted interval uninterrupted. Read the date on the strip of paper below it.",
+        "alt": "A rose, indigo and orange exhibition poster above the words Long Light and 27 May on cream."
+      },
+      {
+        "key": "miss",
+        "title": "The band takes over",
+        "caption": "Here the cream band uses nearly a fifth of the width. The smaller blue area competes with it.",
+        "alt": "A broad buttery stripe divides blue on the left from a larger green field on the right."
+      },
+      {
+        "key": "repair",
+        "title": "Narrow the interval",
+        "caption": "Fix the left edge and move the right edge in. Does the green now seem to extend farther?",
+        "alt": "A narrow cream line stands in the same frame, leaving more of the soft green field in view."
+      }
+    ]
+  },
+  "futurist-typography": {
+    "rule": "Write a four-beat sound poem. Make the quickest phrase climb and give the loudest word the most space. Number the beats and repeat the text in reading order.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Original code-drawn interpretation. Sources linked separately.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "A level reading",
+        "caption": "Read all four words at one size. Decide where to draw out a sound before letting the type suggest it.",
+        "alt": "Four words on level lines beside a red rule. Tap, skitter, SPLASH, gone."
+      },
+      {
+        "key": "variation",
+        "title": "A descending voice",
+        "caption": "Follow the arrow down. The third line takes up the most space and the last one draws back.",
+        "alt": "Four lines grow then shrink beside a downward arrow. Tap, skitter, SPLASH, gone."
+      },
+      {
+        "key": "transfer",
+        "title": "A kite rises",
+        "caption": "Carry the rising angle into a different poem. The word LIFT pulls up before the string goes slack.",
+        "alt": "Four numbered words. Tug, gather, LIFT, drift. The long blue word climbs across a paper-colored page."
+      },
+      {
+        "key": "miss",
+        "title": "Crossed cues",
+        "caption": "Try to follow the digits. They send the eye down to SPLASH and back up to skitter, reversing the middle sounds.",
+        "alt": "The incorrect numbering reads tap, SPLASH, skitter, gone. The second and third numbers are reversed."
+      },
+      {
+        "key": "repair",
+        "title": "One pass through the rain",
+        "caption": "Follow the numbers down the sheet. The biggest sound can be loud without becoming the first word.",
+        "alt": "One, tap. Two, skitter. Three, SPLASH. Four, gone. The digits now descend in reading order."
+      }
+    ]
   }
 }

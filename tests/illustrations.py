@@ -10,6 +10,8 @@ base = root.as_uri() + '/'
 out = Path('_local/verification')
 out.mkdir(parents=True, exist_ok=True)
 studies = {
+    'color-field-painting': ('study-2', 'colorfield'),
+    'futurist-typography': ('study-3', 'new-wave-typo'),
     'fauvism': ('study-3', 'lighthouse'),
     'orphism': ('study-2', 'op-art'),
     'low-poly': ('facets', 'collage'),
@@ -83,6 +85,9 @@ def profile(browser, page, key, width):
     assert actual == partners.get(key, relative), (key, actual)
     page.evaluate("async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.pfImage img')].map(i=>i.decode()))}")
     assert page.evaluate('modal.scrollWidth <= modal.clientWidth+1')
+    if key == 'futurist-typography':
+        image = page.locator('.pfImage[data-act="inspect"][data-id="futurist-typography"]').first
+        assert image.locator(".pfZoom").bounding_box()["y"] >= image.locator("img").first.evaluate("i=>i.getBoundingClientRect().bottom") - 1
     page.screenshot(path=out / f'illustration-{key}-{width}.png')
     if width > 900:
         with page.expect_download() as event:

@@ -268,8 +268,86 @@ def check_bulk(page):
     count(2)
 
 
+def check_search(page):
+    url = (HOME / "search.html").as_uri()
+    page.goto(url)
+    panels = [page.locator("#react-aria"), page.locator("#headless-ui")]
+    choices = page.locator(".selection")
+    expect(choices).to_have_text(["No stop selected"] * 2)
+    fit(page)
+    for panel in panels:
+        field = panel.get_by_role("combobox", name="Pickup stop")
+        field.fill("harbor")
+        expect(page.get_by_role("option")).to_have_count(3)
+        expect(field).to_have_attribute("aria-expanded", "true")
+        if panel is panels[0]:
+            assert not field.get_attribute("aria-activedescendant")
+        else:
+            page.wait_for_function("()=>document.activeElement.getAttribute('aria-activedescendant')")
+        field.press("ArrowDown")
+        page.wait_for_function("()=>document.activeElement.getAttribute('aria-activedescendant')")
+        active = page.evaluate("document.getElementById(document.activeElement.getAttribute('aria-activedescendant')).innerText")
+        field.press("Enter")
+        expect(field).to_have_attribute("aria-expanded", "false")
+        pick = choices.first.inner_text()
+        assert pick.startswith("Harbor Market" if panel is panels[0] else "Harbor Station"), pick
+        assert pick.split(" · ")[0] in active, (pick, active)
+        expect(choices).to_have_text([pick] * 2)
+        selected = field.input_value()
+        assert selected in pick and selected
+        field.fill("fog")
+        expect(page.locator(".no-match")).to_be_visible()
+        expect(choices).to_have_text([pick] * 2)
+        field.press("Escape")
+        expect(field).to_be_focused()
+        expect(field).to_have_value(selected)
+        expect(choices).to_have_text([pick] * 2)
+        panel.get_by_role("button", name="Review pickup").press("Enter")
+        expect(panel.get_by_role("button", name="Edit stop")).to_be_focused()
+        expect(page.locator(".reviewed")).to_have_count(2)
+        panel.get_by_role("button", name="Edit stop").press("Enter")
+        expect(field).to_be_focused()
+        expect(field).to_have_value(selected)
+        panel.get_by_role("button", name="Clear choice").press("Enter")
+        expect(field).to_be_focused()
+        expect(field).to_have_value("")
+        expect(choices).to_have_text(["No stop selected"] * 2)
+    route(page, "empty")
+    expect(page.locator(".late")).to_have_count(2)
+    for panel in panels:
+        field = panel.get_by_role("combobox")
+        field.fill("harbor")
+        expect(page.locator(".no-match")).to_contain_text("Show all stops")
+        field.press("Escape")
+        expect(field).to_be_focused()
+    panels[0].get_by_role("button", name="Show all stops").click()
+    field = panels[0].get_by_role("combobox")
+    expect(field).to_be_focused()
+    field.fill("Lake")
+    page.get_by_role("option").first.click()
+    expect(choices).to_have_text(["Lake Road · 3:50 PM"] * 2)
+    route(page, "chosen")
+    page.reload()
+    expect(choices).to_have_text(["Harbor Station · 3:40 PM"] * 2)
+    route(page, "return")
+    expect(page.locator(".reviewed")).to_have_count(2)
+    page.go_back()
+    expect(field).to_have_value("Harbor Station")
+    page.go_forward()
+    expect(page.locator(".reviewed")).to_have_count(2)
+    for key in ["headless-ui", "react-aria"]:
+        page.goto(url + "#" + key)
+        expect(page.locator(".unit").first).to_have_attribute("id", key)
+        expect(page.locator(".unit").first).to_be_focused()
+    page.goto(url + "#missing")
+    expect(page.locator("#invalid")).to_be_visible()
+    assert page.url.endswith("#search")
+
+
 if __name__ == "__main__":
     notices = unescape((HOME / "notices.html").read_text("utf-8"))
+    for dep in ["react-aria-components 1.23.0", "@headlessui/react 2.2.10"]:
+        assert dep in notices, dep
     for dep in ["@carbon/react 1.123.0", "@cloudscape-design/components 3.0.1443", "Apache License"]:
         assert dep in notices, dep
     for dep in ["@radix-ui/themes 3.3.0", "@mantine/core 9.9.3", "react-dom 19.3.1", "Permission is hereby granted"]:
@@ -287,6 +365,9 @@ if __name__ == "__main__":
                 page.goto(URL)
                 check_pass(page)
                 check_bulk(page)
+                if width in (1280, 320):
+                    check_search(page)
+                    print(width, "search and recovery passed")
                 assert not errors, errors
                 page.close()
                 print(width, "offline festival pass, bulk selection, recovery, transfer and navigation passed")
