@@ -35,6 +35,7 @@ def main():
     run(sys.executable, "-X", "utf8", "tests/catalog.py")
     run(sys.executable, "-X", "utf8", "tests/guidance.py")
     run(sys.executable, "-X", "utf8", "tests/overview.py")
+    run(sys.executable, "-X", "utf8", "tests/release_notes.py")
     run(sys.executable, "-X", "utf8", "tests/landing_pages.py")
     run(sys.executable, "-X", "utf8", "tools/style_starter.py", "--check")
     for test in ("naming", "guide_name", "guide_sample", "style_guide", "interfaces", "graphic_studies", "culture"):
