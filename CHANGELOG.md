@@ -2,6 +2,44 @@
 
 ## Unreleased
 
+## v2027.01.01 · A visual release history
+
+Find release notes in the footer. Each edition links to something you can try. This first tagged edition also collects highlights from the latest guide and interface updates.
+
+### Two ways to make a room feel strange
+
+![A pink room with a stream of clouds running past empty seats](assets/covers/dreamcore.webp)
+
+Dreamcore puts the sky under your feet. Weirdcore leaves the floor alone but tells you that three empty chairs are taken. Cover the words in both rooms. Which one still feels impossible?
+
+[Compare the waiting rooms](index.html#pair/dreamcore)
+
+### Make a still poster move
+
+![Bright overlapping bands bend across a Frutiger Metro poster](assets/covers/frutiger-metro.webp)
+
+Follow one ribbon across the page. See how the overlaps suggest depth, then change the lettering in the offline editor.
+
+[Edit the Metro poster](assets/culture/frutiger-metro.html)
+
+### Follow a conversation back to the work
+
+![Slack study with a conversation and its thread](interfaces/slack.webp)
+
+Open a thread in Slack or inspect a frame in Figma. Close the detail and see which item stays selected. Keyboard focus also follows the visible filter control when the directory gets narrower.
+
+[Try both interfaces](interfaces/canvas/index.html#compare/slack/figma/two/list)
+
+### From a study to a guide
+
+![A curved silver letter with dark and light reflected bands](assets/covers/chrome-type.webp)
+
+Chrome typography is a useful example of the difference between a subject, a visual experiment and a lesson you can reuse. The new contributor guide explains where each belongs and what we check before publishing.
+
+[Explore the guide](index.html#style/chrome-type)
+
+## Earlier changes before version tags
+
 - Keep keyboard focus on the visible filters when the directory changes between a sidebar and a button.
 
 - Try the same reports in Stripe and Vercel Geist. Compare dates with preview builds and take the pair offline.

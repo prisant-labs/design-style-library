@@ -1,5 +1,7 @@
 # Design Style Library
 
+[Visual release notes](https://projects.prisantlabs.com/design-style-library/releases.html) · [Library terms and publishing process](PUBLISHING.md) · [Changelog](CHANGELOG.md)
+
 **[Interfaces](interfaces/index.html)** lets you try seventeen ways to manage the same fictional field reports. Select a system, compare two designs, inspect a control or export an editable example. To work offline, extract [the familiar eight](interfaces/estuary-eight.zip), [the enterprise trio](interfaces/estuary-enterprise.zip), [Linear and Notion](interfaces/estuary-products.zip), [Stripe and Vercel Geist](interfaces/estuary-ledger.zip) or [Slack and Figma](interfaces/estuary-canvas.zip) and open `index.html` with JavaScript enabled. Open [Linear and Notion](interfaces/products/index.html) and choose Compare. Try typing **open River** in Commands or choosing **Visit history** on a report. Use the design selector within a collection to keep your task in progress. Reloading restores the linked preset. Downloads omit live selections, notes and collection names.
 
 The [component guide](style-guide/index.html) documents the library’s own controls and starter kit. The **Interface systems** family filter in Explore still searches illustrated style guides.

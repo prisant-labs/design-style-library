@@ -1,5 +1,7 @@
 # Working on Design Style Library
 
+Follow [library terminology and release practice](PUBLISHING.md). Keep the proposal, study, guide and interface counts distinct. For each reader-visible release, update CHANGELOG.md with dated illustrated examples and regenerate releases.html through build.js. Run the privacy and conflict checks before pushing. Use the applicable merge policy, verify Pages and tag each authorized release at its verified revision. Preserve earlier tags and record the undo revision.
+
 Keep the app usable by opening the checked-in HTML directly, offline, in a modern browser. All artwork, guide state, local image matching and prototype export must work without an account or paid service. Preserve existing links and saved collections.
 
 ## Trace a change

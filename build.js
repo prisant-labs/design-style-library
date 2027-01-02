@@ -261,6 +261,7 @@ output('kit.js','window.FORMA_KIT='+JSON.stringify({css:exportCSS,images,vectors
 save('guides',guides)
 save('media',media)
 output('overview.html',require('./tools/overview.cjs')(data,examples))
+output('releases.html',require('./tools/releases.cjs')(read('CHANGELOG.md')))
 // The image descriptions and thumbnails load only after a reader opts in.
 data.previewVersion=require('./tools/example-previews.cjs')().version
 output('data.js','const LIBRARY='+JSON.stringify(data)+';\n')
