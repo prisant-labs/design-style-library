@@ -4152,5 +4152,140 @@
         "note": "Adobe describes how ink curves control the amount of each ink printed at different gray values. The festival scene approximates the appearance on screen. It supplies neither ink separations nor a print proof."
       }
     ]
+  },
+  {
+    "key": "fauvism",
+    "name": "Fauvism",
+    "family": "Painting & drawing",
+    "era": "1900s",
+    "font": "book",
+    "layout": "gallery",
+    "density": 2,
+    "aliases": [
+      "Fauve",
+      "Fauves",
+      "Fauvisme"
+    ],
+    "rule": "Map the darks, middle tones and lights first. Push the hues away from the observed scene while keeping those values close enough to preserve the subject.",
+    "type": "Put a quiet Georgia title and a short system sans caption below the image. Let the dark trunk supply the title color. Keep small text clear of the broken strokes.",
+    "exercise": "Sketch a dark boat under a pale house. Turn the sea pink and the tree purple. Compare both paintings in gray and recover any silhouette that disappears.",
+    "caution": "Bright colors can merge at the same lightness. If the boat loses its hull in gray, deepen the hull before outlining the water. Avoid invented colors where hue identifies a specimen.",
+    "variants": "Blue water at noon / pink bay under orange light",
+    "materialNote": "Lay broad warm planes under short strokes at changing angles. Leave gaps in the canopy. Repeat the violet from the trunk in the boat and reserve cream for glints.",
+    "palette": [
+      "#fff3d6",
+      "#302255",
+      "#ef4374",
+      "#11c1aa"
+    ],
+    "moods": [
+      "expressive",
+      "sunlit",
+      "vivid"
+    ],
+    "materials": [
+      "oil",
+      "canvas",
+      "pigment"
+    ],
+    "best": [
+      "p",
+      "w",
+      "m"
+    ],
+    "turn": "lighthouse",
+    "refs": [
+      {
+        "name": "National Gallery of Art, Washington · Open Window, Collioure",
+        "url": "https://www.nga.gov/artworks/106384-open-window-collioure",
+        "note": "Pink strokes cross the water while dark strokes pick out the boats. Blue and pink meet again at the window. A different bay uses a pink sea and dark boat to test which edges survive a change in hue."
+      },
+      {
+        "name": "The Metropolitan Museum of Art · Fauvism",
+        "url": "https://www.metmuseum.org/essays/fauvism",
+        "note": "Matisse and Derain worked together in Collioure in 1905. Their work caused a stir at the Salon d’Automne that year. Here the buildings and canopy stay in place while twelve paint colors change."
+      }
+    ],
+    "layers": [
+      [
+        "Bay and hillside",
+        "Long strokes carry the eye across the bay. The sky is lighter than the water."
+      ],
+      [
+        "House and boat",
+        "Pale walls and a deep hull set two limits on the palette."
+      ],
+      [
+        "Foreground tree",
+        "Violet branches cross several colors. Their value keeps the silhouette intact."
+      ]
+    ]
+  },
+  {
+    "key": "orphism",
+    "name": "Orphism",
+    "family": "Modern movements",
+    "era": "1910s",
+    "font": "geo",
+    "layout": "stage",
+    "density": 2,
+    "best": [
+      "w",
+      "m",
+      "p"
+    ],
+    "palette": [
+      "#fff1cc",
+      "#1b1823",
+      "#ed4128",
+      "#244ac2"
+    ],
+    "moods": [
+      "rhythmic",
+      "vivid",
+      "bright"
+    ],
+    "materials": [
+      "pigment",
+      "paper"
+    ],
+    "aliases": [
+      "Orphic Cubism",
+      "Orphisme",
+      "Orphist painting"
+    ],
+    "turn": "op-art",
+    "rule": "Repeat a strong color beside different neighbors. Shift the centers of the shapes so the eye has to change direction to find that color again.",
+    "type": "Set a bold geometric title in black on a cream margin. Keep the name, venue and time on one straight line of reading outside the turning arcs.",
+    "materialNote": "Use saturated red, cobalt and gold. Let short cream and black intervals interrupt the longer stretches of color. Crop the largest forms at the edge.",
+    "exercise": "Divide three discs into arcs. Make red touch gold on one, cream on another. Slide one center up and one down. Follow red across the page, then try the rhythm with corners.",
+    "caution": "Equal sizes and level centers can settle into a row of badges. Check how much of each center stays visible after a narrow crop. Keep the pattern clear of essential words.",
+    "variants": "Concert program / angular variation",
+    "refs": [
+      {
+        "name": "Museum of Modern Art · Simultaneous Contrasts: Sun and Moon",
+        "url": "https://www.moma.org/collection/works/78302",
+        "note": "MoMA describes a circular canvas where red, orange, green and blue suggest the passage of day and night. The concert study uses the return of a color to mark a beat across a rectangular page."
+      },
+      {
+        "name": "Guggenheim, New York · Harmony and Dissonance: Orphism in Paris, 1910–1930",
+        "url": "https://www.guggenheim.org/wp-content/uploads/2024/10/press-release-srgm-orphism-11.08.24-1.pdf",
+        "note": "The exhibition account links experiments in color with musical rhythm and dance. It describes a diverse group active in Paris. The repeated arcs are one interpretation of musical timing. The shapes in the second drawing turn the same intervals into corners."
+      }
+    ],
+    "layers": [
+      [
+        "Edge arcs",
+        "Two large circles begin outside the central area. Trace the gold along the right edge."
+      ],
+      [
+        "Central turn",
+        "A diagonal splits the small black and cream hub. Follow it out to the red and blue bands."
+      ],
+      [
+        "Two echoes",
+        "Smaller wheels at opposite corners make the eye jump from a low center to a high one."
+      ]
+    ]
   }
 ]

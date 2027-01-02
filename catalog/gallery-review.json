@@ -4301,6 +4301,46 @@
       "signature": "5b32f33a7f145102aacda7537b41316aae01e9aaa2da4873b3b7f649a3aa3495",
       "checked": "2027-01-01"
     },
+    "fauvism/anchor": {
+      "signature": "d247595cfbc62976276441fbc1fe0a47ca6f2564209f6b686a38fea375ae3f10",
+      "checked": "2027-01-02"
+    },
+    "fauvism/variation": {
+      "signature": "bf6218724b5138d774b216e906bb617b81c3e290515f121415533c598d7026d4",
+      "checked": "2027-01-02"
+    },
+    "fauvism/transfer": {
+      "signature": "97d41e7f457e6080913e64e19b96f8553516efc49e624d84930733544b13c610",
+      "checked": "2027-01-02"
+    },
+    "fauvism/miss": {
+      "signature": "25fd108c7eb73ebc709aa7866950a1366abc6dcc6ebd389c58c0e8ba0a135cb0",
+      "checked": "2027-01-02"
+    },
+    "fauvism/repair": {
+      "signature": "a9b1a2a663c8b20fa7335ececa5e438232a657761afa4882ccf06bdccd4f1df4",
+      "checked": "2027-01-02"
+    },
+    "orphism/anchor": {
+      "signature": "dcff75085cf500fd5158c34cacf150bd630a7e597393648db2ab3663efbf9968",
+      "checked": "2027-01-02"
+    },
+    "orphism/variation": {
+      "signature": "a7fe78c4cc708f2462da4950f281efd9b7f4e5e270d1da13364c9c9e62199686",
+      "checked": "2027-01-02"
+    },
+    "orphism/transfer": {
+      "signature": "7b4aed70aa47a4d563c483e93e80757e5262c5344df5271fc187772c8c1c0227",
+      "checked": "2027-01-02"
+    },
+    "orphism/miss": {
+      "signature": "2f655cc39b5894f8af64d8c5771caf032ebeee99398a68dc38660dabe086e18c",
+      "checked": "2027-01-02"
+    },
+    "orphism/repair": {
+      "signature": "e25719034a1edb2ab9f1dd66f2c80abb93200b62bf0ed6b0060d026ee48d89a1",
+      "checked": "2027-01-02"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"
@@ -4436,6 +4476,22 @@
     "reference/helpx.adobe.com/photoshop/desktop/adjust-color/color-effects-techniques/duotones-in-photoshop.html": {
       "signature": "767bac42fb9bebe23e89baf8c7a265442f7584a14788c49947f75343c447b3af",
       "checked": "2027-01-01"
+    },
+    "reference/nga.gov/artworks/106384-open-window-collioure": {
+      "signature": "c0ca6784ebfa9705d6c6e3908025963f7c423ee96b9f5875411e1a5e5eb32f48",
+      "checked": "2027-01-02"
+    },
+    "reference/metmuseum.org/essays/fauvism": {
+      "signature": "1907ac79116893224de9d429cecdc33bdd55d11d4271c256dd12f498531fff70",
+      "checked": "2027-01-02"
+    },
+    "reference/moma.org/collection/works/78302": {
+      "signature": "7e7b26563c44c68909236973189598382e594ec0a0f9a537e103241cfc2f0a59",
+      "checked": "2027-01-02"
+    },
+    "reference/guggenheim.org/wp-content/uploads/2024/10/press-release-srgm-orphism-11.08.24-1.pdf": {
+      "signature": "950fed690004bb81152232869b7cdd1a902a062462e7328e0b69802fc64e5cfc",
+      "checked": "2027-01-02"
     }
   }
 }

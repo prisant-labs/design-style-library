@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import json
 import re
 import sys
+from xml.etree import ElementTree
 
 from playwright.sync_api import sync_playwright
 
@@ -13,6 +14,8 @@ local = len(sys.argv) == 1
 base = root.as_uri() + '/' if local else sys.argv[1].rstrip('/') + '/'
 errors = []
 examples = {
+    'fauvism': ('[data-option="2"]', 0, '[data-option="2"][aria-pressed=true]'),
+    'orphism': ('[data-option="0"]', 0, '[data-option="0"][aria-pressed=true]'),
     'art-deco': ('.shows button', 1, '.shows button:nth-of-type(2)[aria-pressed=true]'),
     'riso': ('[data-row="1"]', 0, '[data-row="1"][aria-checked=true]'),
     'cabinet': ('[data-go="42"]', 0, '[data-slot="42"][aria-pressed=true]'),
@@ -101,6 +104,24 @@ def inspect(page, key, file):
     page.keyboard.press('Home')
     assert page.locator(active).count() >= 1
     assert page.get_attribute('body', 'data-mode') == 'w'
+    if key in ('fauvism', 'orphism'):
+        for challenge in (True, False):
+            if not challenge:
+                page.locator('#challenge').press('Space')
+            with page.expect_download() as art:
+                page.locator('#save').press('Enter')
+            assert art.value.suggested_filename == key + '-edited.svg'
+            picture = ElementTree.parse(art.value.path()).getroot()
+            assert picture.find('{*}metadata').text.strip() == (root/'LICENSE').read_text('utf8').strip()
+            assert picture.find('{*}desc').text == page.locator('#reading').inner_text()
+            assert not picture.findall('.//{*}script')
+            assert page.locator(active).count() == 1
+            if key == 'fauvism':
+                assert picture.find(".//{*}path[@id='hull']").get('fill') == ('#858585' if challenge else '#2b2b2b')
+            else:
+                wheels = picture.find(".//{*}g[@id='study-3']")
+                assert wheels[0].get('transform') == ('translate(237 235) rotate(-45)' if challenge else 'translate(237 59) rotate(-45)')
+        page.locator('#challenge').press('Space')
     pdf = page.pdf(format='A4', print_background=True)
     pages = len(re.findall(rb'/Type\s*/Page\b', pdf))
     assert pages == (7 if key == 'cabinet' else 1), (key, pages)

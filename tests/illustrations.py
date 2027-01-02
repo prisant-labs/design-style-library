@@ -10,6 +10,8 @@ base = root.as_uri() + '/'
 out = Path('_local/verification')
 out.mkdir(parents=True, exist_ok=True)
 studies = {
+    'fauvism': ('study-3', 'lighthouse'),
+    'orphism': ('study-2', 'op-art'),
     'low-poly': ('facets', 'collage'),
     'duotone': ('crest-5', 'cyano'),
     'dreamcore': ('stair', 'weirdcore'),

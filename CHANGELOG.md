@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## v2027.01.02.1 · Expressive color and table selection
+
+Try two approaches to color, then compare how a table keeps track of work when reports disappear from a filtered list.
+
+### Follow a rhythm
+
+![Overlapping arcs and discs of red, blue and gold](assets/covers/orphism.webp)
+
+Trace the color repeated across an Orphist composition. Follow the jump between centers and compare it with the patterned movement of Op Art.
+
+[Explore Orphism](index.html#style/orphism)
+
+### Change the mood of a bay
+
+![A shoreline drawn with strong pink water and contrasting colors](assets/covers/fauvism.webp)
+
+Open the Fauvism study and see which shapes hold the scene together when the water turns pink.
+
+[Explore Fauvism](index.html#style/fauvism)
+
+### Keep the right rows
+
+![Selected survey rows and the controls for adding them to a collection](interfaces/carbon.webp)
+
+Filter a table with two reports selected. Find the hidden report and check what the action includes. Compare IBM Carbon and AWS Cloudscape controls as you recover from an unsuccessful save.
+
+[Compare table controls](interfaces/components/table.html#hidden)
+
 ## v2027.01.02 · Compare components and illustrate with light
 
 Compare the same control across 17 survey systems. Try two working component libraries and explore two ways to build a landscape.

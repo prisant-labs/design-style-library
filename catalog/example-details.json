@@ -1414,5 +1414,165 @@
         "linkOnly": true
       }
     ]
+  },
+  "fauvism": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          15,
+          33,
+          14,
+          48
+        ],
+        "label": "A dark anchor",
+        "note": "The trunk stays darker than the land and the water behind it."
+      },
+      {
+        "role": "variation",
+        "box": [
+          58,
+          30,
+          23,
+          27
+        ],
+        "label": "The light shape",
+        "note": "The yellow wall is still the lightest large shape among its neighbors."
+      },
+      {
+        "role": "repair",
+        "box": [
+          39,
+          64,
+          57,
+          23
+        ],
+        "label": "Separate the boat",
+        "note": "The lower edge now cuts clearly across the middle value of the sea."
+      }
+    ],
+    "reading": {
+      "role": "variation",
+      "title": "The pink bay",
+      "text": "The sky has changed to orange, but the trunk, hull and shadows remain the darkest marks. The house and boat rim hold the lights."
+    },
+    "task": {
+      "exercise": "What keeps the boat afloat?",
+      "transfer": "Repaint a familiar street for a story cover and compare a grayscale thumbnail with the original.",
+      "check": "Alternate blue and pink water. The hull should stay darker than both."
+    },
+    "evidence": [
+      {
+        "title": "Open Window, Collioure",
+        "creator": "Henri Matisse",
+        "institution": "National Gallery of Art, Washington",
+        "date": "1905",
+        "url": "https://www.nga.gov/artworks/106384-open-window-collioure",
+        "observation": "Pink strokes cross the water while dark strokes pick out the boats. Blue and pink meet again at the window.",
+        "relation": "A different bay uses a pink sea and dark boat to test which edges survive a change in hue.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      },
+      {
+        "title": "Fauvism",
+        "creator": "Sabine Rewald",
+        "institution": "The Metropolitan Museum of Art",
+        "date": "1 October 2004",
+        "url": "https://www.metmuseum.org/essays/fauvism",
+        "observation": "Matisse and Derain worked together in Collioure in 1905. Their work caused a stir at the Salon d’Automne that year.",
+        "relation": "Here the buildings and canopy stay in place while twelve paint colors change.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      }
+    ],
+    "context": {
+      "kind": "Movement · contemporary painting study",
+      "setting": "Collioure and Paris, France, 1905",
+      "scope": "Matisse and Derain experimented with vivid color at Collioure in 1905. The Met connects the name Fauves with the response at the Paris Salon d’Automne. Holding value steady here is a teaching constraint. Fauve painters could change both hue and value.",
+      "ingredient": "A value map for a free palette",
+      "reuse": "Keep the silhouette when you repaint a poster or story scene. Give navigational signals a label as well as color."
+    }
+  },
+  "orphism": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          17,
+          42,
+          27,
+          34
+        ],
+        "label": "Pick up the red",
+        "note": "Start at the small cream hub. A red band sits between black and gold just to its right."
+      },
+      {
+        "role": "variation",
+        "box": [
+          42,
+          29,
+          25,
+          38
+        ],
+        "label": "Turn a corner",
+        "note": "The central diagonal still divides black from cream. The red band above it has become a chevron."
+      },
+      {
+        "role": "repair",
+        "box": [
+          42,
+          33,
+          26,
+          33
+        ],
+        "label": "Clear the center",
+        "note": "A black and cream disc is visible again. The diagonal across it runs against the rising line of the three hubs."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Line up the centers",
+      "text": "The two smaller wheels sit directly to either side of a split black and cream hub, hiding part of its edge."
+    },
+    "task": {
+      "exercise": "Can you expose the whole central hub without shrinking any wheel?",
+      "transfer": "On an admission ticket, crop the outside wheels first. Leave room for two changes of direction before the eye reaches the seat number.",
+      "check": "Move the left wheel down and the right one up. This opens space on both sides of the middle disc."
+    },
+    "context": {
+      "kind": "Movement · contemporary concert graphic",
+      "setting": "Paris, early 1910s. Artists associated with Orphism used color relationships to suggest light and movement. Music offered a way to think about abstract form.",
+      "scope": "These five wheels are a new concert design. The angular version tests whether a rhythm can survive a change of shape. Circles alone cannot identify the movement.",
+      "ingredient": "A color that changes neighbors",
+      "reuse": "Repeat a strong hue in distant parts of the design. Shift the shapes so it touches a different neighbor each time. Leave an uninterrupted margin for the event details."
+    },
+    "evidence": [
+      {
+        "title": "Simultaneous Contrasts: Sun and Moon",
+        "creator": "Robert Delaunay",
+        "institution": "Museum of Modern Art",
+        "date": "Paris, 1913 (dated 1912 on the painting)",
+        "url": "https://www.moma.org/collection/works/78302",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "MoMA describes a circular canvas where red, orange, green and blue suggest the passage of day and night.",
+        "relation": "The concert study uses the return of a color to mark a beat across a rectangular page.",
+        "linkOnly": true
+      },
+      {
+        "title": "Harmony and Dissonance: Orphism in Paris, 1910–1930",
+        "creator": "Solomon R. Guggenheim Museum",
+        "institution": "Guggenheim, New York",
+        "date": "8 November 2024",
+        "url": "https://www.guggenheim.org/wp-content/uploads/2024/10/press-release-srgm-orphism-11.08.24-1.pdf",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "The exhibition account links experiments in color with musical rhythm and dance. It describes a diverse group active in Paris.",
+        "relation": "The repeated arcs are one interpretation of musical timing. The shapes in the second drawing turn the same intervals into corners.",
+        "linkOnly": true
+      }
+    ]
   }
 }
