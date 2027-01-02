@@ -42,6 +42,18 @@ with sync_playwright() as pw:
             path = link.get_attribute("href").split("#")[0]
             if path and not path.startswith("https://"):
                 assert (ROOT / path).is_file(), path
+        for link in page.locator('article a[href*="#pair/"]').all():
+            link.press("Enter")
+            expect(page.locator(".pairStage article")).to_have_count(2)
+            page.go_back()
+            expect(page.locator("h1")).to_have_text("Release notes")
+        # Both the original shared address and the canonical link open the same lesson.
+        for key in ("duotone", "low-poly"):
+            page.goto((ROOT / "index.html").as_uri() + "#pair/" + key)
+            expect(page.locator(".pairStage article")).to_have_count(2)
+            for subject in ("low-poly", "duotone"):
+                expect(page.locator(f'.pairStage [data-act="detail"][data-id="{subject}"]')).to_be_visible()
+        page.goto((ROOT / "releases.html").as_uri())
         page.locator('nav a[href="#terms"]').press("Enter")
         expect(page.locator("#terms")).to_be_in_viewport()
         page.locator('a[href="assets/culture/frutiger-metro.html"]').press("Enter")
