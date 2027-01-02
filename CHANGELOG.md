@@ -36,7 +36,7 @@ Follow a sharp seam from the peak to the water. In low-poly illustration the dir
 
 See how two endpoint colors separate overlapping hills, then spot the same idea on a kingfisher’s wing.
 
-[Compare the two valleys](index.html#pair/duotone)
+[Compare the two valleys](index.html#pair/low-poly)
 
 ## v2027.01.01 · A visual release history
 

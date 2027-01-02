@@ -73,7 +73,7 @@ const pairs=(()=>{
   )+'</div></fieldset>')
  }
  function open(key,bits,navigate=false,position=''){
-  const pair=series.find(p=>p.key===key)
+  const pair=find(key)
   if(!pair)return false
   const seq=/^[01]{3}$/.test(bits)?bits:pair.recipe
   active=pair
