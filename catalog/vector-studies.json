@@ -4046,5 +4046,111 @@
         "note": "Park treats Weirdcore and Dreamcore as related but separately designed chapters of Cores. Our common waiting room holds the setting constant. The distinction is a design experiment, not a universal boundary."
       }
     ]
+  },
+  {
+    "key": "low-poly",
+    "name": "Low-poly illustration",
+    "family": "Digital surfaces",
+    "era": "Contemporary",
+    "font": "geo",
+    "layout": "panorama",
+    "density": 2,
+    "best": [
+      "w",
+      "m",
+      "p"
+    ],
+    "palette": [
+      "#171935",
+      "#ffe8b0",
+      "#ff967d",
+      "#9475c0"
+    ],
+    "moods": [
+      "luminous",
+      "angular",
+      "dramatic"
+    ],
+    "materials": [
+      "light",
+      "pixels"
+    ],
+    "aliases": [
+      "low poly",
+      "polygonal landscape",
+      "faceted illustration"
+    ],
+    "turn": "collage",
+    "rule": "Split the silhouette into flat triangles. Share their corners along a ridge and light the faces that turn toward the sun.",
+    "type": "Set a bold geometric sans on a strip below the illustration. Give the time its own right edge and keep the numerals clear of the treetops.",
+    "materialNote": "Join peach and coral faces on each inner slope. Switch to violet across the crest. A pale snowcap repeats the same division at a much smaller scale.",
+    "exercise": "Draw a peak on each side of a lamp. Shade each outer face. Move the lamp beyond the right peak and decide which face must change.",
+    "caution": "Random highlights can turn a solid slope into a patchwork. At thumbnail size, check that the shadow still reads as one shape.",
+    "variants": "Lake stage at dusk / kingfisher field card",
+    "refs": [
+      {
+        "name": "Envato Tuts+ · How to Create an Abstract Low-Poly Pattern in Adobe Photoshop and Illustrator",
+        "url": "https://design.tutsplus.com/tutorials/how-to-create-an-abstract-low-poly-pattern-in-adobe-photoshop-and-illustrator--cms-21171",
+        "note": "Winkler compares scattering points with placing them along features in a photograph. The mountain uses invented points along snow and rock boundaries. Each triangle has a flat fill."
+      },
+      {
+        "name": "Adobe Blog · Lions, Tigers and Bears, Oh My!",
+        "url": "https://blog.adobe.com/en/publish/2018/07/27/lions-tigers-bears-oh",
+        "note": "Adobe describes the angular edges of models built from relatively few polygons. The illustration borrows that angular appearance. The shaded faces are drawn directly without a 3D model."
+      }
+    ]
+  },
+  {
+    "key": "duotone",
+    "name": "Digital duotone",
+    "family": "Digital surfaces",
+    "era": "Contemporary",
+    "font": "serif",
+    "layout": "gallery",
+    "density": 1,
+    "best": [
+      "w",
+      "m",
+      "p"
+    ],
+    "palette": [
+      "#351045",
+      "#ff9370",
+      "#ae5f5f",
+      "#5d2a4e"
+    ],
+    "moods": [
+      "quiet",
+      "atmospheric",
+      "warm"
+    ],
+    "materials": [
+      "light",
+      "pixels"
+    ],
+    "aliases": [
+      "duotone",
+      "two-color gradient map",
+      "split tone landscape"
+    ],
+    "turn": "cyano",
+    "rule": "Give the darkest and lightest parts of a picture one color each. Map every shade between them, keeping a visible step between neighboring hills.",
+    "type": "Use a sturdy, high-contrast serif for the name and a simple sans for times. Put both in the lightest color on the darkest ground.",
+    "materialNote": "Run from plum shadows to salmon light. Keep the nearest trees at the dark end and move each farther ridge a step toward the sun. Use intermediate blends for accents.",
+    "exercise": "Draw three overlapping ranges in gray. Map them from plum to salmon and again from deep teal to mint. Count the ranges in each version at the width of a stamp.",
+    "caution": "Two strong hues can still have similar brightness. Check the result in grayscale. A screen gradient cannot predict how two inks will combine on paper.",
+    "variants": "Salmon dusk / mint field card",
+    "refs": [
+      {
+        "name": "GIMP 3.0 Manual · Gradient Map",
+        "url": "https://docs.gimp.org/3.0/en/plug-in-gradmap.html",
+        "note": "The manual maps image intensity to a position on a gradient, including the intermediate values. The hills sample a two-color gradient at ordered intervals. Changing both ends leaves their order intact."
+      },
+      {
+        "name": "Photoshop Help · Duotones in Photoshop on desktop",
+        "url": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-effects-techniques/duotones-in-photoshop.html",
+        "note": "Adobe describes how ink curves control the amount of each ink printed at different gray values. The festival scene approximates the appearance on screen. It supplies neither ink separations nor a print proof."
+      }
+    ]
   }
 ]

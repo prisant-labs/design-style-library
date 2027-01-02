@@ -1254,5 +1254,165 @@
         "linkOnly": true
       }
     ]
+  },
+  "low-poly": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          12,
+          13,
+          24,
+          41
+        ],
+        "label": "Follow one seam",
+        "note": "From the left summit a line runs almost straight down. Both the snow and the rock change from cool to warm across it."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          46,
+          26,
+          21,
+          28
+        ],
+        "label": "Find the shoulder",
+        "note": "A pale triangle turns into a dark one along a diagonal that points to the tail."
+      },
+      {
+        "role": "repair",
+        "box": [
+          45,
+          17,
+          26,
+          36
+        ],
+        "label": "Read the snow",
+        "note": "The brightest tip touches the warm side of the slope. A cooler triangle takes over just to its right."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Light on the far side",
+      "text": "The sun is on the left. The bright snow and coral face sit on the right side of the tall peak."
+    },
+    "task": {
+      "exercise": "Which two patches need to trade places to make this peak face the sun?",
+      "transfer": "On a tiny field card, use the same change of value along the fold of a wing.",
+      "check": "Put the warm rock and pale snow on the left. Move both shadows to the right."
+    },
+    "context": {
+      "kind": "Digital illustration",
+      "setting": "An invented concert and bird walk share a way of shading a flat drawing. The peak is a set of joined paths in a single view.",
+      "scope": "This is a two-dimensional interpretation. Faceted Still Life explores several views of an object. Here the camera stays fixed.",
+      "ingredient": "A shared ridge",
+      "reuse": "Sketch the outer edge first. Use large, connected blocks of light and shade before adding smaller facets."
+    },
+    "evidence": [
+      {
+        "title": "How to Create an Abstract Low-Poly Pattern in Adobe Photoshop and Illustrator",
+        "creator": "Mary Winkler",
+        "institution": "Envato Tuts+",
+        "date": "3 June 2014",
+        "url": "https://design.tutsplus.com/tutorials/how-to-create-an-abstract-low-poly-pattern-in-adobe-photoshop-and-illustrator--cms-21171",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "Winkler compares scattering points with placing them along features in a photograph.",
+        "relation": "The mountain uses invented points along snow and rock boundaries. Each triangle has a flat fill.",
+        "linkOnly": true
+      },
+      {
+        "title": "Lions, Tigers and Bears, Oh My!",
+        "creator": "Adobe UK Team",
+        "institution": "Adobe Blog",
+        "date": "27 July 2018",
+        "url": "https://blog.adobe.com/en/publish/2018/07/27/lions-tigers-bears-oh",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "Adobe describes the angular edges of models built from relatively few polygons.",
+        "relation": "The illustration borrows that angular appearance. The shaded faces are drawn directly without a 3D model.",
+        "linkOnly": true
+      }
+    ]
+  },
+  "duotone": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          31,
+          8,
+          30,
+          23
+        ],
+        "label": "Find the notch",
+        "note": "Two far hills meet at a low notch across the sun. Their shades differ just enough to show which one passes in front."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          48,
+          31,
+          21,
+          22
+        ],
+        "label": "A narrow interval",
+        "note": "The feather marks sit near the dark end of the range. Compare them with the brighter patch under the bill."
+      },
+      {
+        "role": "repair",
+        "box": [
+          31,
+          44,
+          38,
+          32
+        ],
+        "label": "Count the ridges",
+        "note": "Follow the little pines down from the left. A lighter ridge appears behind them to the right, a darker one in front below."
+      }
+    ],
+    "reading": {
+      "role": "miss",
+      "title": "Lose the middle hills",
+      "text": "The sun and nearest trees remain distinct. The middle ridges have collapsed into a single dark shape."
+    },
+    "task": {
+      "exercise": "Can you bring back the missing tree line while keeping both endpoint colors?",
+      "transfer": "On a field card, separate a wing from the breast with a middle shade. Keep the darkest color for the beak and eye.",
+      "check": "Space the middle shades farther apart. The central row of pines should stand clear of the slope behind it."
+    },
+    "context": {
+      "kind": "Digital color treatment",
+      "setting": "An invented lake festival and field card use a range of screen colors interpolated between two endpoints.",
+      "scope": "The drawing models a gradient map. Cyanotype explores silhouettes left by exposure. Printed duotones require their own ink decisions.",
+      "ingredient": "A scale between two colors",
+      "reuse": "Map a grayscale image onto one dark and one light color. Preserve important steps in the middle before adjusting the overall tint."
+    },
+    "evidence": [
+      {
+        "title": "Gradient Map",
+        "creator": "GIMP Documentation Team",
+        "institution": "GIMP 3.0 Manual",
+        "date": "Undated",
+        "url": "https://docs.gimp.org/3.0/en/plug-in-gradmap.html",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "The manual maps image intensity to a position on a gradient, including the intermediate values.",
+        "relation": "The hills sample a two-color gradient at ordered intervals. Changing both ends leaves their order intact.",
+        "linkOnly": true
+      },
+      {
+        "title": "Duotones in Photoshop on desktop",
+        "creator": "Adobe",
+        "institution": "Photoshop Help",
+        "date": "7 October 2026",
+        "url": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-effects-techniques/duotones-in-photoshop.html",
+        "termsUrl": null,
+        "rights": "Link only. No source artwork reproduced.",
+        "observation": "Adobe describes how ink curves control the amount of each ink printed at different gray values.",
+        "relation": "The festival scene approximates the appearance on screen. It supplies neither ink separations nor a print proof.",
+        "linkOnly": true
+      }
+    ]
   }
 }

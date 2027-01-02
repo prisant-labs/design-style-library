@@ -367,6 +367,18 @@
       "example": "transfer",
       "title": "Cut a jacket",
       "note": "The crop sacrifices most of the coral. The title still sits completely inside the light upper row."
+    },
+    {
+      "key": "low-poly",
+      "example": "anchor",
+      "note": "The stage time stays on a level strip beneath the pointed trees.",
+      "title": "Lake stage listing"
+    },
+    {
+      "key": "duotone",
+      "example": "anchor",
+      "note": "The nearest hill meets a strip of the same plum so the salmon name reads against an unbroken shadow.",
+      "title": "Afterlight concert"
     }
   ],
   "Interiors": [

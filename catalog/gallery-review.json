@@ -4261,6 +4261,46 @@
       "signature": "47453fcd2ece593d770fe950459155f7b97195064cd41703a0b1798aeae19d01",
       "checked": "2027-01-01"
     },
+    "low-poly/anchor": {
+      "signature": "71fc1f819abcf87e11f9b00238d813c35dcf3927844efd03bb49adea4424fda5",
+      "checked": "2027-01-01"
+    },
+    "low-poly/variation": {
+      "signature": "f3345fb6083b8a303945b604351334111ab0f8f8d525718bddd9668d4d29d295",
+      "checked": "2027-01-01"
+    },
+    "low-poly/transfer": {
+      "signature": "eb6744a4ede92d2fb6a8a632ee54d15dbc279fb83c6fb0ce282d052a8642b75d",
+      "checked": "2027-01-01"
+    },
+    "low-poly/miss": {
+      "signature": "05aba6fc23446fc0883c42e6b7508947c248df20ccdbed798ea3d7ea13240edd",
+      "checked": "2027-01-01"
+    },
+    "low-poly/repair": {
+      "signature": "dc1570b7779b8898f9e876aee82746290d1d414a3f7d8738f4ce882787d3fb85",
+      "checked": "2027-01-01"
+    },
+    "duotone/anchor": {
+      "signature": "86bf5a5319543e081ad06b4ecaf1bd5efd36c71434b58e064a5ae93ddcba7692",
+      "checked": "2027-01-01"
+    },
+    "duotone/variation": {
+      "signature": "6b06090a3b0a1de6de9b1ddf738e4ff8662cd97db38b31f2e68dcf5d866a8bf5",
+      "checked": "2027-01-01"
+    },
+    "duotone/transfer": {
+      "signature": "5503e2524791b11843ce1f00a93ee59c01fdddcdc6f6e1e2ffca96eecae37f97",
+      "checked": "2027-01-01"
+    },
+    "duotone/miss": {
+      "signature": "c74da829588c592020adc3e7f8604ae41b216a323ba2e45bbdaac70825c877f7",
+      "checked": "2027-01-01"
+    },
+    "duotone/repair": {
+      "signature": "5b32f33a7f145102aacda7537b41316aae01e9aaa2da4873b3b7f649a3aa3495",
+      "checked": "2027-01-01"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"
@@ -4379,6 +4419,22 @@
     },
     "reference/helpx.adobe.com/in/illustrator/desktop/paint-and-fill/create-and-edit-meshes/mesh-objects-overview.html": {
       "signature": "1390a8ee44a6119e8a02519c1731045d4bda9710f78224042a8062d2713b9746",
+      "checked": "2027-01-01"
+    },
+    "reference/design.tutsplus.com/tutorials/how-to-create-an-abstract-low-poly-pattern-in-adobe-photoshop-and-illustrator--cms-21171": {
+      "signature": "be09317c37e83f031e7cb63a8bf200ab1c4ed74847ea74b00a4abaaa62a3d31f",
+      "checked": "2027-01-01"
+    },
+    "reference/blog.adobe.com/en/publish/2018/07/27/lions-tigers-bears-oh": {
+      "signature": "8dac70dad1d63ebc2fc8803be25ada6f5b9a94f58a14a5b7aa0615709fe8f963",
+      "checked": "2027-01-01"
+    },
+    "reference/docs.gimp.org/3.0/en/plug-in-gradmap.html": {
+      "signature": "a98031a0826ed1f228f18b0a0b1965841d482177674df1832a5f0d545d616e2f",
+      "checked": "2027-01-01"
+    },
+    "reference/helpx.adobe.com/photoshop/desktop/adjust-color/color-effects-techniques/duotones-in-photoshop.html": {
+      "signature": "767bac42fb9bebe23e89baf8c7a265442f7584a14788c49947f75343c447b3af",
       "checked": "2027-01-01"
     }
   }

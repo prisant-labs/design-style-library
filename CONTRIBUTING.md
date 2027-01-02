@@ -147,6 +147,10 @@ The verification workflow uses a read-only token and runs on pull requests and u
 
 Use `python tests/layouts.py` for layout links, mobile search width, touch targets, view help, filter transfer and history. Check the four layouts manually at 320, 390, 768 and 1440 pixels. Use `python tests/paging.py` to exercise trail choices, return focus and exclusions.
 
+## Component comparisons
+
+See the [component comparison workflow](interfaces/compare/README.md) for controls shown in the Interfaces gallery.
+
 ## Directory example previews
 
 After adding a five-picture set or changing its first picture, title, description, credit or pattern warning, run `node tools/example-previews.cjs` with Sharp available, followed by `node build.js`. This creates Directory thumbnails and the on-demand index under `assets/covers/examples/`. Keep each thumbnail at 360 × 240 and under 32,000 bytes, with the directory under 2 MB. Guides in [the text-first list](catalog/example-text-first.json) use words on the card. If you add a guide to that list, move any prior thumbnail out of the preview folder before regenerating. Keep the full artwork in place. Check the files without Sharp using `node tools/example-previews.cjs --check` and run `python tests/example_previews.py` for the offline paths.

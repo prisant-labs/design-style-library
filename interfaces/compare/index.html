@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Compare components · Design Style Library</title>
+<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../forma.css?v=11">
+<link rel="stylesheet" href="compare.css">
+<script defer src="views.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<a class="skip" href="#pick">Skip to component picker</a>
+<header><div id="bar" class="wrap">
+ <a class="logo" href="../../index.html"><img width="34" height="34" src="../../assets/mark.svg" alt="">Design Style Library</a>
+ <nav aria-label="Main"><a href="../index.html#parts">Interfaces</a><a class="active" aria-current="page" href="index.html">Compare components</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro"><div><h1>Compare components</h1>
+ <p>Choose a control and a state. See how two interfaces handle the same moment in a fictional survey app.</p></div>
+ <a class="outline" href="#live">Try working components ↓</a></div>
+ <noscript>Enable JavaScript to compare the controls, or return to <a href="../index.html">Interfaces</a>.</noscript>
+ <div id="invalid" role="status" hidden>That comparison was unavailable. Showing the default pair.</div>
+ <section id="pick" aria-label="Comparison controls">
+  <label>Component<select id="role"></select></label>
+  <label>State<select id="state"></select></label>
+  <div class="route"><button class="outline" id="previous" aria-label="Previous state">←</button><span id="place"></span><button class="outline" id="next" aria-label="Next state">→</button></div>
+  <button class="text" id="swap">Swap systems ⇄</button>
+  <button class="text" id="reset">Reset</button>
+ </section>
+ <div class="focus"><span id="cue"></span><span id="total" aria-live="polite"></span></div>
+ <div class="duo">
+  <article id="left"><label>First system<select aria-label="First system"></select></label>
+    <a class="picture"><img alt=""></a><p class="observation"></p><a class="text open"></a></article>
+  <article id="right"><label>Second system<select aria-label="Second system"></select></label>
+    <a class="picture"><img alt=""></a><p class="observation"></p><a class="text open"></a></article>
+ </div>
+ <p id="special"></p>
+ <details><summary>See this state in all 17 systems</summary><div id="all"></div></details>
+ <section id="live"><h2>Try working components</h2><p>Use the controls in two libraries at once. Watch both sides as you change a choice or recover from a problem.</p>
+ <div class="line">
+  <a class="black" href="../components/index.html#pass">Radix Themes and Mantine ↗</a>
+ </div></section>
+ <footer><p>These close-ups come from our own Estuary Survey studies. Each outlines a component in context. Select a picture to open its state study and return to the full task. The studies are independent interpretations with fictional data.</p>
+ <a href="../index.html#parts">All interfaces</a> · <a href="../../style-guide/index.html">Site component guide</a> · <a href="../../releases.html">Release notes</a></footer>
+</main>
+</body></html>

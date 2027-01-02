@@ -815,6 +815,49 @@
    return back(tone(id+n,[c(mix([255,245,220],[25,42,160],y)),c(mix(b?[255,239,200]:[15,19,57],[71,35,154],y))]))+rect(0,n*5,360,6,paint(id+n))
   })+text(330,94,'SEA',83,'#161840',500,'end','serif'),'Schematic color patch. The gallery shows the full field.')
 
+ register('low-poly','Low-poly illustration','A light between peaks','Which slope faces away from the sun?',
+  'Two triangular peaks rise above a violet lake. A yellow sun sits between them.',
+  [['Contradiction','Both peaks have a bright right side.','Look at the right peak. Its brightest slope points away from the sun.'],
+   ['One source','Both inward slopes glow peach and the outside slopes turn purple.','Only the right peak has changed. The shadows now fall away from each other.']],
+  (id,b)=>field('#9475c0')+dot(174,114,65,'#ffe8b0')+
+   path('M-30 203L74 52L214 203Z','#ff967d')+path('M-30 203L74 52L90 148L60 203Z','#423273')+
+   path('M74 52L90 148L157 142Z','#ffc393')+change(
+    path('M141 203L266 37L400 203Z',b?'#423273':'#ff967d')+
+    path('M141 203L266 37L252 144L287 203Z',b?'#ff967d':'#423273')+
+    path('M266 37L252 144L183 147Z',b?'#ffc393':'#59458a'))+
+   rect(0,203,360,67,'#60478f')+seq(5,j=>path(`M${130+j*6} ${210+j*12}h${90-j*10}l-55 3Z`,'#ffe8b0')))
+
+ register('low-poly-2','Low-poly illustration','The wing fold','What happens at the joint?',
+  'A folded teal wing ends in a long point on the left. Two pale triangular marks sit above the dark edge.',
+  [['Open seam','A wedge of cream cuts between the two pale facets.','The background shows through and breaks the folded surface.'],
+   ['Shared edge','Both triangles meet along one diagonal.','Move the corner onto the joint. The highlight now follows the bend without a gap.']],
+  (id,b)=>field('#fff1ce')+path('M32 223L196 75L305 53L282 157L169 202Z','#103347')+
+   path('M32 223L196 75L305 53L190 145Z','#fff1ce')+
+   path('M32 223L196 75L190 145Z','#1a8794')+
+   change(path('M'+(b?'196 75':'224 69')+'L305 53L190 145Z','#4db9ad'))+
+   path('M190 145L305 53L282 157Z','#165b78')+path('M32 223L190 145L169 202Z','#125568'))
+
+ register('duotone','Digital duotone','Three ridges','Which ridge hides when two shades meet?',
+  'Under a salmon sun a dark foreground slope rises to the right.',
+  [['Locked shadows','A single dark mass fills the valley below the rose hills.','The near and middle ridges share a shade. The middle crest disappears.'],
+   ['Middle shade','A mulberry crest slopes down from left to right behind the darkest hill.','The endpoints stay fixed. One middle shade brings back the missing ridge.']],
+  (id,b)=>field('#d37667')+dot(196,101,78,'#ff9370')+
+   path('M0 125Q65 67 148 111T360 96V270H0Z','#ae5f5f')+
+   change(path('M0 155Q61 107 139 160T360 157V270H0Z',b?'#773b53':'#351045'))+
+   path('M0 219Q97 240 194 179T360 142V270H0Z','#351045'))
+
+ register('duotone-2','Digital duotone','A change of palette','Can you still find the lighthouse window?',
+  'A small lighthouse stands in front of a disc on a rocky point. The sky, rocks and tower use intermediate shades.',
+  [['Plum to salmon','The window and sun are salmon. The roof and the sea below the cliffs are plum.','The roof is the darkest shape at the top of the tower.'],
+   ['Teal to mint','The window and sun are mint. The roof and the sea below the cliffs are deep teal.','The hues change together. The brightest and darkest marks keep their places.']],
+  (id,b)=>{
+   const [dark,rock,wall,sky,light]=b?['#0c3947','#2f615f','#588879','#91cfA8','#bcffc7']:['#351045','#5d2a4e','#8a4757','#cc7265','#ff9370']
+   return change(field(sky)+dot(182,123,102,light)+rect(0,187,360,83,dark)+
+    path('M0 208L93 174L187 165L269 183L329 239H0Z',rock)+
+    path('M159 99H205L218 180H145Z',wall)+rect(161,73,42,25,dark)+rect(168,78,28,15,light)+
+    path('M148 73L182 45L216 73ZM149 98H215V106H149Z',dark)+rect(176,149,13,31,dark))
+  })
+
  const keys=Object.freeze(Object.keys(defs))
  const has=key=>typeof key==='string'&&Object.hasOwn(defs,key)
  const mounted=new WeakMap()

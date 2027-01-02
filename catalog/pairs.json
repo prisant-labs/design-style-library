@@ -788,5 +788,21 @@
     ],
     "recipe": "100",
     "task": "Set a short fixed-width title under a peach gallery image. Use the same room twice. Make one version impossible in silence and let one sentence do the work in the other. Describe both changes in words outside the image."
+  },
+  {
+    "key": "low-poly",
+    "other": "duotone",
+    "theme": "Light in the valley",
+    "question": "Where does the picture change from light to dark?",
+    "reads": [
+      "A sharp seam drops from each summit. On one side the rock catches the sun. On the other side both snow and rock fall into shadow.",
+      "The change happens between hills. Each crest overlaps a lighter one until the nearest trees reach the darkest color."
+    ],
+    "traces": [
+      "M20 90L60 46L62 85M60 46L114 100M200 90L261 35L259 78M261 35L299 77",
+      "M40 82Q65 38 101 45Q130 40 149 70L178 95M177 95Q216 55 252 54L299 77M68 128L115 98L146 105L182 135L201 166"
+    ],
+    "recipe": "010",
+    "task": "Draw a concert cover with angular peaks in a wide view and a bold geometric title. Borrow the plum-to-salmon scale for the triangles. Keep a bigger jump in brightness across each summit than between ridges."
   }
 ]

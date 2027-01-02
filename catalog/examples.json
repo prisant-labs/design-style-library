@@ -7988,5 +7988,79 @@
         "caption": "The speaker still blocks the rear bands. Moving only the lime arrow forward puts it between two planes."
       }
     ]
+  },
+  "low-poly": {
+    "rule": "Split the silhouette into flat triangles. Share their corners along a ridge and light the faces that turn toward the sun.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Light between peaks",
+        "alt": "Afterlight, Lake / 18.30. The inward slopes of two peaks glow peach above a purple lake.",
+        "caption": "Draw an imaginary line from the sun to each summit. The slope below each line catches the light."
+      },
+      {
+        "key": "variation",
+        "title": "A colder lake",
+        "alt": "Gold triangles flank a pale sun in a turquoise sky. Dark blue trees frame the water.",
+        "caption": "The water turns green and the snow turns cream. The shared edge between sunny and shaded faces stays put."
+      },
+      {
+        "key": "transfer",
+        "title": "A folded wing",
+        "alt": "Field / 04, River birds, Kingfisher, Bank walk. A long blue bill points right above a wing of teal triangles.",
+        "caption": "Start at the shoulder. Two narrow highlights follow the angle of the folded wing all the way toward the tail."
+      },
+      {
+        "key": "miss",
+        "title": "Light on the far side",
+        "alt": "Round Afterlight / 18.30 badge. A sun to the left of the peak faces a purple slope. Coral glows behind the summit.",
+        "caption": "Look above the trees. The strongest light comes from the opposite side of the mountain to the visible sun."
+      },
+      {
+        "key": "repair",
+        "title": "Turn the light back",
+        "alt": "The same Afterlight / 18.30 badge shows a peach slope between the sun and the summit, with violet on the right.",
+        "caption": "Swap the bright and dark faces of the tall peak, including its snow. Leave the lake, sun, trees and outline alone."
+      }
+    ]
+  },
+  "duotone": {
+    "rule": "Give the darkest and lightest parts of a picture one color each. Map every shade between them, keeping a visible step between neighboring hills.",
+    "credit": "Forma contributors · Original graphic study",
+    "rights": "MIT where rights exist. Fictional illustration drawn in code. Retain the license notice.",
+    "examples": [
+      {
+        "key": "anchor",
+        "title": "Dusk in two colors",
+        "alt": "Afterlight, Lake / 18.30. A salmon sun hangs over rose hills, with dark plum pines below.",
+        "caption": "Look down from the sun. The pink of the sky disappears a little at a time until the nearest hill meets the title strip."
+      },
+      {
+        "key": "variation",
+        "title": "Same hills in mint",
+        "alt": "The same ridges run from a mint sun through sea green to deep teal trees.",
+        "caption": "Both endpoint colors have changed. A pale notch between the distant hills and the darker band of trees still read in the same order."
+      },
+      {
+        "key": "transfer",
+        "title": "A field card in green",
+        "alt": "Field / 04, River birds, Kingfisher, Bank walk. A mint throat and dark wing stand out on a teal bird.",
+        "caption": "The throat and sun share one end of the range. Feather marks are just a little darker than the wing."
+      },
+      {
+        "key": "miss",
+        "title": "Lose the middle hills",
+        "alt": "Round Afterlight / 18.30 badge. A dark mass fills most of the valley beneath a salmon sun.",
+        "caption": "Several hills share one dark shade. The pale sky still stands out, but the wooded slopes have run together."
+      },
+      {
+        "key": "repair",
+        "title": "Separate the ridges",
+        "alt": "On the same Afterlight / 18.30 badge, three distinct rows of trees cross the lower half of the valley.",
+        "caption": "Restore the intermediate shades without changing either endpoint. A row of small pines reappears across the middle."
+      }
+    ]
   }
 }
