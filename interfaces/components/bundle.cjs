@@ -11,7 +11,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const licenses = new Map()
 const outputs = []
 const sources = new Set()
-for (const name of ['pass', 'table']) {
+for (const name of ['pass', 'table', 'search']) {
   const result = esbuild.buildSync({
     absWorkingDir: __dirname, entryPoints: [name + '.jsx'], outfile: name + '.js',
     bundle: true, minify: true, format: 'iife', target: 'es2022',

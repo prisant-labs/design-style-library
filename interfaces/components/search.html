@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Searchable choices · Design Style Library</title>
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="search.js"></script>
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to comparison</a>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="logo"><img width="34" height="34" src="../../assets/mark.svg" alt="">Design Style Library</a>
+      <nav aria-label="Library">
+        <a href="../index.html#react-aria">← Interfaces</a>
+        <a href="../compare/index.html">Compare all systems</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Searchable choices</h1>
+      <p>Search in either panel. Only the chosen stop carries across.</p>
+    </div>
+    <nav class="picker" aria-label="Choose a component">
+      <a href="#search">Find a stop</a>
+      <a href="#empty">No matches</a>
+      <a href="#chosen">Change a stop</a>
+      <a href="#return">Review and return</a>
+    </nav>
+    <nav class="more-pairs" aria-label="Other comparisons">
+      <a href="index.html#pass">Festival passes in Radix Themes and Mantine →</a>
+      <a href="table.html#table">Bulk selection in Carbon and Cloudscape →</a>
+    </nav>
+    <p id="invalid" role="status" hidden>That comparison is unavailable. Try the shuttle search below.</p>
+    <div id="controls" tabindex="-1"><p>Loading controls…</p><noscript>Enable JavaScript for the examples.</noscript></div>
+  </main>
+  <footer class="wrap">
+    <div>Fictional Afterlight shuttle. This exercise makes no bookings. Reload to reset your choices.</div>
+    <nav aria-label="Resources">
+      <a href="notices.html">Third-party notices</a>
+      <a href="../../style-guide/index.html">Our component guide</a>
+      <a href="../index.html#react-aria">Return to Interfaces ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

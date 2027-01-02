@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## v2027.01.02.2 · Fields of color, type and search
+
+See how an edge can slow the eye and how letters can set a pace. Then try choosing a shuttle stop without a mouse.
+
+### Watch the edge
+
+![An orange band crosses an indigo field below a soft rose edge](assets/covers/color-field-painting.webp)
+
+Look where the rose turns violet. Compare that slow transition with the crisp orange line. In the editor, change the proportions and see which color seems to advance.
+
+[Explore Color Field painting](index.html#style/color-field-painting)
+
+### Read the sound
+
+![The word SPLASH jumps off the page in red amid smaller black sounds](assets/covers/futurist-typography.webp)
+
+Read the four sounds aloud. The spaces set up a pause, then the big red letters take over. Try changing the angle of SPLASH in the editor.
+
+[Explore Futurist typography](index.html#style/futurist-typography)
+
+### Get back to a choice
+
+![A searchable shuttle stop list in the React Aria example](interfaces/react-aria.webp)
+
+Start after the last shuttle has left. Show all stops, type “harbor” and press the down arrow once. Watch which stop each library highlights. Both examples use the same custom styling so you can concentrate on how the controls behave.
+
+[Compare React Aria and Headless UI](interfaces/components/search.html#empty)
+
 ## v2027.01.02.1 · Expressive color and table selection
 
 Try two approaches to color, then compare how a table keeps track of work when reports disappear from a filtered list.

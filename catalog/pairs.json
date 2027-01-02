@@ -836,5 +836,37 @@
     ],
     "recipe": "010",
     "task": "Design a concert program using only black and cream. Carry the change of center into a series of uneven arcs. Leave the venue and time on one quiet line."
+  },
+  {
+    "key": "color-field-painting",
+    "other": "colorfield",
+    "theme": "Scale",
+    "question": "What sets the scale of a field?",
+    "reads": [
+      "A thin orange band supplies a unit of width for two areas of color.",
+      "In Vermilion Ground, the figures and the thin horizon tell us how much red surrounds the encounter."
+    ],
+    "traces": [
+      "M0 136H300 M0 144H300",
+      "M21 5Q150 12 279 5 M53 125L108 88 M248 128L208 85"
+    ],
+    "recipe": "010",
+    "task": "Reserve one clear interval on a cover. Gauge it with a thin stripe, then with a small drawing of your own. Respect the separate context of the museum work."
+  },
+  {
+    "key": "futurist-typography",
+    "other": "new-wave-typo",
+    "theme": "Pace",
+    "question": "Does a diagonal tell time?",
+    "reads": [
+      "Follow the numbered beats. The angle builds speed before a small word brings the poem to rest.",
+      "New Wave typography cuts across one word with colored strips. The interruption is inside the letters."
+    ],
+    "traces": [
+      "M50 30L75 69L23 141L253 165 M40 163L270 93",
+      "M5 104L296 4 M5 181L295 73"
+    ],
+    "recipe": "010",
+    "task": "Use a broken color strip behind one beat. Keep its number and the transcript clear."
   }
 ]

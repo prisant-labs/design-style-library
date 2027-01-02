@@ -28,6 +28,8 @@ const g='url(#g'+id+')',h='url(#h'+id+')',blank='none',
  coast=()=>path('M0 150 Q42 98 114 139T240 120V240H0Z',D)+path('M0 165 Q85 112 154 165T240 151V240H0Z',F),
  pointer=(x,y,r,c)=>path(poly(x,y,r,4,.22),c)
 switch(k){
+case 'color-field-painting':return box(0,0,240,120,D)+times(24,i=>box(0,88+i*2,240,3,B,0,'none',0,i/24))+box(0,164,240,9,A)
+case 'futurist-typography':return word('tap',13,40,30,F,fonts.serif)+spin(word('skitter',67,72,32,F,fonts.serif),-14,67,72)+spin(word('SPLASH',12,179,49,A,fonts.grotesk,900),-16,12,179)+path('M10 196L222 144L184 181Z',F)+word('gone.',170,220,21,F,fonts.serif)
 case 'orphism':return circ(120,120,123,A)+circ(120,120,95,F)+circ(120,120,70,B)+path('M71 71A69 69 0 0 1 169 169Z',D)+circ(120,120,35,A)+[[42,196],[199,38]].map(([x,y])=>circ(x,y,68,D)+circ(x,y,51,B)+circ(x,y,36,A)+circ(x,y,18,F)).join('')
 case 'fauvism':return path('M0 105L98 34L200 60L240 43V240H0Z',D)+path('M0 107L240 88V240H0Z',A)+times(17,i=>line(37*i%232,119+i*7,37*i%232+25,115+i*7,i%2?B:D,4))+path('M86 162L212 156L185 184L115 182Z',F)+line(86,162,212,156,B,5)+path('M144 158L136 89L191 147Z',B)+path('M0 240L41 114L24 33L51 80L102 24L55 103L29 240Z',F)
 case 'low-poly':return circ(142,98,55,F)+path('M0 180L69 55L175 180Z',D)+path('M69 55L74 132L175 180Z',A)+path('M69 55L85 88L71 108Z',F)+path('M81 180L196 39L253 180Z',A)+path('M196 39L178 132L253 180Z',D)+path('M196 39L187 87L166 76Z',F)+path('M0 153L117 194L0 233ZM240 153L122 195L240 233Z',D)

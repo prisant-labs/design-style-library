@@ -14,6 +14,8 @@ local = len(sys.argv) == 1
 base = root.as_uri() + '/' if local else sys.argv[1].rstrip('/') + '/'
 errors = []
 examples = {
+    'color-field-painting': ('[data-option="2"]', 0, '[data-option="2"][aria-pressed=true]'),
+    'futurist-typography': ('[data-option="2"]', 0, '[data-option="2"][aria-pressed=true]'),
     'fauvism': ('[data-option="2"]', 0, '[data-option="2"][aria-pressed=true]'),
     'orphism': ('[data-option="0"]', 0, '[data-option="0"][aria-pressed=true]'),
     'art-deco': ('.shows button', 1, '.shows button:nth-of-type(2)[aria-pressed=true]'),
@@ -104,7 +106,7 @@ def inspect(page, key, file):
     page.keyboard.press('Home')
     assert page.locator(active).count() >= 1
     assert page.get_attribute('body', 'data-mode') == 'w'
-    if key in ('fauvism', 'orphism'):
+    if key in ('fauvism', 'orphism', 'color-field-painting', 'futurist-typography'):
         for challenge in (True, False):
             if not challenge:
                 page.locator('#challenge').press('Space')
@@ -118,6 +120,14 @@ def inspect(page, key, file):
             assert page.locator(active).count() == 1
             if key == 'fauvism':
                 assert picture.find(".//{*}path[@id='hull']").get('fill') == ('#858585' if challenge else '#2b2b2b')
+            elif key == 'color-field-painting':
+                stripe = picture.find(".//{*}rect[@id='band']")
+                assert stripe.get('height') == '106' and stripe.get('y') == '326'
+                for name in ('hard', 'stop'):
+                    assert picture.find(f".//{{*}}rect[@id='{name}']").get('visibility') == ('visible' if challenge else 'hidden')
+            elif key == 'futurist-typography':
+                assert 'rotate(-24)' in picture.find(".//{*}g[@id='rise']").get('transform')
+                assert picture.find(".//{*}g[@id='study-3']").get('visibility') == ('hidden' if challenge else 'visible')
             else:
                 wheels = picture.find(".//{*}g[@id='study-3']")
                 assert wheels[0].get('transform') == ('translate(237 235) rotate(-45)' if challenge else 'translate(237 59) rotate(-45)')

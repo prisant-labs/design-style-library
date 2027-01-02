@@ -4232,5 +4232,121 @@
         110
       ]
     }
+  },
+  "color-field-painting": {
+    "alt": "A thin orange band runs across an indigo field. A wider area of rose seeps down to a violet edge above the line.",
+    "svg": "a21dbd6ca78e90e8224c479993d25b7c215ef5b588982cd35e898dc9ae7dd322",
+    "cover": "25e66baf6aca35224cf91894f6cae44c6c80866ef87464656666e7c857b7a655",
+    "signal": {
+      "tone": [
+        28,
+        28,
+        28,
+        28,
+        18,
+        18,
+        18,
+        18,
+        -12,
+        -10,
+        -15,
+        -15,
+        -33,
+        -33,
+        -33,
+        -33
+      ],
+      "edge": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        20,
+        24,
+        19,
+        18,
+        3,
+        3,
+        3,
+        3
+      ],
+      "angle": [
+        1,
+        0,
+        8,
+        85,
+        5,
+        1
+      ],
+      "texture": [
+        90,
+        35,
+        4,
+        4,
+        104
+      ]
+    }
+  },
+  "futurist-typography": {
+    "alt": "Read the four sounds in order. One, tap. Two, skitter. Three, SPLASH in large red letters. Four, gone. Black lines fall towards the last word.",
+    "svg": "a29901f5352a5b04c5009956dcb1a6ad00d9e942c5154b34d5a1d8c773549bdb",
+    "cover": "f40676c2d0accae729b086e8afc20ba6b1f36b6adf74a472932bcab1d992e6a8",
+    "signal": {
+      "tone": [
+        5,
+        10,
+        8,
+        11,
+        2,
+        5,
+        -4,
+        3,
+        1,
+        -11,
+        -34,
+        -21,
+        13,
+        -2,
+        5,
+        9
+      ],
+      "edge": [
+        8,
+        7,
+        8,
+        5,
+        8,
+        11,
+        8,
+        4,
+        6,
+        6,
+        5,
+        5,
+        4,
+        4,
+        2,
+        7
+      ],
+      "angle": [
+        24,
+        10,
+        31,
+        26,
+        4,
+        5
+      ],
+      "texture": [
+        183,
+        74,
+        28,
+        27,
+        62
+      ]
+    }
   }
 }

@@ -1574,5 +1574,165 @@
         "linkOnly": true
       }
     ]
+  },
+  "color-field-painting": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          18,
+          42,
+          61,
+          12
+        ],
+        "label": "The hard stop",
+        "note": "You can trace the switch from rose to violet almost with a ruler."
+      },
+      {
+        "role": "variation",
+        "box": [
+          18,
+          42,
+          61,
+          17
+        ],
+        "label": "A longer crossing",
+        "note": "The boundary now occupies several brush widths. The orange remains level."
+      },
+      {
+        "role": "repair",
+        "box": [
+          25,
+          12,
+          11,
+          73
+        ],
+        "label": "One slim measure",
+        "note": "Look to the right of the pale line and estimate how many copies of it could fit."
+      }
+    ],
+    "reading": {
+      "role": "repair",
+      "title": "Narrow the interval",
+      "text": "Follow the narrow light band from top to bottom. The green next to it takes much longer to cross than the blue."
+    },
+    "task": {
+      "exercise": "How wide does green feel?",
+      "transfer": "Make a dust jacket with an uninterrupted field on the front. Put the title on the flap.",
+      "check": "Alternate the last two pictures without changing magnification. Find the edge that stays put."
+    },
+    "evidence": [
+      {
+        "title": "1-33",
+        "creator": "Morris Louis",
+        "institution": "National Gallery of Art, Washington",
+        "date": "1962",
+        "url": "https://www.nga.gov/artworks/56110-1-33",
+        "observation": "Vertical stripes of unequal width meet directly. Pale canvas remains at the sides.",
+        "relation": "Here a single warm band gives the eye a much smaller unit beside the expanse.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      },
+      {
+        "title": "Color as Field: American Painting, 1950–1975",
+        "creator": "Smithsonian American Art Museum",
+        "institution": "Smithsonian American Art Museum",
+        "date": "29 February to 25 May 2008",
+        "url": "https://americanart.si.edu/exhibitions/color-as-field",
+        "observation": "The exhibition describes pours, stains and sprays on canvas in US painting from the 1950s.",
+        "relation": "The digital edge lets you compare two transitions without assuming a single period technique.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      }
+    ],
+    "context": {
+      "kind": "Movement · contemporary painting study",
+      "setting": "United States, 1950s onward",
+      "scope": "The Smithsonian traces Color Field painting to the United States in the 1950s and describes several ways artists spread thinned paint. Morris Louis used bands of different widths. The blurred seam and width test here are an original digital experiment.",
+      "ingredient": "One band as a measure of scale",
+      "reuse": "Move the seam to a cover or a wall. Preserve room for one unbroken color and keep captions on a separate ground."
+    }
+  },
+  "futurist-typography": {
+    "details": [
+      {
+        "role": "anchor",
+        "box": [
+          13,
+          10,
+          45,
+          17
+        ],
+        "label": "Begin level",
+        "note": "The short first word leaves almost the whole line empty."
+      },
+      {
+        "role": "transfer",
+        "box": [
+          13,
+          25,
+          77,
+          57
+        ],
+        "label": "A word pulls up",
+        "note": "Trace the lower edge of LIFT. The black wedge carries the angle past the last letter."
+      },
+      {
+        "role": "repair",
+        "box": [
+          72,
+          74,
+          26,
+          24
+        ],
+        "label": "A quiet landing",
+        "note": "The arrow drops to gone. Space opens up between this word and the large sound."
+      }
+    ],
+    "reading": {
+      "role": "repair",
+      "title": "One pass through the rain",
+      "text": "Tap, skitter, SPLASH, gone. Read the first two in quick succession. Stretch the third and wait a beat before the last."
+    },
+    "task": {
+      "exercise": "Where does the voice slow down?",
+      "transfer": "Write four sounds from a closing shop. Set the last beside an empty margin and include a plain transcript.",
+      "check": "Read each number and word in order. The eye should never need to climb back to an earlier line."
+    },
+    "evidence": [
+      {
+        "title": "Words in Freedom: Futurism at 100",
+        "creator": "Museum of Modern Art",
+        "institution": "MoMA, New York",
+        "date": "2009 exhibition",
+        "url": "https://www.moma.org/interactives/exhibitions/2009/futurism/index.html",
+        "observation": "The exhibition traces Marinetti’s 1913 manifesto on words in freedom and the movement’s use of print in wartime.",
+        "relation": "The type in this independent study describes water striking a surface.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      },
+      {
+        "title": "Italian Futurism, 1909–1944: Reconstructing the Universe",
+        "creator": "Solomon R. Guggenheim Museum",
+        "institution": "Guggenheim, New York",
+        "date": "2014 teaching materials",
+        "url": "https://www.guggenheim.org/wp-content/uploads/2019/12/guggenheim-teaching-materials-futurism.pdf",
+        "observation": "The overview discusses links to Fascism. The poetry section describes the visual arrangement of sounds in Marinetti’s 1914 war poem.",
+        "relation": "Our numbered reading path adds a fixed order to an experiment with type, direction and volume.",
+        "termsUrl": null,
+        "rights": "Link only. No source image or text reproduced. Consult the institution for reuse.",
+        "linkOnly": true
+      }
+    ],
+    "context": {
+      "kind": "Movement study · original visual poem",
+      "setting": "Italy, 1910s · parole in libertà",
+      "scope": "Italian Futurism celebrated speed and glorified war. Its history includes ties to Fascism. Marinetti’s parole in libertà disrupted syntax and the arrangement of words. This rain poem keeps a single accessible sequence, a contemporary choice. It uses no manifesto text or political insignia.",
+      "ingredient": "One rising phrase and a quiet stop",
+      "reuse": "Try this with short sound words. Preserve a plain reading even when the poem is cropped, read aloud or printed in one ink."
+    }
   }
 }

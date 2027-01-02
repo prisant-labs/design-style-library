@@ -1,0 +1,15 @@
+{
+  "TITLE": "After rain",
+  "GUIDE": "Futurist typography",
+  "HEAD": "Which word arrives first?",
+  "INTRO": "Change the tilt of the loudest sound. Read the plain line, then compare that timing with the numbered poem.",
+  "CHALLENGE": "Hide the numbers",
+  "CREDIT": "Original poem. No historical text reproduced.",
+  "TRANSFER": "Make a static poem from four sounds. Keep the same words in a plain text line.",
+  "GUIDANCE": {
+    "w": "Read the sounds in number order.",
+    "m": "Use the plain line to recover any tiny word.",
+    "d": "Compare the third word with the black wedge.",
+    "p": "Read the four words aloud in the order under the sheet."
+  }
+}

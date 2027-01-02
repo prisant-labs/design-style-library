@@ -891,6 +891,32 @@
    ['Found','A violet hull appears under the rim.','Recover the boat with one dark shape.']],
   (id,b)=>change(bay('#ef4374',b?'#302255':'#ef4374')))
 
+ register('color-field-painting','Color Field painting','Hard or soft','How precisely can you place the join?',
+  'The transition is centered halfway down. An orange stripe stays below it.',
+  [['Hard','Pink ends on a straight edge against indigo.','Follow the horizontal seam.'],
+   ['Soft','A violet transition separates pink and indigo.','Try to mark the seam with one line now.']],
+  (id,b)=>field('#28194c')+rect(0,0,360,135,'#dd4c6a')+
+   change(b?seq(30,i=>rect(0,105+i*2,360,2.2,'rgb('+(221-i*6)+','+(76-i*1.7)+','+(106-i)+')')):'')+
+   rect(0,200,360,7,'#ff9822'))
+ register('color-field-painting-2','Color Field painting','Band height','Which field feels larger?',
+  'The bottom edge of the band stays fixed.',
+  [['Wide','A broad apricot band sits on violet.','Gauge the field against the height of the band.'],
+   ['Narrow','A narrow line runs low across violet.','Count how many lines could stack above it.']],
+  (id,b)=>field('#512c76')+change(rect(0,b?193:137,360,b?7:63,'#ffa544')))
+
+ const verse=(angle,x)=>field('#f7e8c6')+text(20,39,'tap',24,'#151925')+text(88,81,'skitter',30,'#151925')+
+  shift(50,168,text(0,0,'SPLASH',50,'#b72a18',800),1,angle)+text(x,235,'gone.',24,'#151925')
+ register('futurist-typography','Futurist typography','A rising word','Where does the voice pick up?',
+  'Read tap, skitter, SPLASH, gone.',
+  [['Level','All four words sit level.','Read the words at one pace.'],
+   ['Rising','SPLASH tilts up to the right.','Try a quicker third beat.']],
+  (id,b)=>change(verse(b?-12:0,262)))
+ register('futurist-typography-2','Futurist typography','Time for silence','How long is the last pause?',
+  'Read tap, skitter, SPLASH, gone.',
+  [['Near','The last word begins under the left edge of SPLASH.','Read the ending without a pause.'],
+   ['Far','The last word waits at the right edge of the page.','Let your voice wait for the eye to travel.']],
+  (id,b)=>change(verse(0,b?262:50)))
+
  const keys=Object.freeze(Object.keys(defs))
  const has=key=>typeof key==='string'&&Object.hasOwn(defs,key)
  const mounted=new WeakMap()

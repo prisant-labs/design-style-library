@@ -1,0 +1,15 @@
+{
+  "TITLE": "Long Light",
+  "GUIDE": "Color Field painting",
+  "HEAD": "How big does the field feel?",
+  "INTRO": "Fix the bottom of the orange band. Change its height, then compare the space that remains above it.",
+  "CHALLENGE": "Sharpen the rose edge",
+  "CREDIT": "Simulated stain on a 600-unit frame.",
+  "TRANSFER": "Pin one edge on a jacket or broadside and resize the band from the opposite side.",
+  "GUIDANCE": {
+    "w": "Estimate the height of the rose against the band.",
+    "m": "Look for a sliver of light across the small image.",
+    "d": "Compare the upper edge with the fixed lower edge.",
+    "p": "Look for the narrow band where the dark areas meet."
+  }
+}

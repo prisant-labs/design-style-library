@@ -385,6 +385,11 @@
       "example": "anchor",
       "note": "Colored arcs stop at a cream margin. The level line below them gives the hall and time a place beside the name.",
       "title": "Afterlight concert program"
+    },
+    {
+      "key": "futurist-typography",
+      "title": "Four beats of rain",
+      "note": "Read tap, skitter, SPLASH, gone. Numerals restore the order after the large red word catches your eye."
     }
   ],
   "Interiors": [
@@ -925,6 +930,11 @@
       "key": "fauvism",
       "title": "The pink bay",
       "note": "Short strokes of pink surround a dark hull. A violet tree repeats the same dark value."
+    },
+    {
+      "key": "color-field-painting",
+      "title": "A thin band of light",
+      "note": "A soft seam broadens above a single hard stripe in this digital wash."
     }
   ]
 }

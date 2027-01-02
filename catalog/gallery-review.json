@@ -4341,6 +4341,46 @@
       "signature": "e25719034a1edb2ab9f1dd66f2c80abb93200b62bf0ed6b0060d026ee48d89a1",
       "checked": "2027-01-02"
     },
+    "color-field-painting/anchor": {
+      "signature": "83f360b26a8c79907080dd58a7cb951aefab5ef0b4d7e06c321b381259112e26",
+      "checked": "2027-01-02"
+    },
+    "color-field-painting/variation": {
+      "signature": "16adac207dffdb7077bf793e24ef513fde5036053e6711e96200c0708511aaff",
+      "checked": "2027-01-02"
+    },
+    "color-field-painting/transfer": {
+      "signature": "62bd0e1a1509da942c01ce375b6410da1775c31de17aa3de8a4be5c00331a7f9",
+      "checked": "2027-01-02"
+    },
+    "color-field-painting/miss": {
+      "signature": "3b9f8c7c7f78acb81a1d8d76f22a2c4a7fad390260718a64ecec8685d27e4bdd",
+      "checked": "2027-01-02"
+    },
+    "color-field-painting/repair": {
+      "signature": "37b8c9a5db91b3d6bb3ca36b856ec89a7f69be1830448f0bf178fee3df46c1ae",
+      "checked": "2027-01-02"
+    },
+    "futurist-typography/anchor": {
+      "signature": "16e8a36a78f31b60842c97a1a94f2cdf7051a407a482e450a9d3c645c4d55d73",
+      "checked": "2027-01-02"
+    },
+    "futurist-typography/variation": {
+      "signature": "7fb11a00e4e0d9e6febbb89079114f8ab5d9d8ee2f3f3a3e0d57922f083a5ee6",
+      "checked": "2027-01-02"
+    },
+    "futurist-typography/transfer": {
+      "signature": "5ed60e7dc832e6a1c7488adca72cc7652c5492cc3625cb84e158931af6bcf6b5",
+      "checked": "2027-01-02"
+    },
+    "futurist-typography/miss": {
+      "signature": "ab9b77a3519dcad386d12274ffd2ae68b4eef80b98afc872b5458ab2cb43c25b",
+      "checked": "2027-01-02"
+    },
+    "futurist-typography/repair": {
+      "signature": "c777973bc714d58a42abda14d1c1bbc45b7f790dce5e8ff2c435ce6be5c1e659",
+      "checked": "2027-01-02"
+    },
     "reference/metmuseum.org/art/collection/search/482533": {
       "signature": "deacbd09eedcd2aaae92d9f9e7a56c5cca1240dcf76ae8182b937efac835621a",
       "checked": "2026-12-24"
@@ -4491,6 +4531,22 @@
     },
     "reference/guggenheim.org/wp-content/uploads/2024/10/press-release-srgm-orphism-11.08.24-1.pdf": {
       "signature": "950fed690004bb81152232869b7cdd1a902a062462e7328e0b69802fc64e5cfc",
+      "checked": "2027-01-02"
+    },
+    "reference/nga.gov/artworks/56110-1-33": {
+      "signature": "888a211dc1ae23670df86f5f805a4fa65d86b32a1e6a5a061b1c052981ee24f1",
+      "checked": "2027-01-02"
+    },
+    "reference/americanart.si.edu/exhibitions/color-as-field": {
+      "signature": "66020bcabf2c55b18bcae6a8da4e22cc2af9b4bac2fe3d043e014423797b41ae",
+      "checked": "2027-01-02"
+    },
+    "reference/moma.org/interactives/exhibitions/2009/futurism/index.html": {
+      "signature": "07d01895c8fea08099cb1ae3f6b7f4c02dab7ade5650de7a7ae26f74f2fb8538",
+      "checked": "2027-01-02"
+    },
+    "reference/guggenheim.org/wp-content/uploads/2019/12/guggenheim-teaching-materials-futurism.pdf": {
+      "signature": "26cf6090af85c317b47eefece2616929f0b3da7be5053ef42bba874d69c65a7e",
       "checked": "2027-01-02"
     }
   }
