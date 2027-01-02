@@ -1,0 +1,15 @@
+{
+  "name": "design-style-controls",
+  "private": true,
+  "scripts": {
+    "build": "node bundle.cjs"
+  },
+  "dependencies": {
+    "@mantine/core": "9.9.3",
+    "@mantine/hooks": "9.9.3",
+    "@radix-ui/themes": "3.3.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

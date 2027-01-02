@@ -28,6 +28,8 @@ const g='url(#g'+id+')',h='url(#h'+id+')',blank='none',
  coast=()=>path('M0 150 Q42 98 114 139T240 120V240H0Z',D)+path('M0 165 Q85 112 154 165T240 151V240H0Z',F),
  pointer=(x,y,r,c)=>path(poly(x,y,r,4,.22),c)
 switch(k){
+case 'low-poly':return circ(142,98,55,F)+path('M0 180L69 55L175 180Z',D)+path('M69 55L74 132L175 180Z',A)+path('M69 55L85 88L71 108Z',F)+path('M81 180L196 39L253 180Z',A)+path('M196 39L178 132L253 180Z',D)+path('M196 39L187 87L166 76Z',F)+path('M0 153L117 194L0 233ZM240 153L122 195L240 233Z',D)
+case 'duotone':return circ(144,94,60,F)+path('M0 112Q62 48 134 121Q201 69 240 86V240H0Z',A)+path('M0 146Q33 134 93 155Q144 170 203 119L240 107V240H0Z',D)+path('M0 167Q75 143 158 193L240 161V240H0Z',B)
 case 'ma':return circ(166,60,25,A)+path('M0 169L89 91L196 178L240 158V203H0Z',D)+path('M0 157L102 189L240 123V179L0 209Z',F)+line(59,215,169,215,D,2)
 case 'museum':return box(39,200,162,40,F)+box(59,190,122,10,D)+spin(box(58,36,104,145,A,52)+box(83,61,54,95,B,27),27)+circ(155,150,38,F)+circ(155,150,20,B)
 case 'mag':return box(43,0,180,240,D)+circ(146,74,59,A)+path('M0 182C184 213 51 44 240 22V184Q163 128 130 241H0Z',F)+times(9,i=>line(9,191+i*5,136-i*7,191+i*5,B,1))

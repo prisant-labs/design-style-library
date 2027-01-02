@@ -2,6 +2,42 @@
 
 ## Unreleased
 
+## v2027.01.02 · Compare components and illustrate with light
+
+Compare the same control across 17 survey systems. Try two working component libraries and explore two ways to build a landscape.
+
+### Focus on one control
+
+![A floating selection bar above a list of survey reports](interfaces/liquid-glass.webp)
+
+Choose a checkbox and switch from checked to partly selected. See how two systems show the difference, or open the same state in all 17.
+
+[Compare components](interfaces/compare/index.html)
+
+### Try the ticket picker
+
+![The Afterlight day selector and shuttle switch in a working festival form](interfaces/mantine.webp)
+
+Select Saturday, recover from a sold-out day and add a shuttle. Use the arrow keys to compare how Radix Themes and Mantine change a selection.
+
+[Try the festival pass](interfaces/components/index.html#pass)
+
+### Shape the light
+
+![Angular peaks catch the last glow of the sun above a lake](assets/covers/low-poly.webp)
+
+Follow a sharp seam from the peak to the water. In low-poly illustration the direction of light changes at the edge of a flat triangle.
+
+[Explore low-poly illustration](index.html#style/low-poly)
+
+### Build depth with two colors
+
+![Rose and plum hills in front of a pale sun](assets/covers/duotone.webp)
+
+See how two endpoint colors separate overlapping hills, then spot the same idea on a kingfisher’s wing.
+
+[Compare the two valleys](index.html#pair/duotone)
+
 ## v2027.01.01 · A visual release history
 
 Find release notes in the footer. Each edition links to something you can try. This first tagged edition also collects highlights from the latest guide and interface updates.

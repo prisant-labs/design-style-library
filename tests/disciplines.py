@@ -11,6 +11,7 @@ base = sys.argv[1] if hosted else root.as_uri() + '/'
 groups = json.loads((root / 'catalog/disciplines.json').read_text('utf-8'))
 expected = {
     'Graphics': {
+        'low-poly', 'duotone',
         'acid-graphics', 'chrome-type', 'variable-type', 'gradient-mesh',
         'min', 'ency', 'symbolist', 'synthwave',
         'street', 'constructivism', 'stipple', 'aquatint', 'acanthus-cut', 'crow', 'pixel-art', 'mezzotint',
@@ -65,7 +66,7 @@ cross_checks = (
 assert {k: {a['key'] for a in v} for k, v in groups.items()} == expected
 assert all(len(groups[label]) == len(keys) for label, keys in expected.items())
 samples = {a['key']: a for rows in groups.values() for a in rows}
-assert len(samples) == sum(map(len, expected.values())) == 160
+assert len(samples) == sum(map(len, expected.values())) == 162
 for key in ('gantry', 'precisionism', 'chalk-profile', 'future-noir', 'desert-ocean-worlds', 'noir'):
     assert samples[key].get('example') == 'transfer'
 for key in ('night-rain', 'cyber'):

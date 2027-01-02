@@ -198,6 +198,18 @@ for(const label of labels){
  }
 }
 const pairs=load('catalog/pairs.json')
+// Keep the static landing examples accurate even when scripts are disabled.
+const labTotals=[guides.length,Object.values(examples).reduce((n,g)=>n+g.examples.length,0),pairs.length]
+for(const page of ['folio','bench','brief','studio','color','trips','look','index']){
+ const file='labs/landing-pages/'+page+'.html'
+ let i=0
+ const body=read(file).replace(/(<(?:b|span) data-old="[^"]+">)[\d,]+(?=<)/g,
+  (_,label)=>label+labTotals[i++].toLocaleString('en-US'))
+ if(['folio','bench','brief'].includes(page)&&i!==labTotals.length)throw Error('Missing landing totals in '+file)
+ output(file,body.replace(/(<summary>|>All )[\d,]+ guides\b/g,(_,start)=>start+labTotals[0]+' guides')
+  .replace(/<summary>[\d,]+ worked examples/g,'<summary>'+labTotals[1].toLocaleString('en-US')+' worked examples')
+  .replace(/\d+ families/g,new Set(guides.map(g=>g.family)).size+' families'))
+}
 for(const pair of pairs){
  if(![pair.key,pair.other].every(k=>guides.some(g=>g.key===k)))throw Error('Unmatched visual pair '+pair.key)
 }

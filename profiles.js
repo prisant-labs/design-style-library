@@ -297,7 +297,7 @@ const profiles=(()=>{
    if(!comparisonLoading){
     comparisonLoading=new Promise(resolve=>{
      const script=document.createElement('script')
-     script.src='controlled-studies.js?v=5'
+     script.src='controlled-studies.js?v=6'
      script.onload=script.onerror=()=>{
       script.remove()
       resolve(window.FormaControlledStudies)
